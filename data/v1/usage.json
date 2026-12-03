@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-02T08:48:09Z",
+ "generated_at": "2026-12-03T15:36:22Z",
  "season": 2026,
  "week": 13,
  "teams": {
@@ -2231,6 +2231,35 @@
      }
     },
     {
+     "id": "00-0039344",
+     "name": "Jonathon Brooks",
+     "team": "CAR",
+     "position": "RB",
+     "games": 2,
+     "shares": {
+      "carries": 0.0342,
+      "targets": 0.0588
+     },
+     "per_game": {
+      "carries": 4.5,
+      "receiving_tds": 0.0,
+      "receiving_yards": 21.5,
+      "receptions": 1.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 15.0,
+      "targets": 1.5
+     },
+     "status": "active",
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0040394",
      "name": "Anthony Tyus III",
      "team": "CAR",
@@ -2251,8 +2280,8 @@
      },
      "status": "active",
      "depth": {
-      "carries": 3,
-      "targets": 3
+      "carries": 4,
+      "targets": 4
      },
      "roles": {
       "carries": "committee",
@@ -2280,37 +2309,8 @@
      },
      "status": "Out",
      "depth": {
-      "carries": 4,
-      "targets": 5
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039344",
-     "name": "Jonathon Brooks",
-     "team": "CAR",
-     "position": "RB",
-     "games": 2,
-     "shares": {
-      "carries": 0.0342,
-      "targets": 0.0588
-     },
-     "per_game": {
-      "carries": 4.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 21.5,
-      "receptions": 1.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 15.0,
-      "targets": 1.5
-     },
-     "status": "Out",
-     "depth": {
       "carries": 5,
-      "targets": 4
+      "targets": 5
      },
      "roles": {
       "carries": "committee",
@@ -2479,7 +2479,7 @@
       "rushing_tds": 0.0,
       "targets": 2.0
      },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "targets": 5
      },
@@ -2815,7 +2815,7 @@
       "rushing_yards": 36.0,
       "targets": 0.67
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "carries": 4,
       "targets": 4
@@ -4636,17 +4636,17 @@
      "position": "RB",
      "games": 7,
      "shares": {
-      "carries": 0.7614,
-      "targets": 0.96
+      "carries": 0.8816,
+      "targets": 1.0
      },
      "per_game": {
-      "carries": 16.75,
+      "carries": 19.39,
       "receiving_tds": 0.0,
-      "receiving_yards": 39.5,
-      "receptions": 5.0,
-      "rushing_tds": 1.25,
-      "rushing_yards": 58.75,
-      "targets": 6.0
+      "receiving_yards": 41.15,
+      "receptions": 5.21,
+      "rushing_tds": 1.45,
+      "rushing_yards": 68.03,
+      "targets": 6.25
      },
      "status": "active",
      "season_shares": {
@@ -4663,8 +4663,9 @@
       "targets": 4.14
      },
      "basis": {
-      "kind": "without",
+      "kind": "estimated",
       "without": [
+       "J.K. Dobbins",
        "RJ Harvey"
       ],
       "since_week": 8,
@@ -4680,72 +4681,22 @@
      }
     },
     {
-     "id": "00-0036158",
-     "name": "J.K. Dobbins",
-     "team": "DEN",
-     "position": "RB",
-     "games": 10,
-     "shares": {
-      "carries": 0.1364,
-      "targets": 0.04
-     },
-     "per_game": {
-      "carries": 4.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 1.33,
-      "receptions": 0.33,
-      "rushing_tds": 0.0,
-      "rushing_yards": 10.33,
-      "targets": 0.33
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.442,
-      "targets": 0.1351
-     },
-     "season_per_game": {
-      "carries": 9.9,
-      "receiving_tds": 0.0,
-      "receiving_yards": 3.1,
-      "receptions": 0.9,
-      "rushing_tds": 0.3,
-      "rushing_yards": 32.4,
-      "targets": 1.0
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "RJ Harvey"
-      ],
-      "since_week": 8,
-      "games": 3
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0037085",
      "name": "Tyler Badie",
      "team": "DEN",
      "position": "RB",
      "games": 6,
      "shares": {
-      "carries": 0.0114,
+      "carries": 0.0132,
       "targets": 0.0
      },
      "per_game": {
-      "carries": 1.0,
+      "carries": 1.16,
       "receiving_tds": 0.0,
       "receiving_yards": 0.0,
       "receptions": 0.0,
       "rushing_tds": 0.0,
-      "rushing_yards": 11.0,
+      "rushing_yards": 12.74,
       "targets": 0.0
      },
      "status": "active",
@@ -4763,16 +4714,46 @@
       "targets": 1.17
      },
      "basis": {
-      "kind": "without",
+      "kind": "estimated",
       "without": [
+       "J.K. Dobbins",
        "RJ Harvey"
       ],
       "since_week": 8,
       "games": 1
      },
      "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0036158",
+     "name": "J.K. Dobbins",
+     "team": "DEN",
+     "position": "RB",
+     "games": 10,
+     "shares": {
+      "carries": 0.442,
+      "targets": 0.1351
+     },
+     "per_game": {
+      "carries": 9.9,
+      "receiving_tds": 0.0,
+      "receiving_yards": 3.1,
+      "receptions": 0.9,
+      "rushing_tds": 0.3,
+      "rushing_yards": 32.4,
+      "targets": 1.0
+     },
+     "status": "Out",
+     "depth": {
       "carries": 3,
-      "targets": 3
+      "targets": 4
      },
      "roles": {
       "carries": "committee",
@@ -4801,7 +4782,7 @@
      "status": "Out",
      "depth": {
       "carries": 4,
-      "targets": 4
+      "targets": 3
      },
      "roles": {
       "carries": "committee",
@@ -7438,30 +7419,6 @@
      }
     },
     {
-     "id": "00-0040646",
-     "name": "Jalen Royals",
-     "team": "KC",
-     "position": "WR",
-     "games": 11,
-     "shares": {
-      "targets": 0.0904
-     },
-     "per_game": {
-      "receiving_tds": 0.09,
-      "receiving_yards": 6.18,
-      "receptions": 0.82,
-      "rushing_tds": 0.0,
-      "targets": 1.45
-     },
-     "status": "active",
-     "depth": {
-      "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0038997",
      "name": "Josh Downs",
      "team": "KC",
@@ -7479,7 +7436,7 @@
      },
      "status": "active",
      "depth": {
-      "targets": 5
+      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -7502,6 +7459,30 @@
       "targets": 0.86
      },
      "status": "active",
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040646",
+     "name": "Jalen Royals",
+     "team": "KC",
+     "position": "WR",
+     "games": 11,
+     "shares": {
+      "targets": 0.0904
+     },
+     "per_game": {
+      "receiving_tds": 0.09,
+      "receiving_yards": 6.18,
+      "receptions": 0.82,
+      "rushing_tds": 0.0,
+      "targets": 1.45
+     },
+     "status": "Out",
      "depth": {
       "targets": 6
      },
@@ -14033,7 +14014,7 @@
       "passing_yards": 209.25,
       "rushing_yards": 12.25
      },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "attempts": 2
      },
@@ -14193,37 +14174,8 @@
      },
      "status": "active",
      "depth": {
-      "carries": 4,
-      "targets": 4
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039299",
-     "name": "George Holani",
-     "team": "SEA",
-     "position": "RB",
-     "games": 9,
-     "shares": {
-      "carries": 0.1331,
-      "targets": 0.2778
-     },
-     "per_game": {
-      "carries": 4.11,
-      "receiving_tds": 0.0,
-      "receiving_yards": 9.78,
-      "receptions": 1.33,
-      "rushing_tds": 0.11,
-      "rushing_yards": 13.0,
-      "targets": 1.67
-     },
-     "status": "Out",
-     "depth": {
       "carries": 5,
-      "targets": 5
+      "targets": 4
      },
      "roles": {
       "carries": "committee",
@@ -14248,6 +14200,35 @@
       "rushing_tds": 0.0,
       "rushing_yards": 9.33,
       "targets": 0.33
+     },
+     "status": "active",
+     "depth": {
+      "carries": 4,
+      "targets": 5
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0039299",
+     "name": "George Holani",
+     "team": "SEA",
+     "position": "RB",
+     "games": 9,
+     "shares": {
+      "carries": 0.1331,
+      "targets": 0.2778
+     },
+     "per_game": {
+      "carries": 4.11,
+      "receiving_tds": 0.0,
+      "receiving_yards": 9.78,
+      "receptions": 1.33,
+      "rushing_tds": 0.11,
+      "rushing_yards": 13.0,
+      "targets": 1.67
      },
      "status": "Out",
      "depth": {
@@ -14895,10 +14876,24 @@
      "position": "RB",
      "games": 11,
      "shares": {
+      "carries": 0.9302,
+      "targets": 0.9714
+     },
+     "per_game": {
+      "carries": 23.85,
+      "receiving_tds": 0.17,
+      "receiving_yards": 25.5,
+      "receptions": 4.55,
+      "rushing_tds": 1.19,
+      "rushing_yards": 123.65,
+      "targets": 5.74
+     },
+     "status": "active",
+     "season_shares": {
       "carries": 0.7092,
       "targets": 0.5231
      },
-     "per_game": {
+     "season_per_game": {
       "carries": 18.18,
       "receiving_tds": 0.09,
       "receiving_yards": 13.73,
@@ -14907,7 +14902,14 @@
       "rushing_yards": 94.27,
       "targets": 3.09
      },
-     "status": "active",
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Kenny Gainwell"
+      ],
+      "since_week": null,
+      "games": 11
+     },
      "depth": {
       "carries": 1,
       "targets": 1
@@ -14915,6 +14917,56 @@
      "roles": {
       "carries": "primary",
       "targets": "primary"
+     }
+    },
+    {
+     "id": "00-0038951",
+     "name": "Sean Tucker",
+     "team": "TB",
+     "position": "RB",
+     "games": 6,
+     "shares": {
+      "carries": 0.0698,
+      "targets": 0.0286
+     },
+     "per_game": {
+      "carries": 3.28,
+      "receiving_tds": 0.0,
+      "receiving_yards": 2.79,
+      "receptions": 0.32,
+      "rushing_tds": 0.43,
+      "rushing_yards": 17.48,
+      "targets": 0.32
+     },
+     "status": "active",
+     "season_shares": {
+      "carries": 0.0532,
+      "targets": 0.0154
+     },
+     "season_per_game": {
+      "carries": 2.5,
+      "receiving_tds": 0.0,
+      "receiving_yards": 1.5,
+      "receptions": 0.17,
+      "rushing_tds": 0.33,
+      "rushing_yards": 13.33,
+      "targets": 0.17
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Kenny Gainwell"
+      ],
+      "since_week": null,
+      "games": 6
+     },
+     "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
      }
     },
     {
@@ -14936,36 +14988,7 @@
       "rushing_yards": 29.18,
       "targets": 2.73
      },
-     "status": "active",
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "secondary",
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0038951",
-     "name": "Sean Tucker",
-     "team": "TB",
-     "position": "RB",
-     "games": 6,
-     "shares": {
-      "carries": 0.0532,
-      "targets": 0.0154
-     },
-     "per_game": {
-      "carries": 2.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 1.5,
-      "receptions": 0.17,
-      "rushing_tds": 0.33,
-      "rushing_yards": 13.33,
-      "targets": 0.17
-     },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "carries": 3,
       "targets": 3
