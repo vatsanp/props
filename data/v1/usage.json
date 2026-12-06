@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-05T19:12:05Z",
+ "generated_at": "2026-12-06T19:11:59Z",
  "season": 2026,
  "week": 13,
  "teams": {
@@ -3754,7 +3754,7 @@
       "rushing_tds": 0.0,
       "targets": 6.27
      },
-     "status": "Questionable",
+     "status": "active",
      "depth": {
       "targets": 1
      },
@@ -4054,6 +4054,30 @@
      }
     },
     {
+     "id": "00-0040930",
+     "name": "Camden Brown",
+     "team": "DAL",
+     "position": "WR",
+     "games": 3,
+     "shares": {
+      "targets": 0.0031
+     },
+     "per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 6.33,
+      "receptions": 0.33,
+      "rushing_tds": 0.0,
+      "targets": 0.33
+     },
+     "status": "active",
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0037801",
      "name": "KaVontae Turpin",
      "team": "DAL",
@@ -4069,9 +4093,9 @@
       "rushing_tds": 0.22,
       "targets": 1.56
      },
-     "status": "active",
+     "status": "Out",
      "depth": {
-      "targets": 4
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -4093,31 +4117,7 @@
       "rushing_tds": 0.0,
       "targets": 1.57
      },
-     "status": "active",
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0040930",
-     "name": "Camden Brown",
-     "team": "DAL",
-     "position": "WR",
-     "games": 3,
-     "shares": {
-      "targets": 0.0031
-     },
-     "per_game": {
-      "receiving_tds": 0.0,
-      "receiving_yards": 6.33,
-      "receptions": 0.33,
-      "rushing_tds": 0.0,
-      "targets": 0.33
-     },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "targets": 6
      },
@@ -4347,21 +4347,123 @@
      "position": "TE",
      "games": 12,
      "shares": {
-      "targets": 0.4355
+      "targets": 0.5455
      },
      "per_game": {
+      "receiving_tds": 0.33,
+      "receiving_yards": 15.33,
+      "receptions": 1.33,
+      "rushing_tds": 0.0,
+      "targets": 2.0
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.4355
+     },
+     "season_per_game": {
       "receiving_tds": 0.08,
       "receiving_yards": 14.67,
       "receptions": 1.58,
       "rushing_tds": 0.0,
       "targets": 2.25
      },
-     "status": "active",
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jake Ferguson"
+      ],
+      "since_week": 10,
+      "games": 3
+     },
      "depth": {
       "targets": 1
      },
      "roles": {
       "targets": "primary"
+     }
+    },
+    {
+     "id": "00-0038547",
+     "name": "Luke Schoonmaker",
+     "team": "DAL",
+     "position": "TE",
+     "games": 5,
+     "shares": {
+      "targets": 0.2727
+     },
+     "per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 9.0,
+      "receptions": 1.0,
+      "rushing_tds": 0.0,
+      "targets": 1.5
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0968
+     },
+     "season_per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 9.6,
+      "receptions": 1.0,
+      "rushing_tds": 0.0,
+      "targets": 1.2
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jake Ferguson"
+      ],
+      "since_week": 10,
+      "games": 2
+     },
+     "depth": {
+      "targets": 2
+     },
+     "roles": {
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0037282",
+     "name": "James Mitchell",
+     "team": "DAL",
+     "position": "TE",
+     "games": 2,
+     "shares": {
+      "targets": 0.1818
+     },
+     "per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 40.0,
+      "receptions": 2.0,
+      "rushing_tds": 0.0,
+      "targets": 2.0
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0323
+     },
+     "season_per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 20.0,
+      "receptions": 1.0,
+      "rushing_tds": 0.0,
+      "targets": 1.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jake Ferguson"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
      }
     },
     {
@@ -4380,55 +4482,7 @@
       "rushing_tds": 0.0,
       "targets": 3.38
      },
-     "status": "active",
-     "depth": {
-      "targets": 2
-     },
-     "roles": {
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0038547",
-     "name": "Luke Schoonmaker",
-     "team": "DAL",
-     "position": "TE",
-     "games": 5,
-     "shares": {
-      "targets": 0.0968
-     },
-     "per_game": {
-      "receiving_tds": 0.0,
-      "receiving_yards": 9.6,
-      "receptions": 1.0,
-      "rushing_tds": 0.0,
-      "targets": 1.2
-     },
-     "status": "active",
-     "depth": {
-      "targets": 3
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0037282",
-     "name": "James Mitchell",
-     "team": "DAL",
-     "position": "TE",
-     "games": 2,
-     "shares": {
-      "targets": 0.0323
-     },
-     "per_game": {
-      "receiving_tds": 0.0,
-      "receiving_yards": 20.0,
-      "receptions": 1.0,
-      "rushing_tds": 0.0,
-      "targets": 1.0
-     },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "targets": 4
      },
@@ -14515,17 +14569,17 @@
      "position": "RB",
      "games": 4,
      "shares": {
-      "carries": 0.6731,
-      "targets": 0.6
+      "carries": 1.0,
+      "targets": 1.0
      },
      "per_game": {
-      "carries": 17.5,
+      "carries": 26.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 6.0,
-      "receptions": 1.5,
+      "receiving_yards": 10.0,
+      "receptions": 2.5,
       "rushing_tds": 0.0,
-      "rushing_yards": 76.0,
-      "targets": 1.5
+      "rushing_yards": 112.91,
+      "targets": 2.5
      },
      "status": "active",
      "season_shares": {
@@ -14542,9 +14596,10 @@
       "targets": 2.25
      },
      "basis": {
-      "kind": "without",
+      "kind": "estimated",
       "without": [
-       "George Holani"
+       "George Holani",
+       "Jadarian Price"
       ],
       "since_week": 10,
       "games": 2
@@ -14556,56 +14611,6 @@
      "roles": {
       "carries": "primary",
       "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0041512",
-     "name": "Jadarian Price",
-     "team": "SEA",
-     "position": "RB",
-     "games": 7,
-     "shares": {
-      "carries": 0.3269,
-      "targets": 0.4
-     },
-     "per_game": {
-      "carries": 8.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.5,
-      "receptions": 1.0,
-      "rushing_tds": 0.5,
-      "rushing_yards": 31.5,
-      "targets": 1.0
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.2302,
-      "targets": 0.3148
-     },
-     "season_per_game": {
-      "carries": 9.14,
-      "receiving_tds": 0.0,
-      "receiving_yards": 14.0,
-      "receptions": 1.71,
-      "rushing_tds": 0.14,
-      "rushing_yards": 33.57,
-      "targets": 2.43
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "George Holani"
-      ],
-      "since_week": 10,
-      "games": 2
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "secondary"
      }
     },
     {
@@ -14630,11 +14635,11 @@
      "status": "active",
      "depth": {
       "carries": 2,
-      "targets": 3
+      "targets": 2
      },
      "roles": {
       "carries": "secondary",
-      "targets": "committee"
+      "targets": "secondary"
      }
     },
     {
@@ -14658,8 +14663,8 @@
      },
      "status": "active",
      "depth": {
-      "carries": 5,
-      "targets": 4
+      "carries": 4,
+      "targets": 3
      },
      "roles": {
       "carries": "committee",
@@ -14687,7 +14692,36 @@
      },
      "status": "active",
      "depth": {
-      "carries": 4,
+      "carries": 3,
+      "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0041512",
+     "name": "Jadarian Price",
+     "team": "SEA",
+     "position": "RB",
+     "games": 7,
+     "shares": {
+      "carries": 0.2302,
+      "targets": 0.3148
+     },
+     "per_game": {
+      "carries": 9.14,
+      "receiving_tds": 0.0,
+      "receiving_yards": 14.0,
+      "receptions": 1.71,
+      "rushing_tds": 0.14,
+      "rushing_yards": 33.57,
+      "targets": 2.43
+     },
+     "status": "Out",
+     "depth": {
+      "carries": 5,
       "targets": 5
      },
      "roles": {
