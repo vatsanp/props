@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-08T00:27:36Z",
+ "generated_at": "2026-12-08T22:19:04Z",
  "season": 2026,
  "week": 14,
  "teams": {
@@ -4308,15 +4308,15 @@
      "name": "Dak Prescott",
      "team": "DAL",
      "position": "QB",
-     "games": 12,
+     "games": 13,
      "shares": {
-      "attempts": 1.0
+      "attempts": 0.9937
      },
      "per_game": {
-      "attempts": 37.33,
-      "passing_tds": 2.25,
-      "passing_yards": 278.33,
-      "rushing_yards": 11.42
+      "attempts": 36.31,
+      "passing_tds": 2.15,
+      "passing_yards": 271.77,
+      "rushing_yards": 12.15
      },
      "status": "active",
      "depth": {
@@ -4324,6 +4324,29 @@
      },
      "roles": {
       "attempts": "primary"
+     }
+    },
+    {
+     "id": "00-0037077",
+     "name": "Sam Howell",
+     "team": "DAL",
+     "position": "QB",
+     "games": 1,
+     "shares": {
+      "attempts": 0.0063
+     },
+     "per_game": {
+      "attempts": 3.0,
+      "passing_tds": 0.0,
+      "passing_yards": 20.0,
+      "rushing_yards": 0.0
+     },
+     "status": "active",
+     "depth": {
+      "attempts": 2
+     },
+     "roles": {
+      "attempts": "committee"
      }
     }
    ],
@@ -4333,16 +4356,16 @@
      "name": "CeeDee Lamb",
      "team": "DAL",
      "position": "WR",
-     "games": 12,
+     "games": 13,
      "shares": {
-      "targets": 0.4414
+      "targets": 0.4419
      },
      "per_game": {
-      "receiving_tds": 0.75,
-      "receiving_yards": 103.5,
-      "receptions": 7.92,
+      "receiving_tds": 0.77,
+      "receiving_yards": 103.15,
+      "receptions": 7.69,
       "rushing_tds": 0.0,
-      "targets": 11.92
+      "targets": 11.69
      },
      "status": "active",
      "depth": {
@@ -4357,16 +4380,16 @@
      "name": "George Pickens",
      "team": "DAL",
      "position": "WR",
-     "games": 11,
+     "games": 12,
      "shares": {
-      "targets": 0.3056
+      "targets": 0.3023
      },
      "per_game": {
-      "receiving_tds": 0.55,
-      "receiving_yards": 77.0,
-      "receptions": 5.64,
+      "receiving_tds": 0.5,
+      "receiving_yards": 72.5,
+      "receptions": 5.42,
       "rushing_tds": 0.0,
-      "targets": 9.0
+      "targets": 8.67
      },
      "status": "active",
      "depth": {
@@ -4381,14 +4404,14 @@
      "name": "Ryan Flournoy",
      "team": "DAL",
      "position": "WR",
-     "games": 11,
+     "games": 12,
      "shares": {
-      "targets": 0.1698
+      "targets": 0.1744
      },
      "per_game": {
-      "receiving_tds": 0.27,
-      "receiving_yards": 43.36,
-      "receptions": 3.55,
+      "receiving_tds": 0.25,
+      "receiving_yards": 42.5,
+      "receptions": 3.58,
       "rushing_tds": 0.0,
       "targets": 5.0
      },
@@ -4405,16 +4428,16 @@
      "name": "Camden Brown",
      "team": "DAL",
      "position": "WR",
-     "games": 3,
+     "games": 4,
      "shares": {
-      "targets": 0.0031
+      "targets": 0.0058
      },
      "per_game": {
       "receiving_tds": 0.0,
-      "receiving_yards": 6.33,
-      "receptions": 0.33,
+      "receiving_yards": 4.75,
+      "receptions": 0.25,
       "rushing_tds": 0.0,
-      "targets": 0.33
+      "targets": 0.5
      },
      "status": "active",
      "depth": {
@@ -4431,7 +4454,7 @@
      "position": "WR",
      "games": 9,
      "shares": {
-      "targets": 0.0432
+      "targets": 0.0407
      },
      "per_game": {
       "receiving_tds": 0.11,
@@ -4455,7 +4478,7 @@
      "position": "WR",
      "games": 7,
      "shares": {
-      "targets": 0.034
+      "targets": 0.032
      },
      "per_game": {
       "receiving_tds": 0.0,
@@ -4479,7 +4502,7 @@
      "position": "WR",
      "games": 1,
      "shares": {
-      "targets": 0.0031
+      "targets": 0.0029
      },
      "per_game": {
       "receiving_tds": 0.0,
@@ -4503,42 +4526,21 @@
      "name": "Javonte Williams",
      "team": "DAL",
      "position": "RB",
-     "games": 12,
+     "games": 13,
      "shares": {
-      "carries": 0.8289,
-      "targets": 0.6364
+      "carries": 0.7674,
+      "targets": 0.7091
      },
      "per_game": {
-      "carries": 21.0,
-      "receiving_tds": 0.67,
-      "receiving_yards": 16.67,
-      "receptions": 2.33,
-      "rushing_tds": 1.0,
-      "rushing_yards": 77.0,
-      "targets": 2.33
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.7778,
-      "targets": 0.6923
-     },
-     "season_per_game": {
-      "carries": 18.08,
-      "receiving_tds": 0.25,
-      "receiving_yards": 14.75,
-      "receptions": 2.58,
-      "rushing_tds": 1.0,
-      "rushing_yards": 71.67,
+      "carries": 17.77,
+      "receiving_tds": 0.23,
+      "receiving_yards": 14.69,
+      "receptions": 2.62,
+      "rushing_tds": 0.92,
+      "rushing_yards": 68.62,
       "targets": 3.0
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Tyler Goodson"
-      ],
-      "since_week": 10,
-      "games": 3
-     },
+     "status": "active",
      "depth": {
       "carries": 1,
       "targets": 1
@@ -4553,49 +4555,57 @@
      "name": "Hunter Luepke",
      "team": "DAL",
      "position": "RB",
-     "games": 10,
+     "games": 11,
      "shares": {
-      "carries": 0.0132,
-      "targets": 0.1818
+      "carries": 0.0199,
+      "targets": 0.1091
      },
      "per_game": {
-      "carries": 0.33,
+      "carries": 0.55,
       "receiving_tds": 0.0,
-      "receiving_yards": 3.0,
-      "receptions": 0.67,
+      "receiving_yards": 1.82,
+      "receptions": 0.55,
       "rushing_tds": 0.0,
-      "rushing_yards": 3.0,
-      "targets": 0.67
+      "rushing_yards": 2.64,
+      "targets": 0.55
      },
      "status": "active",
-     "season_shares": {
-      "carries": 0.0179,
-      "targets": 0.1154
-     },
-     "season_per_game": {
-      "carries": 0.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.0,
-      "receptions": 0.6,
-      "rushing_tds": 0.0,
-      "rushing_yards": 2.5,
-      "targets": 0.6
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Tyler Goodson"
-      ],
-      "since_week": 10,
-      "games": 3
-     },
      "depth": {
-      "carries": 2,
+      "carries": 3,
       "targets": 2
      },
      "roles": {
       "carries": "committee",
-      "targets": "secondary"
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038551",
+     "name": "Kendre Miller",
+     "team": "DAL",
+     "position": "RB",
+     "games": 7,
+     "shares": {
+      "carries": 0.0233,
+      "targets": 0.0
+     },
+     "per_game": {
+      "carries": 9.14,
+      "receiving_tds": 0.0,
+      "receiving_yards": 5.29,
+      "receptions": 1.29,
+      "rushing_tds": 0.29,
+      "rushing_yards": 25.29,
+      "targets": 1.86
+     },
+     "status": "active",
+     "depth": {
+      "carries": 2,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
      }
     },
     {
@@ -4605,8 +4615,8 @@
      "position": "RB",
      "games": 6,
      "shares": {
-      "carries": 0.1434,
-      "targets": 0.1538
+      "carries": 0.1329,
+      "targets": 0.1455
      },
      "per_game": {
       "carries": 6.67,
@@ -4619,8 +4629,8 @@
      },
      "status": "Out",
      "depth": {
-      "carries": 3,
-      "targets": 3
+      "carries": 4,
+      "targets": 4
      },
      "roles": {
       "carries": "committee",
@@ -4634,8 +4644,8 @@
      "position": "RB",
      "games": 2,
      "shares": {
-      "carries": 0.0358,
-      "targets": 0.0192
+      "carries": 0.0332,
+      "targets": 0.0182
      },
      "per_game": {
       "carries": 5.0,
@@ -4648,8 +4658,8 @@
      },
      "status": "Out",
      "depth": {
-      "carries": 4,
-      "targets": 4
+      "carries": 5,
+      "targets": 5
      },
      "roles": {
       "carries": "committee",
@@ -4663,8 +4673,8 @@
      "position": "RB",
      "games": 1,
      "shares": {
-      "carries": 0.0072,
-      "targets": 0.0192
+      "carries": 0.0066,
+      "targets": 0.0182
      },
      "per_game": {
       "carries": 2.0,
@@ -4677,8 +4687,8 @@
      },
      "status": "Out",
      "depth": {
-      "carries": 5,
-      "targets": 5
+      "carries": 6,
+      "targets": 6
      },
      "roles": {
       "carries": "committee",
@@ -4692,27 +4702,27 @@
      "name": "Brevyn Spann-Ford",
      "team": "DAL",
      "position": "TE",
-     "games": 12,
+     "games": 13,
      "shares": {
-      "targets": 0.5455
+      "targets": 0.6
      },
      "per_game": {
-      "receiving_tds": 0.33,
-      "receiving_yards": 15.33,
-      "receptions": 1.33,
+      "receiving_tds": 0.25,
+      "receiving_yards": 17.75,
+      "receptions": 1.5,
       "rushing_tds": 0.0,
-      "targets": 2.0
+      "targets": 2.25
      },
      "status": "active",
      "season_shares": {
-      "targets": 0.4355
+      "targets": 0.4545
      },
      "season_per_game": {
       "receiving_tds": 0.08,
-      "receiving_yards": 14.67,
-      "receptions": 1.58,
+      "receiving_yards": 15.46,
+      "receptions": 1.62,
       "rushing_tds": 0.0,
-      "targets": 2.25
+      "targets": 2.31
      },
      "basis": {
       "kind": "without",
@@ -4720,7 +4730,7 @@
        "Jake Ferguson"
       ],
       "since_week": 10,
-      "games": 3
+      "games": 4
      },
      "depth": {
       "targets": 1
@@ -4734,27 +4744,27 @@
      "name": "Luke Schoonmaker",
      "team": "DAL",
      "position": "TE",
-     "games": 5,
+     "games": 6,
      "shares": {
-      "targets": 0.2727
+      "targets": 0.2667
      },
      "per_game": {
       "receiving_tds": 0.0,
-      "receiving_yards": 9.0,
+      "receiving_yards": 12.33,
       "receptions": 1.0,
       "rushing_tds": 0.0,
-      "targets": 1.5
+      "targets": 1.33
      },
      "status": "active",
      "season_shares": {
-      "targets": 0.0968
+      "targets": 0.1061
      },
      "season_per_game": {
       "receiving_tds": 0.0,
-      "receiving_yards": 9.6,
+      "receiving_yards": 11.17,
       "receptions": 1.0,
       "rushing_tds": 0.0,
-      "targets": 1.2
+      "targets": 1.17
      },
      "basis": {
       "kind": "without",
@@ -4762,7 +4772,7 @@
        "Jake Ferguson"
       ],
       "since_week": 10,
-      "games": 2
+      "games": 3
      },
      "depth": {
       "targets": 2
@@ -4778,7 +4788,7 @@
      "position": "TE",
      "games": 2,
      "shares": {
-      "targets": 0.1818
+      "targets": 0.1333
      },
      "per_game": {
       "receiving_tds": 0.0,
@@ -4789,7 +4799,7 @@
      },
      "status": "active",
      "season_shares": {
-      "targets": 0.0323
+      "targets": 0.0303
      },
      "season_per_game": {
       "receiving_tds": 0.0,
@@ -4820,7 +4830,7 @@
      "position": "TE",
      "games": 8,
      "shares": {
-      "targets": 0.4355
+      "targets": 0.4091
      },
      "per_game": {
       "receiving_tds": 0.5,
@@ -7556,7 +7566,7 @@
       "passing_yards": 0.0,
       "rushing_yards": -3.0
      },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "attempts": 3
      },
@@ -8954,6 +8964,30 @@
      }
     },
     {
+     "id": "00-0034272",
+     "name": "Marquez Valdes-Scantling",
+     "team": "LAC",
+     "position": "WR",
+     "games": 3,
+     "shares": {
+      "targets": 0.0287
+     },
+     "per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.33,
+      "receptions": 0.67,
+      "rushing_tds": 0.0,
+      "targets": 1.67
+     },
+     "status": "active",
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0040311",
      "name": "Theo Wease Jr.",
      "team": "LAC",
@@ -8971,7 +9005,7 @@
      },
      "status": "active",
      "depth": {
-      "targets": 5
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -8992,30 +9026,6 @@
       "receptions": 0.18,
       "rushing_tds": 0.0,
       "targets": 0.45
-     },
-     "status": "Out",
-     "depth": {
-      "targets": 6
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0034272",
-     "name": "Marquez Valdes-Scantling",
-     "team": "LAC",
-     "position": "WR",
-     "games": 3,
-     "shares": {
-      "targets": 0.0287
-     },
-     "per_game": {
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.33,
-      "receptions": 0.67,
-      "rushing_tds": 0.0,
-      "targets": 1.67
      },
      "status": "Out",
      "depth": {
@@ -11964,30 +11974,45 @@
    ],
    "RB": [
     {
+     "id": "00-0033906",
+     "name": "Alvin Kamara",
+     "team": "NO",
+     "position": "RB",
+     "games": 11,
+     "shares": {
+      "carries": 0.1977,
+      "targets": 0.4444
+     },
+     "per_game": {
+      "carries": 4.64,
+      "receiving_tds": 0.27,
+      "receiving_yards": 16.55,
+      "receptions": 2.82,
+      "rushing_tds": 0.27,
+      "rushing_yards": 14.45,
+      "targets": 3.64
+     },
+     "status": "active",
+     "depth": {
+      "carries": 2,
+      "targets": 1
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "primary"
+     }
+    },
+    {
      "id": "00-0036973",
      "name": "Travis Etienne",
      "team": "NO",
      "position": "RB",
      "games": 7,
      "shares": {
-      "carries": 0.4779,
-      "targets": 0.3871
-     },
-     "per_game": {
-      "carries": 13.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 12.0,
-      "receptions": 2.25,
-      "rushing_tds": 0.0,
-      "rushing_yards": 63.75,
-      "targets": 3.0
-     },
-     "status": "active",
-     "season_shares": {
       "carries": 0.3256,
       "targets": 0.2778
      },
-     "season_per_game": {
+     "per_game": {
       "carries": 12.0,
       "receiving_tds": 0.0,
       "receiving_yards": 14.14,
@@ -11996,14 +12021,7 @@
       "rushing_yards": 54.71,
       "targets": 3.57
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Kendre Miller"
-      ],
-      "since_week": 9,
-      "games": 4
-     },
+     "status": "active",
      "depth": {
       "carries": 1,
       "targets": 2
@@ -12014,80 +12032,16 @@
      }
     },
     {
-     "id": "00-0033906",
-     "name": "Alvin Kamara",
-     "team": "NO",
-     "position": "RB",
-     "games": 11,
-     "shares": {
-      "carries": 0.0885,
-      "targets": 0.4194
-     },
-     "per_game": {
-      "carries": 2.0,
-      "receiving_tds": 0.4,
-      "receiving_yards": 9.8,
-      "receptions": 1.8,
-      "rushing_tds": 0.2,
-      "rushing_yards": 6.8,
-      "targets": 2.6
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.1977,
-      "targets": 0.4444
-     },
-     "season_per_game": {
-      "carries": 4.64,
-      "receiving_tds": 0.27,
-      "receiving_yards": 16.55,
-      "receptions": 2.82,
-      "rushing_tds": 0.27,
-      "rushing_yards": 14.45,
-      "targets": 3.64
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Kendre Miller"
-      ],
-      "since_week": 9,
-      "games": 5
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 1
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "primary"
-     }
-    },
-    {
      "id": "00-0039373",
      "name": "Audric Estime",
      "team": "NO",
      "position": "RB",
      "games": 5,
      "shares": {
-      "carries": 0.4159,
-      "targets": 0.0645
-     },
-     "per_game": {
-      "carries": 11.75,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.5,
-      "receptions": 0.5,
-      "rushing_tds": 0.25,
-      "rushing_yards": 51.25,
-      "targets": 0.5
-     },
-     "status": "active",
-     "season_shares": {
       "carries": 0.1822,
       "targets": 0.0222
      },
-     "season_per_game": {
+     "per_game": {
       "carries": 11.2,
       "receiving_tds": 0.0,
       "receiving_yards": 2.0,
@@ -12096,20 +12050,13 @@
       "rushing_yards": 44.8,
       "targets": 0.4
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Kendre Miller"
-      ],
-      "since_week": 9,
-      "games": 4
-     },
+     "status": "active",
      "depth": {
-      "carries": 2,
+      "carries": 3,
       "targets": 4
      },
      "roles": {
-      "carries": "secondary",
+      "carries": "committee",
       "targets": "committee"
      }
     },
@@ -12120,24 +12067,10 @@
      "position": "RB",
      "games": 7,
      "shares": {
-      "carries": 0.0088,
-      "targets": 0.129
-     },
-     "per_game": {
-      "carries": 1.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 12.0,
-      "receptions": 4.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 5.0,
-      "targets": 4.0
-     },
-     "status": "active",
-     "season_shares": {
       "carries": 0.0698,
       "targets": 0.1111
      },
-     "season_per_game": {
+     "per_game": {
       "carries": 2.57,
       "receiving_tds": 0.0,
       "receiving_yards": 3.14,
@@ -12146,46 +12079,10 @@
       "rushing_yards": 12.29,
       "targets": 1.43
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Kendre Miller"
-      ],
-      "since_week": 9,
-      "games": 1
-     },
+     "status": "active",
      "depth": {
       "carries": 4,
       "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038551",
-     "name": "Kendre Miller",
-     "team": "NO",
-     "position": "RB",
-     "games": 6,
-     "shares": {
-      "carries": 0.2209,
-      "targets": 0.1444
-     },
-     "per_game": {
-      "carries": 9.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 6.17,
-      "receptions": 1.5,
-      "rushing_tds": 0.33,
-      "rushing_yards": 26.5,
-      "targets": 2.17
-     },
-     "status": "Out",
-     "depth": {
-      "carries": 5,
-      "targets": 5
      },
      "roles": {
       "carries": "committee",
@@ -12213,8 +12110,8 @@
      },
      "status": "Out",
      "depth": {
-      "carries": 6,
-      "targets": 6
+      "carries": 5,
+      "targets": 5
      },
      "roles": {
       "carries": "committee",
@@ -14911,16 +14808,16 @@
      "name": "AJ Barner",
      "team": "SEA",
      "position": "TE",
-     "games": 11,
+     "games": 12,
      "shares": {
-      "targets": 0.8545
+      "targets": 0.8596
      },
      "per_game": {
-      "receiving_tds": 0.09,
-      "receiving_yards": 22.27,
-      "receptions": 2.73,
-      "rushing_tds": 0.18,
-      "targets": 4.27
+      "receiving_tds": 0.08,
+      "receiving_yards": 23.25,
+      "receptions": 2.58,
+      "rushing_tds": 0.33,
+      "targets": 4.08
      },
      "status": "active",
      "depth": {
@@ -14937,7 +14834,7 @@
      "position": "TE",
      "games": 9,
      "shares": {
-      "targets": 0.1091
+      "targets": 0.1053
      },
      "per_game": {
       "receiving_tds": 0.11,
@@ -14955,13 +14852,37 @@
      }
     },
     {
+     "id": "00-0040058",
+     "name": "Nick Kallerup",
+     "team": "SEA",
+     "position": "TE",
+     "games": 1,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "active",
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0040739",
      "name": "Elijah Arroyo",
      "team": "SEA",
      "position": "TE",
      "games": 2,
      "shares": {
-      "targets": 0.0364
+      "targets": 0.0351
      },
      "per_game": {
       "receiving_tds": 0.0,
@@ -14972,7 +14893,7 @@
      },
      "status": "Out",
      "depth": {
-      "targets": 3
+      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -14985,16 +14906,16 @@
      "name": "Jaxon Smith-Njigba",
      "team": "SEA",
      "position": "WR",
-     "games": 11,
+     "games": 12,
      "shares": {
-      "targets": 0.5598
+      "targets": 0.5556
      },
      "per_game": {
-      "receiving_tds": 1.0,
-      "receiving_yards": 122.27,
-      "receptions": 7.82,
+      "receiving_tds": 0.92,
+      "receiving_yards": 114.75,
+      "receptions": 7.33,
       "rushing_tds": 0.0,
-      "targets": 10.64
+      "targets": 10.0
      },
      "status": "active",
      "depth": {
@@ -15009,16 +14930,16 @@
      "name": "Cooper Kupp",
      "team": "SEA",
      "position": "WR",
-     "games": 11,
+     "games": 12,
      "shares": {
-      "targets": 0.1914
+      "targets": 0.1898
      },
      "per_game": {
-      "receiving_tds": 0.36,
-      "receiving_yards": 28.18,
-      "receptions": 2.45,
+      "receiving_tds": 0.33,
+      "receiving_yards": 26.83,
+      "receptions": 2.33,
       "rushing_tds": 0.0,
-      "targets": 3.64
+      "targets": 3.42
      },
      "status": "active",
      "depth": {
@@ -15033,16 +14954,16 @@
      "name": "Rashid Shaheed",
      "team": "SEA",
      "position": "WR",
-     "games": 9,
+     "games": 10,
      "shares": {
-      "targets": 0.1579
+      "targets": 0.1667
      },
      "per_game": {
       "receiving_tds": 0.0,
-      "receiving_yards": 19.0,
-      "receptions": 1.89,
-      "rushing_tds": 0.11,
-      "targets": 3.67
+      "receiving_yards": 19.3,
+      "receptions": 1.9,
+      "rushing_tds": 0.1,
+      "targets": 3.6
      },
      "status": "active",
      "depth": {
@@ -15059,7 +14980,7 @@
      "position": "WR",
      "games": 6,
      "shares": {
-      "targets": 0.0909
+      "targets": 0.088
      },
      "per_game": {
       "receiving_tds": 0.17,
@@ -15131,17 +15052,34 @@
      "name": "Sam Darnold",
      "team": "SEA",
      "position": "QB",
-     "games": 8,
+     "games": 9,
      "shares": {
-      "attempts": 0.719
+      "attempts": 1.0
      },
      "per_game": {
-      "attempts": 29.75,
-      "passing_tds": 1.5,
-      "passing_yards": 211.12,
-      "rushing_yards": 12.25
+      "attempts": 20.5,
+      "passing_tds": 1.0,
+      "passing_yards": 174.0,
+      "rushing_yards": 17.0
      },
      "status": "active",
+     "season_shares": {
+      "attempts": 0.7304
+     },
+     "season_per_game": {
+      "attempts": 28.0,
+      "passing_tds": 1.33,
+      "passing_yards": 202.89,
+      "rushing_yards": 11.78
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Drew Lock"
+      ],
+      "since_week": 12,
+      "games": 2
+     },
      "depth": {
       "attempts": 1
      },
@@ -15156,7 +15094,7 @@
      "position": "QB",
      "games": 4,
      "shares": {
-      "attempts": 0.281
+      "attempts": 0.2696
      },
      "per_game": {
       "attempts": 23.25,
@@ -15179,33 +15117,33 @@
      "name": "Zach Charbonnet",
      "team": "SEA",
      "position": "RB",
-     "games": 4,
+     "games": 5,
      "shares": {
-      "carries": 1.0,
-      "targets": 1.0
+      "carries": 0.8056,
+      "targets": 0.7143
      },
      "per_game": {
-      "carries": 26.0,
+      "carries": 23.9,
       "receiving_tds": 0.0,
-      "receiving_yards": 10.0,
-      "receptions": 2.5,
-      "rushing_tds": 0.0,
-      "rushing_yards": 112.91,
-      "targets": 2.5
+      "receiving_yards": 11.14,
+      "receptions": 2.14,
+      "rushing_tds": 0.82,
+      "rushing_yards": 108.37,
+      "targets": 2.14
      },
      "status": "active",
      "season_shares": {
-      "carries": 0.205,
-      "targets": 0.1667
+      "carries": 0.254,
+      "targets": 0.1897
      },
      "season_per_game": {
-      "carries": 14.25,
+      "carries": 16.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 6.75,
-      "receptions": 1.75,
-      "rushing_tds": 0.0,
-      "rushing_yards": 63.0,
-      "targets": 2.25
+      "receiving_yards": 8.2,
+      "receptions": 1.8,
+      "rushing_tds": 0.4,
+      "rushing_yards": 72.6,
+      "targets": 2.2
      },
      "basis": {
       "kind": "estimated",
@@ -15214,7 +15152,7 @@
        "Jadarian Price"
       ],
       "since_week": 10,
-      "games": 2
+      "games": 3
      },
      "depth": {
       "carries": 1,
@@ -15230,50 +15168,94 @@
      "name": "Emanuel Wilson",
      "team": "SEA",
      "position": "RB",
-     "games": 7,
+     "games": 8,
      "shares": {
-      "carries": 0.3993,
-      "targets": 0.1667
+      "carries": 0.1944,
+      "targets": 0.1429
      },
      "per_game": {
-      "carries": 15.86,
-      "receiving_tds": 0.14,
-      "receiving_yards": 9.29,
-      "receptions": 0.86,
-      "rushing_tds": 0.43,
-      "rushing_yards": 57.57,
+      "carries": 17.31,
+      "receiving_tds": 0.0,
+      "receiving_yards": 19.29,
+      "receptions": 1.29,
+      "rushing_tds": 0.0,
+      "rushing_yards": 107.54,
       "targets": 1.29
      },
      "status": "active",
+     "season_shares": {
+      "carries": 0.3968,
+      "targets": 0.1724
+     },
+     "season_per_game": {
+      "carries": 15.62,
+      "receiving_tds": 0.12,
+      "receiving_yards": 10.0,
+      "receptions": 0.88,
+      "rushing_tds": 0.38,
+      "rushing_yards": 61.25,
+      "targets": 1.25
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "George Holani",
+       "Jadarian Price"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
      "depth": {
       "carries": 2,
       "targets": 2
      },
      "roles": {
       "carries": "secondary",
-      "targets": "secondary"
+      "targets": "committee"
      }
     },
     {
-     "id": "00-0038488",
-     "name": "Brady Russell",
+     "id": "00-0037745",
+     "name": "Velus Jones Jr.",
      "team": "SEA",
      "position": "RB",
-     "games": 7,
+     "games": 4,
      "shares": {
       "carries": 0.0,
-      "targets": 0.0556
+      "targets": 0.1429
      },
      "per_game": {
       "carries": 0.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 5.71,
-      "receptions": 0.43,
+      "receiving_yards": 10.29,
+      "receptions": 1.29,
       "rushing_tds": 0.0,
       "rushing_yards": 0.0,
-      "targets": 0.43
+      "targets": 1.29
      },
      "status": "active",
+     "season_shares": {
+      "carries": 0.0286,
+      "targets": 0.0345
+     },
+     "season_per_game": {
+      "carries": 2.25,
+      "receiving_tds": 0.0,
+      "receiving_yards": 1.75,
+      "receptions": 0.5,
+      "rushing_tds": 0.0,
+      "rushing_yards": 7.0,
+      "targets": 0.5
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "George Holani",
+       "Jadarian Price"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
      "depth": {
       "carries": 4,
       "targets": 3
@@ -15284,25 +15266,47 @@
      }
     },
     {
-     "id": "00-0037745",
-     "name": "Velus Jones Jr.",
+     "id": "00-0038488",
+     "name": "Brady Russell",
      "team": "SEA",
      "position": "RB",
-     "games": 3,
+     "games": 8,
      "shares": {
-      "carries": 0.0324,
-      "targets": 0.0185
+      "carries": 0.0,
+      "targets": 0.0
      },
      "per_game": {
-      "carries": 3.0,
+      "carries": 0.0,
       "receiving_tds": 0.0,
-      "receiving_yards": -0.33,
-      "receptions": 0.33,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
       "rushing_tds": 0.0,
-      "rushing_yards": 9.33,
-      "targets": 0.33
+      "rushing_yards": 0.0,
+      "targets": 0.0
      },
      "status": "active",
+     "season_shares": {
+      "carries": 0.0,
+      "targets": 0.0517
+     },
+     "season_per_game": {
+      "carries": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 5.0,
+      "receptions": 0.38,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.0,
+      "targets": 0.38
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "George Holani",
+       "Jadarian Price"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
      "depth": {
       "carries": 3,
       "targets": 4
@@ -15319,8 +15323,8 @@
      "position": "RB",
      "games": 7,
      "shares": {
-      "carries": 0.2302,
-      "targets": 0.3148
+      "carries": 0.2032,
+      "targets": 0.2931
      },
      "per_game": {
       "carries": 9.14,
@@ -15348,8 +15352,8 @@
      "position": "RB",
      "games": 9,
      "shares": {
-      "carries": 0.1331,
-      "targets": 0.2778
+      "carries": 0.1175,
+      "targets": 0.2586
      },
      "per_game": {
       "carries": 4.11,
