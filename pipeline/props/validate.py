@@ -179,6 +179,18 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
     line_weight = payload.get("line_weight")
     if line_weight is not None and not 0.0 < line_weight <= 0.5:
         problems.append(f"props: line_weight {line_weight} out of range")
+    model = payload.get("line_model")
+    if model is not None:
+        for key, low, high in (
+            ("ev_scale", 0.0, 1.0),
+            ("fair_ceiling", 0.0, 1.0),
+            ("model_weight", 0.0, 1.0),
+        ):
+            value = model.get(key)
+            if not isinstance(value, (int, float)) or not low < value <= high:
+                problems.append(f"props: line_model.{key} {value!r} out of range")
+        if not isinstance(model.get("hit_prior_games"), (int, float)) or model["hit_prior_games"] < 0:
+            problems.append(f"props: line_model.hit_prior_games {model.get('hit_prior_games')!r}")
 
     for card in payload.get("recommendations", []):
         player = card["player"]
@@ -200,6 +212,14 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
         if not 0.0 <= player["share"] <= 1.0:
             problems.append(f"props: {player['name']} share {player['share']} out of range")
         basis = player.get("basis")
+        log = card.get("log")
+        if log is not None:
+            games = basis["games"] if basis else player["games"]
+            if len(log) > games:
+                problems.append(f"props: {player['name']} log has {len(log)} games, more than {games}")
+            # Yards can be negative (a QB's kneel-downs), so only the type is checked.
+            if any(not isinstance(v, (int, float)) or v != v for v in log):
+                problems.append(f"props: {player['name']} log has a bad value")
         if basis is not None:
             if basis.get("kind") not in {"without", "estimated"}:
                 problems.append(f"props: {player['name']} basis kind {basis.get('kind')!r}")

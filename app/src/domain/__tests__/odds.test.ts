@@ -1,5 +1,6 @@
 /**
- * Sportsbook lines: matching them to cards, and folding them into the score.
+ * Sportsbook lines: matching them to cards, pricing them, and folding them
+ * into the score.
  *
  *   npm run test:odds
  */
@@ -7,6 +8,7 @@
 import assert from 'node:assert/strict';
 
 import type { Odds, PropsPayload, Recommendation } from '../../api/schemas';
+import { DEFAULT_LINE_MODEL, expectedValue } from '../chance';
 import {
   americanToProb,
   bookShort,
@@ -15,8 +17,10 @@ import {
   linesFor,
   normalizeName,
   teamIdFromName,
+  type BookLine,
+  type Lines,
 } from '../odds';
-import { edgeFor, liveScore, valueComponent } from '../score';
+import { liveScore } from '../score';
 
 const NOW = Date.parse('2026-11-29T16:00:00Z');
 const KICKOFF = '2026-11-29T18:00:00Z';
@@ -52,11 +56,44 @@ function card(overrides: Partial<Recommendation> = {}): Recommendation {
   };
 }
 
-const PAYLOAD: Pick<PropsPayload, 'weights' | 'line_weight' | 'value_scale'> = {
+const PAYLOAD: Pick<PropsPayload, 'weights' | 'line_weight' | 'line_model'> = {
   weights: { softness: 0.45, usage: 0.35, confidence: 0.2 },
   line_weight: 0.2,
-  value_scale: 0.25,
+  line_model: DEFAULT_LINE_MODEL,
 };
+
+/** Lines whose best book has exactly this EV, to test the score on its own. */
+function linesWithEv(ev: number): Lines {
+  const book: BookLine = {
+    book: 'fanduel', line: 54.5, over: -110, under: -110,
+    chance: { p: 0.5, pDist: 0.5, hits: 5, games: 10 }, pBook: 0.5, pWin: 0.5, ev,
+  };
+  return {
+    oddsMarket: 'player_reception_yds', isTd: false, books: [book],
+    consensus: 54.5, impliedYes: null, best: book, fetchedAt: null,
+  };
+}
+
+/** One book quoting a receptions line for the test receiver. */
+function receptionsGame(line: number, over: number, under: number): Odds {
+  return odds({
+    e1: {
+      home: 'Kansas City Chiefs', away: 'Denver Broncos', commence: KICKOFF,
+      fetched_at: '2026-11-29T15:58:00Z',
+      books: { fanduel: { player_receptions: { 'Travis Kelce': [line, over, under] } } },
+    },
+  }, ['fanduel']);
+}
+
+const RECEPTIONS = (overrides: Partial<Recommendation> = {}) =>
+  card({
+    id: 'r', market: 'te_receptions', market_label: 'Receptions', metric: 'receptions',
+    player: { ...card().player, per_game: 3.6, unit: 'rec' },
+    projection: 3.6, score: 0.98,
+    // 3.6 a game, but over 3.5 in only half of them.
+    log: [2, 3, 3, 4, 5, 3, 4, 3, 5, 4],
+    ...overrides,
+  });
 
 function odds(events: Odds['events'], books = ['fanduel', 'draftkings', 'espnbet']): Odds {
   return {
@@ -124,27 +161,38 @@ test('prices: American odds to probability', () => {
   assert.equal(formatAmerican(null), '—');
 });
 
-test('lines: every book, the median, and the lowest line as the best over', () => {
+test('lines: every book priced, the median, and the best EV as the best over', () => {
   const lines = linesFor(card(), GAME, NOW)!;
   assert.equal(lines.books.length, 3);
   assert.equal(lines.consensus, 55.5);
-  assert.equal(lines.best?.book, 'fanduel', 'the lowest line is the best over');
-  assert.deepEqual([lines.best?.line, lines.best?.over], [54.5, -115]);
-  assert.equal(bookShort(lines.best!.book), 'FD');
+  const top = Math.max(...lines.books.map((b) => b.ev!));
+  assert.equal(lines.best?.ev, top, 'best = highest expected value');
+  for (const b of lines.books) {
+    assert.ok(Math.abs(b.ev! - expectedValue(b.pWin!, b.over!)) < 1e-12);
+    assert.ok(Math.abs(b.pWin! - (0.5 * b.chance!.p + 0.5 * b.pBook!)) < 1e-12, 'leans halfway to the book');
+  }
+  assert.equal(bookShort('fanduel'), 'FD');
   assert.equal(bookShort('espnbet'), 'theScore');
   assert.equal(bookShort('somenewbook'), 'somenewbook');
   assert.equal(lines.isTd, false);
 });
 
-test('lines: anytime TD uses the no-vig yes probability, averaged across books', () => {
+test('lines: anytime TD prices every book against the two-sided books\' chance', () => {
   const td = card({ market: 'te_anytime_td', td_prob: 0.5, projection: 0.69 });
   const lines = linesFor(td, GAME, NOW)!;
   assert.equal(lines.isTd, true);
   assert.equal(lines.consensus, null);
-  assert.equal(lines.best?.book, 'fanduel', '+150 beats +140');
+  assert.equal(lines.best?.book, 'fanduel', '+150 beats +140 at the same chance');
+  // DraftKings posts no "no" price, so only FanDuel's margin-free number counts.
   const fd = 0.4 / (0.4 + 190 / 290);
-  const dk = 100 / 240; // no "no" price, so the vig stays in
-  assert.ok(Math.abs(lines.impliedYes! - (fd + dk) / 2) < 1e-9);
+  assert.ok(Math.abs(lines.impliedYes! - fd) < 1e-9);
+  assert.ok(lines.books.every((b) => b.pBook === lines.impliedYes));
+});
+
+test('lines: without a projection, best falls back to the lowest line', () => {
+  const lines = linesFor(card({ projection: null }), GAME, NOW)!;
+  assert.equal(lines.best?.ev, null);
+  assert.equal(lines.best?.book, 'fanduel');
 });
 
 test('lines: none after kickoff, for another game, or with no Worker', () => {
@@ -163,6 +211,7 @@ test('score: with no line it is exactly the pipeline score', () => {
   const live = liveScore(card(), PAYLOAD, null);
   assert.equal(live.score, 0.8);
   assert.equal(live.withLine, false);
+  assert.equal(live.capped, false);
   assert.deepEqual(live.weights, PAYLOAD.weights);
 });
 
@@ -173,50 +222,65 @@ test('score: an old payload without a line weight ignores the line', () => {
   assert.equal(live.score, 0.8);
 });
 
-test('score: value is 0.5 on the line and saturates at value_scale', () => {
-  assert.equal(valueComponent(0, 0.25), 0.5);
-  assert.equal(valueComponent(0.25, 0.25), 1);
-  assert.equal(valueComponent(0.5, 0.25), 1);
-  assert.equal(valueComponent(-0.25, 0.25), 0);
-  assert.equal(valueComponent(0.125, 0.25), 0.75);
+test('score: no edge at the price caps even a great matchup at 80', () => {
+  const live = liveScore(card({ score: 0.98 }), PAYLOAD, linesWithEv(0));
+  assert.equal(live.adjustment, 0);
+  assert.equal(live.ceiling, 0.8);
+  assert.equal(live.score, 0.8);
+  assert.equal(live.capped, true);
+  assert.equal(live.components.value, 0.5);
 });
 
-test('score: a fair line leaves the score exactly where it was', () => {
-  const lines = linesFor(card(), GAME, NOW); // consensus 55.5
-  const fair = liveScore(card({ projection: 55.5 }), PAYLOAD, lines);
-  assert.equal(fair.withLine, true);
-  assert.equal(fair.components.value, 0.5);
-  assert.equal(fair.adjustment, 0);
-  assert.equal(fair.score, 0.8, 'a book posting a fair number must not cost the card points');
+test('score: EV moves it by up to line_weight, and the cap follows EV', () => {
+  const cases: Array<[number, number, number]> = [
+    // [pipeline, EV, final]
+    [0.98, -0.03, 0.74],
+    [0.98, 0.04, 0.88],
+    [0.98, 0.12, 1],
+    [0.6, 0.12, 0.8],
+    [0.6, 0.0, 0.6],
+    [0.5, -0.2, 0.3],
+  ];
+  for (const [pipeline, ev, final] of cases) {
+    const live = liveScore(card({ score: pipeline }), PAYLOAD, linesWithEv(ev));
+    assert.ok(Math.abs(live.score - final) < 1e-9, `${pipeline} at EV ${ev}: ${live.score} != ${final}`);
+  }
+  const way = liveScore(card({ score: 0.5 }), PAYLOAD, linesWithEv(1));
+  assert.equal(way.adjustment, 0.2, 'saturates at line_weight');
 });
 
-test('score: a projection above the line raises the score, below lowers it', () => {
-  const lines = linesFor(card(), GAME, NOW);
-  const above = liveScore(card({ projection: 66 }), PAYLOAD, lines); // 55.5 line, +19%
-  const below = liveScore(card({ projection: 45 }), PAYLOAD, lines); // -19%
-  assert.ok(Math.abs(above.edge! - (66 - 55.5) / 55.5) < 1e-9);
-  const value = 0.5 + (66 - 55.5) / 55.5 / 0.5;
-  assert.ok(Math.abs(above.adjustment - 0.2 * (2 * value - 1)) < 1e-4);
-  assert.ok(Math.abs(above.score - (0.8 + above.adjustment)) < 1e-4);
-  assert.ok(Math.abs(below.adjustment + above.adjustment) < 1e-3, 'symmetric');
-  assert.ok(above.score > 0.8 && below.score < 0.8);
+test('score: the same line at -150 scores below the same line at -105', () => {
+  const juiced = liveScore(RECEPTIONS(), PAYLOAD, linesFor(RECEPTIONS(), receptionsGame(3.5, -150, 120), NOW));
+  const fair = liveScore(RECEPTIONS(), PAYLOAD, linesFor(RECEPTIONS(), receptionsGame(3.5, -105, -115), NOW));
+  assert.ok(juiced.ev! < fair.ev!);
+  assert.ok(juiced.score < fair.score);
 });
 
-test('score: the line moves it at most line_weight, and never out of range', () => {
-  const lines = linesFor(card(), GAME, NOW);
-  const way = liveScore(card({ projection: 200, score: 0.95 }), PAYLOAD, lines);
-  assert.equal(way.adjustment, 0.2);
-  assert.equal(way.score, 1, 'clamped at 100');
-  const under = liveScore(card({ projection: 1, score: 0.1 }), PAYLOAD, lines);
-  assert.equal(under.adjustment, -0.2);
-  assert.equal(under.score, 0, 'clamped at 0');
+test('score: 3.6 a game against 3.5, cleared half the time, cannot score high', () => {
+  const lines = linesFor(RECEPTIONS(), receptionsGame(3.5, -115, -105), NOW)!;
+  const live = liveScore(RECEPTIONS(), PAYLOAD, lines);
+  assert.equal(lines.best?.chance?.hits, 5);
+  assert.ok(lines.best!.chance!.p < 0.5);
+  assert.ok(live.ev! < 0, `EV ${live.ev}`);
+  assert.ok(live.score < 0.8, `a 98 matchup still scores ${live.score}`);
 });
 
-test('score: TD edge is model probability minus the books', () => {
-  const td = card({ market: 'te_anytime_td', td_prob: 0.5 });
-  const lines = linesFor(td, GAME, NOW)!;
-  assert.ok(Math.abs(edgeFor(td, lines)! - (0.5 - lines.impliedYes!)) < 1e-12);
-  assert.equal(edgeFor(card({ market: 'te_anytime_td', td_prob: null }), lines), null);
+test('score: a teammate out (bigger projection) lifts the same line', () => {
+  const base = RECEPTIONS();
+  const boosted = RECEPTIONS({ projection: 5.4 }); // his role up by half
+  const game = receptionsGame(3.5, -115, -105);
+  const a = liveScore(base, PAYLOAD, linesFor(base, game, NOW));
+  const b = liveScore(boosted, PAYLOAD, linesFor(boosted, game, NOW));
+  assert.ok(b.ev! > 0 && b.score > a.score);
+});
+
+test('score: an old payload with no line model and cards with no log still score', () => {
+  const old = card({ log: undefined });
+  const lines = linesFor(old, GAME, NOW);
+  const live = liveScore(old, { weights: PAYLOAD.weights, line_weight: 0.2 }, lines);
+  assert.equal(live.withLine, true);
+  assert.equal(live.fairCeiling, DEFAULT_LINE_MODEL.fair_ceiling);
+  assert.ok(live.score >= 0 && live.score <= 1);
 });
 
 // --------------------------------------------------------------------------

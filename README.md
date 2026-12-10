@@ -15,10 +15,17 @@ Two questions, answered from public data:
 > Trey McBride: 72.9 yds per game, 28% target share.
 
 When the books have posted, each card also shows pregame player-prop lines
-from FanDuel, DraftKings, theScore Bet and BetMGM (via The Odds API). The line
-nudges the score up or down, by at most 20 points, by how far the matchup
-projection sits from it. A fair line changes nothing. With no line posted, the
-score is matchup and usage alone.
+from FanDuel, DraftKings, theScore Bet and BetMGM (via The Odds API). Each line
+is judged as a bet:
+- **His chance of clearing it:** how often he actually has, blended with a
+  distribution around the matchup projection, then leaned halfway toward the
+  book's own number.
+- **What that chance is worth at the price:** expected value. A -150 over has to
+  win 60% of the time just to break even; a +100 over only 50%.
+
+The row shows the book with the best EV. EV moves the score by up to 20 points
+and also caps it: a bet with no edge at its price tops out at 80, however good
+the matchup. With no line posted, the score is matchup and usage alone.
 
 ## How it fits together
 
@@ -35,7 +42,8 @@ nflverse players   ┘     (GitHub Actions)                        │
 Sportsbook lines are the one thing that does not go through git: they move
 too fast. The Worker polls The Odds API itself and serves `/v1/odds.json`;
 see [worker/README.md](worker/README.md#sportsbook-lines). The line-aware score
-is computed on the phone (`app/src/domain/score.ts`), like matchup edges.
+is computed on the phone (`app/src/domain/chance.ts` and `score.ts`), like
+matchup edges.
 
 There is no database, and nothing is computed at request time. The pipeline
 commits static JSON; a Worker mirrors it into KV and serves it from the edge;
@@ -45,7 +53,7 @@ on the phone, not on a server, because the thresholds are user settings.
 | Path | What it is |
 |---|---|
 | `pipeline/props/` | the pipeline: scraping, transforms, the recommender, the CLI |
-| `pipeline/tests/` | 1188 tests, including golden parity against the original script |
+| `pipeline/tests/` | 1217 tests, including golden parity against the original script |
 | `data/v1/` | generated payloads, committed and served to the app |
 | `worker/` | the Cloudflare Worker that serves those payloads from KV |
 | `app/` | the Expo app: Props, This Week, Compare, Teams, plus matchup and team screens |

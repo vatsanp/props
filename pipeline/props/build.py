@@ -114,7 +114,9 @@ def build(
             if "dvp" in wanted:
                 written["dvp.json"] = write_json(out / "dvp.json", _wrap(dvp_payload))
             if "usage" in wanted:
-                written["usage.json"] = write_json(out / "usage.json", _wrap(usage_payload))
+                written["usage.json"] = write_json(
+                    out / "usage.json", _wrap(usage_module.public(usage_payload))
+                )
             if "props" in wanted:
                 schedule_payload = schedule.build(games, state.season, state.week)
                 picks = props_module.build(

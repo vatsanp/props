@@ -17,11 +17,14 @@ confidence (ESTIMATE_CONFIDENCE).
 
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
-(and, for touchdown markets, a `td_prob`), and the payload publishes
-`line_weight` and `value_scale`. The app adjusts the score on-device by how far
-the projection sits from the live line -- see app/src/domain/score.ts. A line
-right at the projection, or no line at all, leaves this score unchanged, so
-cards with and without lines stay on one scale.
+(and, for touchdown markets, a `td_prob`) plus a `log` of his per-game values,
+and the payload publishes `line_weight` and `line_model`. On-device the app
+estimates his chance of clearing each book's line (how often he has, plus a
+distribution around the projection), leans it toward the books' own number,
+and prices it: expected value at that book's odds. EV moves the score by up to
+`line_weight` and also caps it -- with no edge at the price a card tops out at
+`fair_ceiling` -- see app/src/domain/chance.ts and score.ts. With no line the
+score is exactly this one.
 """
 
 from __future__ import annotations
@@ -54,7 +57,25 @@ LINE_WEIGHT = 0.20
 
 #: Relative edge (projection vs line) at which `value` saturates at 0 or 1.
 #: For touchdown markets the same number is read as probability points.
+#: Superseded by LINE_MODEL; still published for app builds that predate it.
 VALUE_SCALE = 0.25
+
+#: How the app turns a line into a score adjustment (app/src/domain/score.ts).
+LINE_MODEL = {
+    # Expected value per unit staked at which the adjustment saturates and the
+    # ceiling reaches 100.
+    "ev_scale": 0.10,
+    # The most a card can score when the bet has no edge at its price.
+    "fair_ceiling": 0.80,
+    # Weight on our chance of clearing the line; the rest is the books' no-vig
+    # chance. Our model is crude: trusting it fully invents edges.
+    "model_weight": 0.5,
+    # Pseudo-games the distribution is worth when blended with his hit rate.
+    "hit_prior_games": 4,
+    # Spread of a yardage game around its mean, relative to the mean, used
+    # when his game log is too short to measure it.
+    "yards_cv": {"passing_yards": 0.3, "default": 0.6},
+}
 
 #: How far a matchup may stretch a player's average, either way. Keeps one
 #: freak early-season game from projecting a receiver to 200 yards.
@@ -158,6 +179,7 @@ def build(
         "weights": WEIGHTS,
         "line_weight": LINE_WEIGHT,
         "value_scale": VALUE_SCALE,
+        "line_model": LINE_MODEL,
         "note": (
             "informational: matchup and usage evidence; when a sportsbook line is"
             " available the app adds a value component on-device"
@@ -240,6 +262,9 @@ def _card(
             "prior": cell["prior"],
         },
         "projection": projected,
+        # This market's value in each game his per_game was averaged from, so
+        # the app can count how often he cleared a line.
+        "log": _game_log(player, market),
         # Only the anytime-TD markets are priced as yes/no rather than a line.
         "td_prob": td_probability(projected) if market.odds_market == "player_anytime_td" else None,
         "score": total,
@@ -252,6 +277,13 @@ def _card(
             market, defense, cell, player, produced, share, share_column
         ),
     }
+
+
+def _game_log(player: dict, market: Market) -> List[float]:
+    return [
+        round(sum(values.get(column, 0.0) for column in market.columns), 1)
+        for _, values in player.get("log", [])
+    ]
 
 
 SHARE_NOUN = {

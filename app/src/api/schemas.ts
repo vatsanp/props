@@ -171,6 +171,14 @@ export const h2hTeamSchema = z.object({
   ),
 });
 
+export const lineModelSchema = z.object({
+  ev_scale: z.number(),
+  fair_ceiling: z.number(),
+  model_weight: z.number(),
+  hit_prior_games: z.number(),
+  yards_cv: z.record(z.string(), z.number()),
+});
+
 export const propsSchema = z.object({
   week: z.number().nullable(),
   max_softness_rank: z.number(),
@@ -179,6 +187,8 @@ export const propsSchema = z.object({
   // Optional so a payload from before odds existed still parses.
   line_weight: z.number().nullish(),
   value_scale: z.number().nullish(),
+  /** How a line becomes a score (src/domain/chance.ts, score.ts). */
+  line_model: lineModelSchema.nullish(),
   note: z.string(),
   recommendations: z.array(
     z.object({
@@ -219,6 +229,8 @@ export const propsSchema = z.object({
       }),
       /** Per-game average stretched by the matchup; what a line is judged against. */
       projection: nullableNumber.optional(),
+      /** This market's value in each game `per_game` was averaged from. */
+      log: z.array(z.number()).optional(),
       /** Anytime-TD markets only: P(at least one TD). */
       td_prob: nullableNumber.optional(),
       score: z.number(),
@@ -318,6 +330,7 @@ export type Records = z.infer<typeof recordsSchema>;
 export type H2HSummary = z.infer<typeof h2hSummarySchema>;
 export type H2HTeam = z.infer<typeof h2hTeamSchema>;
 export type PropsPayload = z.infer<typeof propsSchema>;
+export type LineModel = z.infer<typeof lineModelSchema>;
 export type Odds = z.infer<typeof oddsSchema>;
 export type OddsEvent = Odds['events'][string];
 export type Quote = z.infer<typeof quoteSchema>;

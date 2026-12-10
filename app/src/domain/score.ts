@@ -7,60 +7,56 @@
  * matchup edges are computed on-device in mismatch.ts -- because the input
  * changes faster than the pipeline runs.
  *
- *   value      = 0.5 + edge / (2 * value_scale), clamped to [0, 1]
- *   adjustment = line_weight * (2 * value - 1)          in [-line_weight, +line_weight]
- *   score      = pipeline score + adjustment, clamped to [0, 1]
+ * The line is judged by the bet it offers at the best book: our chance of the
+ * over (how often he clears it, leaned toward the books' own number) priced at
+ * that book's odds, as expected value -- see chance.ts.
  *
- * `edge` is (projection - line) / line for yardage and count markets, and
- * (model P(TD) - the books' no-vig P(TD)) for anytime TD.
+ *   x          = clamp(EV / ev_scale, -1, 1)
+ *   adjustment = line_weight * x
+ *   ceiling    = clamp(fair_ceiling + (1 - fair_ceiling) * EV / ev_scale, 0, 1)
+ *   score      = min(clamp(pipeline score + adjustment, 0, 1), ceiling)
  *
- * It is an adjustment, not a re-weighting, on purpose. Re-weighting gave the
- * line a share of the score, so a perfectly fair line (value 0.5) pulled every
- * strong card toward the middle -- and on the free tier, where only games near
- * kickoff have lines, those cards sank below games with no line at all. Here a
- * fair line changes nothing, and only a real gap moves the score.
+ * The ceiling is what stops a great matchup from scoring 100 on a bet with no
+ * edge: an average of 3.6 against a 3.5 line at -115 is close to a coin flip
+ * at a losing price, so however soft the defense, it tops out near
+ * fair_ceiling. Reaching 100 takes a strong matchup *and* EV of ev_scale.
+ *
+ * With no line the score is exactly the pipeline's, so cards with and without
+ * lines stay on one scale.
  */
 
 import type { PropsPayload, Recommendation } from '../api/schemas';
-import type { Lines } from './odds';
+import { lineModel } from './chance';
+import type { BookLine, Lines } from './odds';
 
 export interface LiveScore {
   score: number;
-  /** The pipeline's components, plus `value` when a line was folded in. */
+  /** The pipeline's components, plus `value` (0..1, 0.5 = no edge) with a line. */
   components: Record<string, number>;
   /** The pipeline's weights for its three components. */
   weights: Record<string, number>;
   /** True when a line was available and folded in. */
   withLine: boolean;
-  /** Projection minus line (yardage, relative) or model minus book probability (TD). */
-  edge: number | null;
-  /** What the line added to (or took from) the pipeline score. */
+  /** Expected value per unit staked at the best book. */
+  ev: number | null;
+  /** The book the EV is for. */
+  book: BookLine | null;
+  /** What the line added to (or took from) the pipeline score, before the cap. */
   adjustment: number;
   /** The most the line could have moved it. */
   lineWeight: number;
+  /** The most this bet could score at its price. */
+  ceiling: number;
+  /** True when the ceiling, not the sum, set the score. */
+  capped: boolean;
+  /** The ceiling for a bet with no edge (line_model.fair_ceiling). */
+  fairCeiling: number;
 }
 
-type Weights = Pick<PropsPayload, 'weights' | 'line_weight' | 'value_scale'>;
+type Weights = Pick<PropsPayload, 'weights' | 'line_weight' | 'line_model'>;
 
-const DEFAULT_SCALE = 0.25;
-
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 const round4 = (x: number) => Math.round(x * 10000) / 10000;
-
-/** The raw edge, before scaling, or null when there is nothing to compare. */
-export function edgeFor(card: Recommendation, lines: Lines | null): number | null {
-  if (!lines) return null;
-  if (lines.isTd) {
-    if (card.td_prob == null || lines.impliedYes === null) return null;
-    return card.td_prob - lines.impliedYes;
-  }
-  if (card.projection == null || lines.consensus === null || lines.consensus <= 0) return null;
-  return (card.projection - lines.consensus) / lines.consensus;
-}
-
-export function valueComponent(edge: number, scale: number): number {
-  return round4(clamp01(0.5 + edge / (2 * (scale > 0 ? scale : DEFAULT_SCALE))));
-}
 
 export function liveScore(
   card: Recommendation,
@@ -73,21 +69,33 @@ export function liveScore(
     components: card.components,
     weights: payload?.weights ?? {},
     withLine: false,
-    edge: null,
+    ev: null,
+    book: null,
     adjustment: 0,
     lineWeight,
+    ceiling: 1,
+    capped: false,
+    fairCeiling: lineModel(payload).fair_ceiling,
   };
-  const edge = edgeFor(card, lines);
-  if (!(lineWeight > 0) || edge === null) return base;
+  const book = lines?.best ?? null;
+  const ev = book?.ev ?? null;
+  if (!(lineWeight > 0) || ev === null) return base;
 
-  const value = valueComponent(edge, payload?.value_scale ?? DEFAULT_SCALE);
-  const adjustment = round4(lineWeight * (2 * value - 1));
+  const model = lineModel(payload);
+  const scale = model.ev_scale > 0 ? model.ev_scale : 0.1;
+  const x = clamp(ev / scale, -1, 1);
+  const adjustment = round4(lineWeight * x);
+  const ceiling = round4(clamp(model.fair_ceiling + (1 - model.fair_ceiling) * (ev / scale), 0, 1));
+  const sum = clamp(card.score + adjustment, 0, 1);
   return {
     ...base,
-    score: round4(clamp01(card.score + adjustment)),
-    components: { ...card.components, value },
+    score: round4(Math.min(sum, ceiling)),
+    components: { ...card.components, value: round4(0.5 + x / 2) },
     withLine: true,
-    edge,
+    ev,
+    book,
     adjustment,
+    ceiling,
+    capped: ceiling < sum,
   };
 }

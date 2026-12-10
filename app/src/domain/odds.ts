@@ -9,8 +9,19 @@
  * Pure -- no React, no network -- so odds.test.ts runs it under plain tsx.
  */
 
-import type { Odds, OddsEvent, Quote, Recommendation } from '../api/schemas';
+import type { LineModel, Odds, OddsEvent, Quote, Recommendation } from '../api/schemas';
+import {
+  americanToProb,
+  chanceOver,
+  chanceTd,
+  DEFAULT_LINE_MODEL,
+  expectedValue,
+  noVig,
+  type Chance,
+} from './chance';
 import { MARKETS } from './markets';
+
+export { americanToProb };
 import { TEAMS } from './teams';
 
 /** Display names for the Odds API bookmaker keys the Worker may request. */
@@ -47,6 +58,14 @@ export interface BookLine {
   line: number | null;
   over: number | null;
   under: number | null;
+  /** Our chance of the over (or of a TD) at this book's line; null without a projection. */
+  chance: Chance | null;
+  /** This book's own chance, margin removed when it posts both sides. */
+  pBook: number | null;
+  /** The chance used for pricing: ours leaned toward the book's. */
+  pWin: number | null;
+  /** Expected value per unit staked on the over / yes at this book. */
+  ev: number | null;
 }
 
 export interface Lines {
@@ -55,9 +74,13 @@ export interface Lines {
   books: BookLine[];
   /** Median line across books. Null for anytime TD. */
   consensus: number | null;
-  /** Anytime TD: the books' average no-vig probability of a touchdown. */
+  /** Anytime TD: the books' average no-vig probability of a touchdown (two-sided books when any). */
   impliedYes: number | null;
-  /** Over: the lowest line, then the best price. TD: the best yes price. */
+  /**
+   * The book with the highest expected value for the over / yes. Without a
+   * projection to price against: the lowest line, then the best price (TD:
+   * the best yes price).
+   */
   best: BookLine | null;
   fetchedAt: string | null;
 }
@@ -138,29 +161,24 @@ export function findEvent(odds: Odds, card: Recommendation): OddsEvent | null {
 // --------------------------------------------------------------------------
 // Prices
 
-/** -150 -> 0.6, +150 -> 0.4. */
-export function americanToProb(price: number): number {
-  return price < 0 ? -price / (-price + 100) : 100 / (price + 100);
-}
-
 export function formatAmerican(price: number | null): string {
   if (price === null) return '—';
   return price > 0 ? `+${price}` : `${price}`;
 }
+
+/** The overround of a -110/-110 market, removed from a price posted alone. */
+const ONE_SIDED_MARGIN = 220 / 210;
+
+/** A price posted without its other side, with a typical margin taken off. */
+const oneSided = (price: number) => americanToProb(price) / ONE_SIDED_MARGIN;
+
+const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
 
 function median(values: number[]): number | null {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
-}
-
-/** P(yes) with the book's margin removed when both sides are posted. */
-function noVigYes(yes: number, no: number | null): number {
-  const pYes = americanToProb(yes);
-  if (no === null) return pYes;
-  const pNo = americanToProb(no);
-  return pYes / (pYes + pNo);
 }
 
 /**
@@ -172,6 +190,7 @@ export function linesFor(
   card: Recommendation,
   odds: Odds | undefined | null,
   now: number = Date.now(),
+  model: LineModel = DEFAULT_LINE_MODEL,
 ): Lines | null {
   if (!odds) return null;
   const oddsMarket = MARKETS[card.market]?.oddsMarket;
@@ -180,15 +199,41 @@ export function linesFor(
   if (!event || !(Date.parse(event.commence) > now)) return null;
 
   const isTd = oddsMarket === 'player_anytime_td';
-  const books: BookLine[] = [];
+  const quotes: Array<[string, Quote]> = [];
   for (const book of odds.books.length ? odds.books : Object.keys(event.books)) {
     const quote = findQuote(event.books[book]?.[oddsMarket], card.player.name);
-    if (!quote) continue;
-    const [line, over, under] = quote;
-    if (isTd ? over === null : line === null) continue;
-    books.push({ book, line: isTd ? null : line, over, under });
+    if (quote && quote[1] !== null && (isTd || quote[0] !== null)) quotes.push([book, quote]);
   }
-  if (!books.length) return null;
+  if (!quotes.length) return null;
+
+  // Anytime TD is one event at every book, so every book gets the market's
+  // chance: the average of the books that post both sides. A lone yes price
+  // still carries the margin, which would flatter every book's EV.
+  const twoSided = quotes.filter(([, q]) => q[2] !== null);
+  const tdBook = !isTd
+    ? null
+    : twoSided.length
+      ? mean(twoSided.map(([, q]) => noVig(q[1]!, q[2])))
+      : mean(quotes.map(([, q]) => oneSided(q[1]!)));
+
+  const books: BookLine[] = [];
+  for (const [book, [line, over, under]] of quotes) {
+    const chance = isTd ? chanceTd(card, model) : chanceOver(card, line!, model);
+    // Over/under lines differ by book, so each is read on its own.
+    const pBook = isTd ? tdBook! : under !== null ? noVig(over!, under) : oneSided(over!);
+    const w = Math.min(1, Math.max(0, model.model_weight));
+    const pWin = chance ? w * chance.p + (1 - w) * pBook : null;
+    books.push({
+      book,
+      line: isTd ? null : line,
+      over: over!,
+      under,
+      chance,
+      pBook,
+      pWin,
+      ev: pWin === null ? null : expectedValue(pWin, over!),
+    });
+  }
 
   let best: BookLine | null = null;
   for (const b of books) {
@@ -196,7 +241,9 @@ export function linesFor(
       best = b;
       continue;
     }
-    if (isTd) {
+    if (b.ev !== null && best.ev !== null) {
+      if (b.ev > best.ev) best = b;
+    } else if (isTd) {
       if ((b.over ?? -Infinity) > (best.over ?? -Infinity)) best = b;
     } else if (
       b.line! < best.line! ||
@@ -206,13 +253,13 @@ export function linesFor(
     }
   }
 
-  const yes = isTd ? books.map((b) => noVigYes(b.over!, b.under)) : [];
+
   return {
     oddsMarket,
     isTd,
     books,
     consensus: isTd ? null : median(books.map((b) => b.line!)),
-    impliedYes: yes.length ? yes.reduce((a, b) => a + b, 0) / yes.length : null,
+    impliedYes: tdBook,
     best,
     fetchedAt: event.fetched_at,
   };

@@ -112,15 +112,8 @@ function Headline({ card }: { card: Recommendation }) {
  */
 function TheLines({ card, lines }: { card: Recommendation; lines: Lines }) {
   const theme = useTheme();
-  const unit = card.player.unit;
 
-  const verdict = lines.isTd
-    ? card.td_prob != null && lines.impliedYes !== null
-      ? `Projected ${Math.round(card.td_prob * 100)}% to score; the books imply ${Math.round(lines.impliedYes * 100)}%.`
-      : null
-    : card.projection != null && lines.consensus !== null
-      ? `Projected ${trim(card.projection)} ${unit} against a consensus line of ${trim(lines.consensus)}.`
-      : null;
+  const verdict = betVerdict(card, lines);
 
   return (
     <>
@@ -184,13 +177,44 @@ function TheLines({ card, lines }: { card: Recommendation; lines: Lines }) {
           </Text>
         ) : null}
         <Text style={{ color: theme.faint, fontSize: 11, marginTop: 8, lineHeight: 16 }}>
-          {lines.isTd
-            ? 'Best = the longest yes price. '
-            : 'Best over = the lowest line, then the best price. '}
+          {lines.best?.ev != null
+            ? 'Best = the highest expected value for the ' + (lines.isTd ? 'yes. ' : 'over. ')
+            : lines.isTd
+              ? 'Best = the longest yes price. '
+              : 'Best over = the lowest line, then the best price. '}
           Updated {ago(lines.fetchedAt) ?? 'recently'}; lines move, so confirm in the app before betting.
         </Text>
       </Card>
     </>
+  );
+}
+
+const pct = (p: number) => `${Math.round(p * 100)}%`;
+const signedPct = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x * 100))}%`;
+
+/**
+ * The bet at the best book, in one paragraph: how often he has cleared it, our
+ * chance against the book's, and what that is worth at the price.
+ */
+function betVerdict(card: Recommendation, lines: Lines): string | null {
+  const best = lines.best;
+  if (!best?.chance || best.pBook === null || best.ev === null) {
+    return card.projection != null && lines.consensus !== null && !lines.isTd
+      ? `Projected ${trim(card.projection)} ${card.player.unit} against a consensus line of ${trim(lines.consensus)}.`
+      : null;
+  }
+  const { hits, games } = best.chance;
+  const record = games
+    ? lines.isTd
+      ? `Scored in ${trim(hits)} of his ${games} games. `
+      : `Cleared ${trim(best.line ?? 0)} in ${trim(hits)} of his ${games} games. `
+    : '';
+  const what = lines.isTd ? 'to score' : `over ${trim(best.line ?? 0)}`;
+  return (
+    record +
+    `Our chance ${what}: ${pct(best.chance.p)}; ${bookName(best.book)}'s: ${pct(best.pBook)}. ` +
+    `Leaning toward the book's, ${pct(best.pWin ?? 0)} at ${formatAmerican(best.over)} is ` +
+    `${signedPct(best.ev)} expected value per bet.`
   );
 }
 
@@ -481,7 +505,7 @@ function TheScore({
           <>
             <View style={{ paddingTop: 10, marginTop: 6, borderTopWidth: 1, borderTopColor: theme.border }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{ flex: 1, color: theme.text, fontWeight: '600' }}>Value vs line</Text>
+                <Text style={{ flex: 1, color: theme.text, fontWeight: '600' }}>Value at the price</Text>
                 <Text
                   style={{
                     color: live.adjustment >= 0 ? theme.accent : theme.warn,
@@ -493,9 +517,24 @@ function TheScore({
                 </Text>
               </View>
               <Text style={{ color: theme.faint, fontSize: 11, marginTop: 5 }}>
-                {valueDetail(card, live, lines)}
+                {valueDetail(live, lines)}
               </Text>
             </View>
+            {live.capped ? (
+              <View style={{ paddingTop: 10, marginTop: 10, borderTopWidth: 1, borderTopColor: theme.border }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={{ flex: 1, color: theme.text, fontWeight: '600' }}>Capped at the price</Text>
+                  <Text style={{ color: theme.warn, fontWeight: '700' }}>
+                    ≤ {(live.ceiling * 100).toFixed(0)}
+                  </Text>
+                </View>
+                <Text style={{ color: theme.faint, fontSize: 11, marginTop: 5 }}>
+                  {(live.ev ?? 0) > 0
+                    ? 'only a small edge at this price, so the matchup alone cannot carry it higher'
+                    : 'no real edge at this price, so however good the matchup, it cannot score higher'}
+                </Text>
+              </View>
+            ) : null}
             <View
               style={{
                 flexDirection: 'row',
@@ -511,8 +550,9 @@ function TheScore({
               </Text>
             </View>
             <Text style={{ color: theme.faint, fontSize: 11, marginTop: 8, lineHeight: 16 }}>
-              A line right at the projection changes nothing; the further off it is, the more it
-              moves the score, up to {Math.round(live.lineWeight * 100)} points either way.
+              Expected value at the best price moves the score up to{' '}
+              {Math.round(live.lineWeight * 100)} points either way, and caps it: with no edge a card
+              tops out at {Math.round(live.fairCeiling * 100)}.
             </Text>
           </>
         ) : null}
@@ -521,14 +561,11 @@ function TheScore({
   );
 }
 
-function valueDetail(card: Recommendation, live: LiveScore, lines: Lines | null): string {
-  if (live.edge === null || !lines) return 'how the projection compares with the line';
-  if (lines.isTd) {
-    const points = Math.round(live.edge * 100);
-    return `his projected TD chance is ${Math.abs(points)} points ${points >= 0 ? 'above' : 'below'} the books'`;
-  }
-  const pct = Math.round(live.edge * 100);
-  return `projection ${trim(card.projection ?? 0)} is ${Math.abs(pct)}% ${pct >= 0 ? 'over' : 'under'} the ${trim(lines.consensus ?? 0)} line`;
+function valueDetail(live: LiveScore, lines: Lines | null): string {
+  const book = live.book;
+  if (live.ev === null || !book || !lines) return 'what the bet is worth at the best price';
+  const what = lines.isTd ? 'yes' : `o${trim(book.line ?? 0)}`;
+  return `${what} ${formatAmerican(book.over)} at ${bookName(book.book)}: ${signedPct(live.ev)} expected value per bet`;
 }
 
 function Caveats({ card, hasLine }: { card: Recommendation; hasLine: boolean }) {

@@ -19,6 +19,12 @@ picture of the men left behind, so it is replaced (see `_inherit`):
    double (`basis.kind == "estimated"`). The recommender trusts that less.
 
 The season numbers are kept beside the adjusted ones so the app can show both.
+
+Each entry also carries a `log`: the per-game rows its `per_game` was averaged
+from (the window's games, scaled the same way for an estimate). The
+recommender turns it into a card's game log, which the app uses to see how
+often he has cleared a sportsbook line. It is stripped from usage.json
+(`public`), which has no use for it.
 """
 
 from __future__ import annotations
@@ -154,6 +160,7 @@ def build(
                 for column, total in sorted(player["totals"].items())
             },
             "status": _status(player, status, roster),
+            "log": _log(player["weeks"]),
         }
         out.setdefault(player["team"], {}).setdefault(position, []).append(entry)
         weekly[id(entry)] = player["weeks"]
@@ -193,6 +200,26 @@ def build(
     }
 
 
+def public(payload: dict) -> dict:
+    """The payload as published: without the game logs, which only the
+    recommender reads."""
+    return {
+        **payload,
+        "teams": {
+            team: {
+                position: [{k: v for k, v in entry.items() if k != "log"} for entry in entries]
+                for position, entries in positions.items()
+            }
+            for team, positions in payload["teams"].items()
+        },
+    }
+
+
+def _log(rows) -> List[list]:
+    """[[week, {column: value}]] in week order."""
+    return [[week, dict(values)] for week, _, values in sorted(rows, key=lambda r: r[0])]
+
+
 def _inherit(
     entries: List[dict],
     position: str,
@@ -229,11 +256,16 @@ def _inherit(
         return
     window = [w for w in team_weeks if cutoff is not None and w > cutoff] if old else None
 
+    def window_rows(entry: dict) -> list:
+        if window is None:
+            return list(weekly[id(entry)])
+        return [r for r in weekly[id(entry)] if r[1] == team and r[0] in window]
+
     def window_line(entry: dict):
         """(games, shares, per_game) over the window; the season line if none."""
         if window is None:
             return entry["games"], dict(entry["shares"]), dict(entry["per_game"])
-        rows = [v for w, t, v in weekly[id(entry)] if t == team and w in window]
+        rows = [v for _, _, v in window_rows(entry)]
         if not rows:
             return 0, None, None
         totals: Dict[str, float] = {}
@@ -271,6 +303,7 @@ def _inherit(
         games, shares, per_game = window_line(entry)
         if not games:
             continue  # no games in the window (hurt himself?): keep his season
+        log = _log(window_rows(entry))
         for share_column, factor in boost.items():
             if share_column not in shares:
                 continue
@@ -278,10 +311,14 @@ def _inherit(
             for column in SCALES_WITH.get(share_column, ()):
                 if column in per_game:
                     per_game[column] *= factor
+                for _, values in log:
+                    if column in values:
+                        values[column] *= factor
         entry["season_shares"] = entry["shares"]
         entry["season_per_game"] = entry["per_game"]
         entry["shares"] = {k: round(v, 4) for k, v in shares.items()}
         entry["per_game"] = {k: round(v, 2) for k, v in sorted(per_game.items())}
+        entry["log"] = log
         entry["basis"] = {
             "kind": "estimated" if boost else "without",
             "without": names,

@@ -586,3 +586,76 @@ def test_a_traded_players_share_counts_only_his_new_team():
     traded = _by_name(payload, "QB", team="BAL")["Traded"]
     assert traded["shares"]["attempts"] == pytest.approx(90 / 240)
     assert traded["games"] == 8, "his production line still counts every game"
+
+
+# --------------------------------------------------------------------------
+# game logs, for pricing a line on-device
+
+
+def test_cards_carry_the_games_their_average_came_from():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = next(c for c in result["recommendations"] if c["market"] == "te_receiving_yards")
+    assert card["log"] == [95.0] * 6
+    assert sum(card["log"]) / len(card["log"]) == pytest.approx(card["player"]["per_game"])
+    star = _by_name(usage_payload, "TE")["Star Tight End"]
+    td_log = recommender._game_log(star, MARKETS["te_anytime_td"])
+    assert td_log == [1.0] * 6, "anytime TD sums rushing and receiving"
+
+
+def test_the_line_model_is_published_and_in_range():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    model = result["line_model"]
+    assert 0 < model["fair_ceiling"] < 1
+    assert 0 < model["model_weight"] <= 1
+    assert model["ev_scale"] > 0 and model["hit_prior_games"] >= 0
+    assert "default" in model["yards_cv"]
+
+
+def test_a_window_log_holds_only_the_games_without_him():
+    rows = _room("RB", {
+        "Starter": [(range(1, 4), RB_LINE)],
+        "Backup": [(range(1, 4), BACKUP_LINE),
+                   (range(4, 7), {"carries": 18, "rushing_yards": 80, "targets": 3})],
+    })
+    rosters = [_roster(7, "Starter", "RES", gsis_id="RB0"),
+               _roster(7, "Backup", "ACT", gsis_id="RB1")]
+    cards = _rb_recommendations(usage.build(rows, [], season=2026, week=7, rosters=rosters))
+    card = next(c for c in cards
+                if c["player"]["name"] == "Backup" and c["market"] == "rb_rushing_yards")
+    assert card["log"] == [80.0, 80.0, 80.0]
+
+
+def test_an_estimated_log_is_scaled_like_his_average():
+    cards = _rb_recommendations(_fresh_injury_room())
+    card = next(c for c in cards
+                if c["player"]["name"] == "Backup" and c["market"] == "rb_rushing_yards")
+    assert card["log"] == [60.0] * 6, "30 a game, doubled like his per_game"
+    backup = _by_name(_fresh_injury_room(), "RB")["Backup"]
+    # The season rows themselves are untouched.
+    assert backup["season_per_game"]["rushing_yards"] == pytest.approx(30)
+
+
+def test_usage_json_does_not_publish_the_logs():
+    payload = _fresh_injury_room()
+    public = usage.public(payload)
+    for positions in public["teams"].values():
+        for entries in positions.values():
+            assert all("log" not in e for e in entries)
+    assert any("log" in e for e in usage.players_for(payload, "KC", "RB")), "the original keeps them"
+
+
+def test_validation_catches_a_bad_log(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["log"] = [10.0] * 99
+    result["line_model"] = {**result["line_model"], "fair_ceiling": 1.5}
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("log has 99 games" in p for p in problems)
+    assert any("fair_ceiling" in p for p in problems)

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { useOdds } from './api/queries';
 import type { PropsPayload, Recommendation } from './api/schemas';
+import { lineModel } from './domain/chance';
 import { linesFor, type Lines } from './domain/odds';
 import { liveScore, type LiveScore } from './domain/score';
 
@@ -22,8 +23,9 @@ export function useLiveCards(payload: PropsPayload | undefined) {
   const odds = useOdds();
   const cards = useMemo<LiveCard[]>(() => {
     const now = Date.now();
+    const model = lineModel(payload);
     return (payload?.recommendations ?? []).map((card) => {
-      const lines = linesFor(card, odds.data, now);
+      const lines = linesFor(card, odds.data, now, model);
       return { card, lines, live: liveScore(card, payload, lines) };
     });
   }, [payload, odds.data, odds.dataUpdatedAt]);

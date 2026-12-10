@@ -14,9 +14,9 @@ import { rankTone, useTheme } from '../theme';
  * score was arrived at — lives on the detail screen a tap away.
  *
  * With a sportsbook line, the row shows the best one beside his average -- the
- * lowest over line across books (best price breaking ties), or the best "yes"
- * price for anytime TD -- with the book, e.g. "avg 61.2  o54.5 -115 · FD".
- * The score is the line-aware one (src/domain/score.ts). An arrow after the
+ * book whose over (or "yes", for anytime TD) has the highest expected value at
+ * its price -- e.g. "avg 61.2  o54.5 -115 · FD". The score is the line-aware
+ * one (src/domain/score.ts), capped when the bet has no edge. An arrow after the
  * average means a teammate is out and it is his bigger role since, not his
  * season (usage.py in the pipeline); the detail screen shows both.
  */
