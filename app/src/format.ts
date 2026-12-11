@@ -88,3 +88,55 @@ export function basisSummary(basis: {
     : 'his season';
   return `${who}: estimated from ${from}, scaled up for the work left behind.`;
 }
+
+export interface ProjectionStep {
+  label: string;
+  value: string;
+}
+
+/**
+ * How a card's projection was built, step by step: his average, what it was
+ * leaned toward (targets and air yards, or recent carries), and the matchup
+ * stretch. See projection_base in the pipeline's props.py.
+ */
+export function projectionSteps(card: {
+  projection?: number | null;
+  projection_base?: number;
+  projection_basis?: 'average' | 'opportunity' | 'recent';
+  defense: { team: string };
+  player: {
+    per_game: number;
+    unit: string;
+    expected_per_game?: number;
+    recent_carries?: number;
+    season_carries?: number;
+  };
+}): ProjectionStep[] {
+  const { player } = card;
+  if (card.projection == null) return [];
+  const unit = player.unit;
+  const steps: ProjectionStep[] = [{ label: 'His average', value: `${trim(player.per_game)} ${unit}` }];
+  const base = card.projection_base ?? player.per_game;
+  if (card.projection_basis === 'opportunity' && player.expected_per_game !== undefined) {
+    steps.push({
+      label: 'His targets and air yards are worth',
+      value: `${trim(player.expected_per_game)} ${unit}`,
+    });
+    steps.push({ label: 'Halfway between', value: `${trim(base)} ${unit}` });
+  } else if (card.projection_basis === 'recent' && player.recent_carries !== undefined) {
+    steps.push({
+      label: `Recent carries (season ${trim(player.season_carries ?? 0)})`,
+      value: trim(player.recent_carries),
+    });
+    if (unit !== 'att') steps.push({ label: 'At his yards per carry', value: `${trim(base)} ${unit}` });
+  }
+  if (base > 0) {
+    const factor = card.projection / base;
+    if (Math.abs(factor - 1) >= 0.005) {
+      steps.push({ label: `Matchup vs ${card.defense.team}`, value: `× ${factor.toFixed(2)}` });
+    }
+  }
+  steps.push({ label: 'Projection', value: `${trim(card.projection)} ${unit}` });
+  return steps;
+}
+

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 import {
   basisSummary,
+  projectionSteps,
   listNames,
   localDayKey,
   ordinal,
@@ -61,6 +62,28 @@ assert.equal(
   basisSummary({ kind: 'estimated', without: ['A', 'B'], since_week: 7, games: 1 }),
   'A and B are out: estimated from his 1 game since week 7, scaled up for the work left behind.',
 );
+
+// How a projection was built.
+{
+  const base = { defense: { team: 'CIN' }, player: { per_game: 60, unit: 'yds' } };
+  const opp = projectionSteps({
+    ...base, projection: 77, projection_base: 70, projection_basis: 'opportunity',
+    player: { ...base.player, expected_per_game: 80 },
+  });
+  assert.deepEqual(opp.map((s) => s.value), ['60.0 yds', '80.0 yds', '70.0 yds', '× 1.10', '77.0 yds']);
+  const recent = projectionSteps({
+    defense: { team: 'DEN' }, projection: 22, projection_base: 20, projection_basis: 'recent',
+    player: { per_game: 15, unit: 'att', recent_carries: 20, season_carries: 15 },
+  });
+  assert.deepEqual(recent.map((s) => s.label), [
+    'His average', 'Recent carries (season 15.0)', 'Matchup vs DEN', 'Projection',
+  ], 'no yards-per-carry step for the carries market itself');
+  const plain = projectionSteps({ ...base, projection: 60, projection_base: 60, projection_basis: 'average' });
+  assert.deepEqual(plain.map((s) => s.label), ['His average', 'Projection'], 'a neutral matchup is not a step');
+  assert.deepEqual(projectionSteps({ ...base, projection: null }), []);
+  // An old payload with no projection_base: the average is the base.
+  assert.equal(projectionSteps({ ...base, projection: 66 })[1]!.value, '× 1.10');
+}
 
 // Night games stay on the day they kick off locally, not the UTC date.
 // Run under TZ=America/New_York (or any US zone) for these to hold.

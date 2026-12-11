@@ -20,6 +20,20 @@ picture of the men left behind, so it is replaced (see `_inherit`):
 
 The season numbers are kept beside the adjusted ones so the app can show both.
 
+Two more signals feed the recommender's projection, each kept only because a
+walk-forward backtest of the 2026 season (weeks 5-13, each week predicted
+from the ones before it) said it helps:
+
+- `expected_per_game.receiving_yards`: what his targets and air yards are
+  usually worth, from a per-position least-squares fit over this season
+  (`expected_yards`). Blended with his average it cut the error for WRs
+  30.1 -> 29.5, TEs 20.4 -> 20.0 and RBs 16.8 -> 16.6 yards: opportunity is
+  steadier than what a receiver happened to do with it.
+- `recent_per_game.carries`, backs only: carries weighted toward his latest
+  games (half-life RECENT_HALF_LIFE). Recency helped carry volume (error
+  4.90 -> 4.77) but hurt receptions, targets and receiving yards, where a hot
+  stretch is mostly noise, so it is not applied anywhere else.
+
 Each entry also carries a `log`: the per-game rows its `per_game` was averaged
 from (the window's games, scaled the same way for an estimate). The
 recommender turns it into a card's game log, which the app uses to see how
@@ -32,7 +46,14 @@ from __future__ import annotations
 from typing import Dict, List, Optional
 
 from .. import teams as registry
-from ..markets import MARKETS, POSITIONS, SCALES_WITH, SHARE_COLUMNS
+from ..markets import (
+    AIR_YARDS,
+    AIR_YARDS_POSITIONS,
+    MARKETS,
+    POSITIONS,
+    SCALES_WITH,
+    SHARE_COLUMNS,
+)
 from ..sources import nflverse
 
 #: Share of a team's position-group volume required to be more than a bit part.
@@ -57,6 +78,12 @@ OUT_STATUSES = {"Out", "Doubtful"}
 ROSTER_ACTIVE = "ACT"
 WARN_STATUSES = {"Questionable"}
 
+#: Games over which a game's weight halves in `recent_per_game`.
+RECENT_HALF_LIFE = 4.0
+
+#: Player-games a position needs before its expected-yards fit is trusted.
+MIN_FIT_ROWS = 100
+
 
 def _metric_columns() -> Dict[str, set]:
     """position -> every column any market for that position needs."""
@@ -65,6 +92,8 @@ def _metric_columns() -> Dict[str, set]:
         needed.setdefault(market.position, set()).update(market.columns)
     for position in POSITIONS:
         needed.setdefault(position, set()).update(SHARE_COLUMNS[position])
+    for position in AIR_YARDS_POSITIONS:
+        needed[position].add(AIR_YARDS)
     return needed
 
 
@@ -172,6 +201,12 @@ def build(
                 sorted(team_weeks.get(team, ())), team_week_volume.get(team, {}),
             )
 
+    fits = fit_expected_yards(rows)
+    for positions in out.values():
+        for position, entries in positions.items():
+            for entry in entries:
+                _signals(entry, fits.get(position))
+
     # Depth and role are per share column: a back can be RB2 in carries and
     # RB1 in targets, and each market asks about a different one of those.
     # Players who are out sort last, so the man taking his snaps moves up.
@@ -196,8 +231,65 @@ def build(
     return {
         "season": season,
         "week": week,
+        "expected_yards": fits,
         "teams": {team: out[team] for team in sorted(out)},
     }
+
+
+def fit_expected_yards(rows: List[dict]) -> Dict[str, dict]:
+    """Per position: receiving_yards ~ b * targets + c * air_yards, by least
+    squares through the origin, over this season's regular-season games with a
+    target. No intercept: no targets, no yards."""
+    sums: Dict[str, List[float]] = {}
+    for row in rows:
+        position = row.get("position") or ""
+        if row.get("season_type") != "REG" or position not in AIR_YARDS_POSITIONS:
+            continue
+        t = nflverse.num(row.get("targets", ""))
+        if t <= 0:
+            continue
+        a = nflverse.num(row.get(AIR_YARDS, ""))
+        y = nflverse.num(row.get("receiving_yards", ""))
+        acc = sums.setdefault(position, [0.0] * 6)  # tt, aa, ta, ty, ay, n
+        acc[0] += t * t
+        acc[1] += a * a
+        acc[2] += t * a
+        acc[3] += t * y
+        acc[4] += a * y
+        acc[5] += 1
+    fits: Dict[str, dict] = {}
+    for position, (tt, aa, ta, ty, ay, n) in sorted(sums.items()):
+        det = tt * aa - ta * ta
+        if n < MIN_FIT_ROWS or det <= 0:
+            continue
+        fits[position] = {
+            "targets": round((ty * aa - ay * ta) / det, 4),
+            "air_yards": round((ay * tt - ty * ta) / det, 4),
+            "rows": int(n),
+        }
+    return fits
+
+
+def recent_average(values: List[float], half_life: float = RECENT_HALF_LIFE) -> float:
+    """Mean with the latest game weighted 1, the one before 0.5^(1/half_life)..."""
+    n = len(values)
+    weights = [0.5 ** ((n - 1 - i) / half_life) for i in range(n)]
+    return sum(w * v for w, v in zip(weights, values)) / sum(weights)
+
+
+def _signals(entry: dict, fit: Optional[dict]) -> None:
+    """expected_per_game from the fit, and recent carries for backs."""
+    per_game = entry["per_game"]
+    if fit and "targets" in per_game:
+        expected = (
+            fit["targets"] * per_game["targets"]
+            + fit["air_yards"] * per_game.get(AIR_YARDS, 0.0)
+        )
+        entry["expected_per_game"] = {"receiving_yards": round(max(expected, 0.0), 2)}
+    if entry["position"] == "RB":
+        carries = [values.get("carries", 0.0) for _, values in entry.get("log", [])]
+        if carries:
+            entry["recent_per_game"] = {"carries": round(recent_average(carries), 2)}
 
 
 def public(payload: dict) -> dict:

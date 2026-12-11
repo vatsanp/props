@@ -15,6 +15,14 @@ in the games since he went down, or an estimate for a fresh injury, and the
 card carries that `basis` and says so in its rationale. An estimate costs
 confidence (ESTIMATE_CONFIDENCE).
 
+The `projection` a line is judged against is his average, adjusted where a
+backtest showed it helps (see usage.py), then stretched by the matchup:
+
+- receiving yards: halfway toward what his targets and air yards are usually
+  worth (OPPORTUNITY_WEIGHT);
+- a back's carries, and his rushing yards through them: his recent carries,
+  times his season yards per carry.
+
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
 (and, for touchdown markets, a `td_prob`) plus a `log` of his per-game values,
@@ -76,6 +84,16 @@ LINE_MODEL = {
     # when his game log is too short to measure it.
     "yards_cv": {"passing_yards": 0.3, "default": 0.6},
 }
+
+#: How far a receiving-yards projection leans from his average toward what his
+#: targets and air yards are usually worth. 0.5 sat within 0.03 yards of each
+#: position's best weight in the 2026 backtest; one season is too little to
+#: tune per position.
+OPPORTUNITY_WEIGHT = 0.5
+
+#: Below this gap between the projection base and his average, the rationale
+#: does not mention it.
+BASE_NOTE_GAP = 0.08
 
 #: How far a matchup may stretch a player's average, either way. Keeps one
 #: freak early-season game from projecting a receiver to 200 yards.
@@ -222,7 +240,9 @@ def _card(
     if basis and basis["kind"] == "estimated":
         conf = round(conf * ESTIMATE_CONFIDENCE, 4)
     total = score(cell["softness_pct"], usage_pct, conf)
-    projected = projection(produced, cell["allowed_per_game"], league_avg)
+    base, how = projection_base(player, market, produced)
+    projected = projection(base, cell["allowed_per_game"], league_avg)
+    signals = _market_signals(player, market)
 
     return {
         # Stable across rebuilds, so the app can link to one card and still
@@ -251,6 +271,7 @@ def _card(
             "per_game": round(produced, 2),
             "unit": market.unit,
             **({"basis": _card_basis(basis, player, market, share_column)} if basis else {}),
+            **signals,
         },
         "defense": {
             "team": defense,
@@ -261,6 +282,10 @@ def _card(
             "current": cell["current"],
             "prior": cell["prior"],
         },
+        # His average before the matchup stretch, and what it was built from:
+        # "average", "opportunity" (receiving yards) or "recent" (carries).
+        "projection_base": round(base, 2),
+        "projection_basis": how,
         "projection": projected,
         # This market's value in each game his per_game was averaged from, so
         # the app can count how often he cleared a line.
@@ -275,7 +300,7 @@ def _card(
         },
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
-        ),
+        ) + _base_sentence(market, produced, base, how, signals),
     }
 
 
@@ -284,6 +309,52 @@ def _game_log(player: dict, market: Market) -> List[float]:
         round(sum(values.get(column, 0.0) for column in market.columns), 1)
         for _, values in player.get("log", [])
     ]
+
+
+def projection_base(player: dict, market: Market, produced: float) -> Tuple[float, str]:
+    """His per-game number before the matchup stretch, and what it came from."""
+    per_game = player["per_game"]
+    if market.columns == ("receiving_yards",):
+        expected = player.get("expected_per_game", {}).get("receiving_yards")
+        if expected is not None:
+            w = OPPORTUNITY_WEIGHT
+            return (1 - w) * produced + w * expected, "opportunity"
+    recent = player.get("recent_per_game", {}).get("carries")
+    if recent is not None and market.position == "RB":
+        if market.columns == ("carries",):
+            return recent, "recent"
+        if market.columns == ("rushing_yards",) and per_game.get("carries", 0) > 0:
+            return recent * per_game.get("rushing_yards", 0.0) / per_game["carries"], "recent"
+    return produced, "average"
+
+
+def _market_signals(player: dict, market: Market) -> dict:
+    """This market's expected / recent figure, for the card and the app."""
+    out = {}
+    expected = player.get("expected_per_game", {}).get("receiving_yards")
+    if expected is not None and market.columns == ("receiving_yards",):
+        out["expected_per_game"] = expected
+    recent = player.get("recent_per_game", {}).get("carries")
+    if recent is not None and market.position == "RB" and market.columns in (
+        ("carries",), ("rushing_yards",)
+    ):
+        out["recent_carries"] = recent
+        out["season_carries"] = player["per_game"].get("carries", 0.0)
+    return out
+
+
+def _base_sentence(market: Market, produced: float, base: float, how: str, signals: dict) -> str:
+    if how == "average" or produced <= 0 or abs(base / produced - 1) < BASE_NOTE_GAP:
+        return ""
+    if how == "opportunity":
+        return (
+            f" His targets and air yards are worth {signals['expected_per_game']:.1f}"
+            f" {market.unit} a game; the projection leans toward that."
+        )
+    return (
+        f" Recent carries: {signals['recent_carries']:.1f} a game"
+        f" (season {signals['season_carries']:.1f}), so the projection uses those."
+    )
 
 
 SHARE_NOUN = {

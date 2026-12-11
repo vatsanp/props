@@ -659,3 +659,120 @@ def test_validation_catches_a_bad_log(tmp_path):
     validate._check_props(tmp_path, problems)
     assert any("log has 99 games" in p for p in problems)
     assert any("fair_ceiling" in p for p in problems)
+
+
+# --------------------------------------------------------------------------
+# opportunity (targets + air yards) and recent carries
+
+
+def _receiver_rows(n_players=30, weeks=range(1, 6), position="WR"):
+    """Yards are exactly 5 per target plus 0.3 per air yard."""
+    rows = []
+    for p in range(n_players):
+        for w in weeks:
+            t = 3 + (p + w) % 7
+            a = 20 + (p * 7 + w * 11) % 90
+            rows.append(week_row(
+                week=w, team="KC", position=position, position_group=position,
+                player_display_name=f"R{p}", player_id=f"r{p}",
+                targets=t, receiving_air_yards=a, receiving_yards=5 * t + 0.3 * a,
+            ))
+    return rows
+
+
+def test_expected_yards_fit_recovers_the_relationship():
+    fits = usage.fit_expected_yards(_receiver_rows())
+    assert fits["WR"]["targets"] == pytest.approx(5, abs=1e-6)
+    assert fits["WR"]["air_yards"] == pytest.approx(0.3, abs=1e-6)
+    assert fits["WR"]["rows"] == 150
+    assert "WR" not in usage.fit_expected_yards(_receiver_rows(n_players=10)), "under 100 games"
+
+
+def test_every_receiver_carries_his_expected_yards():
+    payload = usage.build(_receiver_rows(), season=2026, week=5)
+    assert payload["expected_yards"]["WR"]["targets"] == pytest.approx(5)
+    r0 = _by_name(payload, "WR")["R0"]
+    assert r0["expected_per_game"]["receiving_yards"] == pytest.approx(
+        5 * r0["per_game"]["targets"] + 0.3 * r0["per_game"]["receiving_air_yards"], abs=0.02
+    )
+    assert "recent_per_game" not in r0, "recency is for backs' carries only"
+    assert all("log" not in e for e in usage.public(payload)["teams"]["KC"]["WR"])
+
+
+def test_an_estimated_role_scales_air_yards_with_targets():
+    rows = _room("WR", {
+        "Star": [(range(1, 7), {"targets": 10, "receiving_air_yards": 120, "receiving_yards": 90})],
+        "Slot": [(range(1, 7), {"targets": 5, "receiving_air_yards": 40, "receiving_yards": 45})],
+    })
+    rosters = [_roster(7, "Star", "RES", gsis_id="WR0"), _roster(7, "Slot", "ACT", gsis_id="WR1")]
+    slot = _by_name(usage.build(rows, [], season=2026, week=7, rosters=rosters), "WR")["Slot"]
+    assert slot["basis"]["kind"] == "estimated"
+    assert slot["per_game"]["receiving_air_yards"] == pytest.approx(80), "doubled with his targets"
+
+
+def test_recent_carries_lean_toward_his_latest_games():
+    assert usage.recent_average([10, 10, 10, 10]) == pytest.approx(10)
+    half = 0.5 ** (1 / usage.RECENT_HALF_LIFE)
+    assert usage.recent_average([0, 10]) == pytest.approx(10 / (1 + half))
+    rows = _room("RB", {"Rising": [(range(1, 5), {"carries": 10, "rushing_yards": 40}),
+                                   (range(5, 9), {"carries": 20, "rushing_yards": 80})]})
+    back = _by_name(usage.build(rows, season=2026, week=8), "RB")["Rising"]
+    assert back["per_game"]["carries"] == pytest.approx(15)
+    assert back["recent_per_game"]["carries"] > 16
+
+
+def _signals_player(**over):
+    player = {
+        "per_game": {"receiving_yards": 60.0, "targets": 7.0, "carries": 15.0, "rushing_yards": 60.0,
+                     "receptions": 5.0},
+        "expected_per_game": {"receiving_yards": 80.0},
+        "recent_per_game": {"carries": 20.0},
+    }
+    player.update(over)
+    return player
+
+
+def test_the_projection_base_per_market():
+    p = _signals_player()
+    base, how = recommender.projection_base(p, MARKETS["wr_receiving_yards"], 60.0)
+    assert (base, how) == (pytest.approx(70.0), "opportunity")
+    assert recommender.projection_base(p, MARKETS["rb_carries"], 15.0) == (20.0, "recent")
+    base, how = recommender.projection_base(p, MARKETS["rb_rushing_yards"], 60.0)
+    assert (base, how) == (pytest.approx(80.0), "recent"), "20 carries at 4.0 a carry"
+    assert recommender.projection_base(p, MARKETS["wr_receptions"], 5.0) == (5.0, "average")
+    assert recommender.projection_base(p, MARKETS["rb_anytime_td"], 0.6) == (0.6, "average")
+    plain = _signals_player(expected_per_game={}, recent_per_game={})
+    assert recommender.projection_base(plain, MARKETS["wr_receiving_yards"], 60.0) == (60.0, "average")
+
+
+def test_cards_say_when_the_projection_leans_off_his_average():
+    market = MARKETS["wr_receiving_yards"]
+    signals = {"expected_per_game": 80.0}
+    assert "targets and air yards are worth 80.0" in recommender._base_sentence(market, 60, 70, "opportunity", signals)
+    assert recommender._base_sentence(market, 60, 62, "opportunity", signals) == "", "under the 8% gap"
+    rb = MARKETS["rb_carries"]
+    sentence = recommender._base_sentence(rb, 15, 20, "recent", {"recent_carries": 20, "season_carries": 15})
+    assert "Recent carries: 20.0 a game (season 15.0)" in sentence
+
+
+def test_receiving_cards_carry_the_opportunity_projection():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = next(c for c in result["recommendations"] if c["market"] == "te_receiving_yards")
+    assert card["projection_basis"] in ("opportunity", "average")
+    if card["projection_basis"] == "opportunity":
+        assert "expected_per_game" in card["player"]
+    assert card["projection_base"] >= 0
+
+
+def test_validation_catches_a_negative_expected_figure(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["player"]["expected_per_game"] = -3
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("expected_per_game" in p for p in problems)

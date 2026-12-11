@@ -212,6 +212,13 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
             problems.append(f"props: {player['name']} has no rationale")
         if not 0.0 <= player["share"] <= 1.0:
             problems.append(f"props: {player['name']} share {player['share']} out of range")
+        for key in ("expected_per_game", "recent_carries"):
+            if key in player and not (isinstance(player[key], (int, float)) and player[key] >= 0):
+                problems.append(f"props: {player['name']} {key} {player[key]!r}")
+        if card.get("projection_base") is not None and card["projection_base"] < 0:
+            problems.append(f"props: {player['name']} projection_base {card['projection_base']}")
+        if card.get("projection_basis") not in (None, "average", "opportunity", "recent"):
+            problems.append(f"props: {player['name']} projection_basis {card['projection_basis']!r}")
         basis = player.get("basis")
         log = card.get("log")
         if log is not None:

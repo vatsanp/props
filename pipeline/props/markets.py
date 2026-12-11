@@ -121,6 +121,12 @@ SHARE_COLUMNS = {
 }
 
 RECEIVING_COLUMNS = {"receptions", "receiving_yards", "receiving_tds"}
+
+#: How far downfield his targets travel, caught or not. Read for every position
+#: that runs routes: with targets it predicts receiving yards better than past
+#: yards do (see usage.py's expected_yards).
+AIR_YARDS = "receiving_air_yards"
+AIR_YARDS_POSITIONS = ("WR", "TE", "RB")
 RUSHING_COLUMNS = {"carries", "rushing_yards", "rushing_tds"}
 
 #: The per-game stats that grow with each share when a player inherits a
@@ -128,7 +134,7 @@ RUSHING_COLUMNS = {"carries", "rushing_yards", "rushing_tds"}
 #: targets means more catches, receiving yards and receiving TDs.
 SCALES_WITH = {
     "carries": RUSHING_COLUMNS,
-    "targets": {"targets"} | RECEIVING_COLUMNS,
+    "targets": {"targets", AIR_YARDS} | RECEIVING_COLUMNS,
 }
 
 

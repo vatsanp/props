@@ -19,7 +19,10 @@ from FanDuel, DraftKings, theScore Bet and BetMGM (via The Odds API). Each line
 is judged as a bet:
 - **His chance of clearing it:** how often he actually has, blended with a
   distribution around the matchup projection, then leaned halfway toward the
-  book's own number.
+  book's own number. The projection is his average stretched by the matchup,
+  except where a backtest showed something better: receiving yards lean halfway
+  toward what his targets and air yards are usually worth, and a back's carries
+  use his recent games.
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
 
@@ -60,7 +63,7 @@ on the phone, not on a server, because the thresholds are user settings.
 | Path | What it is |
 |---|---|
 | `pipeline/props/` | the pipeline: scraping, transforms, the recommender, the CLI |
-| `pipeline/tests/` | 1234 tests, including golden parity against the original script |
+| `pipeline/tests/` | 1242 tests, including golden parity against the original script |
 | `data/v1/` | generated payloads, committed and served to the app |
 | `worker/` | the Cloudflare Worker that serves those payloads from KV |
 | `app/` | the Expo app: Props, This Week, Compare, Teams, plus matchup and team screens |

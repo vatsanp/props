@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useDvp, useProps, useSchedule, useUsage } from '../../src/api/queries';
 import type { Recommendation, UsagePlayer } from '../../src/api/schemas';
 import { Card, Chip, Empty, Loading, SectionTitle } from '../../src/components/common';
-import { basisSummary, ordinal, scoreOutOf100, trim } from '../../src/format';
+import { basisSummary, ordinal, projectionSteps, scoreOutOf100, trim } from '../../src/format';
 import { MARKETS } from '../../src/domain/markets';
 import { ago, bookName, formatAmerican, type Lines } from '../../src/domain/odds';
 import type { LiveScore } from '../../src/domain/score';
@@ -336,6 +336,8 @@ function HisUsage({ card }: { card: Recommendation }) {
   // A teammate is out: the numbers are his bigger role, with the season beside.
   const basis = player.basis;
   const season = entry?.season_per_game;
+  const targets = entry?.per_game.targets ?? 0;
+  const adot = targets > 0 ? (entry?.per_game.receiving_air_yards ?? 0) / targets : null;
 
   return (
     <>
@@ -356,6 +358,7 @@ function HisUsage({ card }: { card: Recommendation }) {
             {basisSummary(basis)}
           </Text>
         ) : null}
+        <Projection card={card} adot={adot} />
         {!entry ? (
           <Text style={{ color: theme.muted, fontSize: 13 }}>
             {usage.isLoading ? 'Loading his production…' : 'No production data available.'}
@@ -405,6 +408,39 @@ function HisUsage({ card }: { card: Recommendation }) {
         )}
       </Card>
     </>
+  );
+}
+
+/**
+ * How the projection a line is judged against was built: his average, what it
+ * leans toward (targets and air yards, or recent carries), and the matchup.
+ */
+function Projection({ card, adot }: { card: Recommendation; adot: number | null }) {
+  const theme = useTheme();
+  const steps = projectionSteps(card);
+  if (steps.length < 2) return null;
+  return (
+    <View style={{ marginBottom: 12, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: theme.border }}>
+      <Text style={{ color: theme.faint, fontSize: 11, fontWeight: '700', marginBottom: 4 }}>
+        PROJECTION
+      </Text>
+      {steps.map((step, index) => {
+        const last = index === steps.length - 1;
+        return (
+          <View key={step.label} style={{ flexDirection: 'row', paddingVertical: 3 }}>
+            <Text style={{ flex: 1, color: last ? theme.text : theme.muted, fontSize: 13, fontWeight: last ? '700' : '400' }}>
+              {step.label}
+              {card.projection_basis === 'opportunity' && index === 1 && adot !== null
+                ? ` (${trim(adot)} air yds a target)`
+                : ''}
+            </Text>
+            <Text style={{ color: last ? theme.accent : theme.text, fontWeight: last ? '800' : '600' }}>
+              {step.value}
+            </Text>
+          </View>
+        );
+      })}
+    </View>
   );
 }
 
@@ -686,6 +722,7 @@ function metricLabel(metric: string): string {
       passing_yards: 'Passing yards',
       passing_tds: 'Passing TDs',
       rushing_tds_receiving_tds: 'Touchdowns',
+      receiving_air_yards: 'Air yards',
     }[metric] ?? metric.replace(/_/g, ' ')
   );
 }

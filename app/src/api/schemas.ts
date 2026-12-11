@@ -205,6 +205,11 @@ export const recommendationSchema = z.object({
     basis: usageBasisSchema
       .extend({ season_per_game: z.number(), season_share: z.number() })
       .optional(),
+    /** Receiving yards: what his targets and air yards are usually worth. */
+    expected_per_game: z.number().optional(),
+    /** Backs' carries and rushing yards: carries weighted toward recent games. */
+    recent_carries: z.number().optional(),
+    season_carries: z.number().optional(),
   }),
   defense: z.object({
     team: z.string(),
@@ -217,6 +222,9 @@ export const recommendationSchema = z.object({
   }),
   /** Per-game average stretched by the matchup; what a line is judged against. */
   projection: nullableNumber.optional(),
+  /** His per-game number before the matchup stretch, and what it came from. */
+  projection_base: z.number().optional(),
+  projection_basis: z.enum(['average', 'opportunity', 'recent']).optional(),
   /** This market's value in each game `per_game` was averaged from. */
   log: z.array(z.number()).optional(),
   /** Anytime-TD markets only: P(at least one TD). */
@@ -322,6 +330,10 @@ export const dvpSchema = z.object({
 export const usageSchema = z.object({
   season: z.number().nullable(),
   week: z.number().nullable(),
+  /** Per position: receiving yards per target and per air yard, this season. */
+  expected_yards: z
+    .record(z.string(), z.object({ targets: z.number(), air_yards: z.number(), rows: z.number() }))
+    .optional(),
   teams: z.record(
     z.string(),
     z.record(
@@ -341,6 +353,8 @@ export const usageSchema = z.object({
           basis: usageBasisSchema.optional(),
           season_shares: z.record(z.string(), z.number()).optional(),
           season_per_game: z.record(z.string(), z.number()).optional(),
+          expected_per_game: z.record(z.string(), z.number()).optional(),
+          recent_per_game: z.record(z.string(), z.number()).optional(),
         }),
       ),
     ),
