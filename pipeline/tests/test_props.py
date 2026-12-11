@@ -776,3 +776,213 @@ def test_validation_catches_a_negative_expected_figure(tmp_path):
     problems = []
     validate._check_props(tmp_path, problems)
     assert any("expected_per_game" in p for p in problems)
+
+
+# --------------------------------------------------------------------------
+# expected touchdowns, game script, matchup strength, lines.json
+
+
+def _td_rows(weeks=range(1, 5), **kw):
+    return [
+        week_row(week=w, position="WR", player_id="wr1", player_display_name="Red Zone",
+                 targets=8, receptions=5, receiving_yards=60, receiving_tds=0, **kw)
+        for w in weeks
+    ]
+
+
+def test_expected_tds_join_by_player_and_week_and_fall_back_to_scored():
+    rows = _td_rows(weeks=range(1, 5))
+    rows[3]["receiving_tds"] = "1"
+    # ffopportunity covers weeks 1-3 only; week 4 falls back to the 1 TD scored.
+    expected = {("wr1", w): (0.05, 0.4) for w in (1, 2, 3)}
+    payload = usage.build(rows, season=2026, week=4, expected=expected)
+    wr = _by_name(payload, "WR")["Red Zone"]
+    assert wr["per_game"]["rec_td_exp"] == pytest.approx((0.4 * 3 + 1) / 4, abs=0.01)
+    assert wr["per_game"]["rush_td_exp"] == pytest.approx(0.15 / 4, abs=0.01)
+    plain = _by_name(usage.build(rows, season=2026, week=4), "WR")["Red Zone"]
+    assert plain["per_game"]["rec_td_exp"] == plain["per_game"]["receiving_tds"], (
+        "with no file at all, expected is what he scored"
+    )
+
+
+def test_an_estimated_role_scales_expected_tds_with_its_share():
+    from props.markets import SCALES_WITH
+
+    assert "rush_td_exp" in SCALES_WITH["carries"]
+    assert "rec_td_exp" in SCALES_WITH["targets"]
+
+
+def test_anytime_td_base_leans_toward_expected_and_backs_lean_less():
+    player = _signals_player(per_game={"rushing_tds": 0.2, "receiving_tds": 0.0,
+                                       "rush_td_exp": 0.1, "rec_td_exp": 0.5})
+    base, how = recommender.projection_base(player, MARKETS["wr_anytime_td"], 0.2)
+    assert how == "expected_tds"
+    assert base == pytest.approx(0.3 * 0.2 + 0.7 * 0.6)
+    rb_base, _ = recommender.projection_base(player, MARKETS["rb_anytime_td"], 0.2)
+    assert rb_base == pytest.approx(0.7 * 0.2 + 0.3 * 0.6)
+    assert recommender.projection_base(_signals_player(), MARKETS["wr_anytime_td"], 0.2) == (
+        0.2, "average"
+    ), "no expected columns: his average"
+
+
+def test_the_td_card_gate_counts_expected_touchdowns():
+    """0.1 scored a game is below the WR bar of 0.3, but a role worth 0.6 is not."""
+    market = MARKETS["wr_anytime_td"]
+    player = {
+        "id": "wr1", "name": "Unlucky", "team": "KC", "status": "active", "games": 6,
+        "roles": {"targets": "primary"}, "depth": {"targets": 1}, "shares": {"targets": 0.28},
+        "per_game": {"rushing_tds": 0.0, "receiving_tds": 0.1, "rush_td_exp": 0.0,
+                     "rec_td_exp": 0.6, "targets": 8.0},
+        "log": [],
+    }
+    game = {"id": "g", "week": 7, "kickoff": "2026-10-18T17:00:00Z", "home": "DEN", "away": "KC"}
+    cell = {"softness_pct": 0.9, "allowed_per_game": 0.5, "softness_rank": 2, "games": 6,
+            "blend_weight": 1.0, "current": 0.5, "prior": None}
+    card = recommender._card(game, market, "KC", "DEN", cell, player, {}, 0.4)
+    assert card is not None
+    assert card["projection_basis"] == "expected_tds"
+    assert card["player"]["expected_tds"] == 0.6
+    assert card["matchup_factor"] == 1.0, "receivers' TD markets take no defense stretch"
+    assert "worth 0.60 TDs a game (he has scored 0.10)" in card["rationale"]
+    player["per_game"]["rec_td_exp"] = 0.1
+    assert recommender._card(game, market, "KC", "DEN", cell, player, {}, 0.4) is None
+
+
+def _script_games():
+    games = [
+        # KC at home, favored by 3 in a 47 total: 25 implied; on the road +1 in 45: 22.
+        {"id": "a", "week": 1, "type": "REG", "home": "KC", "away": "LV", "spread": 3.0, "total": 47.0},
+        {"id": "b", "week": 2, "type": "REG", "home": "DEN", "away": "KC", "spread": 1.0, "total": 45.0},
+        {"id": "pre", "week": 0, "type": "PRE", "home": "KC", "away": "DEN", "spread": -20.0, "total": 30.0},
+        {"id": "c", "week": 3, "type": "REG", "home": "KC", "away": "BUF", "spread": 7.0, "total": 52.0},
+        {"id": "d", "week": 4, "type": "REG", "home": "KC", "away": "NYJ", "spread": None, "total": 40.0},
+    ]
+    return games
+
+
+def test_implied_totals_follow_the_spread_sign():
+    implied = recommender.implied_totals(_script_games()[0])
+    assert implied == {"KC": 25.0, "LV": 22.0}
+    assert recommender.implied_totals(_script_games()[4]) is None
+
+
+def test_usual_implied_uses_only_earlier_regular_season_games():
+    games = _script_games()
+    assert recommender.usual_implied(games, "KC", 3) == pytest.approx((25.0 + 22.0) / 2)
+    assert recommender.usual_implied(games, "KC", 2) is None, "one game is not enough"
+    script = recommender.game_script(games[3], "KC", games)
+    assert script == {"implied": pytest.approx(29.5), "usual": pytest.approx(23.5)}
+    assert recommender.game_script(games[4], "KC", games) is None, "no spread yet"
+
+
+def test_game_script_factor_per_market_and_bounded():
+    script = {"implied": 29.5, "usual": 23.5}
+    assert recommender.script_factor(script, MARKETS["qb_passing_tds"]) == pytest.approx(29.5 / 23.5)
+    assert recommender.script_factor(script, MARKETS["qb_passing_yards"]) == pytest.approx(
+        (29.5 / 23.5) ** 0.5
+    )
+    assert recommender.script_factor(script, MARKETS["wr_receiving_yards"]) == 1.0
+    assert recommender.script_factor({"implied": 40, "usual": 20}, MARKETS["rb_anytime_td"]) == 1.33
+    assert recommender.script_factor({"implied": 10, "usual": 20}, MARKETS["rb_anytime_td"]) == 0.75
+    assert recommender.script_factor(None, MARKETS["rb_anytime_td"]) == 1.0
+
+
+def test_matchup_strength_is_half_except_rushing_yards_and_receiver_tds():
+    assert recommender.matchup_strength(MARKETS["wr_receiving_yards"]) == 0.5
+    assert recommender.matchup_strength(MARKETS["rb_rushing_yards"]) == 1.0
+    assert recommender.matchup_strength(MARKETS["wr_anytime_td"]) == 0.0
+    assert recommender.matchup_factor(64.0, 40.0, 0.5) == pytest.approx(1.6 ** 0.5)
+    assert recommender.matchup_factor(64.0, 40.0, 0.0) == 1.0
+    assert recommender.projection(60.0, allowed=50.0, league_avg=40.0, strength=0.5) == round(
+        60 * 1.25 ** 0.5, 2
+    )
+
+
+def test_cards_carry_the_matchup_factor_and_game_script():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    schedule_payload["games"] = [
+        {"id": f"2026_0{w}_KC_X", "week": w, "type": "REG", "home": "KC", "away": "LV",
+         "kickoff": None, "spread": 0.0, "total": 44.0}
+        for w in (1, 2, 3)
+    ] + [dict(schedule_payload["games"][0], spread=-6.0, total=50.0)]
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = next(c for c in result["recommendations"] if c["market"] == "te_receiving_yards")
+    assert card["projection"] == pytest.approx(
+        card["projection_base"] * card["matchup_factor"], abs=0.01
+    )
+    assert "game_script" not in card, "receiving yards ignore game script"
+    # KC on the road, favored by 6 in a 50 total: 28 implied against a usual 22.
+    script = recommender.game_script(schedule_payload["games"][-1], "KC", schedule_payload["games"])
+    assert script == {"implied": 28.0, "usual": 22.0}
+    assert "above their usual 22.0" in recommender._script_sentence(
+        "KC", {**script, "factor": 1.27}
+    )
+    assert recommender._script_sentence("KC", {**script, "factor": 1.02}) == ""
+
+
+def test_lines_json_lists_each_games_markets():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    schedule_payload["games"].append(
+        {"id": "2026_07_BUF_MIA", "week": 7, "kickoff": "2026-10-18T20:00:00Z",
+         "home": "MIA", "away": "BUF", "type": "REG"}
+    )
+    picks = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    lines = recommender.lines_needed(schedule_payload, picks)
+    by_id = {g["id"]: g for g in lines["games"]}
+    assert by_id["2026_07_BUF_MIA"]["markets"] == [], "no cards, no fetch"
+    kc = by_id["2026_07_KC_DEN"]
+    assert kc["home"] == "DEN" and kc["away"] == "KC"
+    assert kc["markets"] == sorted({MARKETS[c["market"]].odds_market for c in picks["recommendations"]})
+    assert "player_reception_yds" in kc["markets"]
+
+
+def test_validation_catches_bad_lines_and_script(tmp_path):
+    import json
+    from props import validate
+
+    (tmp_path / "lines.json").write_text(json.dumps(
+        {"games": [{"id": "g", "home": "KC", "away": "DEN", "markets": ["player_bogus"]}]}
+    ))
+    problems = []
+    validate._check_lines(tmp_path, problems)
+    assert any("player_bogus" in p for p in problems)
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["game_script"] = {"implied": 30, "usual": 20, "factor": 1.5}
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("game_script factor" in p for p in problems)
+    problems = []
+    validate._check_lines(tmp_path, problems)
+    assert any("no entry for" in p for p in problems)
+
+
+def test_expected_points_are_read_by_player_and_week():
+    from props.sources import nflverse
+
+    class Response:
+        status_code = 200
+        headers = {}
+
+        def raise_for_status(self):
+            pass
+        text = (
+            "season,week,game_id,player_id,position,rush_touchdown_exp,rec_touchdown_exp\n"
+            "2026,3,2026_03_KC_DEN,wr1,WR,0.02,0.41\n"
+            "2026,4,2026_04_KC_LV,wr1,WR,,0.3\n"
+            "2026,4,2026_04_KC_LV,,WR,1,1\n"
+        )
+
+    class Session:
+        def get(self, url, **kw):
+            assert url.endswith("ep_weekly_2026.csv")
+            return Response()
+
+    out = nflverse.fetch_expected_points(2026, cache_dir=None, sess=Session())
+    assert out == {("wr1", 3): (0.02, 0.41), ("wr1", 4): (0.0, 0.3)}
+
+    Response.text = "season,week,player_id\n2026,3,wr1\n"
+    with pytest.raises(nflverse.DatasetError):
+        nflverse.fetch_expected_points(2026, cache_dir=None, sess=Session())

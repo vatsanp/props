@@ -11,10 +11,19 @@
  *
  * The /events listing is free. Each event's props cost
  * `unique markets returned x regions`, and every 10 bookmakers count as one
- * region, so one refresh of one game is about 7 credits. Which events are due
- * is therefore entirely driven by config (see `OddsConfig`), so moving from
- * the free tier to a paid one is a change of vars, not code. A credit guard
- * stops polling before the quota runs dry.
+ * region, so one refresh of one game is up to 7 credits. Which events are due
+ * is entirely driven by config (see `OddsConfig`), so moving from the free
+ * tier to a paid one is a change of vars, not code. A credit guard stops
+ * polling before the quota runs dry.
+ *
+ * ## Only the markets a game has cards in
+ *
+ * The pipeline publishes `v1/lines.json`: for each of this week's games, the
+ * odds markets its cards are priced in (3-6 of the 7, ~66 credits a week
+ * instead of ~105). A game with no cards is never fetched. If a card appears
+ * after the game's first fetch -- a late scratch promotes a backup -- only the
+ * missing market is fetched, and merged into the lines already held. Without
+ * the file, or for an event it does not list, every market is fetched.
  *
  * ## The free-plan limits this is shaped around
  *
@@ -28,6 +37,7 @@
  */
 
 import { ODDS_MARKETS } from '../../app/src/domain/markets';
+import { TEAMS } from '../../app/src/domain/teams';
 
 export interface OddsEnv {
   MISMATCH_STORE: KVNamespace;
@@ -67,6 +77,9 @@ export interface OddsEvent {
   commence: string;
   /** When this event's props were last fetched. Null until the first fetch. */
   fetched_at: string | null;
+  /** The markets requested so far. Missing on payloads from before
+   * per-game markets, where a fetch always asked for all of them. */
+  markets?: string[];
   /** book -> market -> player name (as the book spells it) -> quote */
   books: Record<string, Record<string, Record<string, Quote>>>;
 }
@@ -92,6 +105,21 @@ export interface PollReport {
 }
 
 export const ODDS_KEY = 'odds/current';
+/** Written by the payload sync from the pipeline's data/v1/lines.json. */
+export const LINES_KEY = 'v1/lines.json';
+
+/** One game of the pipeline's lines.json: team ids, not names. */
+export interface LinesGame {
+  id: string;
+  home: string;
+  away: string;
+  kickoff: string | null;
+  markets: string[];
+}
+
+export interface LinesPayload {
+  games: LinesGame[];
+}
 const SPORT = 'americanfootball_nfl';
 const DEFAULT_API_BASE = 'https://api.the-odds-api.com';
 /** The free events listing is re-read this often, to pick up flexed games. */
@@ -102,8 +130,8 @@ const MINUTE = 60 * 1000;
 
 /**
  * Free-tier-safe defaults: every game fetched exactly once, when it enters the
- * 90-minute window before kickoff. ~16 games x 7 credits a week fits in 500 a
- * month. Bet365 has no US coverage and PointsBet US is delisted; Fanatics is
+ * 90-minute window before kickoff. ~16 games x 3-6 markets is ~70 credits a
+ * week, inside 500 a month. Bet365 has no US coverage and PointsBet US is delisted; Fanatics is
  * paid-plan only, so add it to ODDS_BOOKS after upgrading.
  */
 const DEFAULTS = {
@@ -147,9 +175,54 @@ export function emptyPayload(books: string[] = []): OddsPayload {
   };
 }
 
-/** What one refresh of one event costs: markets x (bookmakers / 10, rounded up). */
-export function creditCost(cfg: OddsConfig): number {
-  return ODDS_MARKETS.length * Math.max(1, Math.ceil(cfg.books.length / 10));
+/** What one fetch costs: markets x (bookmakers / 10, rounded up). */
+export function creditCost(cfg: OddsConfig, markets: number = ODDS_MARKETS.length): number {
+  return markets * Math.max(1, Math.ceil(cfg.books.length / 10));
+}
+
+// --------------------------------------------------------------------------
+// Which markets each event needs
+// --------------------------------------------------------------------------
+
+const TEAM_BY_NAME = new Map(
+  Object.values(TEAMS).map((team) => [team.name.toLowerCase(), team.id]),
+);
+
+/** Two days covers a flexed kickoff without reaching next week's rematch. */
+const KICKOFF_TOLERANCE_MS = 2 * 24 * 60 * 60 * 1000;
+
+/**
+ * The markets this event's cards need, or every market when lines.json is
+ * missing or does not list the game: an unknown game costs credits, never
+ * lines.
+ */
+export function wantedMarkets(event: OddsEvent, lines: LinesPayload | null): string[] {
+  if (!lines) return ODDS_MARKETS;
+  const home = TEAM_BY_NAME.get(event.home.toLowerCase());
+  const away = TEAM_BY_NAME.get(event.away.toLowerCase());
+  if (!home || !away) return ODDS_MARKETS;
+  const commence = Date.parse(event.commence);
+  for (const game of lines.games) {
+    // Unordered: a neutral-site game can be listed either way round.
+    const teams = new Set([game.home, game.away]);
+    if (!teams.has(home) || !teams.has(away) || home === away) continue;
+    if (game.kickoff && Math.abs(Date.parse(game.kickoff) - commence) > KICKOFF_TOLERANCE_MS) {
+      continue;
+    }
+    return ODDS_MARKETS.filter((market) => game.markets.includes(market));
+  }
+  return ODDS_MARKETS;
+}
+
+/** What has been requested for this event so far. */
+function fetchedMarkets(event: OddsEvent): string[] {
+  if (event.markets) return event.markets;
+  return event.fetched_at ? ODDS_MARKETS : [];
+}
+
+export function parseLines(value: unknown): LinesPayload | null {
+  const games = (value as LinesPayload | null)?.games;
+  return Array.isArray(games) ? { games } : null;
 }
 
 // --------------------------------------------------------------------------
@@ -159,6 +232,10 @@ export function creditCost(cfg: OddsConfig): number {
 export interface Due {
   id: string;
   near: boolean;
+  /** The markets to request. */
+  markets: string[];
+  /** True: replace the event's lines. False: add these markets to them. */
+  full: boolean;
 }
 
 export function isNear(event: OddsEvent, cfg: OddsConfig, now: number): boolean {
@@ -171,12 +248,22 @@ export function isNear(event: OddsEvent, cfg: OddsConfig, now: number): boolean 
  * Inside the near window an event is due if it has never been fetched, was
  * last fetched before the window opened, or (with `nearMin` > 0) is older than
  * `nearMin`. Outside it, only when `farMin` > 0 and it is older than that.
+ * Either way it fetches only the markets its cards need (`lines`), and an
+ * event with no cards is never due. Inside the window, an event fetched
+ * without a market a card now needs is due for that market alone.
  */
-export function dueEvents(payload: OddsPayload, cfg: OddsConfig, now: number): Due[] {
+export function dueEvents(
+  payload: OddsPayload,
+  cfg: OddsConfig,
+  now: number,
+  lines: LinesPayload | null = null,
+): Due[] {
   const due: Due[] = [];
   for (const [id, event] of Object.entries(payload.events)) {
     const kickoff = Date.parse(event.commence);
     if (!(kickoff > now) || kickoff - now > HORIZON_MS) continue;
+    const wanted = wantedMarkets(event, lines);
+    if (wanted.length === 0) continue;
 
     const fetched = event.fetched_at ? Date.parse(event.fetched_at) : null;
     const near = isNear(event, cfg, now);
@@ -190,7 +277,13 @@ export function dueEvents(payload: OddsPayload, cfg: OddsConfig, now: number): D
     } else {
       isDue = cfg.farMin > 0 && (fetched === null || now - fetched >= cfg.farMin * MINUTE);
     }
-    if (isDue) due.push({ id, near });
+    if (isDue) {
+      due.push({ id, near, markets: wanted, full: true });
+      continue;
+    }
+    const have = fetchedMarkets(event);
+    const missing = wanted.filter((market) => !have.includes(market));
+    if (near && missing.length) due.push({ id, near, markets: missing, full: false });
   }
   due.sort(
     (a, b) =>
@@ -201,17 +294,46 @@ export function dueEvents(payload: OddsPayload, cfg: OddsConfig, now: number): D
 
 /**
  * Apply the credit guard and the per-tick cap. With credits below the reserve
- * only near-window events go ahead; with less than one refresh left, nothing.
+ * only near-window events go ahead, and only as many as the credits left pay
+ * for, each at its own cost (its markets).
  */
-export function selectFetches(due: Due[], cfg: OddsConfig, credits: number | null): string[] {
-  const cost = creditCost(cfg);
+export function selectFetches(due: Due[], cfg: OddsConfig, credits: number | null): Due[] {
   let allowed = due;
-  if (credits !== null) {
-    if (credits < cost) return [];
-    if (credits < cfg.creditReserve) allowed = due.filter((d) => d.near);
-    allowed = allowed.slice(0, Math.floor(credits / cost));
+  if (credits === null) return allowed.slice(0, cfg.eventsPerTick);
+  if (credits < cfg.creditReserve) allowed = due.filter((d) => d.near);
+  const picked: Due[] = [];
+  let left = credits;
+  for (const d of allowed) {
+    if (picked.length >= cfg.eventsPerTick) break;
+    const cost = creditCost(cfg, d.markets.length);
+    if (cost > left) continue;
+    picked.push(d);
+    left -= cost;
   }
-  return allowed.slice(0, cfg.eventsPerTick).map((d) => d.id);
+  return picked;
+}
+
+/**
+ * Fold a fetch into the event. A full fetch replaces its lines; a top-up adds
+ * its markets to the ones held (and drops what a book no longer quotes in
+ * them).
+ */
+export function applyFetch(held: OddsEvent | undefined, fresh: OddsEvent, due: Due): OddsEvent {
+  if (due.full || !held) return { ...fresh, markets: [...due.markets] };
+  const books: OddsEvent['books'] = {};
+  for (const [book, markets] of Object.entries(held.books)) {
+    const kept = Object.fromEntries(
+      Object.entries(markets).filter(([market]) => !due.markets.includes(market)),
+    );
+    if (Object.keys(kept).length) books[book] = kept;
+  }
+  for (const [book, markets] of Object.entries(fresh.books)) {
+    books[book] = { ...books[book], ...markets };
+  }
+  const markets = ODDS_MARKETS.filter(
+    (market) => fetchedMarkets(held).includes(market) || due.markets.includes(market),
+  );
+  return { ...fresh, books, markets };
 }
 
 // --------------------------------------------------------------------------
@@ -294,6 +416,7 @@ export function mergeListing(
       away: item.away_team,
       commence: item.commence_time,
       fetched_at: held?.fetched_at ?? null,
+      ...(held?.markets ? { markets: held.markets } : {}),
       books: held?.books ?? {},
     };
   }
@@ -370,19 +493,21 @@ export async function pollOdds(env: OddsEnv, now = Date.now()): Promise<PollRepo
 
   if (dropStarted(payload.events, now)) changed = true;
 
-  const ids = selectFetches(dueEvents(payload, cfg, now), cfg, payload.credits_remaining);
-  for (const id of ids) {
+  const lines = parseLines(await env.MISMATCH_STORE.get(LINES_KEY, 'json').catch(() => null));
+  const picked = selectFetches(dueEvents(payload, cfg, now, lines), cfg, payload.credits_remaining);
+  for (const due of picked) {
+    const { id } = due;
     try {
       const { body, remaining } = await api<ApiEventOdds>(
         env,
         `/v4/sports/${SPORT}/events/${encodeURIComponent(id)}/odds`,
         {
-          markets: ODDS_MARKETS.join(','),
+          markets: due.markets.join(','),
           bookmakers: cfg.books.join(','),
           oddsFormat: 'american',
         },
       );
-      payload.events[id] = compactEvent(body, stamp);
+      payload.events[id] = applyFetch(payload.events[id], compactEvent(body, stamp), due);
       if (remaining !== null) payload.credits_remaining = remaining;
       report.fetched.push(id);
       changed = true;

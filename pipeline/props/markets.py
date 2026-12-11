@@ -129,12 +129,18 @@ AIR_YARDS = "receiving_air_yards"
 AIR_YARDS_POSITIONS = ("WR", "TE", "RB")
 RUSHING_COLUMNS = {"carries", "rushing_yards", "rushing_tds"}
 
+#: Touchdowns each touch was worth given where on the field it happened
+#: (ffopportunity's expected-points model), beside the touchdowns he scored.
+#: Read for every position that can score an anytime TD.
+EXPECTED_TD_COLUMNS = {"rushing_tds": "rush_td_exp", "receiving_tds": "rec_td_exp"}
+EXPECTED_TD_POSITIONS = ("RB", "WR", "TE")
+
 #: The per-game stats that grow with each share when a player inherits a
 #: teammate's work: more carries means more rushing yards and rushing TDs, more
 #: targets means more catches, receiving yards and receiving TDs.
 SCALES_WITH = {
-    "carries": RUSHING_COLUMNS,
-    "targets": {"targets", AIR_YARDS} | RECEIVING_COLUMNS,
+    "carries": RUSHING_COLUMNS | {EXPECTED_TD_COLUMNS["rushing_tds"]},
+    "targets": {"targets", AIR_YARDS, EXPECTED_TD_COLUMNS["receiving_tds"]} | RECEIVING_COLUMNS,
 }
 
 

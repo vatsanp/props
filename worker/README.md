@@ -106,15 +106,17 @@ Then point the app at it — `extra.dataBase` in `app/app.json`:
 1. Every 6 hours, re-read The Odds API's event list. **Free:** it costs no credits.
 2. Work out which games are *due* (see the vars below) and fetch up to
    `ODDS_EVENTS_PER_TICK` of them: `/v4/sports/americanfootball_nfl/events/{id}/odds`
-   for the 7 markets in `ODDS_MARKETS` (generated from `pipeline/props/markets.py`)
-   and the books in `ODDS_BOOKS`.
+   for the markets that game's cards need, from the pipeline's `v1/lines.json`,
+   and the books in `ODDS_BOOKS`. A game with no cards is skipped. A game the
+   file does not list (or no file) gets all 7 markets in `ODDS_MARKETS`. If a
+   card appears after the fetch, only its market is fetched, and merged in.
 3. Reshape the results to `[line, over, under]` per book, market and player.
    Drop games that have kicked off: lines are pregame only.
 4. Write the whole set back to the single KV key `odds/current`. The write only
    happens if something changed. An unchanged error is never rewritten, so a bad
    key costs no writes.
 
-**Credits.** One refresh of one game costs about 7 credits: unique markets
+**Credits.** One refresh of one game costs up to 7 credits: unique markets
 returned × 1 region, since every 10 books bill as one region. A response with no
 data costs nothing. `x-requests-remaining` is stored with every write and shown
 at `/`.
@@ -128,7 +130,8 @@ at `/`.
 | `ODDS_EVENTS_PER_TICK` | `3` | `3` | `3`, or more on Workers Paid |
 
 On the defaults, each game is fetched once, when it enters the 90 minutes before
-kickoff. That is about 16 games × 7 = 112 credits a week, inside 500 a month.
+kickoff, for its cards' 3-6 markets. That is about 70 credits a week (it was
+16 games × 7 = 112 before per-game markets), inside 500 a month.
 Below `ODDS_CREDIT_RESERVE`, only games inside the window are fetched. With less
 than one refresh left, nothing is fetched.
 

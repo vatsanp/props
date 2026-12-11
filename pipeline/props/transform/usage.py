@@ -34,6 +34,12 @@ from the ones before it) said it helps:
   4.90 -> 4.77) but hurt receptions, targets and receiving yards, where a hot
   stretch is mostly noise, so it is not applied anywhere else.
 
+- `per_game.rush_td_exp` / `rec_td_exp` (RB/WR/TE): touchdowns his carries
+  and targets were worth, from ffopportunity's expected-points model, which
+  knows where on the field each one happened. The recommender leans anytime-TD
+  projections toward these (props.py). A game the file does not cover yet uses
+  the touchdowns he actually scored, so a lagging file never drags him to zero.
+
 Each entry also carries a `log`: the per-game rows its `per_game` was averaged
 from (the window's games, scaled the same way for an estimate). The
 recommender turns it into a card's game log, which the app uses to see how
@@ -49,6 +55,8 @@ from .. import teams as registry
 from ..markets import (
     AIR_YARDS,
     AIR_YARDS_POSITIONS,
+    EXPECTED_TD_COLUMNS,
+    EXPECTED_TD_POSITIONS,
     MARKETS,
     POSITIONS,
     SCALES_WITH,
@@ -94,6 +102,9 @@ def _metric_columns() -> Dict[str, set]:
         needed.setdefault(position, set()).update(SHARE_COLUMNS[position])
     for position in AIR_YARDS_POSITIONS:
         needed[position].add(AIR_YARDS)
+    for position in EXPECTED_TD_POSITIONS:
+        needed[position].update(EXPECTED_TD_COLUMNS)
+        needed[position].update(EXPECTED_TD_COLUMNS.values())
     return needed
 
 
@@ -103,8 +114,12 @@ def build(
     season: Optional[int] = None,
     week: Optional[int] = None,
     rosters: Optional[List[dict]] = None,
+    expected: Optional[Dict[tuple, tuple]] = None,
 ) -> dict:
+    """`expected`: (player_id, week) -> (rush_td_exp, rec_td_exp), from
+    nflverse.fetch_expected_points."""
     needed = _metric_columns()
+    expected = expected or {}
     players: Dict[str, dict] = {}
     team_volume: Dict[str, Dict[str, float]] = {}
     # team -> "position:share_column" -> week -> volume, for windowed shares.
@@ -139,9 +154,11 @@ def build(
         player["team"] = team
         player["games"] += 1
         values = {column: nflverse.num(row.get(column, "")) for column in needed[position]}
+        week_number = nflverse.as_int(row.get("week"))
+        if position in EXPECTED_TD_POSITIONS:
+            _expected_tds(values, expected.get((row.get("player_id"), week_number)))
         for column, value in values.items():
             player["totals"][column] += value
-        week_number = nflverse.as_int(row.get("week"))
         if week_number is not None:
             player["weeks"].append((week_number, team, values))
             team_weeks.setdefault(team, set()).add(week_number)
@@ -268,6 +285,13 @@ def fit_expected_yards(rows: List[dict]) -> Dict[str, dict]:
             "rows": int(n),
         }
     return fits
+
+
+def _expected_tds(values: Dict[str, float], ep: Optional[tuple]) -> None:
+    """Fill the expected-TD columns: ffopportunity's numbers when it has this
+    game, else the touchdowns he scored."""
+    for (actual, column), value in zip(EXPECTED_TD_COLUMNS.items(), ep or (None, None)):
+        values[column] = value if value is not None else values.get(actual, 0.0)
 
 
 def recent_average(values: List[float], half_life: float = RECENT_HALF_LIFE) -> float:

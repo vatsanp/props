@@ -210,6 +210,8 @@ export const recommendationSchema = z.object({
     /** Backs' carries and rushing yards: carries weighted toward recent games. */
     recent_carries: z.number().optional(),
     season_carries: z.number().optional(),
+    /** Anytime TD: touchdowns a game his carries and targets were worth. */
+    expected_tds: z.number().optional(),
   }),
   defense: z.object({
     team: z.string(),
@@ -224,7 +226,11 @@ export const recommendationSchema = z.object({
   projection: nullableNumber.optional(),
   /** His per-game number before the matchup stretch, and what it came from. */
   projection_base: z.number().optional(),
-  projection_basis: z.enum(['average', 'opportunity', 'recent']).optional(),
+  projection_basis: z.enum(['average', 'opportunity', 'recent', 'expected_tds']).optional(),
+  /** The defense's stretch, at this market's strength. */
+  matchup_factor: z.number().optional(),
+  /** Vegas's implied total for his team against its usual, where it applies. */
+  game_script: z.object({ implied: z.number(), usual: z.number(), factor: z.number() }).optional(),
   /** This market's value in each game `per_game` was averaged from. */
   log: z.array(z.number()).optional(),
   /** Anytime-TD markets only: P(at least one TD). */
@@ -299,6 +305,8 @@ export const oddsSchema = z.object({
       away: z.string(),
       commence: z.string(),
       fetched_at: z.string().nullable(),
+      /** The markets requested so far (the Worker fetches only those with cards). */
+      markets: z.array(z.string()).optional(),
       // book -> Odds API market -> player (as the book spells it) -> quote
       books: z.record(z.string(), z.record(z.string(), z.record(z.string(), quoteSchema))),
     }),

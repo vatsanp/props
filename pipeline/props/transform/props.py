@@ -16,12 +16,36 @@ card carries that `basis` and says so in its rationale. An estimate costs
 confidence (ESTIMATE_CONFIDENCE).
 
 The `projection` a line is judged against is his average, adjusted where a
-backtest showed it helps (see usage.py), then stretched by the matchup:
+walk-forward backtest of 2026 (weeks 5-13, each predicted from the weeks
+before) showed it helps:
+
+    projection = base x matchup_factor x game_script.factor
+
+`base` is his average, except:
 
 - receiving yards: halfway toward what his targets and air yards are usually
   worth (OPPORTUNITY_WEIGHT);
 - a back's carries, and his rushing yards through them: his recent carries,
-  times his season yards per carry.
+  times his season yards per carry;
+- anytime TD: part of the way toward his expected touchdowns -- what his
+  carries and targets are worth given where on the field they happened
+  (ffopportunity, see usage.py). Receivers lean 70% (TD_EXPECTED_WEIGHT): log
+  loss on their cards fell 9-12%, because the touchdowns a receiver happened
+  to score are mostly noise and the red-zone targets behind them are not.
+  Backs lean only 30%: for them it helped weeks 5-9 and hurt weeks 10-13, the
+  model rating goal-line carries below what featured backs convert.
+
+`matchup_factor` is the defense's allowed-per-game over the league average,
+bounded, then raised to MATCHUP_STRENGTH. At full strength the stretch made 11
+of 14 markets worse; half strength beat full in 12 of 14. Rushing yards are the
+exception (full strength cut its error 3.5%) and keep it. Receivers' touchdown
+markets get none: the stretch hurt them, and game script does the job better.
+A back's touchdowns keep half: a run defense that gives up scores matters.
+
+`game_script.factor` is the team's implied total this week (from the spread and
+total) over its usual implied total, raised to GAME_SCRIPT_EXPONENT, bounded.
+It helped anytime TD, passing TDs (-3.0% error) and passing yards (-1.9%); for
+receiving, rushing, receptions and carries it was noise, so they get none.
 
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
@@ -41,7 +65,7 @@ import math
 from typing import Dict, List, Optional, Tuple
 
 from .. import teams as registry
-from ..markets import MARKETS, MARKET_ORDER, Market, share_column_for
+from ..markets import EXPECTED_TD_COLUMNS, MARKETS, MARKET_ORDER, Market, share_column_for
 from . import dvp as dvp_module
 from . import usage as usage_module
 
@@ -99,6 +123,38 @@ BASE_NOTE_GAP = 0.08
 #: freak early-season game from projecting a receiver to 200 yards.
 MATCHUP_FACTOR_BOUNDS = (0.6, 1.6)
 
+#: The exponent on the bounded matchup ratio: 0.5 moves a projection half as
+#: far (in log terms) as the raw ratio would. See the module docstring.
+MATCHUP_STRENGTH = 0.5
+MATCHUP_STRENGTH_BY_MARKET = {
+    "rb_rushing_yards": 1.0,
+    "wr_anytime_td": 0.0,
+    "te_anytime_td": 0.0,
+}
+
+#: Anytime TD: how far the projection leans from the touchdowns he scored per
+#: game toward the touchdowns his touches were worth. See the module docstring.
+TD_EXPECTED_WEIGHT = 0.7
+TD_EXPECTED_WEIGHT_BY_MARKET = {"rb_anytime_td": 0.3}
+
+#: Markets whose projection follows Vegas's implied team total, and how hard.
+#: Every other market gets no game-script factor.
+GAME_SCRIPT_EXPONENT = {
+    "rb_anytime_td": 1.0,
+    "wr_anytime_td": 1.0,
+    "te_anytime_td": 1.0,
+    "qb_passing_tds": 1.0,
+    "qb_passing_yards": 0.5,
+}
+GAME_SCRIPT_BOUNDS = (0.75, 1.33)
+
+#: Earlier games with a spread and total a team needs before its usual
+#: implied total is trusted.
+MIN_SCRIPT_GAMES = 2
+
+#: Below this gap from 1, the rationale does not mention game script.
+SCRIPT_NOTE_GAP = 0.05
+
 
 def league_averages(dvp_payload: dict) -> Dict[Tuple[str, str], float]:
     """Mean allowed per game across every defense, per (position, metric)."""
@@ -112,13 +168,66 @@ def league_averages(dvp_payload: dict) -> Dict[Tuple[str, str], float]:
     return {key: sum(values) / len(values) for key, values in sums.items() if values}
 
 
-def projection(produced: float, allowed: float, league_avg: Optional[float]) -> float:
-    """The player's average, stretched by how generous this defense is."""
+def matchup_factor(
+    allowed: float, league_avg: Optional[float], strength: float = 1.0
+) -> float:
+    """How generous this defense is, bounded, at the given strength."""
     if not league_avg or league_avg <= 0:
-        return round(produced, 2)
+        return 1.0
     low, high = MATCHUP_FACTOR_BOUNDS
-    factor = min(max(allowed / league_avg, low), high)
-    return round(produced * factor, 2)
+    return min(max(allowed / league_avg, low), high) ** strength
+
+
+def matchup_strength(market: Market) -> float:
+    return MATCHUP_STRENGTH_BY_MARKET.get(market.id, MATCHUP_STRENGTH)
+
+
+def projection(
+    produced: float, allowed: float, league_avg: Optional[float], strength: float = 1.0
+) -> float:
+    """The player's average, stretched by how generous this defense is."""
+    return round(produced * matchup_factor(allowed, league_avg, strength), 2)
+
+
+def implied_totals(game: dict) -> Optional[Dict[str, float]]:
+    """Points Vegas expects each team to score. nflverse's spread is positive
+    when the home team is favored."""
+    spread, total = game.get("spread"), game.get("total")
+    if spread is None or total is None:
+        return None
+    return {game["home"]: total / 2 + spread / 2, game["away"]: total / 2 - spread / 2}
+
+
+def usual_implied(games: List[dict], team: str, before_week: int) -> Optional[float]:
+    """The team's mean implied total over its earlier regular-season games."""
+    values = []
+    for game in games:
+        if game.get("type", "REG") != "REG" or game["week"] >= before_week:
+            continue
+        if team not in (game["home"], game["away"]):
+            continue
+        implied = implied_totals(game)
+        if implied is not None:
+            values.append(implied[team])
+    return sum(values) / len(values) if len(values) >= MIN_SCRIPT_GAMES else None
+
+
+def game_script(game: dict, team: str, games: List[dict]) -> Optional[dict]:
+    """This week's implied total against his team's usual one, or None when
+    either is unknown."""
+    implied = implied_totals(game)
+    usual = usual_implied(games, team, game["week"]) if implied else None
+    if not implied or not usual or usual <= 0:
+        return None
+    return {"implied": implied[team], "usual": usual}
+
+
+def script_factor(script: Optional[dict], market: Market) -> float:
+    k = GAME_SCRIPT_EXPONENT.get(market.id, 0.0)
+    if not script or not k:
+        return 1.0
+    low, high = GAME_SCRIPT_BOUNDS
+    return min(max((script["implied"] / script["usual"]) ** k, low), high)
 
 
 def td_probability(expected_tds: float) -> float:
@@ -166,6 +275,7 @@ def build(
 
     for game in games:
         for offense, defense in ((game["home"], game["away"]), (game["away"], game["home"])):
+            script = game_script(game, offense, schedule_payload["games"])
             for market_id in MARKET_ORDER:
                 market = MARKETS[market_id]
                 cell = dvp_module.lookup(
@@ -185,7 +295,7 @@ def build(
                 ):
                     card = _card(
                         game, market, offense, defense, cell, player, usage_pcts,
-                        averages.get((market.position, market.metric)),
+                        averages.get((market.position, market.metric)), script,
                     )
                     if card is not None:
                         recommendations.append(card)
@@ -215,6 +325,7 @@ def _card(
     player: dict,
     usage_pcts: Dict[str, Dict[str, float]],
     league_avg: Optional[float] = None,
+    script: Optional[dict] = None,
 ) -> Optional[dict]:
     if not usage_module.available(player):
         return None
@@ -227,7 +338,11 @@ def _card(
         return None
 
     produced = sum(player["per_game"].get(column, 0.0) for column in market.columns)
-    if produced < market.min_per_game:
+    base, how = projection_base(player, market, produced)
+    # A touchdown role is judged on what his touches are worth too: an unlucky
+    # goal-line back has not lost the job.
+    gate = max(produced, base) if how == "expected_tds" else produced
+    if gate < market.min_per_game:
         return None
 
     share = player["shares"][share_column]
@@ -240,9 +355,19 @@ def _card(
     if basis and basis["kind"] == "estimated":
         conf = round(conf * ESTIMATE_CONFIDENCE, 4)
     total = score(cell["softness_pct"], usage_pct, conf)
-    base, how = projection_base(player, market, produced)
-    projected = projection(base, cell["allowed_per_game"], league_avg)
+    matchup = matchup_factor(cell["allowed_per_game"], league_avg, matchup_strength(market))
+    vegas = script_factor(script, market)
+    projected = round(base * matchup * vegas, 2)
     signals = _market_signals(player, market)
+    script_field = (
+        {
+            "implied": round(script["implied"], 2),
+            "usual": round(script["usual"], 2),
+            "factor": round(vegas, 3),
+        }
+        if script and market.id in GAME_SCRIPT_EXPONENT
+        else None
+    )
 
     return {
         # Stable across rebuilds, so the app can link to one card and still
@@ -283,9 +408,13 @@ def _card(
             "prior": cell["prior"],
         },
         # His average before the matchup stretch, and what it was built from:
-        # "average", "opportunity" (receiving yards) or "recent" (carries).
+        # "average", "opportunity" (receiving yards), "recent" (carries) or
+        # "expected_tds" (anytime TD).
         "projection_base": round(base, 2),
         "projection_basis": how,
+        # The defense's stretch at this market's strength, then Vegas's.
+        "matchup_factor": round(matchup, 3),
+        **({"game_script": script_field} if script_field else {}),
         "projection": projected,
         # This market's value in each game his per_game was averaged from, so
         # the app can count how often he cleared a line.
@@ -300,7 +429,8 @@ def _card(
         },
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
-        ) + _base_sentence(market, produced, base, how, signals),
+        ) + _base_sentence(market, produced, base, how, signals)
+        + _script_sentence(offense, script_field),
     }
 
 
@@ -319,6 +449,11 @@ def projection_base(player: dict, market: Market, produced: float) -> Tuple[floa
         if expected is not None:
             w = OPPORTUNITY_WEIGHT
             return (1 - w) * produced + w * expected, "opportunity"
+    if market.odds_market == "player_anytime_td":
+        expected = expected_tds(player)
+        if expected is not None:
+            w = TD_EXPECTED_WEIGHT_BY_MARKET.get(market.id, TD_EXPECTED_WEIGHT)
+            return (1 - w) * produced + w * expected, "expected_tds"
     recent = player.get("recent_per_game", {}).get("carries")
     if recent is not None and market.position == "RB":
         if market.columns == ("carries",):
@@ -328,9 +463,20 @@ def projection_base(player: dict, market: Market, produced: float) -> Tuple[floa
     return produced, "average"
 
 
+def expected_tds(player: dict) -> Optional[float]:
+    """Touchdowns per game his carries and targets were worth, if known."""
+    per_game = player["per_game"]
+    columns = [c for c in EXPECTED_TD_COLUMNS.values() if c in per_game]
+    return sum(per_game[c] for c in columns) if columns else None
+
+
 def _market_signals(player: dict, market: Market) -> dict:
     """This market's expected / recent figure, for the card and the app."""
     out = {}
+    if market.odds_market == "player_anytime_td":
+        expected = expected_tds(player)
+        if expected is not None:
+            out["expected_tds"] = round(expected, 2)
     expected = player.get("expected_per_game", {}).get("receiving_yards")
     if expected is not None and market.columns == ("receiving_yards",):
         out["expected_per_game"] = expected
@@ -344,6 +490,14 @@ def _market_signals(player: dict, market: Market) -> dict:
 
 
 def _base_sentence(market: Market, produced: float, base: float, how: str, signals: dict) -> str:
+    if how == "expected_tds":
+        expected = signals["expected_tds"]
+        if abs(expected - produced) < 0.05:
+            return ""
+        return (
+            f" Where his carries and targets happen is worth {expected:.2f} TDs a game"
+            f" (he has scored {produced:.2f}); the projection leans toward that."
+        )
     if how == "average" or produced <= 0 or abs(base / produced - 1) < BASE_NOTE_GAP:
         return ""
     if how == "opportunity":
@@ -355,6 +509,39 @@ def _base_sentence(market: Market, produced: float, base: float, how: str, signa
         f" Recent carries: {signals['recent_carries']:.1f} a game"
         f" (season {signals['season_carries']:.1f}), so the projection uses those."
     )
+
+
+def _script_sentence(offense: str, script: Optional[dict]) -> str:
+    if not script or abs(script["factor"] - 1) < SCRIPT_NOTE_GAP:
+        return ""
+    side = "above" if script["implied"] > script["usual"] else "below"
+    return (
+        f" Vegas expects {registry.get(offense).location} to score"
+        f" {script['implied']:.1f}, {side} their usual {script['usual']:.1f}."
+    )
+
+
+def lines_needed(schedule_payload: dict, picks: dict) -> dict:
+    """Which odds markets each of this week's games has cards in, so the
+    Worker fetches only those. `[]` means the game has none."""
+    week = picks.get("week")
+    wanted: Dict[str, set] = {}
+    for card in picks["recommendations"]:
+        wanted.setdefault(card["game_id"], set()).add(MARKETS[card["market"]].odds_market)
+    return {
+        "week": week,
+        "games": [
+            {
+                "id": game["id"],
+                "home": game["home"],
+                "away": game["away"],
+                "kickoff": game["kickoff"],
+                "markets": sorted(wanted.get(game["id"], ())),
+            }
+            for game in schedule_payload["games"]
+            if week is not None and game["week"] == week
+        ],
+    }
 
 
 SHARE_NOUN = {

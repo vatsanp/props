@@ -24,6 +24,12 @@ RELEASE = "https://github.com/nflverse/nflverse-data/releases/download"
 PLAYER_WEEK_URL = RELEASE + "/stats_player/stats_player_week_{season}.csv"
 INJURIES_URL = RELEASE + "/injuries/injuries_{season}.csv"
 ROSTERS_URL = RELEASE + "/weekly_rosters/roster_weekly_{season}.csv"
+#: ffverse's expected-points model, built on nflverse play-by-play: what each
+#: player's carries and targets were worth given where they happened.
+EXPECTED_POINTS_URL = (
+    "https://github.com/ffverse/ffopportunity/releases/download/latest-data/"
+    "ep_weekly_{season}.csv"
+)
 
 
 class DatasetError(RuntimeError):
@@ -110,6 +116,34 @@ def fetch_rosters(season: int, cache_dir: Optional[str] = ".cache", sess=None) -
             f"roster_weekly_{season}.csv",
         )
     return rows
+
+
+def fetch_expected_points(
+    season: int, cache_dir: Optional[str] = ".cache", sess=None
+) -> Dict[tuple, tuple]:
+    """(player_id, week) -> (rush_touchdown_exp, rec_touchdown_exp).
+
+    Raises on a failed fetch or a moved schema; the build treats that as "no
+    expected touchdowns this run", not as a failure.
+    """
+    sess = sess or http.session()
+    url = EXPECTED_POINTS_URL.format(season=season)
+    text = _fetch_cached(sess, url, cache_dir, f"ep_weekly_{season}.csv")
+    rows = _rows(text)
+    _require_columns(
+        rows, ["player_id", "week", "rush_touchdown_exp", "rec_touchdown_exp"],
+        f"ep_weekly_{season}.csv",
+    )
+    out: Dict[tuple, tuple] = {}
+    for row in rows:
+        week = as_int(row.get("week"))
+        if not row.get("player_id") or week is None:
+            continue
+        out[(row["player_id"], week)] = (
+            num(row.get("rush_touchdown_exp", "")),
+            num(row.get("rec_touchdown_exp", "")),
+        )
+    return out
 
 
 def _fetch_cached(sess, url: str, cache_dir: Optional[str], name: str) -> str:

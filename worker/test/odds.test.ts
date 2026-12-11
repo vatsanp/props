@@ -9,7 +9,9 @@ import assert from 'node:assert/strict';
 
 import { ODDS_MARKETS } from '../../app/src/domain/markets';
 import {
+  LINES_KEY,
   ODDS_KEY,
+  applyFetch,
   compactEvent,
   config,
   creditCost,
@@ -18,6 +20,9 @@ import {
   mergeListing,
   pollOdds,
   selectFetches,
+  wantedMarkets,
+  type Due,
+  type LinesPayload,
   type OddsEnv,
   type OddsEvent,
   type OddsPayload,
@@ -94,20 +99,22 @@ test('started games and games past the horizon are never due', () => {
 
 test('due events come nearest kickoff first and are capped per tick', () => {
   const p = payloadWith({ c: event(85), a: event(10), b: event(40), d: event(89) });
-  const ids = selectFetches(dueEvents(p, FREE, NOW), FREE, null);
+  const ids = selectFetches(dueEvents(p, FREE, NOW), FREE, null).map((d) => d.id);
   assert.deepEqual(ids, ['a', 'b', 'c']);
 });
 
 test('credit guard: under the reserve only near games; under one refresh nothing', () => {
   const cfg = { ...PAID, creditReserve: 100 };
-  const due = [
-    { id: 'near', near: true },
-    { id: 'far', near: false },
+  const all = { markets: ODDS_MARKETS, full: true };
+  const due: Due[] = [
+    { id: 'near', near: true, ...all },
+    { id: 'far', near: false, ...all },
   ];
-  assert.deepEqual(selectFetches(due, cfg, 500), ['near', 'far']);
-  assert.deepEqual(selectFetches(due, cfg, 50), ['near']);
-  assert.deepEqual(selectFetches(due, cfg, 6), []);
-  assert.deepEqual(selectFetches(due, cfg, 7), ['near'], 'exactly one refresh left');
+  const ids = (credits: number) => selectFetches(due, cfg, credits).map((d) => d.id);
+  assert.deepEqual(ids(500), ['near', 'far']);
+  assert.deepEqual(ids(50), ['near']);
+  assert.deepEqual(ids(6), []);
+  assert.deepEqual(ids(7), ['near'], 'exactly one refresh left');
 });
 
 test('reshaping: over/under become [line, over, under]', () => {
@@ -166,6 +173,102 @@ test('a new listing keeps lines already held and drops vanished games', () => {
   assert.ok(merged.keep!.books.fanduel, 'lines survive a re-list');
   assert.equal(merged.keep!.commence, iso(NOW + 45 * MIN), 'kickoff moves with the listing');
   assert.equal(merged.new!.fetched_at, null);
+});
+
+// --------------------------------------------------------------------------
+// Only the markets a game's cards need
+
+const LINES: LinesPayload = {
+  games: [
+    { id: 'g1', home: 'KC', away: 'DEN', kickoff: iso(NOW + 80 * MIN), markets: ['player_receptions', 'player_anytime_td'] },
+    { id: 'g2', home: 'MIA', away: 'BUF', kickoff: iso(NOW + 80 * MIN), markets: [] },
+  ],
+};
+
+function named(home: string, away: string, kickoffInMin: number, fetchedMinAgo: number | null = null) {
+  return { ...event(kickoffInMin, fetchedMinAgo), home, away };
+}
+
+test('wanted markets come from lines.json by team names and kickoff', () => {
+  const kc = named('Kansas City Chiefs', 'Denver Broncos', 80);
+  assert.deepEqual(wantedMarkets(kc, LINES), ['player_receptions', 'player_anytime_td']);
+  const flipped = named('Denver Broncos', 'Kansas City Chiefs', 80);
+  assert.deepEqual(wantedMarkets(flipped, LINES), ['player_receptions', 'player_anytime_td']);
+  const rematch = named('Kansas City Chiefs', 'Denver Broncos', 80 + 7 * 24 * 60);
+  assert.deepEqual(wantedMarkets(rematch, LINES), ODDS_MARKETS, 'a week later is another game');
+  assert.deepEqual(wantedMarkets(named('Buffalo Bills', 'Miami Dolphins', 80), LINES), []);
+});
+
+test('no lines.json, or a game it does not list: every market', () => {
+  const kc = named('Kansas City Chiefs', 'Denver Broncos', 80);
+  assert.deepEqual(wantedMarkets(kc, null), ODDS_MARKETS);
+  assert.deepEqual(wantedMarkets(named('Detroit Lions', 'Chicago Bears', 80), LINES), ODDS_MARKETS);
+});
+
+test('a game with no cards is never due; one with cards asks only for its markets', () => {
+  const p = payloadWith({
+    kc: named('Kansas City Chiefs', 'Denver Broncos', 80),
+    mia: named('Miami Dolphins', 'Buffalo Bills', 80),
+  });
+  const due = dueEvents(p, FREE, NOW, LINES);
+  assert.deepEqual(due, [
+    { id: 'kc', near: true, markets: ['player_receptions', 'player_anytime_td'], full: true },
+  ]);
+});
+
+test('a market a card adds after the fetch is due alone, and only in the window', () => {
+  const fetched = { ...named('Kansas City Chiefs', 'Denver Broncos', 60, 10), markets: ['player_receptions'] };
+  const due = dueEvents(payloadWith({ kc: fetched }), FREE, NOW, LINES);
+  assert.deepEqual(due, [{ id: 'kc', near: true, markets: ['player_anytime_td'], full: false }]);
+  const far = { ...fetched, commence: iso(NOW + 600 * MIN) };
+  assert.deepEqual(dueEvents(payloadWith({ kc: far }), FREE, NOW, LINES), []);
+  const legacy = { ...fetched, markets: undefined };
+  assert.deepEqual(dueEvents(payloadWith({ kc: legacy }), FREE, NOW, LINES), [], 'old payloads asked for everything');
+});
+
+test('a top-up merges into the lines held; a full fetch replaces them', () => {
+  const held: OddsEvent = {
+    ...event(60, 10),
+    markets: ['player_receptions', 'player_anytime_td'],
+    books: {
+      fanduel: {
+        player_receptions: { 'Travis Kelce': [5.5, -110, -110] },
+        player_anytime_td: { 'Travis Kelce': [null, 150, -200] },
+      },
+    },
+  };
+  const fresh: OddsEvent = {
+    ...event(60),
+    fetched_at: iso(NOW),
+    books: { fanduel: { player_anytime_td: { 'Travis Kelce': [null, 140, -190] } },
+             draftkings: { player_rush_yds: { 'Isiah Pacheco': [60.5, -115, -105] } } },
+  };
+  const topUp = applyFetch(held, fresh, {
+    id: 'kc', near: true, full: false, markets: ['player_anytime_td', 'player_rush_yds'],
+  });
+  assert.deepEqual(topUp.books.fanduel, {
+    player_receptions: { 'Travis Kelce': [5.5, -110, -110] },
+    player_anytime_td: { 'Travis Kelce': [null, 140, -190] },
+  });
+  assert.ok(topUp.books.draftkings?.player_rush_yds);
+  assert.deepEqual(topUp.markets, ['player_receptions', 'player_rush_yds', 'player_anytime_td']);
+  assert.equal(topUp.fetched_at, iso(NOW));
+  const full = applyFetch(held, fresh, { id: 'kc', near: true, full: true, markets: ['player_anytime_td'] });
+  assert.equal(full.books.fanduel?.player_receptions, undefined);
+  assert.deepEqual(full.markets, ['player_anytime_td']);
+});
+
+test('the credit guard prices each event by its own markets', () => {
+  const due: Due[] = [
+    { id: 'big', near: true, markets: ODDS_MARKETS, full: true },
+    { id: 'small', near: true, markets: ['player_receptions', 'player_anytime_td'], full: true },
+    { id: 'mid', near: true, markets: ODDS_MARKETS.slice(0, 4), full: true },
+  ];
+  const ids = (credits: number) => selectFetches(due, FREE, credits).map((d) => d.id);
+  assert.deepEqual(ids(12), ['big', 'small'], '7 + 2 fit, then 4 more would not');
+  assert.deepEqual(ids(13), ['big', 'small', 'mid']);
+  assert.deepEqual(ids(5), ['small'], 'a cheaper game still goes when a dearer one cannot');
+  assert.deepEqual(ids(1), []);
 });
 
 // --------------------------------------------------------------------------
@@ -236,6 +339,32 @@ test('a tick lists events, fetches only what is due, and writes once', async () 
   assert.deepEqual(again.fetched, []);
   assert.equal(again.wrote, false);
   assert.equal(kv.puts(), 1);
+});
+
+test('a tick asks only for the markets lines.json lists, and skips games without cards', async () => {
+  const kv = fakeKV();
+  await kv.kv.put(LINES_KEY, JSON.stringify({
+    games: [
+      { id: 'g1', home: 'KC', away: 'DEN', kickoff: iso(NOW + 60 * MIN), markets: ['player_rush_yds', 'player_anytime_td'] },
+      { id: 'g2', home: 'MIA', away: 'BUF', kickoff: iso(NOW + 70 * MIN), markets: [] },
+    ],
+  }));
+  const soonish = [
+    listing[0]!,
+    { id: 'empty', commence_time: iso(NOW + 70 * MIN), home_team: 'Miami Dolphins', away_team: 'Buffalo Bills' },
+  ];
+  const calls = fakeApi((url) =>
+    url.pathname.endsWith('/events')
+      ? { body: soonish, remaining: 400 }
+      : { body: { ...listing[0], bookmakers: [] }, remaining: 398 },
+  );
+  const env = { MISMATCH_STORE: kv.kv, ODDS_API_KEY: 'k', ODDS_ENABLED: 'true' } as OddsEnv;
+  const report = await pollOdds(env, NOW);
+  assert.deepEqual(report.fetched, ['soon']);
+  const oddsCalls = calls.filter((u) => u.pathname.endsWith('/odds'));
+  assert.equal(oddsCalls.length, 1);
+  assert.equal(oddsCalls[0]!.searchParams.get('markets'), 'player_rush_yds,player_anytime_td');
+  assert.deepEqual(kv.read().events.soon!.markets, ['player_rush_yds', 'player_anytime_td']);
 });
 
 test('a bad key is recorded once, not written every tick', async () => {

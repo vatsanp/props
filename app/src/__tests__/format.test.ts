@@ -83,6 +83,25 @@ assert.equal(
   assert.deepEqual(projectionSteps({ ...base, projection: null }), []);
   // An old payload with no projection_base: the average is the base.
   assert.equal(projectionSteps({ ...base, projection: 66 })[1]!.value, '× 1.10');
+
+  // Matchup and Vegas as separate steps, touchdowns to two decimals.
+  const td = projectionSteps({
+    defense: { team: 'DEN' }, projection: 0.53, projection_base: 0.44,
+    projection_basis: 'expected_tds', matchup_factor: 1,
+    game_script: { implied: 27.5, usual: 22.8, factor: 1.206 },
+    player: { per_game: 0.25, unit: 'TD', expected_tds: 0.52 },
+  });
+  assert.deepEqual(td.map((s) => [s.label, s.value]), [
+    ['His average', '0.25 TD'],
+    ['Where his touches happen, worth', '0.52 TD'],
+    ['Leaning toward that', '0.44 TD'],
+    ['Vegas: 27.5 points vs usual 22.8', '× 1.21'],
+    ['Projection', '0.53 TD'],
+  ], 'a neutral matchup factor is not a step');
+  const split = projectionSteps({
+    ...base, projection: 66, projection_base: 60, matchup_factor: 1.1,
+  });
+  assert.deepEqual(split.map((s) => s.value), ['60.0 yds', '× 1.10', '66.0 yds']);
 }
 
 // Night games stay on the day they kick off locally, not the UTC date.

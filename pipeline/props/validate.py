@@ -16,7 +16,7 @@ from typing import List
 
 from . import teams as registry
 from .config import STAT_ORDER
-from .markets import POSITIONS
+from .markets import MARKETS, POSITIONS
 
 REG_SEASON_GAMES = 272
 
@@ -43,6 +43,7 @@ def validate(out_dir: str) -> List[str]:
     _check_h2h(out, problems)
     _check_dvp(out, problems)
     _check_props(out, problems)
+    _check_lines(out, problems)
     _check_results(out, problems)
 
     for name, entry in (manifest.get("sources") or {}).items():
@@ -212,13 +213,24 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
             problems.append(f"props: {player['name']} has no rationale")
         if not 0.0 <= player["share"] <= 1.0:
             problems.append(f"props: {player['name']} share {player['share']} out of range")
-        for key in ("expected_per_game", "recent_carries"):
+        for key in ("expected_per_game", "recent_carries", "expected_tds"):
             if key in player and not (isinstance(player[key], (int, float)) and player[key] >= 0):
                 problems.append(f"props: {player['name']} {key} {player[key]!r}")
         if card.get("projection_base") is not None and card["projection_base"] < 0:
             problems.append(f"props: {player['name']} projection_base {card['projection_base']}")
-        if card.get("projection_basis") not in (None, "average", "opportunity", "recent"):
+        if card.get("projection_basis") not in (
+            None, "average", "opportunity", "recent", "expected_tds"
+        ):
             problems.append(f"props: {player['name']} projection_basis {card['projection_basis']!r}")
+        factor = card.get("matchup_factor")
+        if factor is not None and not 0.5 <= factor <= 2.0:
+            problems.append(f"props: {player['name']} matchup_factor {factor}")
+        script = card.get("game_script")
+        if script is not None:
+            if not 0.7 <= script.get("factor", 0) <= 1.4:
+                problems.append(f"props: {player['name']} game_script factor {script.get('factor')}")
+            if not (script.get("implied", 0) > 0 and script.get("usual", 0) > 0):
+                problems.append(f"props: {player['name']} game_script totals {script!r}")
         basis = player.get("basis")
         log = card.get("log")
         if log is not None:
@@ -237,6 +249,32 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"props: {player['name']} basis names nobody out")
             elif player["name"] in basis["without"]:
                 problems.append(f"props: {player['name']} is out in his own basis")
+
+
+def _check_lines(out: pathlib.Path, problems: List[str]) -> None:
+    """The Worker fetches only these markets, so an unknown key would cost
+    credits for nothing and a missing game would cost a fetch of everything."""
+    path = out / "lines.json"
+    if not path.exists():
+        return
+    payload = _load(path, problems)
+    if payload is None:
+        return
+    known = {market.odds_market for market in MARKETS.values()}
+    for game in payload.get("games", []):
+        for side in ("home", "away"):
+            if game.get(side) not in registry.TEAM_IDS:
+                problems.append(f"lines: {game.get('id')} has bad {side} {game.get(side)!r}")
+        markets = game.get("markets")
+        if not isinstance(markets, list) or set(markets) - known:
+            problems.append(f"lines: {game.get('id')} markets {markets!r}")
+    props_payload = _load(out / "props.json", []) if (out / "props.json").exists() else None
+    if props_payload:
+        listed = {game.get("id") for game in payload.get("games", [])}
+        for card in props_payload.get("recommendations", []):
+            if card["game_id"] not in listed:
+                problems.append(f"lines: no entry for {card['game_id']}, which has cards")
+                break
 
 
 def _check_results(out: pathlib.Path, problems: List[str]) -> None:

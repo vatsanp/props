@@ -94,15 +94,23 @@ export interface ProjectionStep {
   value: string;
 }
 
+/** A step's factor, or nothing when it is too close to 1 to matter. */
+function factorStep(label: string, factor: number): ProjectionStep[] {
+  return Math.abs(factor - 1) >= 0.005 ? [{ label, value: `× ${factor.toFixed(2)}` }] : [];
+}
+
 /**
  * How a card's projection was built, step by step: his average, what it was
- * leaned toward (targets and air yards, or recent carries), and the matchup
- * stretch. See projection_base in the pipeline's props.py.
+ * leaned toward (targets and air yards, recent carries, or expected
+ * touchdowns), the matchup stretch and Vegas's game script. See the
+ * pipeline's props.py.
  */
 export function projectionSteps(card: {
   projection?: number | null;
   projection_base?: number;
-  projection_basis?: 'average' | 'opportunity' | 'recent';
+  projection_basis?: 'average' | 'opportunity' | 'recent' | 'expected_tds';
+  matchup_factor?: number;
+  game_script?: { implied: number; usual: number; factor: number };
   defense: { team: string };
   player: {
     per_game: number;
@@ -110,12 +118,15 @@ export function projectionSteps(card: {
     expected_per_game?: number;
     recent_carries?: number;
     season_carries?: number;
+    expected_tds?: number;
   };
 }): ProjectionStep[] {
   const { player } = card;
   if (card.projection == null) return [];
   const unit = player.unit;
-  const steps: ProjectionStep[] = [{ label: 'His average', value: `${trim(player.per_game)} ${unit}` }];
+  // Touchdowns a game are fractions: one decimal would read 0.62 as 0.6.
+  const fig = (value: number) => (unit === 'TD' ? value.toFixed(2) : trim(value));
+  const steps: ProjectionStep[] = [{ label: 'His average', value: `${fig(player.per_game)} ${unit}` }];
   const base = card.projection_base ?? player.per_game;
   if (card.projection_basis === 'opportunity' && player.expected_per_game !== undefined) {
     steps.push({
@@ -129,14 +140,26 @@ export function projectionSteps(card: {
       value: trim(player.recent_carries),
     });
     if (unit !== 'att') steps.push({ label: 'At his yards per carry', value: `${trim(base)} ${unit}` });
+  } else if (card.projection_basis === 'expected_tds' && player.expected_tds !== undefined) {
+    steps.push({ label: 'Where his touches happen, worth', value: `${fig(player.expected_tds)} ${unit}` });
+    steps.push({ label: 'Leaning toward that', value: `${fig(base)} ${unit}` });
   }
-  if (base > 0) {
-    const factor = card.projection / base;
-    if (Math.abs(factor - 1) >= 0.005) {
-      steps.push({ label: `Matchup vs ${card.defense.team}`, value: `× ${factor.toFixed(2)}` });
+  if (card.matchup_factor !== undefined) {
+    steps.push(...factorStep(`Matchup vs ${card.defense.team}`, card.matchup_factor));
+    const script = card.game_script;
+    if (script) {
+      steps.push(
+        ...factorStep(
+          `Vegas: ${script.implied.toFixed(1)} points vs usual ${script.usual.toFixed(1)}`,
+          script.factor,
+        ),
+      );
     }
+  } else if (base > 0) {
+    // Older payloads: one combined matchup factor.
+    steps.push(...factorStep(`Matchup vs ${card.defense.team}`, card.projection / base));
   }
-  steps.push({ label: 'Projection', value: `${trim(card.projection)} ${unit}` });
+  steps.push({ label: 'Projection', value: `${fig(card.projection)} ${unit}` });
   return steps;
 }
 

@@ -106,11 +106,14 @@ def build(
                 rosters=len(rosters),
             )
 
+            expected = _expected_points(state.season, cache_dir, record_source)
+
             dvp_payload = dvp_module.build(
                 current_rows, prior_rows, season=state.season, prior_season=state.season - 1
             )
             usage_payload = usage_module.build(
-                current_rows, injuries, season=state.season, week=state.week, rosters=rosters
+                current_rows, injuries, season=state.season, week=state.week, rosters=rosters,
+                expected=expected,
             )
             if "dvp" in wanted:
                 written["dvp.json"] = write_json(out / "dvp.json", _wrap(dvp_payload))
@@ -124,6 +127,11 @@ def build(
                     schedule_payload, dvp_payload, usage_payload, week=state.week
                 )
                 written["props.json"] = write_json(out / "props.json", _wrap(picks))
+                # Which markets each game needs, read by the Worker's odds poller.
+                written["lines.json"] = write_json(
+                    out / "lines.json",
+                    _wrap(props_module.lines_needed(schedule_payload, picks)),
+                )
                 _track_record(out, state.season, picks, current_rows, games, record_source, written)
         except Exception as exc:  # noqa: BLE001
             record_source("nflverse_players", False, error=f"{type(exc).__name__}: {exc}")
@@ -136,6 +144,19 @@ def build(
     if failures and not allow_partial:
         raise BuildError("; ".join(failures))
     return {"state": state, "written": written, "failures": failures}
+
+
+def _expected_points(season, cache_dir, record_source) -> dict:
+    """Expected touchdowns per player-game. Without them anytime-TD cards fall
+    back to the touchdowns scored, so a failure costs accuracy, not the build."""
+    try:
+        expected = nflverse.fetch_expected_points(season, cache_dir=cache_dir)
+        record_source("ffopportunity", True, player_games=len(expected))
+        return expected
+    except Exception as exc:  # noqa: BLE001
+        record_source("ffopportunity", True, player_games=0, reachable=False,
+                      note=f"{type(exc).__name__}: {exc}")
+        return {}
 
 
 def _track_record(out, season, picks, player_rows, games, record_source, written) -> None:

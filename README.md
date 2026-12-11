@@ -19,10 +19,12 @@ from FanDuel, DraftKings, theScore Bet and BetMGM (via The Odds API). Each line
 is judged as a bet:
 - **His chance of clearing it:** how often he actually has, blended with a
   distribution around the matchup projection, then leaned halfway toward the
-  book's own number. The projection is his average stretched by the matchup,
-  except where a backtest showed something better: receiving yards lean halfway
-  toward what his targets and air yards are usually worth, and a back's carries
-  use his recent games.
+  book's own number. The projection is his average, leaned toward something
+  steadier where a backtest showed it helps: what his targets and air yards are
+  usually worth (receiving yards), his recent carries (backs), or what his
+  touches are worth given where on the field they happened (anytime TD). Then
+  it is stretched, at half strength, by the matchup, and for touchdowns and
+  passing by Vegas's implied team total against the team's usual one.
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
 
