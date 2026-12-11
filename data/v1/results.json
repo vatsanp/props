@@ -1,0 +1,8313 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-11T04:19:18Z",
+ "season": 2026,
+ "weeks": {
+  "14": {
+   "cards": {
+    "2026_14_ATL_CLE~rb_anytime_td~00-0040784": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_anytime_td~00-0040784",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0040784",
+       "name": "Quinshon Judkins",
+       "team": "CLE",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.7177,
+       "share_of": "carries",
+       "per_game": 0.36,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 1.13,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.25,
+       "prior": 0.76
+      },
+      "projection_base": 0.36,
+      "projection_basis": "average",
+      "projection": 0.45,
+      "log": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       2.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.3624,
+      "score": 0.89,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.9346,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~rb_receiving_yards~00-0040162": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_receiving_yards~00-0040162",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040162",
+       "name": "Dylan Sampson",
+       "team": "CLE",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.3659,
+       "share_of": "targets",
+       "per_game": 25.43,
+       "unit": "yds",
+       "expected_per_game": 24.99
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 36.31,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 38.42,
+       "prior": 30.0
+      },
+      "projection_base": 25.21,
+      "projection_basis": "opportunity",
+      "projection": 28.67,
+      "log": [
+       0.0,
+       32.0,
+       62.0,
+       27.0,
+       31.0,
+       20.0,
+       6.0
+      ],
+      "td_prob": null,
+      "score": 0.855,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.7516,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~rb_receiving_yards~00-0040784": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_receiving_yards~00-0040784",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040784",
+       "name": "Quinshon Judkins",
+       "team": "CLE",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.4146,
+       "share_of": "targets",
+       "per_game": 20.0,
+       "unit": "yds",
+       "expected_per_game": 17.41
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 36.31,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 38.42,
+       "prior": 30.0
+      },
+      "projection_base": 18.7,
+      "projection_basis": "opportunity",
+      "projection": 21.28,
+      "log": [
+       17.0,
+       27.0,
+       9.0,
+       43.0,
+       6.0,
+       8.0,
+       24.0,
+       2.0,
+       33.0,
+       24.0,
+       27.0
+      ],
+      "td_prob": null,
+      "score": 0.8756,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.8105,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~rb_receptions~00-0040162": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_receptions~00-0040162",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0040162",
+       "name": "Dylan Sampson",
+       "team": "CLE",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.3659,
+       "share_of": "targets",
+       "per_game": 2.86,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 4.67,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.92,
+       "prior": 3.94
+      },
+      "projection_base": 2.86,
+      "projection_basis": "average",
+      "projection": 3.11,
+      "log": [
+       0.0,
+       3.0,
+       6.0,
+       3.0,
+       4.0,
+       3.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8115,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.7516,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~rb_receptions~00-0040784": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_receptions~00-0040784",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0040784",
+       "name": "Quinshon Judkins",
+       "team": "CLE",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.4146,
+       "share_of": "targets",
+       "per_game": 2.64,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 4.67,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.92,
+       "prior": 3.94
+      },
+      "projection_base": 2.64,
+      "projection_basis": "average",
+      "projection": 2.87,
+      "log": [
+       2.0,
+       5.0,
+       2.0,
+       6.0,
+       3.0,
+       1.0,
+       2.0,
+       1.0,
+       3.0,
+       2.0,
+       2.0
+      ],
+      "td_prob": null,
+      "score": 0.8321,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8105,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~rb_rushing_yards~00-0040784": {
+     "card": {
+      "id": "2026_14_ATL_CLE~rb_rushing_yards~00-0040784",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040784",
+       "name": "Quinshon Judkins",
+       "team": "CLE",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.7177,
+       "share_of": "carries",
+       "per_game": 47.45,
+       "unit": "yds",
+       "recent_carries": 13.06,
+       "season_carries": 13.64
+      },
+      "defense": {
+       "team": "ATL",
+       "allowed_per_game": 104.86,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 105.92,
+       "prior": 101.71
+      },
+      "projection_base": 45.43,
+      "projection_basis": "recent",
+      "projection": 50.83,
+      "log": [
+       33.0,
+       21.0,
+       70.0,
+       53.0,
+       44.0,
+       96.0,
+       25.0,
+       43.0,
+       38.0,
+       42.0,
+       57.0
+      ],
+      "td_prob": null,
+      "score": 0.8465,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.9346,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_ATL_CLE~te_anytime_td~00-0036970": {
+     "card": {
+      "id": "2026_14_ATL_CLE~te_anytime_td~00-0036970",
+      "game_id": "2026_14_ATL_CLE",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "TE",
+      "player": {
+       "id": "00-0036970",
+       "name": "Kyle Pitts",
+       "team": "ATL",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6795,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "CLE",
+       "allowed_per_game": 0.57,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 0.67,
+       "prior": 0.29
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.42,
+      "log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.343,
+      "score": 0.8806,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.9077,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~rb_anytime_td~00-0037248": {
+     "card": {
+      "id": "2026_14_BUF_GB~rb_anytime_td~00-0037248",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0037248",
+       "name": "James Cook",
+       "team": "BUF",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8889,
+       "share_of": "carries",
+       "per_game": 1.0,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "GB",
+       "allowed_per_game": 1.18,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.33,
+       "prior": 0.71
+      },
+      "projection_base": 1.0,
+      "projection_basis": "average",
+      "projection": 1.32,
+      "log": [
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "td_prob": 0.7329,
+      "score": 0.9496,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.9804,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~rb_carries~00-0037248": {
+     "card": {
+      "id": "2026_14_BUF_GB~rb_carries~00-0037248",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0037248",
+       "name": "James Cook",
+       "team": "BUF",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8889,
+       "share_of": "carries",
+       "per_game": 21.33,
+       "unit": "att",
+       "recent_carries": 22.07,
+       "season_carries": 21.33
+      },
+      "defense": {
+       "team": "GB",
+       "allowed_per_game": 25.53,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 26.0,
+       "prior": 24.12
+      },
+      "projection_base": 22.07,
+      "projection_basis": "recent",
+      "projection": 25.32,
+      "log": [
+       13.0,
+       21.0,
+       24.0,
+       12.0,
+       25.0,
+       22.0,
+       21.0,
+       31.0,
+       18.0,
+       22.0,
+       32.0,
+       15.0
+      ],
+      "td_prob": null,
+      "score": 0.9641,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.9804,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~rb_receptions~00-0038685": {
+     "card": {
+      "id": "2026_14_BUF_GB~rb_receptions~00-0038685",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0038685",
+       "name": "Chris Brooks",
+       "team": "GB",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 7,
+       "share": 0.4444,
+       "share_of": "targets",
+       "per_game": 2.0,
+       "unit": "rec",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Pierre Strong"
+        ],
+        "since_week": 10,
+        "games": 3,
+        "season_per_game": 1.29,
+        "season_share": 0.1912
+       }
+      },
+      "defense": {
+       "team": "BUF",
+       "allowed_per_game": 4.66,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.92,
+       "prior": 3.88
+      },
+      "projection_base": 2.0,
+      "projection_basis": "average",
+      "projection": 2.17,
+      "log": [
+       1.0,
+       4.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.7221,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.8235,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~rb_receptions~00-0039811": {
+     "card": {
+      "id": "2026_14_BUF_GB~rb_receptions~00-0039811",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0039811",
+       "name": "MarShawn Lloyd",
+       "team": "GB",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 10,
+       "share": 0.2222,
+       "share_of": "targets",
+       "per_game": 2.0,
+       "unit": "rec",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Pierre Strong"
+        ],
+        "since_week": 10,
+        "games": 2,
+        "season_per_game": 1.7,
+        "season_share": 0.3088
+       }
+      },
+      "defense": {
+       "team": "BUF",
+       "allowed_per_game": 4.66,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.92,
+       "prior": 3.88
+      },
+      "projection_base": 2.0,
+      "projection_basis": "average",
+      "projection": 2.17,
+      "log": [
+       3.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.627,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.6471,
+       "confidence": 0.3333
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~rb_rushing_yards~00-0037248": {
+     "card": {
+      "id": "2026_14_BUF_GB~rb_rushing_yards~00-0037248",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0037248",
+       "name": "James Cook",
+       "team": "BUF",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8889,
+       "share_of": "carries",
+       "per_game": 102.5,
+       "unit": "yds",
+       "recent_carries": 22.07,
+       "season_carries": 21.33
+      },
+      "defense": {
+       "team": "GB",
+       "allowed_per_game": 112.37,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 116.33,
+       "prior": 100.47
+      },
+      "projection_base": 106.06,
+      "projection_basis": "recent",
+      "projection": 127.16,
+      "log": [
+       57.0,
+       135.0,
+       154.0,
+       75.0,
+       111.0,
+       95.0,
+       80.0,
+       107.0,
+       157.0,
+       89.0,
+       117.0,
+       53.0
+      ],
+      "td_prob": null,
+      "score": 0.9786,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.9804,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~wr_receptions~00-0034827": {
+     "card": {
+      "id": "2026_14_BUF_GB~wr_receptions~00-0034827",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0034827",
+       "name": "DJ Moore",
+       "team": "BUF",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 10,
+       "share": 0.3122,
+       "share_of": "targets",
+       "per_game": 3.7,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "GB",
+       "allowed_per_game": 12.19,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 11.0
+      },
+      "projection_base": 3.7,
+      "projection_basis": "average",
+      "projection": 4.05,
+      "log": [
+       5.0,
+       0.0,
+       6.0,
+       1.0,
+       4.0,
+       3.0,
+       4.0,
+       8.0,
+       2.0,
+       4.0
+      ],
+      "td_prob": null,
+      "score": 0.8513,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8655,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_BUF_GB~wr_receptions~00-0037261": {
+     "card": {
+      "id": "2026_14_BUF_GB~wr_receptions~00-0037261",
+      "game_id": "2026_14_BUF_GB",
+      "week": 14,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0037261",
+       "name": "Khalil Shakir",
+       "team": "BUF",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.3545,
+       "share_of": "targets",
+       "per_game": 3.83,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "GB",
+       "allowed_per_game": 12.19,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 11.0
+      },
+      "projection_base": 3.83,
+      "projection_basis": "average",
+      "projection": 4.19,
+      "log": [
+       4.0,
+       3.0,
+       1.0,
+       7.0,
+       3.0,
+       4.0,
+       5.0,
+       4.0,
+       2.0,
+       5.0,
+       3.0,
+       5.0
+      ],
+      "td_prob": null,
+      "score": 0.8631,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8992,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~qb_passing_tds~00-0039918": {
+     "card": {
+      "id": "2026_14_CHI_MIA~qb_passing_tds~00-0039918",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0039918",
+       "name": "Caleb Williams",
+       "team": "CHI",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.7167,
+       "share_of": "attempts",
+       "per_game": 1.67,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 1.8,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.83,
+       "prior": 1.71
+      },
+      "projection_base": 1.67,
+      "projection_basis": "average",
+      "projection": 2.03,
+      "log": [
+       2.0,
+       0.0,
+       1.0,
+       2.0,
+       1.0,
+       2.0,
+       2.0,
+       2.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.7985,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.6316,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_carries~00-0036275": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_carries~00-0036275",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0036275",
+       "name": "D'Andre Swift",
+       "team": "CHI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5906,
+       "share_of": "carries",
+       "per_game": 15.75,
+       "unit": "att",
+       "recent_carries": 14.63,
+       "season_carries": 15.75
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 24.32,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 25.0,
+       "prior": 22.29
+      },
+      "projection_base": 14.63,
+      "projection_basis": "recent",
+      "projection": 15.99,
+      "log": [
+       18.0,
+       16.0,
+       20.0,
+       15.0,
+       9.0,
+       16.0,
+       22.0,
+       27.0,
+       12.0,
+       13.0,
+       9.0,
+       12.0
+      ],
+      "td_prob": null,
+      "score": 0.8672,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8693,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_carries~00-0040236": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_carries~00-0040236",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0040236",
+       "name": "Kyle Monangai",
+       "team": "CHI",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.275,
+       "share_of": "carries",
+       "per_game": 12.57,
+       "unit": "att",
+       "recent_carries": 12.44,
+       "season_carries": 12.57
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 24.32,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 25.0,
+       "prior": 22.29
+      },
+      "projection_base": 12.44,
+      "projection_basis": "recent",
+      "projection": 13.59,
+      "log": [
+       10.0,
+       10.0,
+       10.0,
+       30.0,
+       8.0,
+       8.0,
+       12.0
+      ],
+      "td_prob": null,
+      "score": 0.8077,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.6993,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_receiving_yards~00-0036275": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_receiving_yards~00-0036275",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0036275",
+       "name": "D'Andre Swift",
+       "team": "CHI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6452,
+       "share_of": "targets",
+       "per_game": 22.25,
+       "unit": "yds",
+       "expected_per_game": 19.28
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 35.13,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 35.0,
+       "prior": 35.53
+      },
+      "projection_base": 20.77,
+      "projection_basis": "opportunity",
+      "projection": 22.85,
+      "log": [
+       10.0,
+       54.0,
+       4.0,
+       16.0,
+       30.0,
+       26.0,
+       12.0,
+       10.0,
+       0.0,
+       8.0,
+       97.0,
+       0.0
+      ],
+      "td_prob": null,
+      "score": 0.8832,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.915,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_receptions~00-0036275": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_receptions~00-0036275",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0036275",
+       "name": "D'Andre Swift",
+       "team": "CHI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6452,
+       "share_of": "targets",
+       "per_game": 2.75,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 4.71,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.67,
+       "prior": 4.82
+      },
+      "projection_base": 2.75,
+      "projection_basis": "average",
+      "projection": 3.02,
+      "log": [
+       1.0,
+       5.0,
+       2.0,
+       2.0,
+       4.0,
+       4.0,
+       4.0,
+       2.0,
+       0.0,
+       2.0,
+       7.0,
+       0.0
+      ],
+      "td_prob": null,
+      "score": 0.8832,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.915,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_rushing_yards~00-0036275": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_rushing_yards~00-0036275",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0036275",
+       "name": "D'Andre Swift",
+       "team": "CHI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5906,
+       "share_of": "carries",
+       "per_game": 60.58,
+       "unit": "yds",
+       "recent_carries": 14.63,
+       "season_carries": 15.75
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 107.48,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 107.58,
+       "prior": 107.18
+      },
+      "projection_base": 56.27,
+      "projection_basis": "recent",
+      "projection": 64.54,
+      "log": [
+       124.0,
+       45.0,
+       84.0,
+       58.0,
+       43.0,
+       44.0,
+       78.0,
+       69.0,
+       31.0,
+       51.0,
+       65.0,
+       35.0
+      ],
+      "td_prob": null,
+      "score": 0.8672,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8693,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~rb_rushing_yards~00-0040236": {
+     "card": {
+      "id": "2026_14_CHI_MIA~rb_rushing_yards~00-0040236",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040236",
+       "name": "Kyle Monangai",
+       "team": "CHI",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.275,
+       "share_of": "carries",
+       "per_game": 58.86,
+       "unit": "yds",
+       "recent_carries": 12.44,
+       "season_carries": 12.57
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 107.48,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 107.58,
+       "prior": 107.18
+      },
+      "projection_base": 58.25,
+      "projection_basis": "recent",
+      "projection": 66.81,
+      "log": [
+       100.0,
+       47.0,
+       31.0,
+       146.0,
+       18.0,
+       15.0,
+       55.0
+      ],
+      "td_prob": null,
+      "score": 0.8077,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.6993,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~te_anytime_td~00-0040126": {
+     "card": {
+      "id": "2026_14_CHI_MIA~te_anytime_td~00-0040126",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "TE",
+      "player": {
+       "id": "00-0040126",
+       "name": "Colston Loveland",
+       "team": "CHI",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.6162,
+       "share_of": "targets",
+       "per_game": 0.27,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 0.57,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 0.58,
+       "prior": 0.53
+      },
+      "projection_base": 0.27,
+      "projection_basis": "average",
+      "projection": 0.34,
+      "log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.2882,
+      "score": 0.8644,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8615,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~te_receiving_yards~00-0040126": {
+     "card": {
+      "id": "2026_14_CHI_MIA~te_receiving_yards~00-0040126",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0040126",
+       "name": "Colston Loveland",
+       "team": "CHI",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.6162,
+       "share_of": "targets",
+       "per_game": 36.09,
+       "unit": "yds",
+       "expected_per_game": 40.77
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 57.11,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 53.92,
+       "prior": 66.71
+      },
+      "projection_base": 38.43,
+      "projection_basis": "opportunity",
+      "projection": 41.57,
+      "log": [
+       0.0,
+       3.0,
+       31.0,
+       57.0,
+       19.0,
+       65.0,
+       69.0,
+       65.0,
+       54.0,
+       29.0,
+       5.0
+      ],
+      "td_prob": null,
+      "score": 0.8209,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.8615,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~te_receptions~00-0040126": {
+     "card": {
+      "id": "2026_14_CHI_MIA~te_receptions~00-0040126",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0040126",
+       "name": "Colston Loveland",
+       "team": "CHI",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.6162,
+       "share_of": "targets",
+       "per_game": 3.73,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "MIA",
+       "allowed_per_game": 5.6,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.33,
+       "prior": 6.41
+      },
+      "projection_base": 3.73,
+      "projection_basis": "average",
+      "projection": 4.04,
+      "log": [
+       0.0,
+       1.0,
+       4.0,
+       6.0,
+       2.0,
+       6.0,
+       7.0,
+       7.0,
+       4.0,
+       3.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8499,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8615,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_CHI_MIA~wr_receiving_yards~00-0041523": {
+     "card": {
+      "id": "2026_14_CHI_MIA~wr_receiving_yards~00-0041523",
+      "game_id": "2026_14_CHI_MIA",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0041523",
+       "name": "Caleb Douglas",
+       "team": "MIA",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.4082,
+       "share_of": "targets",
+       "per_game": 80.34,
+       "unit": "yds",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Malik Washington"
+        ],
+        "since_week": null,
+        "games": 9,
+        "season_per_game": 57.33,
+        "season_share": 0.2913
+       },
+       "expected_per_game": 81.74
+      },
+      "defense": {
+       "team": "CHI",
+       "allowed_per_game": 153.95,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 151.92,
+       "prior": 160.06
+      },
+      "projection_base": 81.04,
+      "projection_basis": "opportunity",
+      "projection": 85.47,
+      "log": [
+       131.7,
+       26.6,
+       98.1,
+       60.3,
+       98.1,
+       99.5,
+       42.0,
+       68.7,
+       98.1
+      ],
+      "td_prob": null,
+      "score": 0.7973,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.937,
+       "confidence": 0.75
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~qb_passing_tds~00-0039732": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~qb_passing_tds~00-0039732",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0039732",
+       "name": "Bo Nix",
+       "team": "DEN",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9949,
+       "share_of": "attempts",
+       "per_game": 1.25,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "NYJ",
+       "allowed_per_game": 1.76,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.67,
+       "prior": 2.06
+      },
+      "projection_base": 1.25,
+      "projection_basis": "average",
+      "projection": 1.48,
+      "log": [
+       1.0,
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       2.0,
+       2.0,
+       1.0,
+       0.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.8623,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8553,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~rb_anytime_td~00-0041496": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~rb_anytime_td~00-0041496",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0041496",
+       "name": "Jonah Coleman",
+       "team": "DEN",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 8,
+       "share": 0.4094,
+       "share_of": "carries",
+       "per_game": 0.88,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "NYJ",
+       "allowed_per_game": 1.16,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.0,
+       "prior": 1.65
+      },
+      "projection_base": 0.88,
+      "projection_basis": "average",
+      "projection": 1.14,
+      "log": [
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       3.0,
+       0.0,
+       1.0
+      ],
+      "td_prob": 0.6802,
+      "score": 0.871,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.7974,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~rb_carries~00-0036158": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~rb_carries~00-0036158",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0036158",
+       "name": "J.K. Dobbins",
+       "team": "DEN",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 10,
+       "share": 0.3898,
+       "share_of": "carries",
+       "per_game": 9.9,
+       "unit": "att",
+       "recent_carries": 8.13,
+       "season_carries": 9.9
+      },
+      "defense": {
+       "team": "NYJ",
+       "allowed_per_game": 24.87,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 24.75,
+       "prior": 25.24
+      },
+      "projection_base": 8.13,
+      "projection_basis": "recent",
+      "projection": 9.09,
+      "log": [
+       8.0,
+       10.0,
+       17.0,
+       11.0,
+       18.0,
+       17.0,
+       6.0,
+       7.0,
+       4.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8665,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.7843,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~rb_carries~00-0041496": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~rb_carries~00-0041496",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0041496",
+       "name": "Jonah Coleman",
+       "team": "DEN",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 8,
+       "share": 0.4094,
+       "share_of": "carries",
+       "per_game": 13.0,
+       "unit": "att",
+       "recent_carries": 14.96,
+       "season_carries": 13.0
+      },
+      "defense": {
+       "team": "NYJ",
+       "allowed_per_game": 24.87,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 24.75,
+       "prior": 25.24
+      },
+      "projection_base": 14.96,
+      "projection_basis": "recent",
+      "projection": 16.72,
+      "log": [
+       0.0,
+       10.0,
+       9.0,
+       11.0,
+       17.0,
+       24.0,
+       15.0,
+       18.0
+      ],
+      "td_prob": null,
+      "score": 0.871,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.7974,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~rb_receiving_yards~00-0038120": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~rb_receiving_yards~00-0038120",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0038120",
+       "name": "Breece Hall",
+       "team": "NYJ",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.4035,
+       "share_of": "targets",
+       "per_game": 29.86,
+       "unit": "yds",
+       "expected_per_game": 18.89
+      },
+      "defense": {
+       "team": "DEN",
+       "allowed_per_game": 35.12,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 39.75,
+       "prior": 21.24
+      },
+      "projection_base": 24.38,
+      "projection_basis": "opportunity",
+      "projection": 26.82,
+      "log": [
+       16.0,
+       63.0,
+       23.0,
+       26.0,
+       67.0,
+       14.0,
+       0.0
+      ],
+      "td_prob": null,
+      "score": 0.8275,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.7974,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~rb_rushing_yards~00-0041496": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~rb_rushing_yards~00-0041496",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0041496",
+       "name": "Jonah Coleman",
+       "team": "DEN",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 8,
+       "share": 0.4094,
+       "share_of": "carries",
+       "per_game": 52.25,
+       "unit": "yds",
+       "recent_carries": 14.96,
+       "season_carries": 13.0
+      },
+      "defense": {
+       "team": "NYJ",
+       "allowed_per_game": 111.75,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 112.33,
+       "prior": 110.0
+      },
+      "projection_base": 60.13,
+      "projection_basis": "recent",
+      "projection": 71.7,
+      "log": [
+       0.0,
+       39.0,
+       54.0,
+       41.0,
+       57.0,
+       111.0,
+       26.0,
+       90.0
+      ],
+      "td_prob": null,
+      "score": 0.9001,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.7974,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~te_receiving_yards~00-0040736": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~te_receiving_yards~00-0040736",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0040736",
+       "name": "Mason Taylor",
+       "team": "NYJ",
+       "position": "TE",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 9,
+       "share": 0.4,
+       "share_of": "targets",
+       "per_game": 26.89,
+       "unit": "yds",
+       "expected_per_game": 30.03
+      },
+      "defense": {
+       "team": "DEN",
+       "allowed_per_game": 60.11,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 60.25,
+       "prior": 59.71
+      },
+      "projection_base": 28.46,
+      "projection_basis": "opportunity",
+      "projection": 32.4,
+      "log": [
+       -2.0,
+       24.0,
+       33.0,
+       62.0,
+       19.0,
+       11.0,
+       20.0,
+       25.0,
+       50.0
+      ],
+      "td_prob": null,
+      "score": 0.8595,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.7231,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_DEN_NYJ~te_receptions~00-0040736": {
+     "card": {
+      "id": "2026_14_DEN_NYJ~te_receptions~00-0040736",
+      "game_id": "2026_14_DEN_NYJ",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0040736",
+       "name": "Mason Taylor",
+       "team": "NYJ",
+       "position": "TE",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 9,
+       "share": 0.4,
+       "share_of": "targets",
+       "per_game": 3.0,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "DEN",
+       "allowed_per_game": 5.77,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.83,
+       "prior": 5.59
+      },
+      "projection_base": 3.0,
+      "projection_basis": "average",
+      "projection": 3.35,
+      "log": [
+       2.0,
+       3.0,
+       4.0,
+       5.0,
+       3.0,
+       1.0,
+       4.0,
+       2.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.8305,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.7231,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~qb_passing_tds~00-0039163": {
+     "card": {
+      "id": "2026_14_HOU_WAS~qb_passing_tds~00-0039163",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0039163",
+       "name": "C.J. Stroud",
+       "team": "HOU",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9953,
+       "share_of": "attempts",
+       "per_game": 2.08,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 1.92,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.92,
+       "prior": 1.94
+      },
+      "projection_base": 2.08,
+      "projection_basis": "average",
+      "projection": 2.69,
+      "log": [
+       2.0,
+       0.0,
+       1.0,
+       2.0,
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       3.0,
+       3.0,
+       2.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9295,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.8816,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~qb_passing_yards~00-0039163": {
+     "card": {
+      "id": "2026_14_HOU_WAS~qb_passing_yards~00-0039163",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0039163",
+       "name": "C.J. Stroud",
+       "team": "HOU",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9953,
+       "share_of": "attempts",
+       "per_game": 270.0,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 256.53,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 256.33,
+       "prior": 257.12
+      },
+      "projection_base": 270.0,
+      "projection_basis": "average",
+      "projection": 299.55,
+      "log": [
+       274.0,
+       353.0,
+       167.0,
+       347.0,
+       261.0,
+       312.0,
+       153.0,
+       384.0,
+       211.0,
+       194.0,
+       346.0,
+       238.0
+      ],
+      "td_prob": null,
+      "score": 0.944,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.8816,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~qb_passing_yards~00-0039910": {
+     "card": {
+      "id": "2026_14_HOU_WAS~qb_passing_yards~00-0039910",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0039910",
+       "name": "Jayden Daniels",
+       "team": "WAS",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.7231,
+       "share_of": "attempts",
+       "per_game": 194.8,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "HOU",
+       "allowed_per_game": 241.59,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 254.08,
+       "prior": 204.12
+      },
+      "projection_base": 194.8,
+      "projection_basis": "average",
+      "projection": 203.53,
+      "log": [
+       164.0,
+       96.0,
+       199.0,
+       300.0,
+       217.0,
+       274.0,
+       249.0,
+       289.0,
+       160.0,
+       0.0
+      ],
+      "td_prob": null,
+      "score": 0.7787,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.6579,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~te_anytime_td~00-0034981": {
+     "card": {
+      "id": "2026_14_HOU_WAS~te_anytime_td~00-0034981",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "TE",
+      "player": {
+       "id": "00-0034981",
+       "name": "Foster Moreau",
+       "team": "HOU",
+       "position": "TE",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 8,
+       "share": 0.1765,
+       "share_of": "targets",
+       "per_game": 0.38,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 0.82,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 0.83,
+       "prior": 0.76
+      },
+      "projection_base": 0.38,
+      "projection_basis": "average",
+      "projection": 0.61,
+      "log": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       2.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.4566,
+      "score": 0.8428,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.5923,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~te_receiving_yards~00-0034383": {
+     "card": {
+      "id": "2026_14_HOU_WAS~te_receiving_yards~00-0034383",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0034383",
+       "name": "Dalton Schultz",
+       "team": "HOU",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6706,
+       "share_of": "targets",
+       "per_game": 34.75,
+       "unit": "yds",
+       "expected_per_game": 34.91
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 71.17,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 74.5,
+       "prior": 61.18
+      },
+      "projection_base": 34.83,
+      "projection_basis": "opportunity",
+      "projection": 46.95,
+      "log": [
+       35.0,
+       140.0,
+       30.0,
+       9.0,
+       30.0,
+       33.0,
+       45.0,
+       42.0,
+       11.0,
+       11.0,
+       26.0,
+       5.0
+      ],
+      "td_prob": null,
+      "score": 0.9505,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.9,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~te_receptions~00-0034383": {
+     "card": {
+      "id": "2026_14_HOU_WAS~te_receptions~00-0034383",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0034383",
+       "name": "Dalton Schultz",
+       "team": "HOU",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6706,
+       "share_of": "targets",
+       "per_game": 3.42,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 6.14,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 6.5,
+       "prior": 5.06
+      },
+      "projection_base": 3.42,
+      "projection_basis": "average",
+      "projection": 4.06,
+      "log": [
+       4.0,
+       12.0,
+       3.0,
+       2.0,
+       3.0,
+       4.0,
+       5.0,
+       2.0,
+       1.0,
+       1.0,
+       3.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9505,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.9,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~wr_receiving_yards~00-0031588": {
+     "card": {
+      "id": "2026_14_HOU_WAS~wr_receiving_yards~00-0031588",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0031588",
+       "name": "Stefon Diggs",
+       "team": "WAS",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.3348,
+       "share_of": "targets",
+       "per_game": 47.91,
+       "unit": "yds",
+       "expected_per_game": 51.72
+      },
+      "defense": {
+       "team": "HOU",
+       "allowed_per_game": 159.98,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 170.92,
+       "prior": 127.18
+      },
+      "projection_base": 49.81,
+      "projection_basis": "opportunity",
+      "projection": 54.6,
+      "log": [
+       55.0,
+       47.0,
+       33.0,
+       35.0,
+       44.0,
+       38.0,
+       51.0,
+       83.0,
+       45.0,
+       66.0,
+       30.0
+      ],
+      "td_prob": null,
+      "score": 0.8892,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.8908,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~wr_receiving_yards~00-0041040": {
+     "card": {
+      "id": "2026_14_HOU_WAS~wr_receiving_yards~00-0041040",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0041040",
+       "name": "Antonio Williams",
+       "team": "WAS",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 11,
+       "share": 0.2435,
+       "share_of": "targets",
+       "per_game": 43.64,
+       "unit": "yds",
+       "expected_per_game": 39.71
+      },
+      "defense": {
+       "team": "HOU",
+       "allowed_per_game": 159.98,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 170.92,
+       "prior": 127.18
+      },
+      "projection_base": 41.67,
+      "projection_basis": "opportunity",
+      "projection": 45.67,
+      "log": [
+       64.0,
+       24.0,
+       15.0,
+       21.0,
+       31.0,
+       50.0,
+       54.0,
+       25.0,
+       42.0,
+       122.0,
+       32.0
+      ],
+      "td_prob": null,
+      "score": 0.8495,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.7773,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_HOU_WAS~wr_receptions~00-0036554": {
+     "card": {
+      "id": "2026_14_HOU_WAS~wr_receptions~00-0036554",
+      "game_id": "2026_14_HOU_WAS",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0036554",
+       "name": "Nico Collins",
+       "team": "HOU",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.2874,
+       "share_of": "targets",
+       "per_game": 4.9,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "WAS",
+       "allowed_per_game": 12.28,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.33,
+       "prior": 12.12
+      },
+      "projection_base": 4.9,
+      "projection_basis": "average",
+      "projection": 5.41,
+      "log": [
+       7.0,
+       7.0,
+       5.0,
+       3.0,
+       2.0,
+       4.0,
+       9.0,
+       3.0,
+       6.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.8686,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.8319,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~qb_passing_yards~00-0038400": {
+     "card": {
+      "id": "2026_14_IND_PHI~qb_passing_yards~00-0038400",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0038400",
+       "name": "Tanner McKee",
+       "team": "PHI",
+       "position": "QB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 3,
+       "share": 0.5,
+       "share_of": "attempts",
+       "per_game": 212.67,
+       "unit": "yds",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Jalen Hurts"
+        ],
+        "since_week": 6,
+        "games": 3,
+        "season_per_game": 212.67,
+        "season_share": 0.2977
+       }
+      },
+      "defense": {
+       "team": "IND",
+       "allowed_per_game": 241.62,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 234.67,
+       "prior": 262.47
+      },
+      "projection_base": 212.67,
+      "projection_basis": "average",
+      "projection": 222.23,
+      "log": [
+       215.0,
+       211.0,
+       212.0
+      ],
+      "td_prob": null,
+      "score": 0.6748,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.6053,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~qb_passing_yards~00-0039398": {
+     "card": {
+      "id": "2026_14_IND_PHI~qb_passing_yards~00-0039398",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0039398",
+       "name": "Joe Milton III",
+       "team": "PHI",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 4,
+       "share": 0.5,
+       "share_of": "attempts",
+       "per_game": 199.0,
+       "unit": "yds",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Jalen Hurts"
+        ],
+        "since_week": 6,
+        "games": 4,
+        "season_per_game": 199.0,
+        "season_share": 0.2977
+       }
+      },
+      "defense": {
+       "team": "IND",
+       "allowed_per_game": 241.62,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 234.67,
+       "prior": 262.47
+      },
+      "projection_base": 199.0,
+      "projection_basis": "average",
+      "projection": 207.95,
+      "log": [
+       169.0,
+       141.0,
+       331.0,
+       155.0
+      ],
+      "td_prob": null,
+      "score": 0.7035,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.5921,
+       "confidence": 0.6667
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~rb_carries~00-0034844": {
+     "card": {
+      "id": "2026_14_IND_PHI~rb_carries~00-0034844",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0034844",
+       "name": "Saquon Barkley",
+       "team": "PHI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.6364,
+       "share_of": "carries",
+       "per_game": 11.67,
+       "unit": "att",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Dameon Pierce",
+         "Elijah Mitchell"
+        ],
+        "since_week": 11,
+        "games": 3,
+        "season_per_game": 10.4,
+        "season_share": 0.4602
+       },
+       "recent_carries": 11.47,
+       "season_carries": 11.67
+      },
+      "defense": {
+       "team": "IND",
+       "allowed_per_game": 23.24,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 23.75,
+       "prior": 21.71
+      },
+      "projection_base": 11.47,
+      "projection_basis": "recent",
+      "projection": 11.98,
+      "log": [
+       17.0,
+       5.0,
+       13.0
+      ],
+      "td_prob": null,
+      "score": 0.7373,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.9085,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~rb_carries~00-0036223": {
+     "card": {
+      "id": "2026_14_IND_PHI~rb_carries~00-0036223",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0036223",
+       "name": "Jonathan Taylor",
+       "team": "IND",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.76,
+       "share_of": "carries",
+       "per_game": 17.42,
+       "unit": "att",
+       "recent_carries": 16.3,
+       "season_carries": 17.42
+      },
+      "defense": {
+       "team": "PHI",
+       "allowed_per_game": 26.01,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 27.0,
+       "prior": 23.06
+      },
+      "projection_base": 16.3,
+      "projection_basis": "recent",
+      "projection": 19.05,
+      "log": [
+       19.0,
+       24.0,
+       23.0,
+       20.0,
+       15.0,
+       21.0,
+       18.0,
+       8.0,
+       13.0,
+       16.0,
+       11.0,
+       21.0
+      ],
+      "td_prob": null,
+      "score": 0.9794,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.9412,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~rb_rushing_yards~00-0036223": {
+     "card": {
+      "id": "2026_14_IND_PHI~rb_rushing_yards~00-0036223",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0036223",
+       "name": "Jonathan Taylor",
+       "team": "IND",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.76,
+       "share_of": "carries",
+       "per_game": 74.42,
+       "unit": "yds",
+       "recent_carries": 16.3,
+       "season_carries": 17.42
+      },
+      "defense": {
+       "team": "PHI",
+       "allowed_per_game": 105.84,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 109.08,
+       "prior": 96.12
+      },
+      "projection_base": 69.64,
+      "projection_basis": "recent",
+      "projection": 78.64,
+      "log": [
+       98.0,
+       92.0,
+       68.0,
+       95.0,
+       45.0,
+       94.0,
+       95.0,
+       23.0,
+       46.0,
+       83.0,
+       21.0,
+       133.0
+      ],
+      "td_prob": null,
+      "score": 0.8778,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.9412,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_IND_PHI~wr_receiving_yards~00-0036912": {
+     "card": {
+      "id": "2026_14_IND_PHI~wr_receiving_yards~00-0036912",
+      "game_id": "2026_14_IND_PHI",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0036912",
+       "name": "DeVonta Smith",
+       "team": "PHI",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 7,
+       "share": 0.3151,
+       "share_of": "targets",
+       "per_game": 87.29,
+       "unit": "yds",
+       "expected_per_game": 92.14
+      },
+      "defense": {
+       "team": "IND",
+       "allowed_per_game": 157.26,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 153.58,
+       "prior": 168.29
+      },
+      "projection_base": 89.72,
+      "projection_basis": "opportunity",
+      "projection": 96.65,
+      "log": [
+       53.0,
+       117.0,
+       65.0,
+       75.0,
+       41.0,
+       200.0,
+       60.0
+      ],
+      "td_prob": null,
+      "score": 0.8558,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8782,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~qb_passing_yards~00-0033873": {
+     "card": {
+      "id": "2026_14_KC_CIN~qb_passing_yards~00-0033873",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0033873",
+       "name": "Patrick Mahomes",
+       "team": "KC",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9976,
+       "share_of": "attempts",
+       "per_game": 266.5,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 240.64,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 239.17,
+       "prior": 245.06
+      },
+      "projection_base": 266.5,
+      "projection_basis": "average",
+      "projection": 277.35,
+      "log": [
+       184.0,
+       382.0,
+       246.0,
+       225.0,
+       272.0,
+       165.0,
+       321.0,
+       242.0,
+       348.0,
+       324.0,
+       174.0,
+       315.0
+      ],
+      "td_prob": null,
+      "score": 0.8371,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.9079,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~rb_receiving_yards~00-0038134": {
+     "card": {
+      "id": "2026_14_KC_CIN~rb_receiving_yards~00-0038134",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0038134",
+       "name": "Kenneth Walker III",
+       "team": "KC",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.527,
+       "share_of": "targets",
+       "per_game": 23.56,
+       "unit": "yds",
+       "expected_per_game": 24.88
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 34.71,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 32.33,
+       "prior": 41.82
+      },
+      "projection_base": 24.22,
+      "projection_basis": "opportunity",
+      "projection": 26.33,
+      "log": [
+       18.0,
+       61.0,
+       3.0,
+       2.0,
+       11.0,
+       21.0,
+       15.0,
+       41.0,
+       40.0
+      ],
+      "td_prob": null,
+      "score": 0.8404,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.8758,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~rb_receiving_yards~00-0041013": {
+     "card": {
+      "id": "2026_14_KC_CIN~rb_receiving_yards~00-0041013",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0041013",
+       "name": "Emmett Johnson",
+       "team": "KC",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.4595,
+       "share_of": "targets",
+       "per_game": 33.42,
+       "unit": "yds",
+       "expected_per_game": 15.23
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 34.71,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 32.33,
+       "prior": 41.82
+      },
+      "projection_base": 24.33,
+      "projection_basis": "opportunity",
+      "projection": 26.45,
+      "log": [
+       44.0,
+       20.0,
+       0.0,
+       10.0,
+       18.0,
+       17.0,
+       128.0,
+       0.0,
+       70.0,
+       38.0,
+       24.0,
+       32.0
+      ],
+      "td_prob": null,
+      "score": 0.8289,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.8431,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~rb_receptions~00-0038134": {
+     "card": {
+      "id": "2026_14_KC_CIN~rb_receptions~00-0038134",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0038134",
+       "name": "Kenneth Walker III",
+       "team": "KC",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.527,
+       "share_of": "targets",
+       "per_game": 3.22,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 4.66,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.67,
+       "prior": 4.65
+      },
+      "projection_base": 3.22,
+      "projection_basis": "average",
+      "projection": 3.5,
+      "log": [
+       3.0,
+       6.0,
+       2.0,
+       1.0,
+       2.0,
+       4.0,
+       4.0,
+       4.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.8404,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.8758,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~rb_receptions~00-0041013": {
+     "card": {
+      "id": "2026_14_KC_CIN~rb_receptions~00-0041013",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0041013",
+       "name": "Emmett Johnson",
+       "team": "KC",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.4595,
+       "share_of": "targets",
+       "per_game": 2.58,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 4.66,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.67,
+       "prior": 4.65
+      },
+      "projection_base": 2.58,
+      "projection_basis": "average",
+      "projection": 2.8,
+      "log": [
+       2.0,
+       2.0,
+       0.0,
+       1.0,
+       2.0,
+       2.0,
+       5.0,
+       0.0,
+       6.0,
+       4.0,
+       4.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.8289,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.8431,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~te_receiving_yards~00-0030506": {
+     "card": {
+      "id": "2026_14_KC_CIN~te_receiving_yards~00-0030506",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0030506",
+       "name": "Travis Kelce",
+       "team": "KC",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6514,
+       "share_of": "targets",
+       "per_game": 55.92,
+       "unit": "yds",
+       "expected_per_game": 45.82
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 72.55,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 68.42,
+       "prior": 84.94
+      },
+      "projection_base": 50.87,
+      "projection_basis": "opportunity",
+      "projection": 69.9,
+      "log": [
+       71.0,
+       101.0,
+       59.0,
+       15.0,
+       53.0,
+       44.0,
+       67.0,
+       72.0,
+       30.0,
+       74.0,
+       71.0,
+       14.0
+      ],
+      "td_prob": null,
+      "score": 0.9623,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.8923,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~te_receiving_yards~00-0034829": {
+     "card": {
+      "id": "2026_14_KC_CIN~te_receiving_yards~00-0034829",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0034829",
+       "name": "Mike Gesicki",
+       "team": "CIN",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.4512,
+       "share_of": "targets",
+       "per_game": 32.82,
+       "unit": "yds",
+       "expected_per_game": 29.12
+      },
+      "defense": {
+       "team": "KC",
+       "allowed_per_game": 57.96,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 61.42,
+       "prior": 47.59
+      },
+      "projection_base": 30.97,
+      "projection_basis": "opportunity",
+      "projection": 34.0,
+      "log": [
+       78.0,
+       37.0,
+       40.0,
+       4.0,
+       6.0,
+       76.0,
+       11.0,
+       9.0,
+       77.0,
+       11.0,
+       12.0
+      ],
+      "td_prob": null,
+      "score": 0.823,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.7846,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_KC_CIN~te_receptions~00-0030506": {
+     "card": {
+      "id": "2026_14_KC_CIN~te_receptions~00-0030506",
+      "game_id": "2026_14_KC_CIN",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0030506",
+       "name": "Travis Kelce",
+       "team": "KC",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6514,
+       "share_of": "targets",
+       "per_game": 4.0,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CIN",
+       "allowed_per_game": 5.83,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.5,
+       "prior": 6.82
+      },
+      "projection_base": 4.0,
+      "projection_basis": "average",
+      "projection": 4.51,
+      "log": [
+       3.0,
+       9.0,
+       2.0,
+       2.0,
+       4.0,
+       4.0,
+       5.0,
+       4.0,
+       2.0,
+       6.0,
+       4.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.9043,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.8923,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_anytime_td~00-0040122": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_anytime_td~00-0040122",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0040122",
+       "name": "Ashton Jeanty",
+       "team": "LV",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5936,
+       "share_of": "carries",
+       "per_game": 0.41,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 1.24,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.42,
+       "prior": 0.71
+      },
+      "projection_base": 0.41,
+      "projection_basis": "average",
+      "projection": 0.57,
+      "log": [
+       2.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.4345,
+      "score": 0.9275,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.8758,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_anytime_td~00-0040666": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_anytime_td~00-0040666",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0040666",
+       "name": "Omarion Hampton",
+       "team": "LAC",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6331,
+       "share_of": "carries",
+       "per_game": 0.42,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 1.12,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.17,
+       "prior": 1.0
+      },
+      "projection_base": 0.42,
+      "projection_basis": "average",
+      "projection": 0.53,
+      "log": [
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.4114,
+      "score": 0.8641,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.902,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_carries~00-0040122": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_carries~00-0040122",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0040122",
+       "name": "Ashton Jeanty",
+       "team": "LV",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5936,
+       "share_of": "carries",
+       "per_game": 12.42,
+       "unit": "att",
+       "recent_carries": 10.9,
+       "season_carries": 12.42
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 23.99,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 25.42,
+       "prior": 19.71
+      },
+      "projection_base": 10.9,
+      "projection_basis": "recent",
+      "projection": 11.75,
+      "log": [
+       23.0,
+       21.0,
+       19.0,
+       15.0,
+       10.0,
+       10.0,
+       8.0,
+       2.0,
+       6.0,
+       9.0,
+       11.0,
+       15.0
+      ],
+      "td_prob": null,
+      "score": 0.8549,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8758,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_carries~00-0040666": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_carries~00-0040666",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0040666",
+       "name": "Omarion Hampton",
+       "team": "LAC",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6331,
+       "share_of": "carries",
+       "per_game": 14.67,
+       "unit": "att",
+       "recent_carries": 15.57,
+       "season_carries": 14.67
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 24.62,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 24.75,
+       "prior": 24.24
+      },
+      "projection_base": 15.57,
+      "projection_basis": "recent",
+      "projection": 17.22,
+      "log": [
+       12.0,
+       23.0,
+       15.0,
+       9.0,
+       14.0,
+       7.0,
+       9.0,
+       13.0,
+       22.0,
+       14.0,
+       22.0,
+       16.0
+      ],
+      "td_prob": null,
+      "score": 0.8931,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.902,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_carries~00-0040878": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_carries~00-0040878",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0040878",
+       "name": "Mike Washington Jr.",
+       "team": "LV",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.3865,
+       "share_of": "carries",
+       "per_game": 8.08,
+       "unit": "att",
+       "recent_carries": 8.94,
+       "season_carries": 8.08
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 23.99,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 25.42,
+       "prior": 19.71
+      },
+      "projection_base": 8.94,
+      "projection_basis": "recent",
+      "projection": 9.64,
+      "log": [
+       7.0,
+       3.0,
+       5.0,
+       9.0,
+       1.0,
+       9.0,
+       6.0,
+       25.0,
+       6.0,
+       8.0,
+       9.0,
+       9.0
+      ],
+      "td_prob": null,
+      "score": 0.8206,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.7778,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~rb_rushing_yards~00-0040666": {
+     "card": {
+      "id": "2026_14_LAC_LV~rb_rushing_yards~00-0040666",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040666",
+       "name": "Omarion Hampton",
+       "team": "LAC",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6331,
+       "share_of": "carries",
+       "per_game": 59.33,
+       "unit": "yds",
+       "recent_carries": 15.57,
+       "season_carries": 14.67
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 117.05,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 123.5,
+       "prior": 97.71
+      },
+      "projection_base": 62.97,
+      "projection_basis": "recent",
+      "projection": 78.65,
+      "log": [
+       43.0,
+       94.0,
+       56.0,
+       45.0,
+       33.0,
+       18.0,
+       20.0,
+       60.0,
+       105.0,
+       89.0,
+       100.0,
+       49.0
+      ],
+      "td_prob": null,
+      "score": 0.9657,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.902,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~te_receiving_yards~00-0039066": {
+     "card": {
+      "id": "2026_14_LAC_LV~te_receiving_yards~00-0039066",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0039066",
+       "name": "Michael Mayer",
+       "team": "LV",
+       "position": "TE",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.4265,
+       "share_of": "targets",
+       "per_game": 40.08,
+       "unit": "yds",
+       "expected_per_game": 33.64
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 58.23,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 63.58,
+       "prior": 42.18
+      },
+      "projection_base": 36.86,
+      "projection_basis": "opportunity",
+      "projection": 40.65,
+      "log": [
+       32.0,
+       23.0,
+       32.0,
+       82.0,
+       2.0,
+       95.0,
+       32.0,
+       53.0,
+       37.0,
+       16.0,
+       4.0,
+       73.0
+      ],
+      "td_prob": null,
+      "score": 0.8321,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.7692,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~te_receiving_yards~00-0039338": {
+     "card": {
+      "id": "2026_14_LAC_LV~te_receiving_yards~00-0039338",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0039338",
+       "name": "Brock Bowers",
+       "team": "LV",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 8,
+       "share": 0.5221,
+       "share_of": "targets",
+       "per_game": 84.5,
+       "unit": "yds",
+       "expected_per_game": 74.66
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 58.23,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 63.58,
+       "prior": 42.18
+      },
+      "projection_base": 79.58,
+      "projection_basis": "opportunity",
+      "projection": 87.77,
+      "log": [
+       116.0,
+       86.0,
+       110.0,
+       70.0,
+       73.0,
+       92.0,
+       111.0,
+       18.0
+      ],
+      "td_prob": null,
+      "score": 0.8456,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8077,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~wr_anytime_td~00-0038563": {
+     "card": {
+      "id": "2026_14_LAC_LV~wr_anytime_td~00-0038563",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0038563",
+       "name": "Tre Tucker",
+       "team": "LV",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.4242,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "LAC",
+       "allowed_per_game": 1.08,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.25,
+       "prior": 0.59
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.4,
+      "log": [
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.3297,
+      "score": 0.9373,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.9454,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~wr_anytime_td~00-0039915": {
+     "card": {
+      "id": "2026_14_LAC_LV~wr_anytime_td~00-0039915",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0039915",
+       "name": "Ladd McConkey",
+       "team": "LAC",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 9,
+       "share": 0.2701,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 1.11,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.17,
+       "prior": 0.94
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.41,
+      "log": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.3363,
+      "score": 0.9033,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.8067,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~wr_receiving_yards~00-0039915": {
+     "card": {
+      "id": "2026_14_LAC_LV~wr_receiving_yards~00-0039915",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0039915",
+       "name": "Ladd McConkey",
+       "team": "LAC",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 9,
+       "share": 0.2701,
+       "share_of": "targets",
+       "per_game": 52.56,
+       "unit": "yds",
+       "expected_per_game": 43.3
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 159.5,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 163.58,
+       "prior": 147.24
+      },
+      "projection_base": 47.93,
+      "projection_basis": "opportunity",
+      "projection": 52.37,
+      "log": [
+       82.0,
+       35.0,
+       66.0,
+       0.0,
+       17.0,
+       86.0,
+       37.0,
+       38.0,
+       112.0
+      ],
+      "td_prob": null,
+      "score": 0.8453,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8067,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LAC_LV~wr_receiving_yards~00-0040727": {
+     "card": {
+      "id": "2026_14_LAC_LV~wr_receiving_yards~00-0040727",
+      "game_id": "2026_14_LAC_LV",
+      "week": 14,
+      "kickoff": "2026-12-13T21:05:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0040727",
+       "name": "Tre Harris",
+       "team": "LAC",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.3046,
+       "share_of": "targets",
+       "per_game": 40.18,
+       "unit": "yds",
+       "expected_per_game": 38.15
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 159.5,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 163.58,
+       "prior": 147.24
+      },
+      "projection_base": 39.16,
+      "projection_basis": "opportunity",
+      "projection": 42.79,
+      "log": [
+       20.0,
+       53.0,
+       76.0,
+       60.0,
+       16.0,
+       31.0,
+       6.0,
+       86.0,
+       28.0,
+       57.0,
+       9.0
+      ],
+      "td_prob": null,
+      "score": 0.8614,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8529,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~qb_passing_tds~00-0026498": {
+     "card": {
+      "id": "2026_14_LA_SF~qb_passing_tds~00-0026498",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0026498",
+       "name": "Matthew Stafford",
+       "team": "LAR",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9929,
+       "share_of": "attempts",
+       "per_game": 1.67,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 1.68,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.67,
+       "prior": 1.71
+      },
+      "projection_base": 1.67,
+      "projection_basis": "average",
+      "projection": 1.89,
+      "log": [
+       0.0,
+       4.0,
+       2.0,
+       0.0,
+       3.0,
+       2.0,
+       3.0,
+       1.0,
+       1.0,
+       3.0,
+       0.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8095,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.8289,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~qb_rushing_yards~00-0037834": {
+     "card": {
+      "id": "2026_14_LA_SF~qb_rushing_yards~00-0037834",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "qb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0037834",
+       "name": "Brock Purdy",
+       "team": "SF",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.9,
+       "share_of": "attempts",
+       "per_game": 21.09,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "LAR",
+       "allowed_per_game": 19.3,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 20.75,
+       "prior": 14.94
+      },
+      "projection_base": 21.09,
+      "projection_basis": "average",
+      "projection": 25.06,
+      "log": [
+       29.0,
+       30.0,
+       34.0,
+       29.0,
+       6.0,
+       28.0,
+       5.0,
+       40.0,
+       21.0,
+       0.0,
+       10.0
+      ],
+      "td_prob": null,
+      "score": 0.8544,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.75,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~rb_receiving_yards~00-0033280": {
+     "card": {
+      "id": "2026_14_LA_SF~rb_receiving_yards~00-0033280",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0033280",
+       "name": "Christian McCaffrey",
+       "team": "SF",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8571,
+       "share_of": "targets",
+       "per_game": 42.75,
+       "unit": "yds",
+       "expected_per_game": 36.59
+      },
+      "defense": {
+       "team": "LAR",
+       "allowed_per_game": 41.07,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 42.58,
+       "prior": 36.53
+      },
+      "projection_base": 39.67,
+      "projection_basis": "opportunity",
+      "projection": 51.04,
+      "log": [
+       20.0,
+       43.0,
+       41.0,
+       18.0,
+       15.0,
+       53.0,
+       61.0,
+       19.0,
+       161.0,
+       13.0,
+       26.0,
+       43.0
+      ],
+      "td_prob": null,
+      "score": 0.9954,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.9869,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~rb_receiving_yards~00-0037840": {
+     "card": {
+      "id": "2026_14_LA_SF~rb_receiving_yards~00-0037840",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0037840",
+       "name": "Kyren Williams",
+       "team": "LAR",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6824,
+       "share_of": "targets",
+       "per_game": 23.92,
+       "unit": "yds",
+       "expected_per_game": 30.9
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 35.24,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 35.08,
+       "prior": 35.71
+      },
+      "projection_base": 27.41,
+      "projection_basis": "opportunity",
+      "projection": 30.26,
+      "log": [
+       24.0,
+       12.0,
+       70.0,
+       67.0,
+       27.0,
+       17.0,
+       22.0,
+       3.0,
+       16.0,
+       9.0,
+       19.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9022,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.9281,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~rb_receptions~00-0033280": {
+     "card": {
+      "id": "2026_14_LA_SF~rb_receptions~00-0033280",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0033280",
+       "name": "Christian McCaffrey",
+       "team": "SF",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8571,
+       "share_of": "targets",
+       "per_game": 4.33,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "LAR",
+       "allowed_per_game": 4.83,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.92,
+       "prior": 4.59
+      },
+      "projection_base": 4.33,
+      "projection_basis": "average",
+      "projection": 4.88,
+      "log": [
+       5.0,
+       4.0,
+       4.0,
+       3.0,
+       3.0,
+       9.0,
+       6.0,
+       2.0,
+       4.0,
+       2.0,
+       5.0,
+       5.0
+      ],
+      "td_prob": null,
+      "score": 0.9374,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.9869,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~rb_receptions~00-0037840": {
+     "card": {
+      "id": "2026_14_LA_SF~rb_receptions~00-0037840",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0037840",
+       "name": "Kyren Williams",
+       "team": "LAR",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6824,
+       "share_of": "targets",
+       "per_game": 3.58,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 5.63,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.67,
+       "prior": 5.53
+      },
+      "projection_base": 3.58,
+      "projection_basis": "average",
+      "projection": 4.7,
+      "log": [
+       3.0,
+       2.0,
+       6.0,
+       10.0,
+       6.0,
+       3.0,
+       2.0,
+       1.0,
+       3.0,
+       2.0,
+       4.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9748,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.9281,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~te_receptions~00-0033110": {
+     "card": {
+      "id": "2026_14_LA_SF~te_receptions~00-0033110",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0033110",
+       "name": "Tyler Higbee",
+       "team": "LAR",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.5212,
+       "share_of": "targets",
+       "per_game": 3.71,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Davis Allen"
+        ],
+        "since_week": null,
+        "games": 11,
+        "season_per_game": 3.09,
+        "season_share": 0.4336
+       }
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 5.96,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 6.0,
+       "prior": 5.82
+      },
+      "projection_base": 3.71,
+      "projection_basis": "average",
+      "projection": 4.28,
+      "log": [
+       2.4,
+       9.6,
+       6.0,
+       6.0,
+       4.8,
+       2.4,
+       1.2,
+       1.2,
+       3.6,
+       1.2,
+       2.4
+      ],
+      "td_prob": null,
+      "score": 0.8364,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.8,
+       "confidence": 0.75
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~te_receptions~00-0036244": {
+     "card": {
+      "id": "2026_14_LA_SF~te_receptions~00-0036244",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0036244",
+       "name": "Colby Parkinson",
+       "team": "LAR",
+       "position": "TE",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 10,
+       "share": 0.3297,
+       "share_of": "targets",
+       "per_game": 3.13,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Davis Allen"
+        ],
+        "since_week": null,
+        "games": 10,
+        "season_per_game": 2.6,
+        "season_share": 0.2743
+       }
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 5.96,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 6.0,
+       "prior": 5.82
+      },
+      "projection_base": 3.13,
+      "projection_basis": "average",
+      "projection": 3.61,
+      "log": [
+       1.2,
+       2.4,
+       0.0,
+       1.2,
+       6.0,
+       6.0,
+       4.8,
+       2.4,
+       2.4,
+       4.8
+      ],
+      "td_prob": null,
+      "score": 0.7961,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.6846,
+       "confidence": 0.75
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_LA_SF~wr_anytime_td~00-0038359": {
+     "card": {
+      "id": "2026_14_LA_SF~wr_anytime_td~00-0038359",
+      "game_id": "2026_14_LA_SF",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0038359",
+       "name": "Xavier Smith",
+       "team": "LAR",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 6,
+       "share": 0.1667,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Davante Adams",
+         "Puka Nacua"
+        ],
+        "since_week": 10,
+        "games": 3,
+        "season_per_game": 0.17,
+        "season_share": 0.0242
+       }
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 1.03,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.08,
+       "prior": 0.88
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.38,
+      "log": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.3161,
+      "score": 0.7012,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.6807,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_anytime_td~00-0033906": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_anytime_td~00-0033906",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0033906",
+       "name": "Alvin Kamara",
+       "team": "NO",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 11,
+       "share": 0.1977,
+       "share_of": "carries",
+       "per_game": 0.54,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 1.51,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.67,
+       "prior": 1.06
+      },
+      "projection_base": 0.54,
+      "projection_basis": "average",
+      "projection": 0.86,
+      "log": [
+       0.0,
+       0.0,
+       2.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.5768,
+      "score": 0.881,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.6601,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_anytime_td~00-0036555": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_anytime_td~00-0036555",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0036555",
+       "name": "Chuba Hubbard",
+       "team": "CAR",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8116,
+       "share_of": "carries",
+       "per_game": 1.17,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 1.14,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.25,
+       "prior": 0.82
+      },
+      "projection_base": 1.17,
+      "projection_basis": "average",
+      "projection": 1.49,
+      "log": [
+       2.0,
+       1.0,
+       0.0,
+       2.0,
+       1.0,
+       0.0,
+       1.0,
+       0.0,
+       2.0,
+       2.0,
+       3.0,
+       0.0
+      ],
+      "td_prob": 0.7746,
+      "score": 0.916,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.9673,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_carries~00-0036555": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_carries~00-0036555",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0036555",
+       "name": "Chuba Hubbard",
+       "team": "CAR",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8116,
+       "share_of": "carries",
+       "per_game": 18.67,
+       "unit": "att",
+       "recent_carries": 19.61,
+       "season_carries": 18.67
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 25.33,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 25.25,
+       "prior": 25.59
+      },
+      "projection_base": 19.61,
+      "projection_basis": "recent",
+      "projection": 22.32,
+      "log": [
+       10.0,
+       12.0,
+       19.0,
+       20.0,
+       28.0,
+       7.0,
+       22.0,
+       16.0,
+       27.0,
+       27.0,
+       25.0,
+       11.0
+      ],
+      "td_prob": null,
+      "score": 0.945,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.9673,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_receptions~00-0033906": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_receptions~00-0033906",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0033906",
+       "name": "Alvin Kamara",
+       "team": "NO",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 11,
+       "share": 0.4444,
+       "share_of": "targets",
+       "per_game": 2.82,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 4.98,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.17,
+       "prior": 4.41
+      },
+      "projection_base": 2.82,
+      "projection_basis": "average",
+      "projection": 3.27,
+      "log": [
+       5.0,
+       1.0,
+       5.0,
+       2.0,
+       2.0,
+       7.0,
+       3.0,
+       3.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9115,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.8301,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_receptions~00-0036973": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_receptions~00-0036973",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0036973",
+       "name": "Travis Etienne",
+       "team": "NO",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 7,
+       "share": 0.2778,
+       "share_of": "targets",
+       "per_game": 2.86,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 4.98,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.17,
+       "prior": 4.41
+      },
+      "projection_base": 2.86,
+      "projection_basis": "average",
+      "projection": 3.32,
+      "log": [
+       7.0,
+       2.0,
+       2.0,
+       3.0,
+       0.0,
+       5.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8657,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.6993,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_rushing_yards~00-0036555": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_rushing_yards~00-0036555",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0036555",
+       "name": "Chuba Hubbard",
+       "team": "CAR",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.8116,
+       "share_of": "carries",
+       "per_game": 90.0,
+       "unit": "yds",
+       "recent_carries": 19.61,
+       "season_carries": 18.67
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 105.74,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 106.75,
+       "prior": 102.71
+      },
+      "projection_base": 94.53,
+      "projection_basis": "recent",
+      "projection": 106.66,
+      "log": [
+       49.0,
+       53.0,
+       82.0,
+       122.0,
+       120.0,
+       33.0,
+       81.0,
+       79.0,
+       92.0,
+       120.0,
+       198.0,
+       51.0
+      ],
+      "td_prob": null,
+      "score": 0.8724,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.9673,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~rb_rushing_yards~00-0036973": {
+     "card": {
+      "id": "2026_14_NO_CAR~rb_rushing_yards~00-0036973",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0036973",
+       "name": "Travis Etienne",
+       "team": "NO",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 7,
+       "share": 0.3256,
+       "share_of": "carries",
+       "per_game": 54.71,
+       "unit": "yds",
+       "recent_carries": 12.98,
+       "season_carries": 12.0
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 109.46,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 110.5,
+       "prior": 106.35
+      },
+      "projection_base": 59.18,
+      "projection_basis": "recent",
+      "projection": 69.12,
+      "log": [
+       46.0,
+       25.0,
+       57.0,
+       14.0,
+       76.0,
+       47.0,
+       118.0
+      ],
+      "td_prob": null,
+      "score": 0.8459,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.7255,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~te_receiving_yards~00-0031610": {
+     "card": {
+      "id": "2026_14_NO_CAR~te_receiving_yards~00-0031610",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0031610",
+       "name": "Darren Waller",
+       "team": "CAR",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.4103,
+       "share_of": "targets",
+       "per_game": 34.17,
+       "unit": "yds",
+       "expected_per_game": 34.39
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 57.53,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 59.67,
+       "prior": 51.12
+      },
+      "projection_base": 34.28,
+      "projection_basis": "opportunity",
+      "projection": 37.35,
+      "log": [
+       28.0,
+       33.0,
+       51.0,
+       36.0,
+       0.0,
+       50.0,
+       11.0,
+       90.0,
+       24.0,
+       42.0,
+       14.0,
+       31.0
+      ],
+      "td_prob": null,
+      "score": 0.795,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.7462,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~wr_receptions~00-0037239": {
+     "card": {
+      "id": "2026_14_NO_CAR~wr_receptions~00-0037239",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0037239",
+       "name": "Chris Olave",
+       "team": "NO",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.4743,
+       "share_of": "targets",
+       "per_game": 6.33,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 12.6,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 13.5,
+       "prior": 9.88
+      },
+      "projection_base": 6.33,
+      "projection_basis": "average",
+      "projection": 7.17,
+      "log": [
+       10.0,
+       8.0,
+       9.0,
+       8.0,
+       4.0,
+       4.0,
+       6.0,
+       7.0,
+       3.0,
+       9.0,
+       7.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9607,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.9706,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NO_CAR~wr_receptions~00-0039424": {
+     "card": {
+      "id": "2026_14_NO_CAR~wr_receptions~00-0039424",
+      "game_id": "2026_14_NO_CAR",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0039424",
+       "name": "Devaughn Vele",
+       "team": "NO",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.2925,
+       "share_of": "targets",
+       "per_game": 4.17,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "CAR",
+       "allowed_per_game": 12.6,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 13.5,
+       "prior": 9.88
+      },
+      "projection_base": 4.17,
+      "projection_basis": "average",
+      "projection": 4.72,
+      "log": [
+       7.0,
+       5.0,
+       3.0,
+       6.0,
+       4.0,
+       3.0,
+       5.0,
+       2.0,
+       2.0,
+       7.0,
+       3.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.9136,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.8361,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NYG_SEA~qb_passing_tds~00-0034869": {
+     "card": {
+      "id": "2026_14_NYG_SEA~qb_passing_tds~00-0034869",
+      "game_id": "2026_14_NYG_SEA",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0034869",
+       "name": "Sam Darnold",
+       "team": "SEA",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 1.0,
+       "share_of": "attempts",
+       "per_game": 1.0,
+       "unit": "TD",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Drew Lock"
+        ],
+        "since_week": 12,
+        "games": 2,
+        "season_per_game": 1.33,
+        "season_share": 0.7304
+       }
+      },
+      "defense": {
+       "team": "NYG",
+       "allowed_per_game": 1.74,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.83,
+       "prior": 1.47
+      },
+      "projection_base": 1.0,
+      "projection_basis": "average",
+      "projection": 1.17,
+      "log": [
+       2.0,
+       0.0
+      ],
+      "td_prob": null,
+      "score": 0.7604,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.9868,
+       "confidence": 0.3333
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NYG_SEA~qb_rushing_yards~00-0034869": {
+     "card": {
+      "id": "2026_14_NYG_SEA~qb_rushing_yards~00-0034869",
+      "game_id": "2026_14_NYG_SEA",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "qb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0034869",
+       "name": "Sam Darnold",
+       "team": "SEA",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 1.0,
+       "share_of": "attempts",
+       "per_game": 17.0,
+       "unit": "yds",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Drew Lock"
+        ],
+        "since_week": 12,
+        "games": 2,
+        "season_per_game": 11.78,
+        "season_share": 0.7304
+       }
+      },
+      "defense": {
+       "team": "NYG",
+       "allowed_per_game": 27.01,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 27.83,
+       "prior": 24.53
+      },
+      "projection_base": 17.0,
+      "projection_basis": "average",
+      "projection": 27.2,
+      "log": [
+       26.0,
+       8.0
+      ],
+      "td_prob": null,
+      "score": 0.8475,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.9868,
+       "confidence": 0.3333
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NYG_SEA~rb_receptions~00-0040715": {
+     "card": {
+      "id": "2026_14_NYG_SEA~rb_receptions~00-0040715",
+      "game_id": "2026_14_NYG_SEA",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0040715",
+       "name": "Cam Skattebo",
+       "team": "NYG",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.4545,
+       "share_of": "targets",
+       "per_game": 2.0,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "SEA",
+       "allowed_per_game": 4.88,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.67,
+       "prior": 5.53
+      },
+      "projection_base": 2.0,
+      "projection_basis": "average",
+      "projection": 2.28,
+      "log": [
+       0.0,
+       4.0,
+       3.0,
+       1.0,
+       2.0,
+       1.0,
+       3.0,
+       3.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8992,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.8366,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NYG_SEA~wr_anytime_td~00-0033908": {
+     "card": {
+      "id": "2026_14_NYG_SEA~wr_anytime_td~00-0033908",
+      "game_id": "2026_14_NYG_SEA",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0033908",
+       "name": "Cooper Kupp",
+       "team": "SEA",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.1898,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "NYG",
+       "allowed_per_game": 1.06,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.08,
+       "prior": 1.0
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.39,
+      "log": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.3229,
+      "score": 0.8259,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.7101,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_NYG_SEA~wr_anytime_td~00-0038543": {
+     "card": {
+      "id": "2026_14_NYG_SEA~wr_anytime_td~00-0038543",
+      "game_id": "2026_14_NYG_SEA",
+      "week": 14,
+      "kickoff": "2026-12-13T21:25:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0038543",
+       "name": "Jaxon Smith-Njigba",
+       "team": "SEA",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5556,
+       "share_of": "targets",
+       "per_game": 0.92,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "NYG",
+       "allowed_per_game": 1.06,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.08,
+       "prior": 1.0
+      },
+      "projection_base": 0.92,
+      "projection_basis": "average",
+      "projection": 1.09,
+      "log": [
+       1.0,
+       3.0,
+       2.0,
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.6638,
+      "score": 0.9274,
+      "components": {
+       "softness": 0.8387,
+       "usage": 1.0,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~qb_passing_yards~00-0036971": {
+     "card": {
+      "id": "2026_14_PIT_JAX~qb_passing_yards~00-0036971",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0036971",
+       "name": "Trevor Lawrence",
+       "team": "JAX",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9921,
+       "share_of": "attempts",
+       "per_game": 249.33,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "PIT",
+       "allowed_per_game": 246.06,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 241.08,
+       "prior": 261.0
+      },
+      "projection_base": 249.33,
+      "projection_basis": "average",
+      "projection": 265.33,
+      "log": [
+       245.0,
+       189.0,
+       182.0,
+       227.0,
+       331.0,
+       306.0,
+       210.0,
+       242.0,
+       352.0,
+       301.0,
+       258.0,
+       149.0
+      ],
+      "td_prob": null,
+      "score": 0.8629,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.8158,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~rb_receiving_yards~00-0040719": {
+     "card": {
+      "id": "2026_14_PIT_JAX~rb_receiving_yards~00-0040719",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "rb_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0040719",
+       "name": "Bhayshul Tuten",
+       "team": "JAX",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.4694,
+       "share_of": "targets",
+       "per_game": 22.6,
+       "unit": "yds",
+       "expected_per_game": 12.07
+      },
+      "defense": {
+       "team": "PIT",
+       "allowed_per_game": 40.79,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 44.0,
+       "prior": 31.18
+      },
+      "projection_base": 17.34,
+      "projection_basis": "opportunity",
+      "projection": 22.15,
+      "log": [
+       22.0,
+       -3.0,
+       17.0,
+       18.0,
+       24.0,
+       48.0,
+       55.0,
+       0.0,
+       25.0,
+       20.0
+      ],
+      "td_prob": null,
+      "score": 0.9329,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.8497,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~rb_receptions~00-0036139": {
+     "card": {
+      "id": "2026_14_PIT_JAX~rb_receptions~00-0036139",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0036139",
+       "name": "Rico Dowdle",
+       "team": "PIT",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 9,
+       "share": 0.3377,
+       "share_of": "targets",
+       "per_game": 2.33,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 4.79,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.83,
+       "prior": 4.65
+      },
+      "projection_base": 2.33,
+      "projection_basis": "average",
+      "projection": 2.6,
+      "log": [
+       2.0,
+       2.0,
+       3.0,
+       6.0,
+       0.0,
+       2.0,
+       4.0,
+       1.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.8336,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.732,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~rb_receptions~00-0037228": {
+     "card": {
+      "id": "2026_14_PIT_JAX~rb_receptions~00-0037228",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0037228",
+       "name": "Jaylen Warren",
+       "team": "PIT",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6494,
+       "share_of": "targets",
+       "per_game": 3.0,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 4.79,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 4.83,
+       "prior": 4.65
+      },
+      "projection_base": 3.0,
+      "projection_basis": "average",
+      "projection": 3.35,
+      "log": [
+       5.0,
+       2.0,
+       3.0,
+       3.0,
+       6.0,
+       2.0,
+       3.0,
+       1.0,
+       5.0,
+       2.0,
+       1.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.9,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.9216,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~rb_receptions~00-0040719": {
+     "card": {
+      "id": "2026_14_PIT_JAX~rb_receptions~00-0040719",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "rb_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "RB",
+      "player": {
+       "id": "00-0040719",
+       "name": "Bhayshul Tuten",
+       "team": "JAX",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.4694,
+       "share_of": "targets",
+       "per_game": 2.1,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "PIT",
+       "allowed_per_game": 5.62,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 6.0,
+       "prior": 4.47
+      },
+      "projection_base": 2.1,
+      "projection_basis": "average",
+      "projection": 2.75,
+      "log": [
+       1.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       4.0,
+       2.0,
+       0.0,
+       3.0,
+       3.0
+      ],
+      "td_prob": null,
+      "score": 0.9329,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.8497,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receiving_yards~00-0035640": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receiving_yards~00-0035640",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0035640",
+       "name": "DK Metcalf",
+       "team": "PIT",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.3972,
+       "share_of": "targets",
+       "per_game": 44.08,
+       "unit": "yds",
+       "expected_per_game": 61.84
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 162.27,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 170.42,
+       "prior": 137.82
+      },
+      "projection_base": 52.96,
+      "projection_basis": "opportunity",
+      "projection": 58.87,
+      "log": [
+       40.0,
+       27.0,
+       31.0,
+       115.0,
+       12.0,
+       93.0,
+       56.0,
+       4.0,
+       54.0,
+       2.0,
+       36.0,
+       59.0
+      ],
+      "td_prob": null,
+      "score": 0.9184,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.9328,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receiving_yards~00-0041489": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receiving_yards~00-0041489",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0041489",
+       "name": "Germie Bernard",
+       "team": "PIT",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 11,
+       "share": 0.2757,
+       "share_of": "targets",
+       "per_game": 35.36,
+       "unit": "yds",
+       "expected_per_game": 37.5
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 162.27,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 170.42,
+       "prior": 137.82
+      },
+      "projection_base": 36.43,
+      "projection_basis": "opportunity",
+      "projection": 40.5,
+      "log": [
+       35.0,
+       14.0,
+       11.0,
+       80.0,
+       87.0,
+       27.0,
+       30.0,
+       0.0,
+       40.0,
+       58.0,
+       7.0
+      ],
+      "td_prob": null,
+      "score": 0.8758,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.8109,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receptions~00-0034960": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receptions~00-0034960",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0034960",
+       "name": "Jakobi Meyers",
+       "team": "JAX",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.3333,
+       "share_of": "targets",
+       "per_game": 4.0,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "PIT",
+       "allowed_per_game": 12.57,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 12.53
+      },
+      "projection_base": 4.0,
+      "projection_basis": "average",
+      "projection": 4.52,
+      "log": [
+       2.0,
+       1.0,
+       7.0,
+       3.0,
+       2.0,
+       5.0,
+       2.0,
+       4.0,
+       3.0,
+       4.0,
+       6.0,
+       9.0
+      ],
+      "td_prob": null,
+      "score": 0.9167,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.8866,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receptions~00-0035640": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receptions~00-0035640",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0035640",
+       "name": "DK Metcalf",
+       "team": "PIT",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.3972,
+       "share_of": "targets",
+       "per_game": 3.58,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 12.84,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 13.0,
+       "prior": 12.35
+      },
+      "projection_base": 3.58,
+      "projection_basis": "average",
+      "projection": 4.13,
+      "log": [
+       4.0,
+       4.0,
+       3.0,
+       5.0,
+       3.0,
+       11.0,
+       2.0,
+       1.0,
+       2.0,
+       1.0,
+       3.0,
+       4.0
+      ],
+      "td_prob": null,
+      "score": 0.9619,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.9328,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receptions~00-0038606": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receptions~00-0038606",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0038606",
+       "name": "Parker Washington",
+       "team": "JAX",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.3553,
+       "share_of": "targets",
+       "per_game": 4.4,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "PIT",
+       "allowed_per_game": 12.57,
+       "softness_rank": 4,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 12.53
+      },
+      "projection_base": 4.4,
+      "projection_basis": "average",
+      "projection": 4.97,
+      "log": [
+       5.0,
+       7.0,
+       3.0,
+       1.0,
+       6.0,
+       4.0,
+       1.0,
+       2.0,
+       7.0,
+       8.0
+      ],
+      "td_prob": null,
+      "score": 0.9241,
+      "components": {
+       "softness": 0.9032,
+       "usage": 0.9076,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_PIT_JAX~wr_receptions~00-0041489": {
+     "card": {
+      "id": "2026_14_PIT_JAX~wr_receptions~00-0041489",
+      "game_id": "2026_14_PIT_JAX",
+      "week": 14,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0041489",
+       "name": "Germie Bernard",
+       "team": "PIT",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 11,
+       "share": 0.2757,
+       "share_of": "targets",
+       "per_game": 3.64,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "JAX",
+       "allowed_per_game": 12.84,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 13.0,
+       "prior": 12.35
+      },
+      "projection_base": 3.64,
+      "projection_basis": "average",
+      "projection": 4.2,
+      "log": [
+       4.0,
+       1.0,
+       2.0,
+       6.0,
+       11.0,
+       3.0,
+       5.0,
+       0.0,
+       6.0,
+       1.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9193,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.8109,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~qb_passing_yards~00-0034855": {
+     "card": {
+      "id": "2026_14_TB_BAL~qb_passing_yards~00-0034855",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0034855",
+       "name": "Baker Mayfield",
+       "team": "TB",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.7168,
+       "share_of": "attempts",
+       "per_game": 185.11,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 246.38,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 242.17,
+       "prior": 259.0
+      },
+      "projection_base": 185.11,
+      "projection_basis": "average",
+      "projection": 197.24,
+      "log": [
+       216.0,
+       182.0,
+       217.0,
+       64.0,
+       0.0,
+       243.0,
+       187.0,
+       323.0,
+       234.0
+      ],
+      "td_prob": null,
+      "score": 0.8176,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.6447,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~qb_rushing_yards~00-0034855": {
+     "card": {
+      "id": "2026_14_TB_BAL~qb_rushing_yards~00-0034855",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0034855",
+       "name": "Baker Mayfield",
+       "team": "TB",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 9,
+       "share": 0.7168,
+       "share_of": "attempts",
+       "per_game": 17.33,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 18.59,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 18.75,
+       "prior": 18.12
+      },
+      "projection_base": 17.33,
+      "projection_basis": "average",
+      "projection": 19.83,
+      "log": [
+       30.0,
+       29.0,
+       6.0,
+       1.0,
+       14.0,
+       0.0,
+       36.0,
+       20.0,
+       20.0
+      ],
+      "td_prob": null,
+      "score": 0.7595,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.6447,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~qb_rushing_yards~00-0041251": {
+     "card": {
+      "id": "2026_14_TB_BAL~qb_rushing_yards~00-0041251",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0041251",
+       "name": "Jalon Daniels",
+       "team": "TB",
+       "position": "QB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 5,
+       "share": 0.2832,
+       "share_of": "attempts",
+       "per_game": 24.6,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 18.59,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 18.75,
+       "prior": 18.12
+      },
+      "projection_base": 24.6,
+      "projection_basis": "average",
+      "projection": 28.15,
+      "log": [
+       9.0,
+       55.0,
+       23.0,
+       39.0,
+       -3.0
+      ],
+      "td_prob": null,
+      "score": 0.6755,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.5,
+       "confidence": 0.8333
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~te_receiving_yards~00-0034753": {
+     "card": {
+      "id": "2026_14_TB_BAL~te_receiving_yards~00-0034753",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "TE",
+      "player": {
+       "id": "00-0034753",
+       "name": "Mark Andrews",
+       "team": "BAL",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6264,
+       "share_of": "targets",
+       "per_game": 29.42,
+       "unit": "yds",
+       "expected_per_game": 34.83
+      },
+      "defense": {
+       "team": "TB",
+       "allowed_per_game": 59.88,
+       "softness_rank": 5,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 60.83,
+       "prior": 57.0
+      },
+      "projection_base": 32.12,
+      "projection_basis": "opportunity",
+      "projection": 36.43,
+      "log": [
+       49.0,
+       49.0,
+       24.0,
+       27.0,
+       28.0,
+       4.0,
+       23.0,
+       14.0,
+       19.0,
+       82.0,
+       14.0,
+       20.0
+      ],
+      "td_prob": null,
+      "score": 0.8962,
+      "components": {
+       "softness": 0.871,
+       "usage": 0.8692,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~te_receptions~00-0034753": {
+     "card": {
+      "id": "2026_14_TB_BAL~te_receptions~00-0034753",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "TE",
+      "player": {
+       "id": "00-0034753",
+       "name": "Mark Andrews",
+       "team": "BAL",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.6264,
+       "share_of": "targets",
+       "per_game": 3.58,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "TB",
+       "allowed_per_game": 5.6,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 5.5,
+       "prior": 5.88
+      },
+      "projection_base": 3.58,
+      "projection_basis": "average",
+      "projection": 3.88,
+      "log": [
+       4.0,
+       6.0,
+       3.0,
+       5.0,
+       4.0,
+       1.0,
+       3.0,
+       3.0,
+       2.0,
+       8.0,
+       2.0,
+       2.0
+      ],
+      "td_prob": null,
+      "score": 0.8526,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8692,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~wr_receiving_yards~00-0040129": {
+     "card": {
+      "id": "2026_14_TB_BAL~wr_receiving_yards~00-0040129",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0040129",
+       "name": "Emeka Egbuka",
+       "team": "TB",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.3731,
+       "share_of": "targets",
+       "per_game": 42.7,
+       "unit": "yds",
+       "expected_per_game": 58.59
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 169.27,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 169.17,
+       "prior": 169.59
+      },
+      "projection_base": 50.65,
+      "projection_basis": "opportunity",
+      "projection": 58.73,
+      "log": [
+       63.0,
+       16.0,
+       62.0,
+       13.0,
+       38.0,
+       48.0,
+       38.0,
+       18.0,
+       74.0,
+       57.0
+      ],
+      "td_prob": null,
+      "score": 0.9445,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.9244,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~wr_receptions~00-0033921": {
+     "card": {
+      "id": "2026_14_TB_BAL~wr_receptions~00-0033921",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0033921",
+       "name": "Chris Godwin Jr.",
+       "team": "TB",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.2687,
+       "share_of": "targets",
+       "per_game": 3.42,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 12.19,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 11.92,
+       "prior": 13.0
+      },
+      "projection_base": 3.42,
+      "projection_basis": "average",
+      "projection": 3.75,
+      "log": [
+       4.0,
+       3.0,
+       3.0,
+       6.0,
+       3.0,
+       4.0,
+       4.0,
+       0.0,
+       2.0,
+       3.0,
+       5.0,
+       4.0
+      ],
+      "td_prob": null,
+      "score": 0.8293,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.8025,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TB_BAL~wr_receptions~00-0040129": {
+     "card": {
+      "id": "2026_14_TB_BAL~wr_receptions~00-0040129",
+      "game_id": "2026_14_TB_BAL",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0040129",
+       "name": "Emeka Egbuka",
+       "team": "TB",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.3731,
+       "share_of": "targets",
+       "per_game": 4.5,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "BAL",
+       "allowed_per_game": 12.19,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 11.92,
+       "prior": 13.0
+      },
+      "projection_base": 4.5,
+      "projection_basis": "average",
+      "projection": 4.93,
+      "log": [
+       5.0,
+       3.0,
+       5.0,
+       2.0,
+       6.0,
+       7.0,
+       3.0,
+       2.0,
+       7.0,
+       5.0
+      ],
+      "td_prob": null,
+      "score": 0.8719,
+      "components": {
+       "softness": 0.7742,
+       "usage": 0.9244,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~qb_passing_tds~00-0040676": {
+     "card": {
+      "id": "2026_14_TEN_DET~qb_passing_tds~00-0040676",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_tds",
+      "market_label": "Passing TDs",
+      "metric": "passing_tds",
+      "position": "QB",
+      "player": {
+       "id": "00-0040676",
+       "name": "Cam Ward",
+       "team": "TEN",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 1.0,
+       "share_of": "attempts",
+       "per_game": 1.08,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 1.94,
+       "softness_rank": 2,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 2.0,
+       "prior": 1.76
+      },
+      "projection_base": 1.08,
+      "projection_basis": "average",
+      "projection": 1.41,
+      "log": [
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       0.0,
+       2.0,
+       2.0,
+       2.0,
+       1.0,
+       2.0
+      ],
+      "td_prob": null,
+      "score": 0.9855,
+      "components": {
+       "softness": 0.9677,
+       "usage": 1.0,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~qb_passing_yards~00-0033106": {
+     "card": {
+      "id": "2026_14_TEN_DET~qb_passing_yards~00-0033106",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0033106",
+       "name": "Jared Goff",
+       "team": "DET",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.9975,
+       "share_of": "attempts",
+       "per_game": 273.92,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 271.89,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 279.75,
+       "prior": 248.29
+      },
+      "projection_base": 273.92,
+      "projection_basis": "average",
+      "projection": 322.09,
+      "log": [
+       206.0,
+       327.0,
+       269.0,
+       412.0,
+       271.0,
+       303.0,
+       176.0,
+       170.0,
+       303.0,
+       279.0,
+       313.0,
+       258.0
+      ],
+      "td_prob": null,
+      "score": 0.9631,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.8947,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~qb_passing_yards~00-0040676": {
+     "card": {
+      "id": "2026_14_TEN_DET~qb_passing_yards~00-0040676",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_passing_yards",
+      "market_label": "Passing Yards",
+      "metric": "passing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0040676",
+       "name": "Cam Ward",
+       "team": "TEN",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 1.0,
+       "share_of": "attempts",
+       "per_game": 208.33,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 254.11,
+       "softness_rank": 3,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 260.5,
+       "prior": 234.94
+      },
+      "projection_base": 208.33,
+      "projection_basis": "average",
+      "projection": 228.95,
+      "log": [
+       140.0,
+       183.0,
+       181.0,
+       222.0,
+       170.0,
+       102.0,
+       181.0,
+       304.0,
+       231.0,
+       248.0,
+       253.0,
+       285.0
+      ],
+      "td_prob": null,
+      "score": 0.971,
+      "components": {
+       "softness": 0.9355,
+       "usage": 1.0,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~qb_rushing_yards~00-0040676": {
+     "card": {
+      "id": "2026_14_TEN_DET~qb_rushing_yards~00-0040676",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "qb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "QB",
+      "player": {
+       "id": "00-0040676",
+       "name": "Cam Ward",
+       "team": "TEN",
+       "position": "QB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 1.0,
+       "share_of": "attempts",
+       "per_game": 17.0,
+       "unit": "yds"
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 18.61,
+       "softness_rank": 8,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 19.75,
+       "prior": 15.18
+      },
+      "projection_base": 17.0,
+      "projection_basis": "average",
+      "projection": 19.48,
+      "log": [
+       21.0,
+       7.0,
+       2.0,
+       27.0,
+       2.0,
+       7.0,
+       5.0,
+       41.0,
+       39.0,
+       3.0,
+       43.0,
+       7.0
+      ],
+      "td_prob": null,
+      "score": 0.8984,
+      "components": {
+       "softness": 0.7742,
+       "usage": 1.0,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~rb_anytime_td~00-0039139": {
+     "card": {
+      "id": "2026_14_TEN_DET~rb_anytime_td~00-0039139",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0039139",
+       "name": "Jahmyr Gibbs",
+       "team": "DET",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.828,
+       "share_of": "carries",
+       "per_game": 1.59,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 1.11,
+       "softness_rank": 9,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.08,
+       "prior": 1.18
+      },
+      "projection_base": 1.59,
+      "projection_basis": "average",
+      "projection": 1.97,
+      "log": [
+       2.0,
+       1.0,
+       3.0,
+       1.0,
+       2.0,
+       0.0,
+       1.0,
+       1.0,
+       2.0,
+       2.0,
+       3.0,
+       1.0
+      ],
+      "td_prob": 0.8605,
+      "score": 0.8747,
+      "components": {
+       "softness": 0.7419,
+       "usage": 0.9739,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~te_anytime_td~00-0039065": {
+     "card": {
+      "id": "2026_14_TEN_DET~te_anytime_td~00-0039065",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "te_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "TE",
+      "player": {
+       "id": "00-0039065",
+       "name": "Sam LaPorta",
+       "team": "DET",
+       "position": "TE",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.7889,
+       "share_of": "targets",
+       "per_game": 0.33,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 0.57,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 0.58,
+       "prior": 0.53
+      },
+      "projection_base": 0.33,
+      "projection_basis": "average",
+      "projection": 0.42,
+      "log": [
+       0.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.343,
+      "score": 0.8914,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.9385,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_anytime_td~00-0036963": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_anytime_td~00-0036963",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0036963",
+       "name": "Amon-Ra St. Brown",
+       "team": "DET",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5297,
+       "share_of": "targets",
+       "per_game": 0.67,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 1.03,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.0,
+       "prior": 1.12
+      },
+      "projection_base": 0.67,
+      "projection_basis": "average",
+      "projection": 0.77,
+      "log": [
+       2.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.537,
+      "score": 0.91,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.9916,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_anytime_td~00-0037240": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_anytime_td~00-0037240",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0037240",
+       "name": "Jameson Williams",
+       "team": "DET",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.3105,
+       "share_of": "targets",
+       "per_game": 0.5,
+       "unit": "TD"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 1.03,
+       "softness_rank": 7,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 1.0,
+       "prior": 1.12
+      },
+      "projection_base": 0.5,
+      "projection_basis": "average",
+      "projection": 0.58,
+      "log": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       2.0,
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.4401,
+      "score": 0.8644,
+      "components": {
+       "softness": 0.8065,
+       "usage": 0.8613,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_anytime_td~00-0041438": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_anytime_td~00-0041438",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "WR",
+      "player": {
+       "id": "00-0041438",
+       "name": "Carnell Tate",
+       "team": "TEN",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.3594,
+       "share_of": "targets",
+       "per_game": 0.67,
+       "unit": "TD",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Wan'Dale Robinson"
+        ],
+        "since_week": 11,
+        "games": 3,
+        "season_per_game": 0.3,
+        "season_share": 0.3122
+       }
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 1.01,
+       "softness_rank": 10,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 0.92,
+       "prior": 1.29
+      },
+      "projection_base": 0.67,
+      "projection_basis": "average",
+      "projection": 0.76,
+      "log": [
+       1.0,
+       0.0,
+       1.0
+      ],
+      "td_prob": 0.5323,
+      "score": 0.7385,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.9118,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receiving_yards~00-0036963": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receiving_yards~00-0036963",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0036963",
+       "name": "Amon-Ra St. Brown",
+       "team": "DET",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5297,
+       "share_of": "targets",
+       "per_game": 83.25,
+       "unit": "yds",
+       "expected_per_game": 73.99
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 190.76,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 199.17,
+       "prior": 165.53
+      },
+      "projection_base": 78.62,
+      "projection_basis": "opportunity",
+      "projection": 102.74,
+      "log": [
+       67.0,
+       142.0,
+       19.0,
+       75.0,
+       69.0,
+       153.0,
+       46.0,
+       86.0,
+       98.0,
+       37.0,
+       146.0,
+       61.0
+      ],
+      "td_prob": null,
+      "score": 0.9971,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.9916,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receiving_yards~00-0037240": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receiving_yards~00-0037240",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0037240",
+       "name": "Jameson Williams",
+       "team": "DET",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.3105,
+       "share_of": "targets",
+       "per_game": 58.92,
+       "unit": "yds",
+       "expected_per_game": 51.09
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 190.76,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 199.17,
+       "prior": 165.53
+      },
+      "projection_base": 55.01,
+      "projection_basis": "opportunity",
+      "projection": 71.88,
+      "log": [
+       45.0,
+       33.0,
+       49.0,
+       102.0,
+       47.0,
+       91.0,
+       70.0,
+       31.0,
+       50.0,
+       93.0,
+       68.0,
+       28.0
+      ],
+      "td_prob": null,
+      "score": 0.9515,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.8613,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receptions~00-0036963": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receptions~00-0036963",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0036963",
+       "name": "Amon-Ra St. Brown",
+       "team": "DET",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 12,
+       "share": 0.5297,
+       "share_of": "targets",
+       "per_game": 6.92,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 14.08,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 14.75,
+       "prior": 12.06
+      },
+      "projection_base": 6.92,
+      "projection_basis": "average",
+      "projection": 8.75,
+      "log": [
+       10.0,
+       9.0,
+       4.0,
+       8.0,
+       6.0,
+       9.0,
+       7.0,
+       8.0,
+       4.0,
+       5.0,
+       7.0,
+       6.0
+      ],
+      "td_prob": null,
+      "score": 0.9971,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.9916,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receptions~00-0037240": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receptions~00-0037240",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0037240",
+       "name": "Jameson Williams",
+       "team": "DET",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 12,
+       "share": 0.3105,
+       "share_of": "targets",
+       "per_game": 3.58,
+       "unit": "rec"
+      },
+      "defense": {
+       "team": "TEN",
+       "allowed_per_game": 14.08,
+       "softness_rank": 1,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 14.75,
+       "prior": 12.06
+      },
+      "projection_base": 3.58,
+      "projection_basis": "average",
+      "projection": 4.53,
+      "log": [
+       4.0,
+       2.0,
+       4.0,
+       6.0,
+       2.0,
+       5.0,
+       4.0,
+       1.0,
+       4.0,
+       4.0,
+       6.0,
+       1.0
+      ],
+      "td_prob": null,
+      "score": 0.9515,
+      "components": {
+       "softness": 1.0,
+       "usage": 0.8613,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receptions~00-0040522": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receptions~00-0040522",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0040522",
+       "name": "Xavier Restrepo",
+       "team": "TEN",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 5,
+       "share": 0.1562,
+       "share_of": "targets",
+       "per_game": 3.0,
+       "unit": "rec",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Wan'Dale Robinson"
+        ],
+        "since_week": 11,
+        "games": 3,
+        "season_per_game": 2.4,
+        "season_share": 0.0549
+       }
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 12.28,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 11.35
+      },
+      "projection_base": 3.0,
+      "projection_basis": "average",
+      "projection": 3.31,
+      "log": [
+       1.0,
+       1.0,
+       7.0
+      ],
+      "td_prob": null,
+      "score": 0.7112,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.6681,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_14_TEN_DET~wr_receptions~00-0041438": {
+     "card": {
+      "id": "2026_14_TEN_DET~wr_receptions~00-0041438",
+      "game_id": "2026_14_TEN_DET",
+      "week": 14,
+      "kickoff": "2026-12-13T18:00:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0041438",
+       "name": "Carnell Tate",
+       "team": "TEN",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 10,
+       "share": 0.3594,
+       "share_of": "targets",
+       "per_game": 5.33,
+       "unit": "rec",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Wan'Dale Robinson"
+        ],
+        "since_week": 11,
+        "games": 3,
+        "season_per_game": 5.0,
+        "season_share": 0.3122
+       }
+      },
+      "defense": {
+       "team": "DET",
+       "allowed_per_game": 12.28,
+       "softness_rank": 6,
+       "games": 12,
+       "blend_weight": 0.75,
+       "current": 12.58,
+       "prior": 11.35
+      },
+      "projection_base": 5.33,
+      "projection_basis": "average",
+      "projection": 5.88,
+      "log": [
+       2.0,
+       8.0,
+       6.0
+      ],
+      "td_prob": null,
+      "score": 0.7965,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.9118,
+       "confidence": 0.5
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-11T04:19:18Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    }
+   },
+   "weights": {
+    "softness": 0.45,
+    "usage": 0.35,
+    "confidence": 0.2
+   },
+   "line_weight": 0.2,
+   "line_model": {
+    "ev_scale": 0.1,
+    "fair_ceiling": 0.8,
+    "model_weight": 0.5,
+    "hit_prior_games": 4,
+    "yards_cv": {
+     "passing_yards": 0.3,
+     "default": 0.6
+    }
+   }
+  }
+ }
+}

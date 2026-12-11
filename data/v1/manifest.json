@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-10T01:25:17Z",
+ "generated_at": "2026-12-11T04:19:18Z",
  "season": 2026,
  "current_week": 14,
  "season_type": "REG",
  "in_season": true,
- "next_kickoff": "2026-12-10",
+ "next_kickoff": "2026-12-13",
  "files": {
   "dvp.json": {
    "hash": "ec8409389ce1",
@@ -18,8 +18,8 @@
    "changed": false
   },
   "props.json": {
-   "hash": "5ed02f7c678b",
-   "bytes": 137551,
+   "hash": "3d5f5aad1b30",
+   "bytes": 164175,
    "changed": true
   },
   "records.json": {
@@ -27,9 +27,14 @@
    "bytes": 6541,
    "changed": false
   },
+  "results.json": {
+   "hash": "b377030f8ce3",
+   "bytes": 188482,
+   "changed": true
+  },
   "schedule.json": {
-   "hash": "6a28b1c41edb",
-   "bytes": 94898,
+   "hash": "05f2733a32fe",
+   "bytes": 94900,
    "changed": true
   },
   "stats.json": {
@@ -38,31 +43,37 @@
    "changed": false
   },
   "usage.json": {
-   "hash": "21e33f95b393",
-   "bytes": 315133,
+   "hash": "e6570281e8a3",
+   "bytes": 379450,
    "changed": true
   }
  },
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-10T01:24:40Z",
+   "fetched_at": "2026-12-11T04:18:34Z",
    "games": 7548,
    "season": 2026
   },
   "teamrankings": {
    "ok": true,
-   "fetched_at": "2026-12-10T01:25:15Z",
+   "fetched_at": "2026-12-11T04:19:16Z",
    "stats": 20,
    "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-10T01:25:17Z",
+   "fetched_at": "2026-12-11T04:19:18Z",
    "player_weeks": 13386,
    "prior_player_weeks": 19422,
-   "injuries": 4202,
+   "injuries": 4403,
    "rosters": 33993
+  },
+  "odds_snapshot": {
+   "ok": true,
+   "fetched_at": "2026-12-11T04:19:18Z",
+   "events": 15,
+   "reachable": true
   }
  }
 }
