@@ -43,6 +43,7 @@ def validate(out_dir: str) -> List[str]:
     _check_h2h(out, problems)
     _check_dvp(out, problems)
     _check_props(out, problems)
+    _check_results(out, problems)
 
     for name, entry in (manifest.get("sources") or {}).items():
         if not entry.get("ok"):
@@ -229,6 +230,38 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"props: {player['name']} basis names nobody out")
             elif player["name"] in basis["without"]:
                 problems.append(f"props: {player['name']} is out in his own basis")
+
+
+def _check_results(out: pathlib.Path, problems: List[str]) -> None:
+    path = out / "results.json"
+    if not path.exists():
+        return
+    payload = _load(path, problems)
+    if payload is None:
+        return
+
+    seen: dict = {}
+    for week_key, week in (payload.get("weeks") or {}).items():
+        for card_id, entry in (week.get("cards") or {}).items():
+            where = f"results week {week_key} {card_id}"
+            if card_id in seen:
+                problems.append(f"{where}: also in week {seen[card_id]}")
+            seen[card_id] = week_key
+            card = entry.get("card") or {}
+            if str(card.get("week")) != str(week_key):
+                problems.append(f"{where}: card says week {card.get('week')}")
+            result = entry.get("result") or {}
+            status = result.get("status")
+            if status not in {"pending", "final", "void"}:
+                problems.append(f"{where}: status {status!r}")
+            elif status == "final" and not isinstance(result.get("actual"), (int, float)):
+                problems.append(f"{where}: final with no actual")
+            for book, quote in (entry.get("quotes") or {}).items():
+                if not isinstance(quote, list) or len(quote) != 3:
+                    problems.append(f"{where}: {book} quote {quote!r}")
+            if entry.get("snapshot_at") and card.get("kickoff"):
+                if entry["snapshot_at"] > card["kickoff"]:
+                    problems.append(f"{where}: snapshot taken after kickoff")
 
 
 def main(out_dir: str) -> int:

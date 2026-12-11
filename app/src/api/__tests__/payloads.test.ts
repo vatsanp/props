@@ -16,6 +16,7 @@ import {
   manifestSchema,
   propsSchema,
   recordsSchema,
+  resultsSchema,
   scheduleSchema,
   statsSchema,
 } from '../schemas';
@@ -48,6 +49,22 @@ for (const [name, schema] of files) {
     console.error(JSON.stringify(result.error, null, 2).slice(0, 1200));
   } else {
     console.log(`  ok  ${name}`);
+  }
+}
+
+// The track record appears with the first build after it shipped, so it is
+// checked only when present.
+{
+  const path = join(DATA, 'results.json');
+  if (existsSync(path)) {
+    const result = resultsSchema.safeParse(JSON.parse(readFileSync(path, 'utf8')));
+    if (!result.success) {
+      failures += 1;
+      console.error('results.json does not match its schema:');
+      console.error(JSON.stringify(result.error, null, 2).slice(0, 1200));
+    } else {
+      console.log('  ok  results.json');
+    }
   }
 }
 

@@ -48,6 +48,12 @@ jobs:
       - name: Odds scoring and matching
         working-directory: app
         run: npm run test:odds
+      - name: Line chance and expected value
+        working-directory: app
+        run: npm run test:chance
+      - name: Track record grading
+        working-directory: app
+        run: npm run test:record
       # The Worker's odds poller, run with the app's tsx so CI needs no second
       # npm install.
       - name: Worker odds poller

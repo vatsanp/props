@@ -58,6 +58,7 @@ export default function RootLayout() {
             <Stack.Screen name="team/[id]" options={{ title: 'Team' }} />
             <Stack.Screen name="prop/[id]" options={{ title: 'Prop' }} />
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+            <Stack.Screen name="record" options={{ title: 'Track record' }} />
           </Stack>
         </SafeAreaProvider>
       </SettingsProvider>

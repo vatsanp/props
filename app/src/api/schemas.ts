@@ -179,6 +179,53 @@ export const lineModelSchema = z.object({
   yards_cv: z.record(z.string(), z.number()),
 });
 
+export const recommendationSchema = z.object({
+  id: z.string(),
+  game_id: z.string(),
+  week: z.number(),
+  kickoff: z.string().nullable(),
+  market: z.string(),
+  market_label: z.string(),
+  metric: z.string(),
+  position: z.string(),
+  player: z.object({
+    id: z.string().nullable(),
+    name: z.string(),
+    team: z.string(),
+    position: z.string(),
+    role: z.string(),
+    depth: z.number(),
+    status: z.string(),
+    games: z.number(),
+    share: z.number(),
+    share_of: z.string(),
+    per_game: z.number(),
+    unit: z.string(),
+    /** Plus this market's season figures, to show season -> now. */
+    basis: usageBasisSchema
+      .extend({ season_per_game: z.number(), season_share: z.number() })
+      .optional(),
+  }),
+  defense: z.object({
+    team: z.string(),
+    allowed_per_game: z.number(),
+    softness_rank: z.number(),
+    games: z.number(),
+    blend_weight: z.number(),
+    current: nullableNumber,
+    prior: nullableNumber,
+  }),
+  /** Per-game average stretched by the matchup; what a line is judged against. */
+  projection: nullableNumber.optional(),
+  /** This market's value in each game `per_game` was averaged from. */
+  log: z.array(z.number()).optional(),
+  /** Anytime-TD markets only: P(at least one TD). */
+  td_prob: nullableNumber.optional(),
+  score: z.number(),
+  components: z.record(z.string(), z.number()),
+  rationale: z.string(),
+});
+
 export const propsSchema = z.object({
   week: z.number().nullable(),
   max_softness_rank: z.number(),
@@ -190,52 +237,35 @@ export const propsSchema = z.object({
   /** How a line becomes a score (src/domain/chance.ts, score.ts). */
   line_model: lineModelSchema.nullish(),
   note: z.string(),
-  recommendations: z.array(
+  recommendations: z.array(recommendationSchema),
+});
+
+/**
+ * The track record (pipeline/props/results.py): each card as it stood at
+ * kickoff, every book's quote then, and what he actually did. The scoring
+ * parameters are frozen per week, beside the cards.
+ */
+export const resultsSchema = z.object({
+  season: z.number(),
+  weeks: z.record(
+    z.string(),
     z.object({
-      id: z.string(),
-      game_id: z.string(),
-      week: z.number(),
-      kickoff: z.string().nullable(),
-      market: z.string(),
-      market_label: z.string(),
-      metric: z.string(),
-      position: z.string(),
-      player: z.object({
-        id: z.string().nullable(),
-        name: z.string(),
-        team: z.string(),
-        position: z.string(),
-        role: z.string(),
-        depth: z.number(),
-        status: z.string(),
-        games: z.number(),
-        share: z.number(),
-        share_of: z.string(),
-        per_game: z.number(),
-        unit: z.string(),
-        /** Plus this market's season figures, to show season -> now. */
-        basis: usageBasisSchema
-          .extend({ season_per_game: z.number(), season_share: z.number() })
-          .optional(),
-      }),
-      defense: z.object({
-        team: z.string(),
-        allowed_per_game: z.number(),
-        softness_rank: z.number(),
-        games: z.number(),
-        blend_weight: z.number(),
-        current: nullableNumber,
-        prior: nullableNumber,
-      }),
-      /** Per-game average stretched by the matchup; what a line is judged against. */
-      projection: nullableNumber.optional(),
-      /** This market's value in each game `per_game` was averaged from. */
-      log: z.array(z.number()).optional(),
-      /** Anytime-TD markets only: P(at least one TD). */
-      td_prob: nullableNumber.optional(),
-      score: z.number(),
-      components: z.record(z.string(), z.number()),
-      rationale: z.string(),
+      weights: z.record(z.string(), z.number()).nullish(),
+      line_weight: z.number().nullish(),
+      line_model: lineModelSchema.nullish(),
+      cards: z.record(
+        z.string(),
+        z.object({
+          card: recommendationSchema.omit({ rationale: true }),
+          quotes: z.record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber])),
+          quotes_at: z.string().nullish(),
+          snapshot_at: z.string(),
+          result: z.object({
+            status: z.enum(['pending', 'final', 'void']),
+            actual: nullableNumber,
+          }),
+        }),
+      ),
     }),
   ),
 });
@@ -331,8 +361,11 @@ export type H2HSummary = z.infer<typeof h2hSummarySchema>;
 export type H2HTeam = z.infer<typeof h2hTeamSchema>;
 export type PropsPayload = z.infer<typeof propsSchema>;
 export type LineModel = z.infer<typeof lineModelSchema>;
+export type Results = z.infer<typeof resultsSchema>;
+export type ResultsWeek = Results['weeks'][string];
+export type ResultsEntry = ResultsWeek['cards'][string];
 export type Odds = z.infer<typeof oddsSchema>;
 export type OddsEvent = Odds['events'][string];
 export type Quote = z.infer<typeof quoteSchema>;
-export type Recommendation = PropsPayload['recommendations'][number];
+export type Recommendation = z.infer<typeof recommendationSchema>;
 export type TeamStat = z.infer<typeof teamStatSchema>;

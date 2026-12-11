@@ -3,16 +3,24 @@ name: Refresh scores
 # Records and this week's results, during the windows when games are actually
 # being played. Everything else is left to the daily job.
 #
+# Each run also refreshes the track record (results.json): the last run before
+# a kickoff freezes that game's cards with the sportsbook lines the Worker
+# fetched 90 minutes out. That is why every window that holds a kickoff,
+# Saturdays and international mornings included, needs a run shortly before it.
+#
 # GitHub's scheduled runs drift five to fifteen minutes on public runners, so
 # treat this as "within about twenty minutes", not live. The app polls ESPN
 # directly for a real live score.
 
 on:
   schedule:
+    - cron: "0,30 13-16 * * 0"   # Sunday morning ET: international games
     - cron: "0,30 17-23 * * 0"   # Sunday afternoon and evening ET
     - cron: "0,30 0-4 * * 1"     # Sunday night spilling past midnight UTC
     - cron: "0,30 0-4 * * 2"     # Monday night
     - cron: "0,30 0-4 * * 5"     # Thursday night
+    - cron: "0,30 17-23 * * 6"   # Saturday games (December, and the playoffs)
+    - cron: "0,30 0-4 * * 0"     # Saturday night spilling past midnight UTC
   workflow_dispatch:
 
 concurrency:

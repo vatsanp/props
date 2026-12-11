@@ -9,6 +9,7 @@ import {
   h2hSummarySchema,
   h2hTeamSchema,
   manifestSchema,
+  resultsSchema,
   oddsSchema,
   propsSchema,
   recordsSchema,
@@ -22,6 +23,7 @@ import {
   type Odds,
   type PropsPayload,
   type Records,
+  type Results,
   type Schedule,
   type Stats,
   type Usage,
@@ -75,6 +77,8 @@ export const useProps = () => useVersioned<PropsPayload>('props.json', propsSche
 // Only the detail screen needs these, so they are not fetched on open.
 export const useDvp = () => useVersioned<Dvp>('dvp.json', dvpSchema);
 export const useUsage = () => useVersioned<Usage>('usage.json', usageSchema);
+// Only the track record screen.
+export const useResults = () => useVersioned<Results>('results.json', resultsSchema);
 
 /**
  * Per-team head-to-head detail, fetched only when a matchup is opened.

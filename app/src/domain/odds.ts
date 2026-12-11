@@ -181,6 +181,33 @@ function median(values: number[]): number | null {
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
+/** A book's quote for this card: [book key, [line, over, under]]. */
+export type BookQuote = [string, Quote];
+
+/**
+ * Every book's quote for this card from the live odds. Empty when there is no
+ * matching game, the game has started (pregame lines only), or no book quotes
+ * this player in this market.
+ */
+export function quotesFor(
+  card: Recommendation,
+  odds: Odds | undefined | null,
+  now: number = Date.now(),
+): { quotes: BookQuote[]; fetchedAt: string | null } {
+  const none = { quotes: [], fetchedAt: null };
+  if (!odds) return none;
+  const oddsMarket = MARKETS[card.market]?.oddsMarket;
+  if (!oddsMarket) return none;
+  const event = findEvent(odds, card);
+  if (!event || !(Date.parse(event.commence) > now)) return none;
+  const quotes: BookQuote[] = [];
+  for (const book of odds.books.length ? odds.books : Object.keys(event.books)) {
+    const quote = findQuote(event.books[book]?.[oddsMarket], card.player.name);
+    if (quote) quotes.push([book, quote]);
+  }
+  return { quotes, fetchedAt: event.fetched_at };
+}
+
 /**
  * Every book's line for this card, plus the consensus. Null when there is no
  * matching game, the game has started (pregame lines only), or no book quotes
@@ -192,18 +219,24 @@ export function linesFor(
   now: number = Date.now(),
   model: LineModel = DEFAULT_LINE_MODEL,
 ): Lines | null {
-  if (!odds) return null;
+  const { quotes, fetchedAt } = quotesFor(card, odds, now);
+  return linesFromQuotes(card, quotes, model, fetchedAt);
+}
+
+/**
+ * The lines from a set of quotes -- live ones, or the ones frozen at kickoff
+ * in the track record (record.ts). Null when no quote is usable.
+ */
+export function linesFromQuotes(
+  card: Recommendation,
+  bookQuotes: BookQuote[],
+  model: LineModel = DEFAULT_LINE_MODEL,
+  fetchedAt: string | null = null,
+): Lines | null {
   const oddsMarket = MARKETS[card.market]?.oddsMarket;
   if (!oddsMarket) return null;
-  const event = findEvent(odds, card);
-  if (!event || !(Date.parse(event.commence) > now)) return null;
-
   const isTd = oddsMarket === 'player_anytime_td';
-  const quotes: Array<[string, Quote]> = [];
-  for (const book of odds.books.length ? odds.books : Object.keys(event.books)) {
-    const quote = findQuote(event.books[book]?.[oddsMarket], card.player.name);
-    if (quote && quote[1] !== null && (isTd || quote[0] !== null)) quotes.push([book, quote]);
-  }
+  const quotes = bookQuotes.filter(([, q]) => q[1] !== null && (isTd || q[0] !== null));
   if (!quotes.length) return null;
 
   // Anytime TD is one event at every book, so every book gets the market's
@@ -261,7 +294,7 @@ export function linesFor(
     consensus: isTd ? null : median(books.map((b) => b.line!)),
     impliedYes: tdBook,
     best,
-    fetchedAt: event.fetched_at,
+    fetchedAt,
   };
 }
 

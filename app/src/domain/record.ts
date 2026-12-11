@@ -1,0 +1,236 @@
+/**
+ * The track record: how the ratings did, bet by bet.
+ *
+ * The pipeline freezes each card at kickoff with every book's quote, then
+ * records what the player actually did (pipeline/props/results.py). Here each
+ * card is re-scored with the current scoring code on those frozen inputs -- so
+ * this is a backtest of the model as it is today -- and the bet it pointed at
+ * (the best book's over, or yes for anytime TD, at its price) is settled:
+ *
+ *   over:  actual > line wins, actual < line loses, equal pushes
+ *   TD:    one or more touchdowns wins
+ *   profit per unit staked: decimal odds - 1 on a win, -1 on a loss, 0 on a push
+ *
+ * Cards that had no line are still measured, on whether he beat his average,
+ * which is the claim the pipeline score alone makes.
+ *
+ * Overrides re-score everything with different tuning (scripts/record.ts), to
+ * see whether, say, a lower cap would have picked better.
+ *
+ * Pure -- no React, no network -- so record.test.ts runs it under plain tsx.
+ */
+
+import type { LineModel, Recommendation, Results, ResultsEntry, ResultsWeek } from '../api/schemas';
+import { americanToDecimal, DEFAULT_LINE_MODEL } from './chance';
+import { linesFromQuotes, type BookQuote } from './odds';
+import { liveScore } from './score';
+
+export type Outcome = 'win' | 'loss' | 'push';
+
+export interface Overrides extends Partial<Omit<LineModel, 'yards_cv'>> {
+  line_weight?: number;
+}
+
+export interface GradedBet {
+  kind: 'bet';
+  id: string;
+  week: number;
+  label: string;
+  player: string;
+  score: number;
+  pipelineScore: number;
+  capped: boolean;
+  ev: number;
+  book: string;
+  line: number | null;
+  price: number;
+  actual: number;
+  outcome: Outcome;
+  profit: number;
+}
+
+export interface GradedNoLine {
+  kind: 'noline';
+  id: string;
+  week: number;
+  label: string;
+  player: string;
+  score: number;
+  average: number;
+  actual: number;
+  outcome: Outcome;
+}
+
+export type Graded = GradedBet | GradedNoLine;
+
+export interface Bucket {
+  label: string;
+  count: number;
+  wins: number;
+  losses: number;
+  pushes: number;
+  /** Wins over decisions (pushes left out). Null with no decisions. */
+  hitRate: number | null;
+  /** Units won, one unit a bet. Bets only. */
+  units: number;
+  /** Units over units staked on decided bets. Null with no decisions. */
+  roi: number | null;
+  /** The EV the model claimed, on average. Bets only. */
+  avgEv: number | null;
+}
+
+export interface Summary {
+  season: number;
+  pending: number;
+  voided: number;
+  bets: GradedBet[];
+  noLine: GradedNoLine[];
+  all: Bucket;
+  byScore: Bucket[];
+  byMarket: Bucket[];
+  byCap: Bucket[];
+  noLineByScore: Bucket[];
+}
+
+export const SCORE_BANDS: Array<[string, number]> = [
+  ['90+', 0.9],
+  ['80–89', 0.8],
+  ['70–79', 0.7],
+  ['Under 70', 0],
+];
+
+export function band(score: number): string {
+  // Bands follow the whole number shown (89.6 shows as 90).
+  const shown = Math.round(score * 100) / 100;
+  return SCORE_BANDS.find(([, low]) => shown >= low)![0];
+}
+
+function settleOver(actual: number, line: number): Outcome {
+  return actual > line ? 'win' : actual < line ? 'loss' : 'push';
+}
+
+/** One frozen card, re-scored and settled. Null while pending or voided. */
+export function gradeEntry(
+  entry: ResultsEntry,
+  week: ResultsWeek,
+  overrides: Overrides = {},
+): Graded | null {
+  const { result } = entry;
+  if (result.status !== 'final' || result.actual === null) return null;
+  const actual = result.actual;
+  const card = { ...entry.card, rationale: '' } as Recommendation;
+  const label = `${card.position} ${card.market_label}`;
+
+  const { line_weight: lineWeight, ...modelOverrides } = overrides;
+  const model: LineModel = { ...(week.line_model ?? DEFAULT_LINE_MODEL), ...modelOverrides };
+  const quotes = Object.entries(entry.quotes) as BookQuote[];
+  const lines = linesFromQuotes(card, quotes, model, entry.quotes_at ?? null);
+  const live = liveScore(
+    card,
+    { weights: week.weights ?? {}, line_weight: lineWeight ?? week.line_weight, line_model: model },
+    lines,
+  );
+
+  const best = lines?.best;
+  if (!lines || !best || best.over === null || live.ev === null) {
+    return {
+      kind: 'noline',
+      id: card.id,
+      week: card.week,
+      label,
+      player: card.player.name,
+      score: card.score,
+      average: card.player.per_game,
+      actual,
+      outcome: settleOver(actual, card.player.per_game),
+    };
+  }
+  const outcome: Outcome = lines.isTd
+    ? actual >= 1
+      ? 'win'
+      : 'loss'
+    : settleOver(actual, best.line!);
+  const profit =
+    outcome === 'win' ? americanToDecimal(best.over) - 1 : outcome === 'loss' ? -1 : 0;
+  return {
+    kind: 'bet',
+    id: card.id,
+    week: card.week,
+    label,
+    player: card.player.name,
+    score: live.score,
+    pipelineScore: card.score,
+    capped: live.capped,
+    ev: live.ev,
+    book: best.book,
+    line: best.line,
+    price: best.over,
+    actual,
+    outcome,
+    profit,
+  };
+}
+
+export function bucket(label: string, graded: Graded[]): Bucket {
+  const wins = graded.filter((g) => g.outcome === 'win').length;
+  const losses = graded.filter((g) => g.outcome === 'loss').length;
+  const pushes = graded.length - wins - losses;
+  const bets = graded.filter((g): g is GradedBet => g.kind === 'bet');
+  const units = bets.reduce((a, b) => a + b.profit, 0);
+  const decidedBets = bets.filter((b) => b.outcome !== 'push').length;
+  return {
+    label,
+    count: graded.length,
+    wins,
+    losses,
+    pushes,
+    hitRate: wins + losses ? wins / (wins + losses) : null,
+    units,
+    roi: decidedBets ? units / decidedBets : null,
+    avgEv: bets.length ? bets.reduce((a, b) => a + b.ev, 0) / bets.length : null,
+  };
+}
+
+function grouped<T extends Graded>(items: T[], key: (g: T) => string, order?: string[]): Bucket[] {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const k = key(item);
+    groups.set(k, [...(groups.get(k) ?? []), item]);
+  }
+  const keys = order
+    ? order.filter((k) => groups.has(k))
+    : [...groups.keys()].sort((a, b) => groups.get(b)!.length - groups.get(a)!.length || a.localeCompare(b));
+  return keys.map((k) => bucket(k, groups.get(k)!));
+}
+
+export function summarize(results: Results, overrides: Overrides = {}): Summary {
+  const bets: GradedBet[] = [];
+  const noLine: GradedNoLine[] = [];
+  let pending = 0;
+  let voided = 0;
+  for (const week of Object.values(results.weeks)) {
+    for (const entry of Object.values(week.cards)) {
+      if (entry.result.status === 'pending') pending += 1;
+      if (entry.result.status === 'void') voided += 1;
+      const graded = gradeEntry(entry, week, overrides);
+      if (graded?.kind === 'bet') bets.push(graded);
+      else if (graded) noLine.push(graded);
+    }
+  }
+  const bands = SCORE_BANDS.map(([label]) => label);
+  return {
+    season: results.season,
+    pending,
+    voided,
+    bets,
+    noLine,
+    all: bucket('All bets', bets),
+    byScore: grouped(bets, (b) => band(b.score), bands),
+    byMarket: grouped(bets, (b) => b.label),
+    byCap: grouped(bets, (b) => (b.capped ? 'Capped at the price' : 'Not capped'), [
+      'Not capped',
+      'Capped at the price',
+    ]),
+    noLineByScore: grouped(noLine, (b) => band(b.score), bands),
+  };
+}

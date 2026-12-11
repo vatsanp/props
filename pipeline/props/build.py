@@ -14,9 +14,10 @@ import pathlib
 import traceback
 from typing import Dict, List, Optional
 
+from . import results as results_module
 from . import season as season_module
 from .emit import SCHEMA_VERSION, content_hash, now, stats_payload, write_json
-from .sources import nflverse
+from .sources import http, nflverse
 from .transform import dvp as dvp_module
 from .transform import headtohead, props as props_module, records, schedule
 from .transform import stats as stats_transform
@@ -123,6 +124,7 @@ def build(
                     schedule_payload, dvp_payload, usage_payload, week=state.week
                 )
                 written["props.json"] = write_json(out / "props.json", _wrap(picks))
+                _track_record(out, state.season, picks, current_rows, games, record_source, written)
         except Exception as exc:  # noqa: BLE001
             record_source("nflverse_players", False, error=f"{type(exc).__name__}: {exc}")
             failures.append(f"nflverse players: {exc}")
@@ -134,6 +136,20 @@ def build(
     if failures and not allow_partial:
         raise BuildError("; ".join(failures))
     return {"state": state, "written": written, "failures": failures}
+
+
+def _track_record(out, season, picks, player_rows, games, record_source, written) -> None:
+    """Freeze upcoming cards with their lines, grade finished ones. A missing
+    odds.json costs only this run's quotes, never the build."""
+    odds = results_module.fetch_odds(http.session())
+    record_source("odds_snapshot", True, events=len(odds["events"]) if odds else 0,
+                  reachable=odds is not None)
+    results = results_module.load(out, season)
+    results_module.snapshot(results, picks, odds, results_module.utcnow())
+    results_module.grade(results, player_rows, games)
+    written[results_module.RESULTS_FILE] = write_json(
+        out / results_module.RESULTS_FILE, _wrap(results_module.publishable(results))
+    )
 
 
 def _wrap(payload: dict) -> dict:

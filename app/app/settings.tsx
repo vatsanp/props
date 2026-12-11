@@ -1,4 +1,5 @@
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import { DATA_BASE } from '../src/api/client';
 import { useManifest } from '../src/api/queries';
@@ -11,6 +12,7 @@ export default function SettingsScreen() {
   const theme = useTheme();
   const { settings, update, reset } = useSettings();
   const manifest = useManifest();
+  const router = useRouter();
 
   return (
     <ScrollView
@@ -45,6 +47,23 @@ export default function SettingsScreen() {
             Reset to 10 and 20
           </Text>
         </Card>
+      </Pressable>
+
+      <SectionTitle>How the ratings have done</SectionTitle>
+      <Pressable onPress={() => router.push('/record')}>
+        {({ pressed }) => (
+          <Card style={{ opacity: pressed ? 0.6 : 1 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: theme.text, fontWeight: '600' }}>Track record</Text>
+                <Text style={{ color: theme.muted, fontSize: 12, marginTop: 2 }}>
+                  Every card settled against the box score, by score and market
+                </Text>
+              </View>
+              <Text style={{ color: theme.faint, fontSize: 18 }}>›</Text>
+            </View>
+          </Card>
+        )}
       </Pressable>
 
       <SectionTitle>Where this data comes from</SectionTitle>

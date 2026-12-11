@@ -21,8 +21,8 @@
  *
  * On the free plan a Worker gets 50 subrequests per invocation, and KV get(),
  * put() and list() each count as one alongside every fetch(). That is why the
- * cron syncs only the 7 payloads the manifest lists -- 1 list + 1 manifest
- * fetch + 7 fetches + 7 puts + 1 manifest put, about 17 at worst.
+ * cron syncs only the 8 payloads the manifest lists -- 1 list + 1 manifest
+ * fetch + 8 fetches + 8 puts + 1 manifest put, about 19 at worst.
  *
  * The 32 h2h/<TEAM>.json files are deliberately NOT part of that sync: copying
  * them would add 64 subrequests and blow the limit. They are fetched from
@@ -502,6 +502,7 @@ async function serveStatus(request: Request, env: Env): Promise<Response> {
           `/v1/${MANIFEST}`,
           '/v1/props.json',
           '/v1/odds.json',
+          '/v1/results.json',
           '/v1/stats.json',
           '/v1/h2h/KC.json',
         ],

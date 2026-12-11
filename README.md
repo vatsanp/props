@@ -27,6 +27,13 @@ The row shows the book with the best EV. EV moves the score by up to 20 points
 and also caps it: a bet with no edge at its price tops out at 80, however good
 the matchup. With no line posted, the score is matchup and usage alone.
 
+Every card is graded. The last data run before each kickoff freezes that
+game's cards with the lines then, and the next day's box scores settle them
+(`data/v1/results.json`). The app's Track record screen (in Settings) re-scores
+them with the current scoring and shows hit rate and profit by score band and
+market. `npm run record -- --fair-ceiling 0.75` (in `app/`) does the same in
+the terminal and compares tuning.
+
 ## How it fits together
 
 ```
@@ -53,7 +60,7 @@ on the phone, not on a server, because the thresholds are user settings.
 | Path | What it is |
 |---|---|
 | `pipeline/props/` | the pipeline: scraping, transforms, the recommender, the CLI |
-| `pipeline/tests/` | 1217 tests, including golden parity against the original script |
+| `pipeline/tests/` | 1234 tests, including golden parity against the original script |
 | `data/v1/` | generated payloads, committed and served to the app |
 | `worker/` | the Cloudflare Worker that serves those payloads from KV |
 | `app/` | the Expo app: Props, This Week, Compare, Teams, plus matchup and team screens |
