@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T13:01:12Z",
+ "generated_at": "2026-12-12T04:06:20Z",
  "season": 2026,
  "current_week": 14,
  "season_type": "REG",
@@ -8,64 +8,70 @@
  "next_kickoff": "2026-12-13",
  "files": {
   "dvp.json": {
-   "hash": "ec8409389ce1",
-   "bytes": 94658,
-   "changed": false
+   "hash": "946723846a41",
+   "bytes": 94683,
+   "changed": true
   },
   "h2h.json": {
-   "hash": "9fdaedc78e71",
+   "hash": "b868f04c1146",
    "bytes": 78173,
-   "changed": false
+   "changed": true
   },
   "props.json": {
    "hash": "8f601ba5417f",
    "bytes": 164136,
-   "changed": true
+   "changed": false
   },
   "records.json": {
    "hash": "214d1675bcec",
    "bytes": 6542,
-   "changed": true
+   "changed": false
   },
   "results.json": {
    "hash": "4b65db3c0ab0",
    "bytes": 188488,
-   "changed": true
+   "changed": false
   },
   "schedule.json": {
-   "hash": "363fb480fd00",
-   "bytes": 94889,
+   "hash": "4f0769c3ebe7",
+   "bytes": 94890,
    "changed": true
   },
   "stats.json": {
-   "hash": "95d2b259ede0",
-   "bytes": 154611,
-   "changed": false
+   "hash": "022d858749a0",
+   "bytes": 154728,
+   "changed": true
   },
   "usage.json": {
-   "hash": "e6570281e8a3",
-   "bytes": 379450,
-   "changed": false
+   "hash": "80bfa3793d8e",
+   "bytes": 380905,
+   "changed": true
   }
  },
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-11T13:01:11Z",
+   "fetched_at": "2026-12-12T04:05:44Z",
    "games": 7548,
+   "season": 2026
+  },
+  "teamrankings": {
+   "ok": true,
+   "fetched_at": "2026-12-12T04:06:18Z",
+   "stats": 20,
    "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-11T13:01:12Z",
+   "fetched_at": "2026-12-12T04:06:19Z",
    "player_weeks": 13455,
    "prior_player_weeks": 19422,
-   "injuries": 4487,
+   "injuries": 4488,
    "rosters": 34007
   },
   "odds_snapshot": {
    "ok": true,
-   "fetched_at": "2026-12-11T13:01:12Z",
+   "fetched_at": "2026-12-12T04:06:19Z",
    "events": 15,
    "reachable": true
   }
