@@ -17,7 +17,7 @@ from typing import Dict, List, Optional
 from . import results as results_module
 from . import season as season_module
 from .emit import SCHEMA_VERSION, content_hash, now, stats_payload, write_json
-from .sources import http, nflverse
+from .sources import http, nflverse, weather as weather_source
 from .transform import dvp as dvp_module
 from .transform import headtohead, props as props_module, records, schedule
 from .transform import stats as stats_transform
@@ -56,8 +56,12 @@ def build(
     state = season_module.current(games)
     record_source("nflverse_games", True, games=len(games), season=state.season)
 
+    # Built once: this week's games carry a forecast, fetched once per build.
+    schedule_payload = schedule.build(games, state.season, state.week)
+    _weather(schedule_payload, record_source)
+
     if "schedule" in wanted:
-        payload = _wrap(schedule.build(games, state.season, state.week))
+        payload = _wrap(schedule_payload)
         written["schedule.json"] = write_json(out / "schedule.json", payload)
 
     if "records" in wanted:
@@ -107,13 +111,14 @@ def build(
             )
 
             expected = _expected_points(state.season, cache_dir, record_source)
+            snaps = _snap_counts(state.season, cache_dir, record_source)
 
             dvp_payload = dvp_module.build(
                 current_rows, prior_rows, season=state.season, prior_season=state.season - 1
             )
             usage_payload = usage_module.build(
                 current_rows, injuries, season=state.season, week=state.week, rosters=rosters,
-                expected=expected,
+                expected=expected, snaps=snaps,
             )
             if "dvp" in wanted:
                 written["dvp.json"] = write_json(out / "dvp.json", _wrap(dvp_payload))
@@ -122,7 +127,6 @@ def build(
                     out / "usage.json", _wrap(usage_module.public(usage_payload))
                 )
             if "props" in wanted:
-                schedule_payload = schedule.build(games, state.season, state.week)
                 picks = props_module.build(
                     schedule_payload, dvp_payload, usage_payload, week=state.week
                 )
@@ -157,6 +161,36 @@ def _expected_points(season, cache_dir, record_source) -> dict:
         record_source("ffopportunity", True, player_games=0, reachable=False,
                       note=f"{type(exc).__name__}: {exc}")
         return {}
+
+
+def _snap_counts(season, cache_dir, record_source) -> list:
+    """Snap counts per player-game. Without them cards simply carry no snap
+    share, so a failure costs a signal, not the build."""
+    try:
+        rows = nflverse.fetch_snap_counts(season, cache_dir=cache_dir)
+        record_source("nflverse_snaps", True, rows=len(rows))
+        return rows
+    except Exception as exc:  # noqa: BLE001
+        record_source("nflverse_snaps", True, rows=0, reachable=False,
+                      note=f"{type(exc).__name__}: {exc}")
+        return []
+
+
+def _weather(schedule_payload: dict, record_source) -> None:
+    """Attach kickoff forecasts to this week's games. Without them nothing is
+    trimmed for wind, so a failure costs accuracy, not the build."""
+    week = schedule_payload.get("current_week")
+    games = [g for g in schedule_payload["games"] if week is not None and g["week"] == week]
+    try:
+        forecasts = weather_source.forecast_games(games)
+        record_source("open_meteo", True, games=sum("wind_mph" in f for f in forecasts.values()))
+    except Exception as exc:  # noqa: BLE001
+        record_source("open_meteo", True, games=0, reachable=False,
+                      note=f"{type(exc).__name__}: {exc}")
+        return
+    for game in games:
+        if game["id"] in forecasts:
+            game["weather"] = forecasts[game["id"]]
 
 
 def _track_record(out, season, picks, player_rows, games, record_source, written) -> None:

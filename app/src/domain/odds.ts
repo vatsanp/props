@@ -66,6 +66,18 @@ export interface BookLine {
   pWin: number | null;
   /** Expected value per unit staked on the over / yes at this book. */
   ev: number | null;
+  /** This book's first quote, when it has moved since. */
+  open: Quote | null;
+}
+
+/** How a book's line has moved since it opened. Shown, never scored. */
+export interface Move {
+  open: Quote;
+  /** Line now minus line then. Null for anytime TD. */
+  lineDelta: number | null;
+  /** Which side the market moved toward: a higher line, or a shorter over
+   * (yes) price at the same line, is toward the over. */
+  toward: 'over' | 'under' | null;
 }
 
 export interface Lines {
@@ -82,6 +94,8 @@ export interface Lines {
    * the best yes price).
    */
   best: BookLine | null;
+  /** The best book's movement since it opened, when it has moved. */
+  move: Move | null;
   fetchedAt: string | null;
 }
 
@@ -193,19 +207,37 @@ export function quotesFor(
   card: Recommendation,
   odds: Odds | undefined | null,
   now: number = Date.now(),
-): { quotes: BookQuote[]; fetchedAt: string | null } {
-  const none = { quotes: [], fetchedAt: null };
+): { quotes: BookQuote[]; opens: BookQuote[]; fetchedAt: string | null } {
+  const none = { quotes: [], opens: [], fetchedAt: null };
   if (!odds) return none;
   const oddsMarket = MARKETS[card.market]?.oddsMarket;
   if (!oddsMarket) return none;
   const event = findEvent(odds, card);
   if (!event || !(Date.parse(event.commence) > now)) return none;
   const quotes: BookQuote[] = [];
+  const opens: BookQuote[] = [];
   for (const book of odds.books.length ? odds.books : Object.keys(event.books)) {
     const quote = findQuote(event.books[book]?.[oddsMarket], card.player.name);
     if (quote) quotes.push([book, quote]);
+    const open = findQuote(event.open?.[book]?.[oddsMarket], card.player.name);
+    if (open) opens.push([book, open]);
   }
-  return { quotes, fetchedAt: event.fetched_at };
+  return { quotes, opens, fetchedAt: event.fetched_at };
+}
+
+/** Which way a quote moved from `open` to `now`, or null if it did not. */
+export function lineMove(open: Quote, now: Quote, isTd: boolean): Move | null {
+  const lineDelta = isTd || open[0] === null || now[0] === null ? null : now[0] - open[0];
+  let toward: Move['toward'] = null;
+  if (lineDelta) {
+    toward = lineDelta > 0 ? 'over' : 'under';
+  } else if (open[1] !== null && now[1] !== null) {
+    const p = (q: Quote) => (q[2] !== null ? noVig(q[1]!, q[2]) : americanToProb(q[1]!));
+    const shift = p(now) - p(open);
+    toward = Math.abs(shift) < 1e-9 ? null : shift > 0 ? 'over' : 'under';
+  }
+  if (!toward && !lineDelta) return null;
+  return { open, lineDelta, toward };
 }
 
 /**
@@ -219,8 +251,8 @@ export function linesFor(
   now: number = Date.now(),
   model: LineModel = DEFAULT_LINE_MODEL,
 ): Lines | null {
-  const { quotes, fetchedAt } = quotesFor(card, odds, now);
-  return linesFromQuotes(card, quotes, model, fetchedAt);
+  const { quotes, opens, fetchedAt } = quotesFor(card, odds, now);
+  return linesFromQuotes(card, quotes, model, fetchedAt, opens);
 }
 
 /**
@@ -232,9 +264,11 @@ export function linesFromQuotes(
   bookQuotes: BookQuote[],
   model: LineModel = DEFAULT_LINE_MODEL,
   fetchedAt: string | null = null,
+  opens: BookQuote[] = [],
 ): Lines | null {
   const oddsMarket = MARKETS[card.market]?.oddsMarket;
   if (!oddsMarket) return null;
+  const openBy = new Map(opens);
   const isTd = oddsMarket === 'player_anytime_td';
   const quotes = bookQuotes.filter(([, q]) => q[1] !== null && (isTd || q[0] !== null));
   if (!quotes.length) return null;
@@ -265,6 +299,7 @@ export function linesFromQuotes(
       pBook,
       pWin,
       ev: pWin === null ? null : expectedValue(pWin, over!),
+      open: openBy.get(book) ?? null,
     });
   }
 
@@ -294,6 +329,9 @@ export function linesFromQuotes(
     consensus: isTd ? null : median(books.map((b) => b.line!)),
     impliedYes: tdBook,
     best,
+    move: best?.open
+      ? lineMove(best.open, [best.line, best.over, best.under], isTd)
+      : null,
     fetchedAt,
   };
 }

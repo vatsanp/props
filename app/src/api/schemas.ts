@@ -86,6 +86,17 @@ export const gameSchema = z.object({
   spread: nullableNumber,
   total: nullableNumber,
   venue: z.string().nullable(),
+  stadium_id: z.string().nullish(),
+  /** This week's games: the kickoff forecast outdoors, just the roof indoors. */
+  weather: z
+    .object({
+      roof: z.string(),
+      wind_mph: z.number().optional(),
+      gust_mph: nullableNumber.optional(),
+      temp_f: nullableNumber.optional(),
+      precip_in: nullableNumber.optional(),
+    })
+    .optional(),
 });
 
 export const scheduleSchema = z.object({
@@ -212,6 +223,8 @@ export const recommendationSchema = z.object({
     season_carries: z.number().optional(),
     /** Anytime TD: touchdowns a game his carries and targets were worth. */
     expected_tds: z.number().optional(),
+    /** Share of his team's offensive snaps: season, and weighted to recent games. */
+    snap_share: z.object({ season: z.number(), recent: z.number(), games: z.number() }).optional(),
   }),
   defense: z.object({
     team: z.string(),
@@ -231,6 +244,10 @@ export const recommendationSchema = z.object({
   matchup_factor: z.number().optional(),
   /** Vegas's implied total for his team against its usual, where it applies. */
   game_script: z.object({ implied: z.number(), usual: z.number(), factor: z.number() }).optional(),
+  /** Recent snap share over season, where the projection uses it. */
+  snap_factor: z.number().optional(),
+  /** The kickoff forecast at an outdoor stadium, and its toll on this market. */
+  weather: z.object({ wind_mph: z.number(), temp_f: nullableNumber, factor: z.number() }).optional(),
   /** This market's value in each game `per_game` was averaged from. */
   log: z.array(z.number()).optional(),
   /** Anytime-TD markets only: P(at least one TD). */
@@ -273,6 +290,10 @@ export const resultsSchema = z.object({
           card: recommendationSchema.omit({ rationale: true }),
           quotes: z.record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber])),
           quotes_at: z.string().nullish(),
+          /** Each book's opening quote, for the books whose quote had moved. */
+          open_quotes: z
+            .record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber]))
+            .optional(),
           snapshot_at: z.string(),
           result: z.object({
             status: z.enum(['pending', 'final', 'void']),
@@ -309,6 +330,8 @@ export const oddsSchema = z.object({
       markets: z.array(z.string()).optional(),
       // book -> Odds API market -> player (as the book spells it) -> quote
       books: z.record(z.string(), z.record(z.string(), z.record(z.string(), quoteSchema))),
+      /** Same shape: each quote as it was before it first moved. */
+      open: z.record(z.string(), z.record(z.string(), z.record(z.string(), quoteSchema))).optional(),
     }),
   ),
 });

@@ -986,3 +986,158 @@ def test_expected_points_are_read_by_player_and_week():
     Response.text = "season,week,player_id\n2026,3,wr1\n"
     with pytest.raises(nflverse.DatasetError):
         nflverse.fetch_expected_points(2026, cache_dir=None, sess=Session())
+
+
+# --------------------------------------------------------------------------
+# snap share and weather
+
+
+def _snap(week, pct, pfr="KelcTr00", name="Star Tight End", team="KC"):
+    return {"pfr_player_id": pfr, "player": name, "team": team, "week": str(week),
+            "game_type": "REG", "offense_pct": str(pct)}
+
+
+def _snap_rows():
+    return [
+        week_row(week=w, player_id="te1", player_display_name="Star Tight End",
+                 targets=8, receptions=6, receiving_yards=70)
+        for w in range(1, 6)
+    ]
+
+
+def test_snap_share_joins_through_roster_pfr_ids_and_skips_missing_weeks():
+    rosters = [_roster(5, "Star Tight End", "ACT", gsis_id="te1") | {"pfr_id": "KelcTr00"}]
+    snaps = [_snap(w, pct) for w, pct in ((1, 0.6), (2, 0.6), (3, 0.6), (5, 0.9))]  # week 4 missing
+    te = _by_name(usage.build(_snap_rows(), season=2026, week=5, rosters=rosters, snaps=snaps), "TE")[
+        "Star Tight End"
+    ]
+    assert te["snap_share"]["games"] == 4
+    assert te["snap_share"]["season"] == pytest.approx(0.675)
+    assert te["snap_share"]["recent"] > te["snap_share"]["season"], "leans toward week 5"
+
+
+def test_snap_share_falls_back_to_team_and_name_and_needs_three_games():
+    snaps = [_snap(w, 0.7, pfr="Unmapped00") for w in (1, 2, 3)]
+    te = _by_name(usage.build(_snap_rows(), season=2026, week=5, snaps=snaps), "TE")["Star Tight End"]
+    assert te["snap_share"]["season"] == pytest.approx(0.7)
+    few = _by_name(usage.build(_snap_rows(), season=2026, week=5, snaps=snaps[:2]), "TE")["Star Tight End"]
+    assert "snap_share" not in few
+
+
+def test_snap_factor_only_for_backs_volume_and_never_with_a_basis():
+    player = {"snap_share": {"season": 0.5, "recent": 0.6, "games": 6}}
+    assert recommender.snap_factor(player, MARKETS["rb_carries"]) == pytest.approx(1.2)
+    assert recommender.snap_factor(player, MARKETS["rb_rushing_yards"]) == pytest.approx(1.2)
+    assert recommender.snap_factor(player, MARKETS["wr_receptions"]) is None, "display only"
+    assert recommender.snap_factor({**player, "basis": {"kind": "without"}}, MARKETS["rb_carries"]) is None
+    big = {"snap_share": {"season": 0.3, "recent": 0.9, "games": 6}}
+    assert recommender.snap_factor(big, MARKETS["rb_carries"]) == 1.25, "bounded"
+    assert recommender.snap_factor({}, MARKETS["rb_carries"]) is None
+
+
+def test_snap_sentence_only_when_the_share_moved():
+    assert "81% of snaps lately (season 64%)" in recommender._snap_sentence(
+        {"season": 0.64, "recent": 0.81}
+    )
+    assert recommender._snap_sentence({"season": 0.64, "recent": 0.69}) == ""
+
+
+def test_wind_trims_the_passing_game_only():
+    windy = {"wind_mph": 18.0}
+    assert recommender.weather_factor(windy, MARKETS["qb_passing_yards"]) == pytest.approx(1 - 0.012 * 10)
+    assert recommender.weather_factor(windy, MARKETS["wr_receiving_yards"]) == pytest.approx(1 - 0.014 * 10)
+    assert recommender.weather_factor(windy, MARKETS["rb_rushing_yards"]) == 1.0
+    assert recommender.weather_factor({"wind_mph": 6.0}, MARKETS["qb_passing_yards"]) == 1.0
+    assert recommender.weather_factor({"wind_mph": 60.0}, MARKETS["qb_passing_tds"]) == 0.7, "floored"
+    assert recommender.weather_factor({"roof": "dome"}, MARKETS["qb_passing_yards"]) == 1.0
+    assert recommender.weather_factor(None, MARKETS["qb_passing_yards"]) == 1.0
+
+
+def test_cards_carry_the_forecast_and_say_when_it_bites():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    schedule_payload["games"][0]["weather"] = {"wind_mph": 20.0, "temp_f": 30.0, "roof": "outdoor"}
+    schedule_payload["games"][0]["venue"] = "Empower Field"
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = next(c for c in result["recommendations"] if c["market"] == "te_receiving_yards")
+    assert card["weather"] == {"wind_mph": 20.0, "temp_f": 30.0, "factor": pytest.approx(0.832)}
+    assert card["projection"] == pytest.approx(
+        card["projection_base"] * card["matchup_factor"] * 0.832, abs=0.02
+    )
+    assert "Forecast 20 mph wind at Empower Field: projection trimmed 17%." in card["rationale"]
+
+
+def test_every_recent_stadium_is_in_the_table():
+    import csv
+    import pathlib
+    from props import stadiums
+
+    games = pathlib.Path(__file__).resolve().parents[2] / ".cache" / "games.csv"
+    if not games.exists():
+        pytest.skip("no cached games.csv")
+    ids = {r["stadium_id"] for r in csv.DictReader(games.open()) if r["season"] in ("2025", "2026")}
+    assert ids - set(stadiums.STADIUMS) == set()
+    assert stadiums.get("DET00").roof == "dome"
+    assert stadiums.outdoor("GNB00") and not stadiums.outdoor("ATL97")
+
+
+class _ForecastSession:
+    def __init__(self, body):
+        self.body = body
+        self.params = None
+
+    def get(self, url, params=None, **kw):
+        self.params = params
+        body = self.body
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return body
+
+        return Response()
+
+
+def _hourly(start_hour=17, winds=(10, 14, 16, 18, 30)):
+    return {"hourly": {
+        "time": [f"2026-12-13T{h:02d}:00" for h in range(start_hour, start_hour + len(winds))],
+        "wind_speed_10m": list(winds), "wind_gusts_10m": [w + 8 for w in winds],
+        "temperature_2m": [30.0] * len(winds), "precipitation": [0.0, 0.1, 0.0, 0.0, 0.0],
+    }}
+
+
+def test_forecast_takes_three_hours_from_kickoff_and_skips_roofs():
+    from props.sources import weather
+
+    games = [
+        {"id": "gb", "stadium_id": "GNB00", "kickoff": "2026-12-13T18:00:00Z"},
+        {"id": "kc", "stadium_id": "KAN00", "kickoff": "2026-12-13T18:00:00Z"},
+        {"id": "det", "stadium_id": "DET00", "kickoff": "2026-12-13T18:00:00Z"},
+        {"id": "atl", "stadium_id": "ATL97", "kickoff": "2026-12-13T18:00:00Z"},
+        {"id": "nowhere", "stadium_id": "XXX00", "kickoff": "2026-12-13T18:00:00Z"},
+    ]
+    sess = _ForecastSession([_hourly(), _hourly(winds=(1, 2, 3, 4, 5))])
+    out = weather.forecast_games(games, sess=sess)
+    assert out["gb"] == {"wind_mph": 16.0, "gust_mph": 24.0, "temp_f": 30.0, "precip_in": 0.1,
+                         "roof": "outdoor"}
+    assert out["kc"]["wind_mph"] == 3.0
+    assert out["det"] == {"roof": "dome"} and out["atl"] == {"roof": "retractable"}
+    assert "nowhere" not in out
+    assert sess.params["latitude"].count(",") == 1, "one request, two outdoor stadiums"
+    assert weather.at_kickoff(_hourly()["hourly"], "2026-12-20T18:00:00Z") is None, "beyond the forecast"
+
+
+def test_validation_catches_bad_weather_and_snaps(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["weather"] = {"wind_mph": 20, "temp_f": 30, "factor": 0.3}
+    result["recommendations"][0]["player"]["snap_share"] = {"season": 1.4, "recent": 0.5}
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("weather factor" in p for p in problems)
+    assert any("snap_share" in p for p in problems)

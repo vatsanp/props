@@ -62,6 +62,7 @@ def game_payload(row: dict) -> dict:
         "spread": nflverse.as_float(row.get("spread_line")),
         "total": nflverse.as_float(row.get("total_line")),
         "venue": (row.get("stadium") or "").strip() or None,
+        "stadium_id": (row.get("stadium_id") or "").strip() or None,
     }
 
 

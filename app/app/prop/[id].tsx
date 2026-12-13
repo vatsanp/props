@@ -171,6 +171,11 @@ function TheLines({ card, lines }: { card: Recommendation; lines: Lines }) {
             </View>
           );
         })}
+        {lines.move && lines.best ? (
+          <Text style={{ color: theme.muted, fontSize: 13, lineHeight: 19, marginTop: 10 }}>
+            {moveSummary(lines)}
+          </Text>
+        ) : null}
         {verdict ? (
           <Text style={{ color: theme.text, fontSize: 13, lineHeight: 19, marginTop: 10 }}>
             {verdict}
@@ -186,6 +191,19 @@ function TheLines({ card, lines }: { card: Recommendation; lines: Lines }) {
         </Text>
       </Card>
     </>
+  );
+}
+
+/** "FanDuel opened 52.5 −110, now 54.5 −115: moved toward the over." */
+function moveSummary(lines: Lines): string {
+  const move = lines.move!;
+  const best = lines.best!;
+  const quote = (line: number | null, price: number | null) =>
+    lines.isTd ? `yes ${formatAmerican(price)}` : `${line === null ? '—' : trim(line)} ${formatAmerican(price)}`;
+  const side = lines.isTd ? (move.toward === 'over' ? 'a touchdown' : 'no touchdown') : `the ${move.toward}`;
+  return (
+    `${bookName(best.book)} opened ${quote(move.open[0], move.open[1])}, now ${quote(best.line, best.over)}` +
+    (move.toward ? `: moved toward ${side}.` : '.')
   );
 }
 
@@ -404,6 +422,18 @@ function HisUsage({ card }: { card: Recommendation }) {
               />
               <Figure label="Games" value={String(entry.games)} />
             </View>
+            {player.snap_share ? (
+              <View style={{ flexDirection: 'row', gap: 16, marginTop: 14 }}>
+                <Figure
+                  label="Snap share"
+                  value={
+                    Math.round(player.snap_share.recent * 100) !== Math.round(player.snap_share.season * 100)
+                      ? `${Math.round(player.snap_share.season * 100)}% → ${Math.round(player.snap_share.recent * 100)}%`
+                      : `${Math.round(player.snap_share.season * 100)}%`
+                  }
+                />
+              </View>
+            ) : null}
           </>
         )}
       </Card>
@@ -622,6 +652,11 @@ function Caveats({ card, hasLine }: { card: Recommendation; hasLine: boolean }) 
   if (player.status !== 'active') {
     notes.push(`He is listed ${player.status.toLowerCase()} — check before kickoff.`);
   }
+  if (card.weather && card.weather.wind_mph >= 15) {
+    notes.push(
+      `Windy: ${Math.round(card.weather.wind_mph)} mph forecast at kickoff. Wind cuts passing; forecasts change, so check again closer to the game.`,
+    );
+  }
   if (player.basis?.kind === 'estimated') {
     notes.push(
       'His bigger role is an estimate: the work his injured teammates leave is shared out in proportion to what everyone else already gets. It costs the score some confidence.',
@@ -723,6 +758,8 @@ function metricLabel(metric: string): string {
       passing_tds: 'Passing TDs',
       rushing_tds_receiving_tds: 'Touchdowns',
       receiving_air_yards: 'Air yards',
+      rush_td_exp: 'Expected rushing TDs',
+      rec_td_exp: 'Expected receiving TDs',
     }[metric] ?? metric.replace(/_/g, ' ')
   );
 }

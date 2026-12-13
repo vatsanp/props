@@ -25,6 +25,14 @@
  * missing market is fetched, and merged into the lines already held. Without
  * the file, or for an event it does not list, every market is fetched.
  *
+ * ## Line movement
+ *
+ * When a refetch changes a book's quote, the quote it replaced is kept in the
+ * event's `open` (only the first time, so it stays the opener). With one fetch
+ * per game nothing moves and nothing is stored. `ODDS_OPEN_LEAD_HOURS` adds an
+ * early fetch, so the 90-minute fetch has something to compare against: about
+ * double the credits per game, so it is off (0) on the free tier.
+ *
  * ## The free-plan limits this is shaped around
  *
  *   - 10 ms CPU per invocation: JSON.parse of a props response is the cost, so
@@ -52,6 +60,7 @@ export interface OddsEnv {
   ODDS_NEAR_WINDOW_MIN?: string;
   ODDS_EVENTS_PER_TICK?: string;
   ODDS_CREDIT_RESERVE?: string;
+  ODDS_OPEN_LEAD_HOURS?: string;
 }
 
 export interface OddsConfig {
@@ -66,6 +75,9 @@ export interface OddsConfig {
   eventsPerTick: number;
   /** Below this many credits, only near-window fetches go ahead. */
   creditReserve: number;
+  /** Fetch each game once this many hours before kickoff too, for its
+   * opening prices. 0 = off. */
+  openLeadHours: number;
 }
 
 /** [line, over price, under price]. Anytime TD: [null, yes price, no price]. */
@@ -82,6 +94,9 @@ export interface OddsEvent {
   markets?: string[];
   /** book -> market -> player name (as the book spells it) -> quote */
   books: Record<string, Record<string, Record<string, Quote>>>;
+  /** Same shape: each quote as it was before it first moved. Only quotes
+   * that have moved are here. */
+  open?: Record<string, Record<string, Record<string, Quote>>>;
 }
 
 export interface OddsPayload {
@@ -141,6 +156,7 @@ const DEFAULTS = {
   nearWindowMin: 90,
   eventsPerTick: 3,
   creditReserve: 0,
+  openLeadHours: 0,
 };
 
 function int(value: string | undefined, fallback: number): number {
@@ -160,6 +176,7 @@ export function config(env: OddsEnv): OddsConfig {
     nearWindowMin: int(env.ODDS_NEAR_WINDOW_MIN, DEFAULTS.nearWindowMin),
     eventsPerTick: Math.max(1, int(env.ODDS_EVENTS_PER_TICK, DEFAULTS.eventsPerTick)),
     creditReserve: int(env.ODDS_CREDIT_RESERVE, DEFAULTS.creditReserve),
+    openLeadHours: int(env.ODDS_OPEN_LEAD_HOURS, DEFAULTS.openLeadHours),
   };
 }
 
@@ -275,7 +292,10 @@ export function dueEvents(
         fetched < windowOpened ||
         (cfg.nearMin > 0 && now - fetched >= cfg.nearMin * MINUTE);
     } else {
-      isDue = cfg.farMin > 0 && (fetched === null || now - fetched >= cfg.farMin * MINUTE);
+      isDue =
+        (cfg.farMin > 0 && (fetched === null || now - fetched >= cfg.farMin * MINUTE)) ||
+        // The opening fetch: once, the first time the game is this close.
+        (cfg.openLeadHours > 0 && fetched === null && kickoff - now <= cfg.openLeadHours * 60 * MINUTE);
     }
     if (isDue) {
       due.push({ id, near, markets: wanted, full: true });
@@ -319,7 +339,9 @@ export function selectFetches(due: Due[], cfg: OddsConfig, credits: number | nul
  * them).
  */
 export function applyFetch(held: OddsEvent | undefined, fresh: OddsEvent, due: Due): OddsEvent {
-  if (due.full || !held) return { ...fresh, markets: [...due.markets] };
+  const open = held ? moved(held, fresh, due.markets) : undefined;
+  const withOpen = (event: OddsEvent): OddsEvent => (open ? { ...event, open } : event);
+  if (due.full || !held) return withOpen({ ...fresh, markets: [...due.markets] });
   const books: OddsEvent['books'] = {};
   for (const [book, markets] of Object.entries(held.books)) {
     const kept = Object.fromEntries(
@@ -333,7 +355,36 @@ export function applyFetch(held: OddsEvent | undefined, fresh: OddsEvent, due: D
   const markets = ODDS_MARKETS.filter(
     (market) => fetchedMarkets(held).includes(market) || due.markets.includes(market),
   );
-  return { ...fresh, books, markets };
+  return withOpen({ ...fresh, books, markets });
+}
+
+const sameQuote = (a: Quote, b: Quote) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+
+/**
+ * The event's openers after this fetch: every quote already there, plus, for
+ * each quote this fetch changed for the first time, the quote it replaced.
+ * The held quote is still the first one seen until it first moves, so it is
+ * the opener. Undefined when nothing has ever moved.
+ */
+function moved(
+  held: OddsEvent,
+  fresh: OddsEvent,
+  markets: string[],
+): OddsEvent['open'] | undefined {
+  const open: NonNullable<OddsEvent['open']> = structuredClone(held.open ?? {});
+  let any = Object.keys(open).length > 0;
+  for (const [book, byMarket] of Object.entries(held.books)) {
+    for (const [market, players] of Object.entries(byMarket)) {
+      if (!markets.includes(market)) continue;
+      for (const [player, quote] of Object.entries(players)) {
+        const now = fresh.books[book]?.[market]?.[player];
+        if (!now || sameQuote(now, quote) || open[book]?.[market]?.[player]) continue;
+        ((open[book] ??= {})[market] ??= {})[player] = quote;
+        any = true;
+      }
+    }
+  }
+  return any ? open : undefined;
 }
 
 // --------------------------------------------------------------------------
@@ -418,6 +469,7 @@ export function mergeListing(
       fetched_at: held?.fetched_at ?? null,
       ...(held?.markets ? { markets: held.markets } : {}),
       books: held?.books ?? {},
+      ...(held?.open ? { open: held.open } : {}),
     };
   }
   return events;

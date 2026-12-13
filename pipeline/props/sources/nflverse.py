@@ -24,6 +24,7 @@ RELEASE = "https://github.com/nflverse/nflverse-data/releases/download"
 PLAYER_WEEK_URL = RELEASE + "/stats_player/stats_player_week_{season}.csv"
 INJURIES_URL = RELEASE + "/injuries/injuries_{season}.csv"
 ROSTERS_URL = RELEASE + "/weekly_rosters/roster_weekly_{season}.csv"
+SNAP_COUNTS_URL = RELEASE + "/snap_counts/snap_counts_{season}.csv"
 #: ffverse's expected-points model, built on nflverse play-by-play: what each
 #: player's carries and targets were worth given where they happened.
 EXPECTED_POINTS_URL = (
@@ -115,6 +116,21 @@ def fetch_rosters(season: int, cache_dir: Optional[str] = ".cache", sess=None) -
             rows, ["season", "week", "team", "full_name", "gsis_id", "status"],
             f"roster_weekly_{season}.csv",
         )
+    return rows
+
+
+def fetch_snap_counts(season: int, cache_dir: Optional[str] = ".cache", sess=None) -> List[dict]:
+    """Offensive snaps per player-game, keyed by Pro Football Reference ids
+    (joined to gsis ids through the rosters' pfr_id). Raises on a failed fetch;
+    the build treats that as "no snap shares this run"."""
+    sess = sess or http.session()
+    url = SNAP_COUNTS_URL.format(season=season)
+    text = _fetch_cached(sess, url, cache_dir, f"snap_counts_{season}.csv")
+    rows = _rows(text)
+    _require_columns(
+        rows, ["pfr_player_id", "player", "team", "week", "game_type", "offense_pct"],
+        f"snap_counts_{season}.csv",
+    )
     return rows
 
 

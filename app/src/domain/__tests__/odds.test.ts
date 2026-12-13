@@ -14,6 +14,7 @@ import {
   bookShort,
   findQuote,
   formatAmerican,
+  lineMove,
   linesFor,
   normalizeName,
   teamIdFromName,
@@ -66,11 +67,11 @@ const PAYLOAD: Pick<PropsPayload, 'weights' | 'line_weight' | 'line_model'> = {
 function linesWithEv(ev: number): Lines {
   const book: BookLine = {
     book: 'fanduel', line: 54.5, over: -110, under: -110,
-    chance: { p: 0.5, pDist: 0.5, hits: 5, games: 10 }, pBook: 0.5, pWin: 0.5, ev,
+    chance: { p: 0.5, pDist: 0.5, hits: 5, games: 10 }, pBook: 0.5, pWin: 0.5, ev, open: null,
   };
   return {
     oddsMarket: 'player_reception_yds', isTd: false, books: [book],
-    consensus: 54.5, impliedYes: null, best: book, fetchedAt: null,
+    consensus: 54.5, impliedYes: null, best: book, move: null, fetchedAt: null,
   };
 }
 
@@ -175,6 +176,39 @@ test('lines: every book priced, the median, and the best EV as the best over', (
   assert.equal(bookShort('espnbet'), 'theScore');
   assert.equal(bookShort('somenewbook'), 'somenewbook');
   assert.equal(lines.isTd, false);
+});
+
+test('movement: openers are matched per book, and the best book carries its move', () => {
+  const moved: Odds = {
+    ...GAME,
+    events: {
+      e1: {
+        ...GAME.events.e1!,
+        open: {
+          fanduel: { player_reception_yds: { 'T. Kelce': [52.5, -110, -110] } },
+          espnbet: { player_reception_yds: { 'Travis Kelce': [55.5, -125, 105] } },
+        },
+      },
+    },
+  };
+  const lines = linesFor(card(), moved, NOW)!;
+  const fd = lines.books.find((b) => b.book === 'fanduel')!;
+  assert.deepEqual(fd.open, [52.5, -110, -110], 'matched by the same loose name rules');
+  assert.equal(lines.books.find((b) => b.book === 'draftkings')!.open, null);
+  if (lines.best?.book === 'fanduel') assert.equal(lines.move?.lineDelta, 2);
+  assert.equal(linesFor(card(), GAME, NOW)!.move, null, 'nothing moved, nothing shown');
+});
+
+test('movement: a higher line or a shorter over is toward the over', () => {
+  assert.deepEqual(lineMove([54.5, -110, -110], [57.5, -110, -110], false), {
+    open: [54.5, -110, -110], lineDelta: 3, toward: 'over',
+  });
+  assert.equal(lineMove([54.5, -110, -110], [53.5, -120, 100], false)!.toward, 'under');
+  assert.equal(lineMove([54.5, -110, -110], [54.5, -125, 105], false)!.toward, 'over', 'same line, juiced over');
+  assert.equal(lineMove([54.5, -110, -110], [54.5, -110, -110], false), null);
+  const td = lineMove([null, 150, -190], [null, 120, -160], true)!;
+  assert.equal(td.toward, 'over', 'a shorter yes price');
+  assert.equal(td.lineDelta, null);
 });
 
 test('lines: anytime TD prices every book against the two-sided books\' chance', () => {

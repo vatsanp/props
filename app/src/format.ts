@@ -111,6 +111,8 @@ export function projectionSteps(card: {
   projection_basis?: 'average' | 'opportunity' | 'recent' | 'expected_tds';
   matchup_factor?: number;
   game_script?: { implied: number; usual: number; factor: number };
+  snap_factor?: number;
+  weather?: { wind_mph: number; factor: number };
   defense: { team: string };
   player: {
     per_game: number;
@@ -119,6 +121,7 @@ export function projectionSteps(card: {
     recent_carries?: number;
     season_carries?: number;
     expected_tds?: number;
+    snap_share?: { season: number; recent: number };
   };
 }): ProjectionStep[] {
   const { player } = card;
@@ -154,6 +157,18 @@ export function projectionSteps(card: {
           script.factor,
         ),
       );
+    }
+    const share = player.snap_share;
+    if (card.snap_factor !== undefined && share) {
+      steps.push(
+        ...factorStep(
+          `Snap share lately ${Math.round(share.recent * 100)}% (season ${Math.round(share.season * 100)}%)`,
+          card.snap_factor,
+        ),
+      );
+    }
+    if (card.weather) {
+      steps.push(...factorStep(`Wind ${Math.round(card.weather.wind_mph)} mph`, card.weather.factor));
     }
   } else if (base > 0) {
     // Older payloads: one combined matchup factor.

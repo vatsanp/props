@@ -117,10 +117,14 @@ def snapshot(results: dict, picks: dict, odds: Optional[dict], now: _dt.datetime
         for card in cards:
             old = previous.get(card["id"])
             quotes = _quotes(event, card) if event else {}
+            # The first price each book posted, when the Worker has seen two
+            # (line movement; only with an early or repeated fetch).
+            opens = _quotes(event, card, "open") if event else {}
             entry = {
                 "card": {k: v for k, v in card.items() if k != "rationale"},
                 "quotes": quotes,
                 "quotes_at": event.get("fetched_at") if quotes else None,
+                **({"open_quotes": opens} if opens else {}),
                 "snapshot_at": stamp,
                 "result": {"status": "pending", "actual": None},
             }
@@ -129,7 +133,14 @@ def snapshot(results: dict, picks: dict, odds: Optional[dict], now: _dt.datetime
                 # the event): keep what it had last time.
                 entry["quotes"] = old["quotes"]
                 entry["quotes_at"] = old.get("quotes_at")
-            if old and old["card"] == entry["card"] and old["quotes"] == entry["quotes"]:
+                if old.get("open_quotes"):
+                    entry["open_quotes"] = old["open_quotes"]
+            if (
+                old
+                and old["card"] == entry["card"]
+                and old["quotes"] == entry["quotes"]
+                and old.get("open_quotes") == entry.get("open_quotes")
+            ):
                 entry = old  # unchanged: keep its timestamp, so the file does too
             held[card["id"]] = entry
     return results
@@ -248,12 +259,13 @@ def _find_event(odds: dict, card: dict) -> Optional[dict]:
     return None
 
 
-def _quotes(event: dict, card: dict) -> Dict[str, Quote]:
+def _quotes(event: dict, card: dict, key: str = "books") -> Dict[str, Quote]:
+    """Each book's quote for this card: current ("books") or opening ("open")."""
     market = MARKETS.get(card["market"])
     if market is None:
         return {}
     out: Dict[str, Quote] = {}
-    for book, markets in sorted((event.get("books") or {}).items()):
+    for book, markets in sorted((event.get(key) or {}).items()):
         quote = find_quote(markets.get(market.odds_market), card["player"]["name"])
         if quote and len(quote) == 3 and quote[1] is not None:
             out[book] = list(quote)

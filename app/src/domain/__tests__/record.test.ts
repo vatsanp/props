@@ -67,6 +67,41 @@ const bet = (e: ResultsEntry, week = WEEK) => gradeEntry(e, week) as GradedBet;
 
 // --------------------------------------------------------------------------
 
+test('movement: bets split by which way the best line moved, unknown left out', () => {
+  const withOpen = (open: ResultsEntry['quotes'], id: string, quotes?: ResultsEntry['quotes']) => ({
+    ...entry(63, quotes),
+    card: card({ id }),
+    open_quotes: open,
+  });
+  assert.equal(bet(withOpen({ fanduel: [52.5, -110, -110] }, 'a')).move, 'toward', 'up from 52.5');
+  assert.equal(bet(withOpen({ fanduel: [56.5, -110, -110] }, 'b')).move, 'against');
+  const otherBook = withOpen({ draftkings: [57.5, -110, -110] }, 'c', {
+    fanduel: [54.5, -110, -110], draftkings: [58.5, -110, -110],
+  });
+  assert.equal(bet(otherBook).move, 'none', 'a second fetch happened; the best book did not move');
+  assert.equal(bet(entry(63)).move, null, 'one fetch: unknown');
+  const results: Results = {
+    season: 2026,
+    weeks: {
+      '14': {
+        ...WEEK,
+        cards: {
+          a: withOpen({ fanduel: [52.5, -110, -110] }, 'a'),
+          b: withOpen({ fanduel: [56.5, -110, -110] }, 'b'),
+          d: { ...entry(63), card: card({ id: 'd' }) },
+        },
+      },
+    },
+  };
+  const summary = summarize(results);
+  assert.deepEqual(summary.byMove.map((b) => [b.label, b.count]), [
+    ['Line moved our way', 1],
+    ['Line moved against us', 1],
+  ]);
+  const quiet: Results = { season: 2026, weeks: { '14': { ...WEEK, cards: { d: entry(63) } } } };
+  assert.deepEqual(summarize(quiet).byMove, [], 'nothing to show until a line has moved');
+});
+
 test('settling: over, under, push on the best line', () => {
   assert.equal(bet(entry(63)).outcome, 'win');
   assert.equal(bet(entry(41)).outcome, 'loss');

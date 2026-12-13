@@ -62,6 +62,13 @@ export default function RecordScreen() {
       <SectionTitle>By market</SectionTitle>
       <BucketTable rows={summary.byMarket} />
 
+      {summary.byMove.length ? (
+        <>
+          <SectionTitle>Line movement</SectionTitle>
+          <BucketTable rows={summary.byMove} />
+        </>
+      ) : null}
+
       {summary.noLine.length ? (
         <>
           <SectionTitle>No line: beat his average?</SectionTitle>

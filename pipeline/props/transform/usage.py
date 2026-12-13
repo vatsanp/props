@@ -40,6 +40,13 @@ from the ones before it) said it helps:
   projections toward these (props.py). A game the file does not cover yet uses
   the touchdowns he actually scored, so a lagging file never drags him to zero.
 
+- `snap_share` ({season, recent}): the share of his team's offensive snaps he
+  was on the field for, over the season and weighted toward his latest games
+  (half-life SNAP_HALF_LIFE). Snap share moves before targets and carries do,
+  so a rising one is an early sign of a bigger role. From nflverse's snap
+  counts, joined through the rosters' Pro Football Reference ids. Weeks the
+  file does not cover are simply missing, not zero.
+
 Each entry also carries a `log`: the per-game rows its `per_game` was averaged
 from (the window's games, scaled the same way for an estimate). The
 recommender turns it into a card's game log, which the app uses to see how
@@ -92,6 +99,12 @@ RECENT_HALF_LIFE = 4.0
 #: Player-games a position needs before its expected-yards fit is trusted.
 MIN_FIT_ROWS = 100
 
+#: Games over which a game's weight halves in `snap_share.recent`.
+SNAP_HALF_LIFE = 2.0
+
+#: Games of snap counts a player needs before his snap share is published.
+MIN_SNAP_GAMES = 3
+
 
 def _metric_columns() -> Dict[str, set]:
     """position -> every column any market for that position needs."""
@@ -115,6 +128,7 @@ def build(
     week: Optional[int] = None,
     rosters: Optional[List[dict]] = None,
     expected: Optional[Dict[tuple, tuple]] = None,
+    snaps: Optional[List[dict]] = None,
 ) -> dict:
     """`expected`: (player_id, week) -> (rush_td_exp, rec_td_exp), from
     nflverse.fetch_expected_points."""
@@ -174,6 +188,7 @@ def build(
 
     status = _injury_index(injuries or [], week)
     roster = _Roster(rosters or [], week)
+    snap_index = SnapIndex(snaps or [], rosters or [])
 
     out: Dict[str, Dict[str, list]] = {}
     weekly: Dict[int, list] = {}
@@ -208,6 +223,9 @@ def build(
             "status": _status(player, status, roster),
             "log": _log(player["weeks"]),
         }
+        share = snap_share(snap_index.series(player))
+        if share:
+            entry["snap_share"] = share
         out.setdefault(player["team"], {}).setdefault(position, []).append(entry)
         weekly[id(entry)] = player["weeks"]
 
@@ -285,6 +303,58 @@ def fit_expected_yards(rows: List[dict]) -> Dict[str, dict]:
             "rows": int(n),
         }
     return fits
+
+
+class SnapIndex:
+    """Offensive snap share per (gsis id, week), from nflverse snap counts.
+
+    Snap counts carry Pro Football Reference ids; the weekly rosters map those
+    to the gsis ids everything else uses. A player the rosters do not map is
+    matched by team and name instead.
+    """
+
+    def __init__(self, snaps: List[dict], rosters: List[dict]):
+        gsis_by_pfr = {
+            row["pfr_id"]: row["gsis_id"]
+            for row in rosters
+            if row.get("pfr_id") and row.get("gsis_id")
+        }
+        self.by_id: Dict[tuple, float] = {}
+        self.by_name: Dict[tuple, float] = {}
+        for row in snaps:
+            if (row.get("game_type") or "REG") != "REG":
+                continue
+            week = nflverse.as_int(row.get("week"))
+            pct = nflverse.as_float(row.get("offense_pct"))
+            if week is None or pct is None:
+                continue
+            gsis = gsis_by_pfr.get(row.get("pfr_player_id") or "")
+            if gsis:
+                self.by_id[(gsis, week)] = pct
+            team = _team(row.get("team"))
+            if team:
+                self.by_name[(_status_key(team, row.get("player")), week)] = pct
+
+    def series(self, player: dict) -> List[float]:
+        """His snap share in each of his games the file covers, in week order."""
+        out = []
+        for week, team, _ in sorted(player["weeks"], key=lambda r: r[0]):
+            pct = self.by_id.get((player["id"], week)) if player["id"] else None
+            if pct is None:
+                pct = self.by_name.get((_status_key(team, player["name"]), week))
+            if pct is not None:
+                out.append(pct)
+        return out
+
+
+def snap_share(series: List[float], half_life: Optional[float] = None) -> Optional[dict]:
+    if len(series) < MIN_SNAP_GAMES:
+        return None
+    return {
+        "season": round(sum(series) / len(series), 3),
+        "recent": round(recent_average(series, half_life or SNAP_HALF_LIFE), 3),
+        "games": len(series),
+    }
 
 
 def _expected_tds(values: Dict[str, float], ep: Optional[tuple]) -> None:

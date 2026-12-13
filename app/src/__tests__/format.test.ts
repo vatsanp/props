@@ -98,6 +98,18 @@ assert.equal(
     ['Vegas: 27.5 points vs usual 22.8', '× 1.21'],
     ['Projection', '0.53 TD'],
   ], 'a neutral matchup factor is not a step');
+  const windy = projectionSteps({
+    defense: { team: 'DEN' }, projection: 73.3, projection_base: 70, projection_basis: 'recent',
+    matchup_factor: 1.05, snap_factor: 1.08, weather: { wind_mph: 19.4, factor: 0.94 },
+    player: { per_game: 65, unit: 'yds', recent_carries: 18, season_carries: 16,
+              snap_share: { season: 0.64, recent: 0.81 } },
+  });
+  assert.deepEqual(windy.slice(-4).map((s) => [s.label, s.value]), [
+    ['Matchup vs DEN', '× 1.05'],
+    ['Snap share lately 81% (season 64%)', '× 1.08'],
+    ['Wind 19 mph', '× 0.94'],
+    ['Projection', '73.3 yds'],
+  ]);
   const split = projectionSteps({
     ...base, projection: 66, projection_base: 60, matchup_factor: 1.1,
   });

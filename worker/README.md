@@ -128,10 +128,16 @@ at `/`.
 | `ODDS_NEAR_MIN` | `0` (once, on entry) | `20` | `5` |
 | `ODDS_CREDIT_RESERVE` | `0` | `500` | `2000` |
 | `ODDS_EVENTS_PER_TICK` | `3` | `3` | `3`, or more on Workers Paid |
+| `ODDS_OPEN_LEAD_HOURS` | `0` (off) | `24` | `24` |
 
 On the defaults, each game is fetched once, when it enters the 90 minutes before
 kickoff, for its cards' 3-6 markets. That is about 70 credits a week (it was
 16 games × 7 = 112 before per-game markets), inside 500 a month.
+`ODDS_OPEN_LEAD_HOURS` adds one early fetch per game, so the app can show how
+each line moved before kickoff (it never changes the score; the track record
+splits bets by it). That doubles the credits per game, so it is off on the free
+tier. When a refetch changes a quote, the quote it replaced is kept in the
+event's `open`, once; with one fetch per game nothing is stored.
 Below `ODDS_CREDIT_RESERVE`, only games inside the window are fetched. With less
 than one refresh left, nothing is fetched.
 

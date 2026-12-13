@@ -79,6 +79,7 @@ function report(heading: string, s: Summary): void {
   table('Line-aware score', [s.all, ...s.byScore]);
   table('Cap', s.byCap);
   table('Market', s.byMarket);
+  if (s.byMove.length) table('Line movement (best book, before kickoff)', s.byMove);
   table('No line: did he beat his average? (pipeline score)', s.noLineByScore, false);
 }
 

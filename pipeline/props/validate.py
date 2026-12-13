@@ -114,6 +114,13 @@ def _check_schedule(out: pathlib.Path, season, problems: List[str]) -> None:
                 problems.append(f"schedule: {game.get('id')} has bad {side} {game.get(side)!r}")
         if game.get("kickoff") and not game["kickoff"].endswith("Z"):
             problems.append(f"schedule: {game['id']} kickoff is not UTC")
+        weather = game.get("weather")
+        if weather is not None:
+            if weather.get("roof") not in {"outdoor", "dome", "retractable"}:
+                problems.append(f"schedule: {game['id']} weather roof {weather.get('roof')!r}")
+            wind = weather.get("wind_mph")
+            if wind is not None and not 0 <= wind <= 80:
+                problems.append(f"schedule: {game['id']} wind {wind!r}")
 
     week = payload.get("current_week")
     if week is not None and not (1 <= week <= 22):
@@ -225,6 +232,20 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
         factor = card.get("matchup_factor")
         if factor is not None and not 0.5 <= factor <= 2.0:
             problems.append(f"props: {player['name']} matchup_factor {factor}")
+        snap = card.get("snap_factor")
+        if snap is not None and not 0.75 <= snap <= 1.3:
+            problems.append(f"props: {player['name']} snap_factor {snap}")
+        share = player.get("snap_share")
+        if share is not None and not all(
+            0.0 <= share.get(k, -1) <= 1.0 for k in ("season", "recent")
+        ):
+            problems.append(f"props: {player['name']} snap_share {share!r}")
+        weather = card.get("weather")
+        if weather is not None:
+            if not 0.6 <= weather.get("factor", 0) <= 1.0:
+                problems.append(f"props: {player['name']} weather factor {weather.get('factor')}")
+            if not 0 <= weather.get("wind_mph", -1) <= 80:
+                problems.append(f"props: {player['name']} wind {weather.get('wind_mph')!r}")
         script = card.get("game_script")
         if script is not None:
             if not 0.7 <= script.get("factor", 0) <= 1.4:
@@ -301,9 +322,10 @@ def _check_results(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"{where}: status {status!r}")
             elif status == "final" and not isinstance(result.get("actual"), (int, float)):
                 problems.append(f"{where}: final with no actual")
-            for book, quote in (entry.get("quotes") or {}).items():
-                if not isinstance(quote, list) or len(quote) != 3:
-                    problems.append(f"{where}: {book} quote {quote!r}")
+            for key in ("quotes", "open_quotes"):
+                for book, quote in (entry.get(key) or {}).items():
+                    if not isinstance(quote, list) or len(quote) != 3:
+                        problems.append(f"{where}: {book} {key} {quote!r}")
             if entry.get("snapshot_at") and card.get("kickoff"):
                 if entry["snapshot_at"] > card["kickoff"]:
                     problems.append(f"{where}: snapshot taken after kickoff")

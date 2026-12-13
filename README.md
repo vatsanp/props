@@ -24,9 +24,14 @@ is judged as a bet:
   usually worth (receiving yards), his recent carries (backs), or what his
   touches are worth given where on the field they happened (anytime TD). Then
   it is stretched, at half strength, by the matchup, and for touchdowns and
-  passing by Vegas's implied team total against the team's usual one.
+  passing by Vegas's implied team total against the team's usual one. A back's
+  carries and rushing yards follow his recent snap share, and outdoor passing
+  props are trimmed for the kickoff wind forecast (Open-Meteo).
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
+
+When a line has moved since it opened (only with an early fetch, see
+worker/README.md), the prop screen says which way; the score ignores it.
 
 The row shows the book with the best EV. EV moves the score by up to 20 points
 and also caps it: a bet with no edge at its price tops out at 80, however good

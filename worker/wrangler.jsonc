@@ -48,7 +48,8 @@
     // Sportsbook lines (src/odds.ts). Needs the secret too:
     //   npx wrangler secret put ODDS_API_KEY
     // Defaults fit The Odds API free tier (500 credits/month): each game is
-    // fetched once, as it enters the 90 minutes before kickoff, at ~7 credits.
+    // fetched once, as it enters the 90 minutes before kickoff, for the 3-6
+    // markets its cards need (data/v1/lines.json), a credit each.
     // Suggested values for paid plans (minutes):
     //   $30, 20K credits:   FAR_MIN 180, NEAR_MIN 20, NEAR_WINDOW_MIN 120
     //   $59, 100K credits:  FAR_MIN 60,  NEAR_MIN 5,  NEAR_WINDOW_MIN 180
@@ -63,6 +64,10 @@
     // Caps CPU per tick (free plan: 10 ms). Raise it on Workers Paid.
     "ODDS_EVENTS_PER_TICK": "3",
     // Below this many credits, only games inside the window are fetched.
-    "ODDS_CREDIT_RESERVE": "0"
+    "ODDS_CREDIT_RESERVE": "0",
+    // Hours before kickoff for one extra, early fetch per game, so the app can
+    // show how each line has moved. Doubles credits per game: keep 0 on the
+    // free tier; 24 on a paid plan (FAR_MIN > 0 records movement anyway).
+    "ODDS_OPEN_LEAD_HOURS": "0"
   }
 }

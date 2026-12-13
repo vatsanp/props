@@ -14,6 +14,10 @@
  * Cards that had no line are still measured, on whether he beat his average,
  * which is the claim the pipeline score alone makes.
  *
+ * Where the Worker saw a line move before kickoff, bets are also split by
+ * which way it moved: toward our over (the market agreed) or away from it.
+ * The score ignores movement; this is how we find out whether it should not.
+ *
  * Overrides re-score everything with different tuning (scripts/record.ts), to
  * see whether, say, a lower cap would have picked better.
  *
@@ -47,6 +51,9 @@ export interface GradedBet {
   actual: number;
   outcome: Outcome;
   profit: number;
+  /** Which way the best book's line moved before kickoff; null when unknown
+   * (no book's quote was seen to move, so we cannot tell one fetch from none). */
+  move: 'toward' | 'against' | 'none' | null;
 }
 
 export interface GradedNoLine {
@@ -89,8 +96,16 @@ export interface Summary {
   byScore: Bucket[];
   byMarket: Bucket[];
   byCap: Bucket[];
+  /** Bets whose line movement is known, by direction. Empty until then. */
+  byMove: Bucket[];
   noLineByScore: Bucket[];
 }
+
+export const MOVE_LABELS = {
+  toward: 'Line moved our way',
+  against: 'Line moved against us',
+  none: 'No move',
+} as const;
 
 export const SCORE_BANDS: Array<[string, number]> = [
   ['90+', 0.9],
@@ -124,7 +139,8 @@ export function gradeEntry(
   const { line_weight: lineWeight, ...modelOverrides } = overrides;
   const model: LineModel = { ...(week.line_model ?? DEFAULT_LINE_MODEL), ...modelOverrides };
   const quotes = Object.entries(entry.quotes) as BookQuote[];
-  const lines = linesFromQuotes(card, quotes, model, entry.quotes_at ?? null);
+  const opens = Object.entries(entry.open_quotes ?? {}) as BookQuote[];
+  const lines = linesFromQuotes(card, quotes, model, entry.quotes_at ?? null, opens);
   const live = liveScore(
     card,
     { weights: week.weights ?? {}, line_weight: lineWeight ?? week.line_weight, line_model: model },
@@ -168,6 +184,17 @@ export function gradeEntry(
     actual,
     outcome,
     profit,
+    // Openers are stored only for quotes that moved, so a best book without
+    // one moved not at all -- if any book's did (proof of a second fetch).
+    move: lines.move
+      ? lines.move.toward === 'under'
+        ? 'against'
+        : lines.move.toward === 'over'
+          ? 'toward'
+          : 'none'
+      : opens.length
+        ? 'none'
+        : null,
   };
 }
 
@@ -231,6 +258,11 @@ export function summarize(results: Results, overrides: Overrides = {}): Summary 
       'Not capped',
       'Capped at the price',
     ]),
+    byMove: grouped(
+      bets.filter((b) => b.move !== null),
+      (b) => MOVE_LABELS[b.move!],
+      [MOVE_LABELS.toward, MOVE_LABELS.none, MOVE_LABELS.against],
+    ),
     noLineByScore: grouped(noLine, (b) => band(b.score), bands),
   };
 }

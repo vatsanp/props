@@ -221,3 +221,24 @@ def test_validation_catches_a_bad_record(tmp_path):
     assert any("final with no actual" in p for p in problems)
     assert any("fanduel quote" in p for p in problems)
     assert len(problems) == 2
+
+
+def test_opening_prices_are_frozen_beside_the_current_ones():
+    feed = odds()
+    feed["events"]["e1"]["open"] = {
+        "fanduel": {"player_reception_yds": {"Travis Kelce": [52.5, -110, -110]}},
+    }
+    entry = entries(results.snapshot(fresh(), picks(card()), feed, BEFORE))[card()["id"]]
+    assert entry["open_quotes"] == {"fanduel": [52.5, -110, -110]}
+    plain = entries(results.snapshot(fresh(), picks(card()), odds(), BEFORE))[card()["id"]]
+    assert "open_quotes" not in plain, "no opener seen, no field"
+
+
+def test_openers_survive_a_run_without_odds():
+    feed = odds()
+    feed["events"]["e1"]["open"] = {
+        "fanduel": {"player_reception_yds": {"Travis Kelce": [52.5, -110, -110]}},
+    }
+    record = results.snapshot(fresh(), picks(card()), feed, BEFORE)
+    record = results.snapshot(record, picks(card()), None, BEFORE + dt.timedelta(minutes=10))
+    assert entries(record)[card()["id"]]["open_quotes"] == {"fanduel": [52.5, -110, -110]}

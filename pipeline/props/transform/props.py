@@ -20,6 +20,7 @@ walk-forward backtest of 2026 (weeks 5-13, each predicted from the weeks
 before) showed it helps:
 
     projection = base x matchup_factor x game_script.factor
+                 x snap_factor x weather.factor
 
 `base` is his average, except:
 
@@ -46,6 +47,20 @@ A back's touchdowns keep half: a run defense that gives up scores matters.
 total) over its usual implied total, raised to GAME_SCRIPT_EXPONENT, bounded.
 It helped anytime TD, passing TDs (-3.0% error) and passing yards (-1.9%); for
 receiving, rushing, receptions and carries it was noise, so they get none.
+
+`snap_factor` is his recent snap share over his season one, raised to
+SNAP_EXPONENT, bounded, and never on a card whose role is already rebuilt
+around an injured teammate (`basis`). It helped backs' carries (-2.0% error)
+and rushing yards (-1.8%) only; for receivers and tight ends it made every
+market worse, so there it is shown, not used.
+
+`weather.factor` trims the passing game for wind at an outdoor stadium:
+1 - slope x (forecast mph over WIND_THRESHOLD), floored. Fitted on 2019-2024
+games against Open-Meteo's archived wind for each kickoff (the same source as
+the forecast) and confirmed on 2025-26: in games at 12+ mph it cut the error
+2-9% for passing yards and TDs and for receivers' and tight ends' yards and
+catches. Backs' and rushing markets showed no effect and get none; neither do
+touchdown props, where the fit was noise.
 
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
@@ -155,6 +170,29 @@ MIN_SCRIPT_GAMES = 2
 #: Below this gap from 1, the rationale does not mention game script.
 SCRIPT_NOTE_GAP = 0.05
 
+#: Markets whose projection follows his recent snap share against his season
+#: one, and how hard. Every other market shows it but does not use it.
+SNAP_EXPONENT: Dict[str, float] = {"rb_carries": 1.0, "rb_rushing_yards": 1.0}
+SNAP_FACTOR_BOUNDS = (0.8, 1.25)
+
+#: Recent and season snap shares this far apart get a sentence on the card.
+SNAP_NOTE_GAP = 0.08
+
+#: Wind: projection lost per mph of forecast wind above WIND_THRESHOLD.
+WIND_EFFECTS = {
+    "qb_passing_yards": 0.012,
+    "qb_passing_tds": 0.024,
+    "wr_receiving_yards": 0.014,
+    "te_receiving_yards": 0.014,
+    "wr_receptions": 0.009,
+    "te_receptions": 0.012,
+}
+WIND_THRESHOLD = 8.0
+WIND_FLOOR = 0.7
+
+#: A weather factor at or below this gets a sentence on the card.
+WEATHER_NOTE_FACTOR = 0.97
+
 
 def league_averages(dvp_payload: dict) -> Dict[Tuple[str, str], float]:
     """Mean allowed per game across every defense, per (position, metric)."""
@@ -220,6 +258,26 @@ def game_script(game: dict, team: str, games: List[dict]) -> Optional[dict]:
     if not implied or not usual or usual <= 0:
         return None
     return {"implied": implied[team], "usual": usual}
+
+
+def snap_factor(player: dict, market: Market) -> Optional[float]:
+    """Recent snap share against season, for the markets that use it; None
+    when it does not apply."""
+    k = SNAP_EXPONENT.get(market.id)
+    share = player.get("snap_share")
+    if not k or not share or player.get("basis") or share["season"] <= 0:
+        return None
+    low, high = SNAP_FACTOR_BOUNDS
+    return min(max((share["recent"] / share["season"]) ** k, low), high)
+
+
+def weather_factor(weather: Optional[dict], market: Market) -> float:
+    """The forecast wind's toll on this market. 1 indoors or with no forecast."""
+    slope = WIND_EFFECTS.get(market.id)
+    wind = (weather or {}).get("wind_mph")
+    if not slope or wind is None:
+        return 1.0
+    return max(1 - slope * max(0.0, wind - WIND_THRESHOLD), WIND_FLOOR)
 
 
 def script_factor(script: Optional[dict], market: Market) -> float:
@@ -357,8 +415,16 @@ def _card(
     total = score(cell["softness_pct"], usage_pct, conf)
     matchup = matchup_factor(cell["allowed_per_game"], league_avg, matchup_strength(market))
     vegas = script_factor(script, market)
-    projected = round(base * matchup * vegas, 2)
+    snaps = snap_factor(player, market)
+    weather = game.get("weather")
+    wind = weather_factor(weather, market)
+    projected = round(base * matchup * vegas * (snaps or 1.0) * wind, 2)
     signals = _market_signals(player, market)
+    weather_field = (
+        {"wind_mph": weather["wind_mph"], "temp_f": weather.get("temp_f"), "factor": round(wind, 3)}
+        if weather and weather.get("wind_mph") is not None
+        else None
+    )
     script_field = (
         {
             "implied": round(script["implied"], 2),
@@ -396,6 +462,7 @@ def _card(
             "per_game": round(produced, 2),
             "unit": market.unit,
             **({"basis": _card_basis(basis, player, market, share_column)} if basis else {}),
+            **({"snap_share": player["snap_share"]} if player.get("snap_share") else {}),
             **signals,
         },
         "defense": {
@@ -415,6 +482,10 @@ def _card(
         # The defense's stretch at this market's strength, then Vegas's.
         "matchup_factor": round(matchup, 3),
         **({"game_script": script_field} if script_field else {}),
+        # His recent snap share against his season one, where it is applied.
+        **({"snap_factor": round(snaps, 3)} if snaps is not None else {}),
+        # The forecast at an outdoor stadium, and its toll on this market.
+        **({"weather": weather_field} if weather_field else {}),
         "projection": projected,
         # This market's value in each game his per_game was averaged from, so
         # the app can count how often he cleared a line.
@@ -430,7 +501,9 @@ def _card(
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
         ) + _base_sentence(market, produced, base, how, signals)
-        + _script_sentence(offense, script_field),
+        + _snap_sentence(player.get("snap_share"))
+        + _script_sentence(offense, script_field)
+        + _weather_sentence(game, weather_field),
     }
 
 
@@ -508,6 +581,25 @@ def _base_sentence(market: Market, produced: float, base: float, how: str, signa
     return (
         f" Recent carries: {signals['recent_carries']:.1f} a game"
         f" (season {signals['season_carries']:.1f}), so the projection uses those."
+    )
+
+
+def _snap_sentence(share: Optional[dict]) -> str:
+    if not share or abs(share["recent"] - share["season"]) < SNAP_NOTE_GAP:
+        return ""
+    return (
+        f" On the field for {round(share['recent'] * 100)}% of snaps lately"
+        f" (season {round(share['season'] * 100)}%)."
+    )
+
+
+def _weather_sentence(game: dict, weather: Optional[dict]) -> str:
+    if not weather or weather["factor"] > WEATHER_NOTE_FACTOR:
+        return ""
+    where = f" at {game['venue']}" if game.get("venue") else ""
+    return (
+        f" Forecast {weather['wind_mph']:.0f} mph wind{where}: projection trimmed"
+        f" {round((1 - weather['factor']) * 100)}%."
     )
 
 

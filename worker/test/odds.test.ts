@@ -272,6 +272,65 @@ test('the credit guard prices each event by its own markets', () => {
 });
 
 // --------------------------------------------------------------------------
+// Line movement
+
+function quoted(kickoffInMin: number, fetchedMinAgo: number, books: OddsEvent['books']): OddsEvent {
+  return { ...event(kickoffInMin, fetchedMinAgo), markets: ['player_reception_yds'], books };
+}
+
+const KELCE = (q: [number | null, number | null, number | null]) => ({
+  fanduel: { player_reception_yds: { 'Travis Kelce': q } },
+});
+const FULL: Due = { id: 'kc', near: true, full: true, markets: ['player_reception_yds'] };
+
+test('a quote that moves keeps its opener; one that does not stores nothing', () => {
+  const first = quoted(60, 600, KELCE([54.5, -115, -105]));
+  const same = applyFetch(first, { ...event(60), fetched_at: iso(NOW), books: KELCE([54.5, -115, -105]) }, FULL);
+  assert.equal(same.open, undefined, 'one price, no movement, no extra payload');
+  const moved = applyFetch(first, { ...event(60), fetched_at: iso(NOW), books: KELCE([57.5, -110, -110]) }, FULL);
+  assert.deepEqual(moved.open, KELCE([54.5, -115, -105]));
+  assert.deepEqual(moved.books, KELCE([57.5, -110, -110]), 'a full fetch still replaces the lines');
+  const again = applyFetch(moved, { ...event(60), fetched_at: iso(NOW), books: KELCE([58.5, -110, -110]) }, FULL);
+  assert.deepEqual(again.open, KELCE([54.5, -115, -105]), 'the opener is the first price, not the last');
+});
+
+test('a top-up only records openers for the markets it fetched', () => {
+  const held = quoted(60, 600, {
+    fanduel: {
+      player_reception_yds: { 'Travis Kelce': [54.5, -115, -105] },
+      player_receptions: { 'Travis Kelce': [5.5, -110, -110] },
+    },
+  });
+  const fresh = { ...event(60), fetched_at: iso(NOW), books: { fanduel: { player_receptions: { 'Travis Kelce': [6.5, -105, -115] as [number, number, number] } } } };
+  const out = applyFetch(held, fresh, { id: 'kc', near: true, full: false, markets: ['player_receptions'] });
+  assert.deepEqual(out.open, { fanduel: { player_receptions: { 'Travis Kelce': [5.5, -110, -110] } } });
+});
+
+test('openers survive a re-list', () => {
+  const held = { ...quoted(60, 10, KELCE([57.5, -110, -110])), open: KELCE([54.5, -115, -105]) };
+  const merged = mergeListing(
+    payloadWith({ kc: held }),
+    [{ id: 'kc', commence_time: held.commence, home_team: held.home, away_team: held.away }],
+    NOW,
+  );
+  assert.deepEqual(merged.kc!.open, KELCE([54.5, -115, -105]));
+});
+
+test('the opening fetch is off by default and once per game when on', () => {
+  const p = payloadWith({ tomorrow: event(20 * 60), later: event(30 * 60) });
+  assert.deepEqual(dueEvents(p, FREE, NOW), [], 'free tier: no early fetch');
+  const early = { ...FREE, openLeadHours: 24 };
+  assert.equal(FREE.openLeadHours, 0);
+  assert.deepEqual(dueEvents(p, early, NOW).map((d) => [d.id, d.near]), [['tomorrow', false]]);
+  const fetched = payloadWith({ tomorrow: event(20 * 60, 30) });
+  assert.deepEqual(dueEvents(fetched, early, NOW), [], 'already opened');
+  const window = payloadWith({ soon: event(60, 20 * 60) });
+  assert.deepEqual(dueEvents(window, early, NOW).map((d) => d.id), ['soon'], 'the near fetch still follows');
+  const reserve = { ...early, creditReserve: 100 };
+  assert.deepEqual(selectFetches(dueEvents(p, reserve, NOW), reserve, 50), [], 'the reserve holds it back');
+});
+
+// --------------------------------------------------------------------------
 // The tick, end to end, against fakes
 
 function fakeKV(initial?: OddsPayload) {
