@@ -1,75 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T13:01:12Z",
+ "generated_at": "2026-12-13T02:44:58Z",
  "season": 2026,
  "weeks": {
   "14": {
    "cards": {
-    "2026_14_ATL_CLE~rb_anytime_td~00-0040784": {
-     "card": {
-      "id": "2026_14_ATL_CLE~rb_anytime_td~00-0040784",
-      "game_id": "2026_14_ATL_CLE",
-      "week": 14,
-      "kickoff": "2026-12-13T18:00:00Z",
-      "market": "rb_anytime_td",
-      "market_label": "Anytime TD",
-      "metric": "rushing_tds_receiving_tds",
-      "position": "RB",
-      "player": {
-       "id": "00-0040784",
-       "name": "Quinshon Judkins",
-       "team": "CLE",
-       "position": "RB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 11,
-       "share": 0.7177,
-       "share_of": "carries",
-       "per_game": 0.36,
-       "unit": "TD"
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 1.13,
-       "softness_rank": 7,
-       "games": 12,
-       "blend_weight": 0.75,
-       "current": 1.25,
-       "prior": 0.76
-      },
-      "projection_base": 0.36,
-      "projection_basis": "average",
-      "projection": 0.46,
-      "log": [
-       0.0,
-       0.0,
-       0.0,
-       1.0,
-       0.0,
-       2.0,
-       0.0,
-       0.0,
-       1.0,
-       0.0,
-       0.0
-      ],
-      "td_prob": 0.3687,
-      "score": 0.8855,
-      "components": {
-       "softness": 0.8065,
-       "usage": 0.9216,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
     "2026_14_ATL_CLE~rb_receiving_yards~00-0040162": {
      "card": {
       "id": "2026_14_ATL_CLE~rb_receiving_yards~00-0040162",
@@ -85,15 +20,25 @@
        "name": "Dylan Sampson",
        "team": "CLE",
        "position": "RB",
-       "role": "secondary",
-       "depth": 2,
+       "role": "primary",
+       "depth": 1,
        "status": "active",
        "games": 7,
-       "share": 0.3659,
+       "share": 0.625,
        "share_of": "targets",
-       "per_game": 25.43,
+       "per_game": 43.44,
        "unit": "yds",
-       "expected_per_game": 24.94
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Quinshon Judkins"
+        ],
+        "since_week": null,
+        "games": 7,
+        "season_per_game": 25.43,
+        "season_share": 0.3659
+       },
+       "expected_per_game": 42.61
       },
       "defense": {
        "team": "ATL",
@@ -104,37 +49,37 @@
        "current": 38.42,
        "prior": 30.0
       },
-      "projection_base": 25.19,
+      "projection_base": 43.02,
       "projection_basis": "opportunity",
-      "projection": 28.66,
+      "projection": 48.96,
       "log": [
        0.0,
-       32.0,
-       62.0,
-       27.0,
-       31.0,
-       20.0,
-       6.0
+       54.7,
+       105.9,
+       46.1,
+       53.0,
+       34.2,
+       10.2
       ],
       "td_prob": null,
-      "score": 0.855,
+      "score": 0.8553,
       "components": {
        "softness": 0.871,
-       "usage": 0.7516,
-       "confidence": 1.0
+       "usage": 0.8954,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_14_ATL_CLE~rb_receiving_yards~00-0040784": {
+    "2026_14_ATL_CLE~rb_receiving_yards~00-0040466": {
      "card": {
-      "id": "2026_14_ATL_CLE~rb_receiving_yards~00-0040784",
+      "id": "2026_14_ATL_CLE~rb_receiving_yards~00-0040466",
       "game_id": "2026_14_ATL_CLE",
       "week": 14,
       "kickoff": "2026-12-13T18:00:00Z",
@@ -143,19 +88,29 @@
       "metric": "receiving_yards",
       "position": "RB",
       "player": {
-       "id": "00-0040784",
-       "name": "Quinshon Judkins",
+       "id": "00-0040466",
+       "name": "Raheim Sanders",
        "team": "CLE",
        "position": "RB",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 11,
-       "share": 0.4146,
+       "games": 7,
+       "share": 0.2499,
        "share_of": "targets",
-       "per_game": 20.0,
+       "per_game": 18.06,
        "unit": "yds",
-       "expected_per_game": 17.37
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Quinshon Judkins"
+        ],
+        "since_week": null,
+        "games": 7,
+        "season_per_game": 10.57,
+        "season_share": 0.1463
+       },
+       "expected_per_game": 15.93
       },
       "defense": {
        "team": "ATL",
@@ -166,33 +121,29 @@
        "current": 38.42,
        "prior": 30.0
       },
-      "projection_base": 18.69,
+      "projection_base": 16.99,
       "projection_basis": "opportunity",
-      "projection": 21.26,
+      "projection": 19.34,
       "log": [
-       17.0,
-       27.0,
-       9.0,
-       43.0,
-       6.0,
-       8.0,
-       24.0,
-       2.0,
-       33.0,
-       24.0,
-       27.0
+       42.7,
+       12.0,
+       58.1,
+       12.0,
+       1.7,
+       0.0,
+       0.0
       ],
       "td_prob": null,
-      "score": 0.8756,
+      "score": 0.773,
       "components": {
        "softness": 0.871,
-       "usage": 0.8105,
-       "confidence": 1.0
+       "usage": 0.6601,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -213,14 +164,24 @@
        "name": "Dylan Sampson",
        "team": "CLE",
        "position": "RB",
-       "role": "secondary",
-       "depth": 2,
+       "role": "primary",
+       "depth": 1,
        "status": "active",
        "games": 7,
-       "share": 0.3659,
+       "share": 0.625,
        "share_of": "targets",
-       "per_game": 2.86,
-       "unit": "rec"
+       "per_game": 4.89,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Quinshon Judkins"
+        ],
+        "since_week": null,
+        "games": 7,
+        "season_per_game": 2.86,
+        "season_share": 0.3659
+       }
       },
       "defense": {
        "team": "ATL",
@@ -231,37 +192,37 @@
        "current": 4.92,
        "prior": 3.94
       },
-      "projection_base": 2.86,
+      "projection_base": 4.89,
       "projection_basis": "average",
-      "projection": 3.11,
+      "projection": 5.32,
       "log": [
        0.0,
-       3.0,
-       6.0,
-       3.0,
-       4.0,
-       3.0,
-       1.0
+       5.1,
+       10.2,
+       5.1,
+       6.8,
+       5.1,
+       1.7
       ],
       "td_prob": null,
-      "score": 0.8115,
+      "score": 0.8118,
       "components": {
        "softness": 0.7742,
-       "usage": 0.7516,
-       "confidence": 1.0
+       "usage": 0.8954,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_14_ATL_CLE~rb_receptions~00-0040784": {
+    "2026_14_ATL_CLE~rb_receptions~00-0040466": {
      "card": {
-      "id": "2026_14_ATL_CLE~rb_receptions~00-0040784",
+      "id": "2026_14_ATL_CLE~rb_receptions~00-0040466",
       "game_id": "2026_14_ATL_CLE",
       "week": 14,
       "kickoff": "2026-12-13T18:00:00Z",
@@ -270,18 +231,28 @@
       "metric": "receptions",
       "position": "RB",
       "player": {
-       "id": "00-0040784",
-       "name": "Quinshon Judkins",
+       "id": "00-0040466",
+       "name": "Raheim Sanders",
        "team": "CLE",
        "position": "RB",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 11,
-       "share": 0.4146,
+       "games": 7,
+       "share": 0.2499,
        "share_of": "targets",
-       "per_game": 2.64,
-       "unit": "rec"
+       "per_game": 2.68,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Quinshon Judkins"
+        ],
+        "since_week": null,
+        "games": 7,
+        "season_per_game": 1.57,
+        "season_share": 0.1463
+       }
       },
       "defense": {
        "team": "ATL",
@@ -292,100 +263,29 @@
        "current": 4.92,
        "prior": 3.94
       },
-      "projection_base": 2.64,
+      "projection_base": 2.68,
       "projection_basis": "average",
-      "projection": 2.87,
+      "projection": 2.92,
       "log": [
-       2.0,
-       5.0,
-       2.0,
-       6.0,
-       3.0,
-       1.0,
-       2.0,
-       1.0,
-       3.0,
-       2.0,
-       2.0
+       5.1,
+       1.7,
+       6.8,
+       3.4,
+       1.7,
+       0.0,
+       0.0
       ],
       "td_prob": null,
-      "score": 0.8321,
+      "score": 0.7294,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8105,
-       "confidence": 1.0
+       "usage": 0.6601,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_14_ATL_CLE~rb_rushing_yards~00-0040784": {
-     "card": {
-      "id": "2026_14_ATL_CLE~rb_rushing_yards~00-0040784",
-      "game_id": "2026_14_ATL_CLE",
-      "week": 14,
-      "kickoff": "2026-12-13T18:00:00Z",
-      "market": "rb_rushing_yards",
-      "market_label": "Rushing Yards",
-      "metric": "rushing_yards",
-      "position": "RB",
-      "player": {
-       "id": "00-0040784",
-       "name": "Quinshon Judkins",
-       "team": "CLE",
-       "position": "RB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 11,
-       "share": 0.7177,
-       "share_of": "carries",
-       "per_game": 47.45,
-       "unit": "yds",
-       "recent_carries": 13.06,
-       "season_carries": 13.64
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 104.86,
-       "softness_rank": 10,
-       "games": 12,
-       "blend_weight": 0.75,
-       "current": 105.92,
-       "prior": 101.71
-      },
-      "projection_base": 45.43,
-      "projection_basis": "recent",
-      "projection": 50.9,
-      "log": [
-       33.0,
-       21.0,
-       70.0,
-       53.0,
-       44.0,
-       96.0,
-       25.0,
-       43.0,
-       38.0,
-       42.0,
-       57.0
-      ],
-      "td_prob": null,
-      "score": 0.8419,
-      "components": {
-       "softness": 0.7097,
-       "usage": 0.9216,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -408,7 +308,7 @@
        "position": "TE",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.6795,
        "share_of": "targets",
@@ -451,7 +351,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -643,16 +543,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.7221,
+      "score": 0.7175,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8235,
+       "usage": 0.8105,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -709,16 +609,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.627,
+      "score": 0.6224,
       "components": {
        "softness": 0.7419,
-       "usage": 0.6471,
+       "usage": 0.634,
        "confidence": 0.3333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -907,16 +807,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.8631,
+      "score": 0.8616,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8992,
+       "usage": 0.895,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1002,7 +902,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.5906,
        "share_of": "carries",
@@ -1047,7 +947,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1101,16 +1001,16 @@
        12.0
       ],
       "td_prob": null,
-      "score": 0.8077,
+      "score": 0.8054,
       "components": {
        "softness": 0.8065,
-       "usage": 0.6993,
+       "usage": 0.6928,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1133,7 +1033,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.6452,
        "share_of": "targets",
@@ -1177,7 +1077,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1200,7 +1100,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.6452,
        "share_of": "targets",
@@ -1243,7 +1143,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1266,7 +1166,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.5906,
        "share_of": "carries",
@@ -1311,7 +1211,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1365,89 +1265,24 @@
        55.0
       ],
       "td_prob": null,
-      "score": 0.8077,
+      "score": 0.8054,
       "components": {
        "softness": 0.8065,
-       "usage": 0.6993,
+       "usage": 0.6928,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_14_CHI_MIA~te_anytime_td~00-0040126": {
+    "2026_14_CHI_MIA~te_receiving_yards~00-0035039": {
      "card": {
-      "id": "2026_14_CHI_MIA~te_anytime_td~00-0040126",
-      "game_id": "2026_14_CHI_MIA",
-      "week": 14,
-      "kickoff": "2026-12-13T18:00:00Z",
-      "market": "te_anytime_td",
-      "market_label": "Anytime TD",
-      "metric": "rushing_tds_receiving_tds",
-      "position": "TE",
-      "player": {
-       "id": "00-0040126",
-       "name": "Colston Loveland",
-       "team": "CHI",
-       "position": "TE",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 11,
-       "share": 0.6162,
-       "share_of": "targets",
-       "per_game": 0.27,
-       "unit": "TD"
-      },
-      "defense": {
-       "team": "MIA",
-       "allowed_per_game": 0.57,
-       "softness_rank": 7,
-       "games": 12,
-       "blend_weight": 0.75,
-       "current": 0.58,
-       "prior": 0.53
-      },
-      "projection_base": 0.27,
-      "projection_basis": "average",
-      "projection": 0.34,
-      "log": [
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       1.0,
-       1.0,
-       0.0,
-       0.0,
-       1.0,
-       0.0
-      ],
-      "td_prob": 0.2882,
-      "score": 0.8618,
-      "components": {
-       "softness": 0.8065,
-       "usage": 0.8538,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_14_CHI_MIA~te_receiving_yards~00-0040126": {
-     "card": {
-      "id": "2026_14_CHI_MIA~te_receiving_yards~00-0040126",
+      "id": "2026_14_CHI_MIA~te_receiving_yards~00-0035039",
       "game_id": "2026_14_CHI_MIA",
       "week": 14,
       "kickoff": "2026-12-13T18:00:00Z",
@@ -1456,19 +1291,29 @@
       "metric": "receiving_yards",
       "position": "TE",
       "player": {
-       "id": "00-0040126",
-       "name": "Colston Loveland",
+       "id": "00-0035039",
+       "name": "Stephen Carlson",
        "team": "CHI",
        "position": "TE",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 11,
-       "share": 0.6162,
+       "games": 3,
+       "share": 0.1616,
        "share_of": "targets",
-       "per_game": 36.09,
+       "per_game": 26.66,
        "unit": "yds",
-       "expected_per_game": 40.73
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Colston Loveland"
+        ],
+        "since_week": null,
+        "games": 3,
+        "season_per_game": 13.33,
+        "season_share": 0.0808
+       },
+       "expected_per_game": 34.6
       },
       "defense": {
        "team": "MIA",
@@ -1479,41 +1324,33 @@
        "current": 53.92,
        "prior": 66.71
       },
-      "projection_base": 38.41,
+      "projection_base": 30.63,
       "projection_basis": "opportunity",
-      "projection": 41.51,
+      "projection": 33.1,
       "log": [
        0.0,
-       3.0,
-       31.0,
-       57.0,
-       19.0,
-       65.0,
-       69.0,
-       65.0,
-       54.0,
-       29.0,
-       5.0
+       60.0,
+       20.0
       ],
       "td_prob": null,
-      "score": 0.8182,
+      "score": 0.5828,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8538,
-       "confidence": 1.0
+       "usage": 0.5385,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_14_CHI_MIA~te_receptions~00-0040126": {
+    "2026_14_CHI_MIA~te_receptions~00-0035039": {
      "card": {
-      "id": "2026_14_CHI_MIA~te_receptions~00-0040126",
+      "id": "2026_14_CHI_MIA~te_receptions~00-0035039",
       "game_id": "2026_14_CHI_MIA",
       "week": 14,
       "kickoff": "2026-12-13T18:00:00Z",
@@ -1522,18 +1359,28 @@
       "metric": "receptions",
       "position": "TE",
       "player": {
-       "id": "00-0040126",
-       "name": "Colston Loveland",
+       "id": "00-0035039",
+       "name": "Stephen Carlson",
        "team": "CHI",
        "position": "TE",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 11,
-       "share": 0.6162,
+       "games": 3,
+       "share": 0.1616,
        "share_of": "targets",
-       "per_game": 3.73,
-       "unit": "rec"
+       "per_game": 2.66,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Colston Loveland"
+        ],
+        "since_week": null,
+        "games": 3,
+        "season_per_game": 1.33,
+        "season_share": 0.0808
+       }
       },
       "defense": {
        "team": "MIA",
@@ -1544,33 +1391,25 @@
        "current": 5.33,
        "prior": 6.41
       },
-      "projection_base": 3.73,
+      "projection_base": 2.66,
       "projection_basis": "average",
-      "projection": 4.04,
+      "projection": 2.88,
       "log": [
        0.0,
-       1.0,
        4.0,
-       6.0,
-       2.0,
-       6.0,
-       7.0,
-       7.0,
-       4.0,
-       3.0,
-       1.0
+       4.0
       ],
       "td_prob": null,
-      "score": 0.8472,
+      "score": 0.6119,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8538,
-       "confidence": 1.0
+       "usage": 0.5385,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1635,16 +1474,16 @@
        98.1
       ],
       "td_prob": null,
-      "score": 0.7973,
+      "score": 0.7958,
       "components": {
        "softness": 0.7097,
-       "usage": 0.937,
+       "usage": 0.9328,
        "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -1955,16 +1794,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.8129,
+      "score": 0.8084,
       "components": {
        "softness": 0.7419,
-       "usage": 0.7974,
+       "usage": 0.7843,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -2404,16 +2243,16 @@
        0.0
       ],
       "td_prob": 0.4566,
-      "score": 0.8455,
+      "score": 0.8374,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6,
+       "usage": 0.5769,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -2571,11 +2410,21 @@
        "depth": 1,
        "status": "active",
        "games": 11,
-       "share": 0.3348,
+       "share": 0.4426,
        "share_of": "targets",
-       "per_game": 47.91,
+       "per_game": 63.33,
        "unit": "yds",
-       "expected_per_game": 51.62
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Antonio Williams"
+        ],
+        "since_week": null,
+        "games": 11,
+        "season_per_game": 47.91,
+        "season_share": 0.3348
+       },
+       "expected_per_game": 68.22
       },
       "defense": {
        "team": "HOU",
@@ -2586,41 +2435,41 @@
        "current": 170.92,
        "prior": 127.18
       },
-      "projection_base": 49.77,
+      "projection_base": 65.78,
       "projection_basis": "opportunity",
-      "projection": 54.55,
+      "projection": 72.1,
       "log": [
-       55.0,
-       47.0,
-       33.0,
-       35.0,
-       44.0,
-       38.0,
-       51.0,
-       83.0,
-       45.0,
-       66.0,
-       30.0
+       72.7,
+       62.1,
+       43.6,
+       46.3,
+       58.2,
+       50.2,
+       67.4,
+       109.7,
+       59.5,
+       87.2,
+       39.7
       ],
       "td_prob": null,
-      "score": 0.8892,
+      "score": 0.8598,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8908,
-       "confidence": 1.0
+       "usage": 0.9496,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_14_HOU_WAS~wr_receiving_yards~00-0041040": {
+    "2026_14_HOU_WAS~wr_receiving_yards~00-0037742": {
      "card": {
-      "id": "2026_14_HOU_WAS~wr_receiving_yards~00-0041040",
+      "id": "2026_14_HOU_WAS~wr_receiving_yards~00-0037742",
       "game_id": "2026_14_HOU_WAS",
       "week": 14,
       "kickoff": "2026-12-13T18:00:00Z",
@@ -2629,19 +2478,29 @@
       "metric": "receiving_yards",
       "position": "WR",
       "player": {
-       "id": "00-0041040",
-       "name": "Antonio Williams",
+       "id": "00-0037742",
+       "name": "Treylon Burks",
        "team": "WAS",
        "position": "WR",
        "role": "secondary",
        "depth": 2,
        "status": "active",
-       "games": 11,
-       "share": 0.2435,
+       "games": 10,
+       "share": 0.1897,
        "share_of": "targets",
-       "per_game": 43.64,
+       "per_game": 50.76,
        "unit": "yds",
-       "expected_per_game": 39.63
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Antonio Williams"
+        ],
+        "since_week": null,
+        "games": 10,
+        "season_per_game": 38.4,
+        "season_share": 0.1435
+       },
+       "expected_per_game": 43.37
       },
       "defense": {
        "team": "HOU",
@@ -2652,33 +2511,32 @@
        "current": 170.92,
        "prior": 127.18
       },
-      "projection_base": 41.64,
+      "projection_base": 47.06,
       "projection_basis": "opportunity",
-      "projection": 45.64,
+      "projection": 51.59,
       "log": [
-       64.0,
-       24.0,
-       15.0,
-       21.0,
-       31.0,
-       50.0,
-       54.0,
-       25.0,
-       42.0,
-       122.0,
-       32.0
+       0.0,
+       17.2,
+       62.1,
+       34.4,
+       87.2,
+       107.1,
+       35.7,
+       39.7,
+       23.8,
+       100.5
       ],
       "td_prob": null,
-      "score": 0.8495,
+      "score": 0.7745,
       "components": {
        "softness": 0.8387,
-       "usage": 0.7773,
-       "confidence": 1.0
+       "usage": 0.7059,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -2938,16 +2796,16 @@
        13.0
       ],
       "td_prob": null,
-      "score": 0.7351,
+      "score": 0.7328,
       "components": {
        "softness": 0.7097,
-       "usage": 0.902,
+       "usage": 0.8954,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3266,16 +3124,16 @@
        40.0
       ],
       "td_prob": null,
-      "score": 0.8259,
+      "score": 0.8236,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8758,
+       "usage": 0.8693,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3333,16 +3191,16 @@
        32.0
       ],
       "td_prob": null,
-      "score": 0.8144,
+      "score": 0.8099,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8431,
+       "usage": 0.8301,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3396,16 +3254,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8404,
+      "score": 0.8381,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8758,
+       "usage": 0.8693,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3462,16 +3320,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8289,
+      "score": 0.8244,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8431,
+       "usage": 0.8301,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3761,10 +3619,20 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.6331,
+       "share": 0.772,
        "share_of": "carries",
-       "per_game": 0.42,
-       "unit": "TD"
+       "per_game": 0.51,
+       "unit": "TD",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Kimani Vidal"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 0.42,
+        "season_share": 0.6331
+       }
       },
       "defense": {
        "team": "LV",
@@ -3775,34 +3643,34 @@
        "current": 1.17,
        "prior": 1.0
       },
-      "projection_base": 0.42,
+      "projection_base": 0.51,
       "projection_basis": "average",
-      "projection": 0.53,
+      "projection": 0.64,
       "log": [
-       1.0,
-       1.0,
+       1.2,
+       1.2,
        0.0,
-       1.0,
-       0.0,
-       0.0,
+       1.2,
        0.0,
        0.0,
-       1.0,
        0.0,
-       1.0,
+       0.0,
+       1.2,
+       0.0,
+       1.2,
        0.0
       ],
-      "td_prob": 0.4114,
-      "score": 0.8618,
+      "td_prob": 0.4727,
+      "score": 0.8278,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8954,
-       "confidence": 1.0
+       "usage": 0.9412,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -3895,12 +3763,22 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.6331,
+       "share": 0.772,
        "share_of": "carries",
-       "per_game": 14.67,
+       "per_game": 17.89,
        "unit": "att",
-       "recent_carries": 15.57,
-       "season_carries": 14.67
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Kimani Vidal"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 14.67,
+        "season_share": 0.6331
+       },
+       "recent_carries": 18.99,
+       "season_carries": 17.89
       },
       "defense": {
        "team": "LV",
@@ -3911,34 +3789,34 @@
        "current": 24.75,
        "prior": 24.24
       },
-      "projection_base": 15.57,
+      "projection_base": 18.99,
       "projection_basis": "recent",
-      "projection": 17.23,
+      "projection": 21.01,
       "log": [
-       12.0,
-       23.0,
-       15.0,
-       9.0,
-       14.0,
-       7.0,
-       9.0,
-       13.0,
-       22.0,
-       14.0,
-       22.0,
-       16.0
+       14.6,
+       28.0,
+       18.3,
+       11.0,
+       17.1,
+       8.5,
+       11.0,
+       15.9,
+       26.8,
+       17.1,
+       26.8,
+       19.5
       ],
       "td_prob": null,
-      "score": 0.8908,
+      "score": 0.8568,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8954,
-       "confidence": 1.0
+       "usage": 0.9412,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -4031,12 +3909,22 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.6331,
+       "share": 0.772,
        "share_of": "carries",
-       "per_game": 59.33,
+       "per_game": 72.34,
        "unit": "yds",
-       "recent_carries": 15.57,
-       "season_carries": 14.67
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Kimani Vidal"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 59.33,
+        "season_share": 0.6331
+       },
+       "recent_carries": 18.99,
+       "season_carries": 17.89
       },
       "defense": {
        "team": "LV",
@@ -4047,34 +3935,34 @@
        "current": 123.5,
        "prior": 97.71
       },
-      "projection_base": 62.97,
+      "projection_base": 76.79,
       "projection_basis": "recent",
-      "projection": 78.75,
+      "projection": 96.03,
       "log": [
-       43.0,
-       94.0,
-       56.0,
-       45.0,
-       33.0,
-       18.0,
-       20.0,
-       60.0,
-       105.0,
-       89.0,
-       100.0,
-       49.0
+       52.4,
+       114.6,
+       68.3,
+       54.9,
+       40.2,
+       21.9,
+       24.4,
+       73.2,
+       128.0,
+       108.5,
+       121.9,
+       59.7
       ],
       "td_prob": null,
-      "score": 0.9634,
+      "score": 0.9294,
       "components": {
        "softness": 1.0,
-       "usage": 0.8954,
-       "confidence": 1.0
+       "usage": 0.9412,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -4164,7 +4052,7 @@
        "position": "TE",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 8,
        "share": 0.5221,
        "share_of": "targets",
@@ -4204,7 +4092,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -4261,16 +4149,16 @@
        0.0
       ],
       "td_prob": 0.3297,
-      "score": 0.9373,
+      "score": 0.9359,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9454,
+       "usage": 0.9412,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -4420,7 +4308,7 @@
        "position": "WR",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 11,
        "share": 0.3046,
        "share_of": "targets",
@@ -4463,7 +4351,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5068,16 +4956,16 @@
        0.0
       ],
       "td_prob": 0.3161,
-      "score": 0.7012,
+      "score": 0.6982,
       "components": {
        "softness": 0.8065,
-       "usage": 0.6807,
+       "usage": 0.6723,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5133,16 +5021,16 @@
        0.0
       ],
       "td_prob": 0.5768,
-      "score": 0.8788,
+      "score": 0.8719,
       "components": {
        "softness": 1.0,
-       "usage": 0.6536,
+       "usage": 0.634,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5332,16 +5220,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.9115,
+      "score": 0.9069,
       "components": {
        "softness": 0.9355,
-       "usage": 0.8301,
+       "usage": 0.817,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5393,16 +5281,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.8635,
+      "score": 0.8589,
       "components": {
        "softness": 0.9355,
-       "usage": 0.6928,
+       "usage": 0.6797,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5524,16 +5412,16 @@
        118.0
       ],
       "td_prob": null,
-      "score": 0.8459,
+      "score": 0.8436,
       "components": {
        "softness": 0.871,
-       "usage": 0.7255,
+       "usage": 0.719,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5556,7 +5444,7 @@
        "position": "TE",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.4103,
        "share_of": "targets",
@@ -5600,7 +5488,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -5918,16 +5806,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.8992,
+      "score": 0.8947,
       "components": {
        "softness": 0.9032,
-       "usage": 0.8366,
+       "usage": 0.8235,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6050,16 +5938,16 @@
        0.0
       ],
       "td_prob": 0.6671,
-      "score": 0.9274,
+      "score": 0.9259,
       "components": {
        "softness": 0.8387,
-       "usage": 1.0,
+       "usage": 0.9958,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6181,16 +6069,16 @@
        20.0
       ],
       "td_prob": null,
-      "score": 0.9329,
+      "score": 0.9305,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8497,
+       "usage": 0.8431,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6244,16 +6132,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.8336,
+      "score": 0.8291,
       "components": {
        "softness": 0.8387,
-       "usage": 0.732,
+       "usage": 0.719,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6374,16 +6262,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.9329,
+      "score": 0.9305,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8497,
+       "usage": 0.8431,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6441,16 +6329,16 @@
        59.0
       ],
       "td_prob": null,
-      "score": 0.9184,
+      "score": 0.917,
       "components": {
        "softness": 0.871,
-       "usage": 0.9328,
+       "usage": 0.9286,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6639,16 +6527,16 @@
        4.0
       ],
       "td_prob": null,
-      "score": 0.9619,
+      "score": 0.9605,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9328,
+       "usage": 0.9286,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -6703,16 +6591,16 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.9241,
+      "score": 0.9226,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9076,
+       "usage": 0.9034,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7151,16 +7039,16 @@
        57.0
       ],
       "td_prob": null,
-      "score": 0.9445,
+      "score": 0.943,
       "components": {
        "softness": 0.9355,
-       "usage": 0.9244,
+       "usage": 0.9202,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7183,7 +7071,7 @@
        "position": "WR",
        "role": "secondary",
        "depth": 2,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.2687,
        "share_of": "targets",
@@ -7226,7 +7114,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7281,16 +7169,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.8719,
+      "score": 0.8705,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9244,
+       "usage": 0.9202,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7577,7 +7465,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 12,
        "share": 0.828,
        "share_of": "carries",
@@ -7620,7 +7508,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7743,16 +7631,16 @@
        0.0
       ],
       "td_prob": 0.5416,
-      "score": 0.91,
+      "score": 0.9085,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9916,
+       "usage": 0.9874,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7876,16 +7764,16 @@
        1.0
       ],
       "td_prob": 0.5323,
-      "score": 0.7385,
+      "score": 0.737,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9118,
+       "usage": 0.9076,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -7943,16 +7831,16 @@
        61.0
       ],
       "td_prob": null,
-      "score": 0.9971,
+      "score": 0.9956,
       "components": {
        "softness": 1.0,
-       "usage": 0.9916,
+       "usage": 0.9874,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8076,16 +7964,16 @@
        6.0
       ],
       "td_prob": null,
-      "score": 0.9971,
+      "score": 0.9956,
       "components": {
        "softness": 1.0,
-       "usage": 0.9916,
+       "usage": 0.9874,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T13:01:12Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8209,16 +8097,16 @@
        7.0
       ],
       "td_prob": null,
-      "score": 0.7112,
+      "score": 0.7083,
       "components": {
        "softness": 0.8387,
-       "usage": 0.6681,
+       "usage": 0.6597,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8276,16 +8164,16 @@
        6.0
       ],
       "td_prob": null,
-      "score": 0.7965,
+      "score": 0.7951,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9118,
+       "usage": 0.9076,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-11T04:19:18Z",
+     "snapshot_at": "2026-12-13T02:44:58Z",
      "result": {
       "status": "pending",
       "actual": null
