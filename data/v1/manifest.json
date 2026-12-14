@@ -1,40 +1,45 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-13T10:42:50Z",
+ "generated_at": "2026-12-14T02:25:46Z",
  "season": 2026,
  "current_week": 14,
  "season_type": "REG",
  "in_season": true,
- "next_kickoff": "2026-12-13",
+ "next_kickoff": "2026-12-14",
  "files": {
   "dvp.json": {
-   "hash": "946723846a41",
-   "bytes": 94683,
-   "changed": false
+   "hash": "91787642cf13",
+   "bytes": 95051,
+   "changed": true
   },
   "h2h.json": {
-   "hash": "b868f04c1146",
-   "bytes": 78173,
-   "changed": false
+   "hash": "936a2f9204c5",
+   "bytes": 78175,
+   "changed": true
+  },
+  "lines.json": {
+   "hash": "b9b9f4433a6e",
+   "bytes": 3658,
+   "changed": true
   },
   "props.json": {
-   "hash": "9556f16aa9ce",
-   "bytes": 164376,
+   "hash": "38b46c0bb9fc",
+   "bytes": 184878,
    "changed": true
   },
   "records.json": {
-   "hash": "214d1675bcec",
-   "bytes": 6542,
-   "changed": false
+   "hash": "1834e14bba43",
+   "bytes": 6546,
+   "changed": true
   },
   "results.json": {
-   "hash": "726abe9ec4ed",
-   "bytes": 186547,
+   "hash": "a3f60f93e1af",
+   "bytes": 186723,
    "changed": true
   },
   "schedule.json": {
-   "hash": "a799d8454160",
-   "bytes": 94889,
+   "hash": "2a3cd2f92d1a",
+   "bytes": 94794,
    "changed": true
   },
   "stats.json": {
@@ -43,30 +48,41 @@
    "changed": false
   },
   "usage.json": {
-   "hash": "2e64b1199d66",
-   "bytes": 389136,
-   "changed": false
+   "hash": "973eef99334b",
+   "bytes": 436513,
+   "changed": true
   }
  },
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-13T10:42:48Z",
+   "fetched_at": "2026-12-14T02:25:02Z",
    "games": 7548,
+   "season": 2026
+  },
+  "teamrankings": {
+   "ok": true,
+   "fetched_at": "2026-12-14T02:25:44Z",
+   "stats": 20,
    "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-13T10:42:49Z",
-   "player_weeks": 13455,
+   "fetched_at": "2026-12-14T02:25:45Z",
+   "player_weeks": 14280,
    "prior_player_weeks": 19422,
    "injuries": 4511,
    "rosters": 34008
   },
+  "ffopportunity": {
+   "ok": true,
+   "fetched_at": "2026-12-14T02:25:46Z",
+   "player_games": 3812
+  },
   "odds_snapshot": {
    "ok": true,
-   "fetched_at": "2026-12-13T10:42:50Z",
-   "events": 17,
+   "fetched_at": "2026-12-14T02:25:46Z",
+   "events": 1,
    "reachable": true
   }
  }
