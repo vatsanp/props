@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-15T08:31:22Z",
+ "generated_at": "2026-12-16T05:00:00Z",
  "season": 2026,
  "week": 15,
  "expected_yards": {
@@ -24,73 +24,13 @@
   "ARI": {
    "WR": [
     {
-     "id": "00-0038559",
-     "name": "Michael Wilson",
-     "team": "ARI",
-     "position": "WR",
-     "games": 9,
-     "shares": {
-      "targets": 0.3929
-     },
-     "per_game": {
-      "rec_td_exp": 0.92,
-      "receiving_air_yards": 105.22,
-      "receiving_tds": 0.22,
-      "receiving_yards": 60.67,
-      "receptions": 5.67,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 9.78
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 79.52
-     },
-     "depth": {
-      "targets": 1
-     },
-     "roles": {
-      "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0033307",
-     "name": "Kendrick Bourne",
-     "team": "ARI",
-     "position": "WR",
-     "games": 7,
-     "shares": {
-      "targets": 0.1696
-     },
-     "per_game": {
-      "rec_td_exp": 0.15,
-      "receiving_air_yards": 30.71,
-      "receiving_tds": 0.0,
-      "receiving_yards": 37.57,
-      "receptions": 3.71,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 5.43
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 37.27
-     },
-     "depth": {
-      "targets": 2
-     },
-     "roles": {
-      "targets": "secondary"
-     }
-    },
-    {
      "id": "00-0041368",
      "name": "Harrison Wallace III",
      "team": "ARI",
      "position": "WR",
      "games": 4,
      "shares": {
-      "targets": 0.1027
+      "targets": 0.451
      },
      "per_game": {
       "rec_td_exp": 0.04,
@@ -103,44 +43,36 @@
       "targets": 5.75
      },
      "status": "active",
+     "season_shares": {
+      "targets": 0.1027
+     },
+     "season_per_game": {
+      "rec_td_exp": 0.04,
+      "receiving_air_yards": 27.75,
+      "receiving_tds": 0.0,
+      "receiving_yards": 52.25,
+      "receptions": 4.5,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 5.75
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Kendrick Bourne",
+       "Michael Wilson"
+      ],
+      "since_week": 10,
+      "games": 4
+     },
      "expected_per_game": {
       "receiving_yards": 38.28
      },
      "depth": {
-      "targets": 3
+      "targets": 1
      },
      "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038640",
-     "name": "Jalen Brooks",
-     "team": "ARI",
-     "position": "WR",
-     "games": 6,
-     "shares": {
-      "targets": 0.0759
-     },
-     "per_game": {
-      "rec_td_exp": 0.27,
-      "receiving_air_yards": 42.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 13.5,
-      "receptions": 0.83,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.83
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 25.88
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
+      "targets": "primary"
      }
     },
     {
@@ -150,9 +82,23 @@
      "position": "WR",
      "games": 11,
      "shares": {
-      "targets": 0.0759
+      "targets": 0.2941
      },
      "per_game": {
+      "rec_td_exp": 0.15,
+      "receiving_air_yards": 45.5,
+      "receiving_tds": 0.25,
+      "receiving_yards": 19.5,
+      "receptions": 1.75,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "targets": 3.75
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0759
+     },
+     "season_per_game": {
       "rec_td_exp": 0.07,
       "receiving_air_yards": 20.36,
       "receiving_tds": 0.09,
@@ -162,15 +108,23 @@
       "rushing_tds": 0.0,
       "targets": 1.55
      },
-     "status": "active",
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Kendrick Bourne",
+       "Michael Wilson"
+      ],
+      "since_week": 10,
+      "games": 4
+     },
      "expected_per_game": {
-      "receiving_yards": 13.52
+      "receiving_yards": 31.77
      },
      "depth": {
-      "targets": 4
+      "targets": 2
      },
      "roles": {
-      "targets": "committee"
+      "targets": "secondary"
      }
     },
     {
@@ -180,9 +134,23 @@
      "position": "WR",
      "games": 4,
      "shares": {
-      "targets": 0.0714
+      "targets": 0.098
      },
      "per_game": {
+      "rec_td_exp": 0.22,
+      "receiving_air_yards": 91.0,
+      "receiving_tds": 2.0,
+      "receiving_yards": 114.0,
+      "receptions": 2.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 5.0
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0714
+     },
+     "season_per_game": {
       "rec_td_exp": 0.27,
       "receiving_air_yards": 71.0,
       "receiving_tds": 0.5,
@@ -192,72 +160,20 @@
       "rushing_tds": 0.0,
       "targets": 4.0
      },
-     "status": "active",
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Kendrick Bourne",
+       "Michael Wilson"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
      "expected_per_game": {
-      "receiving_yards": 39.47
+      "receiving_yards": 49.9
      },
      "depth": {
-      "targets": 6
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0036331",
-     "name": "Devin Duvernay",
-     "team": "ARI",
-     "position": "WR",
-     "games": 12,
-     "shares": {
-      "targets": 0.0312
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 3.58,
-      "receiving_tds": 0.0,
-      "receiving_yards": 4.75,
-      "receptions": 0.5,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.58
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 4.06
-     },
-     "depth": {
-      "targets": 7
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0033891",
-     "name": "Zay Jones",
-     "team": "ARI",
-     "position": "WR",
-     "games": 3,
-     "shares": {
-      "targets": 0.0223
-     },
-     "per_game": {
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 24.33,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.67,
-      "receptions": 0.67,
-      "rush_td_exp": 0.05,
-      "rushing_tds": 0.0,
-      "targets": 1.67
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 15.16
-     },
-     "depth": {
-      "targets": 8
+      "targets": 3
      },
      "roles": {
       "targets": "committee"
@@ -283,8 +199,180 @@
       "targets": 0.0
      },
      "status": "active",
+     "season_shares": {
+      "targets": 0.0
+     },
+     "season_per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Kendrick Bourne",
+       "Michael Wilson"
+      ],
+      "since_week": 10,
+      "games": 1
+     },
      "expected_per_game": {
       "receiving_yards": 0.0
+     },
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038559",
+     "name": "Michael Wilson",
+     "team": "ARI",
+     "position": "WR",
+     "games": 9,
+     "shares": {
+      "targets": 0.3929
+     },
+     "per_game": {
+      "rec_td_exp": 0.92,
+      "receiving_air_yards": 105.22,
+      "receiving_tds": 0.22,
+      "receiving_yards": 60.67,
+      "receptions": 5.67,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 9.78
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 79.52
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0033307",
+     "name": "Kendrick Bourne",
+     "team": "ARI",
+     "position": "WR",
+     "games": 7,
+     "shares": {
+      "targets": 0.1696
+     },
+     "per_game": {
+      "rec_td_exp": 0.15,
+      "receiving_air_yards": 30.71,
+      "receiving_tds": 0.0,
+      "receiving_yards": 37.57,
+      "receptions": 3.71,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 5.43
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 37.27
+     },
+     "depth": {
+      "targets": 6
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038640",
+     "name": "Jalen Brooks",
+     "team": "ARI",
+     "position": "WR",
+     "games": 6,
+     "shares": {
+      "targets": 0.0759
+     },
+     "per_game": {
+      "rec_td_exp": 0.27,
+      "receiving_air_yards": 42.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 13.5,
+      "receptions": 0.83,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.83
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 25.88
+     },
+     "depth": {
+      "targets": 7
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0036331",
+     "name": "Devin Duvernay",
+     "team": "ARI",
+     "position": "WR",
+     "games": 12,
+     "shares": {
+      "targets": 0.0312
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 3.58,
+      "receiving_tds": 0.0,
+      "receiving_yards": 4.75,
+      "receptions": 0.5,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.58
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 4.06
+     },
+     "depth": {
+      "targets": 8
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0033891",
+     "name": "Zay Jones",
+     "team": "ARI",
+     "position": "WR",
+     "games": 3,
+     "shares": {
+      "targets": 0.0223
+     },
+     "per_game": {
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 24.33,
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.67,
+      "receptions": 0.67,
+      "rush_td_exp": 0.05,
+      "rushing_tds": 0.0,
+      "targets": 1.67
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 15.16
      },
      "depth": {
       "targets": 9
@@ -434,7 +522,7 @@
       "rushing_tds": 0.0,
       "targets": 0.0
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 0.0
      },
@@ -454,10 +542,27 @@
      "position": "RB",
      "games": 13,
      "shares": {
+      "carries": 0.7315,
+      "targets": 0.5833
+     },
+     "per_game": {
+      "carries": 15.8,
+      "rec_td_exp": 0.05,
+      "receiving_air_yards": -3.2,
+      "receiving_tds": 0.2,
+      "receiving_yards": 4.0,
+      "receptions": 0.8,
+      "rush_td_exp": 0.16,
+      "rushing_tds": 0.2,
+      "rushing_yards": 61.4,
+      "targets": 1.4
+     },
+     "status": "active",
+     "season_shares": {
       "carries": 0.5317,
       "targets": 0.5088
      },
-     "per_game": {
+     "season_per_game": {
       "carries": 11.62,
       "rec_td_exp": 0.07,
       "receiving_air_yards": -3.85,
@@ -469,12 +574,19 @@
       "rushing_yards": 48.46,
       "targets": 2.23
      },
-     "status": "active",
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jeremiyah Love"
+      ],
+      "since_week": 9,
+      "games": 5
+     },
      "expected_per_game": {
-      "receiving_yards": 12.2
+      "receiving_yards": 7.46
      },
      "recent_per_game": {
-      "carries": 14.5
+      "carries": 17.32
      },
      "depth": {
       "carries": 1,
@@ -483,6 +595,130 @@
      "roles": {
       "carries": "primary",
       "targets": "primary"
+     }
+    },
+    {
+     "id": "00-0037157",
+     "name": "Bam Knight",
+     "team": "ARI",
+     "position": "RB",
+     "games": 8,
+     "shares": {
+      "carries": 0.1852,
+      "targets": 0.25
+     },
+     "per_game": {
+      "carries": 6.67,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 8.67,
+      "receiving_tds": 0.0,
+      "receiving_yards": 3.33,
+      "receptions": 0.33,
+      "rush_td_exp": 0.03,
+      "rushing_tds": 0.0,
+      "rushing_yards": 36.0,
+      "targets": 1.0
+     },
+     "status": "active",
+     "season_shares": {
+      "carries": 0.169,
+      "targets": 0.2105
+     },
+     "season_per_game": {
+      "carries": 6.0,
+      "rec_td_exp": 0.05,
+      "receiving_air_yards": 6.75,
+      "receiving_tds": 0.0,
+      "receiving_yards": 6.62,
+      "receptions": 0.88,
+      "rush_td_exp": 0.12,
+      "rushing_tds": 0.0,
+      "rushing_yards": 34.5,
+      "targets": 1.5
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jeremiyah Love"
+      ],
+      "since_week": 9,
+      "games": 3
+     },
+     "expected_per_game": {
+      "receiving_yards": 8.17
+     },
+     "recent_per_game": {
+      "carries": 6.84
+     },
+     "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0038397",
+     "name": "Evan Hull",
+     "team": "ARI",
+     "position": "RB",
+     "games": 3,
+     "shares": {
+      "carries": 0.0556,
+      "targets": 0.1667
+     },
+     "per_game": {
+      "carries": 2.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": -3.67,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 5.67,
+      "targets": 0.67
+     },
+     "status": "active",
+     "season_shares": {
+      "carries": 0.0211,
+      "targets": 0.0351
+     },
+     "season_per_game": {
+      "carries": 2.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": -3.67,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 5.67,
+      "targets": 0.67
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Jeremiyah Love"
+      ],
+      "since_week": 9,
+      "games": 3
+     },
+     "expected_per_game": {
+      "receiving_yards": 3.01
+     },
+     "recent_per_game": {
+      "carries": 2.23
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
      }
     },
     {
@@ -507,88 +743,12 @@
       "rushing_yards": 44.67,
       "targets": 2.33
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 14.14
      },
      "recent_per_game": {
       "carries": 12.45
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "secondary",
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0037157",
-     "name": "Bam Knight",
-     "team": "ARI",
-     "position": "RB",
-     "games": 8,
-     "shares": {
-      "carries": 0.169,
-      "targets": 0.2105
-     },
-     "per_game": {
-      "carries": 6.0,
-      "rec_td_exp": 0.05,
-      "receiving_air_yards": 6.75,
-      "receiving_tds": 0.0,
-      "receiving_yards": 6.62,
-      "receptions": 0.88,
-      "rush_td_exp": 0.12,
-      "rushing_tds": 0.0,
-      "rushing_yards": 34.5,
-      "targets": 1.5
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 10.64
-     },
-     "recent_per_game": {
-      "carries": 6.36
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038397",
-     "name": "Evan Hull",
-     "team": "ARI",
-     "position": "RB",
-     "games": 3,
-     "shares": {
-      "carries": 0.0211,
-      "targets": 0.0351
-     },
-     "per_game": {
-      "carries": 2.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": -3.67,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "rushing_yards": 5.67,
-      "targets": 0.67
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 3.01
-     },
-     "recent_per_game": {
-      "carries": 2.23
      },
      "depth": {
       "carries": 4,
@@ -621,7 +781,7 @@
       "rushing_yards": 9.0,
       "targets": 0.0
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 0.0
      },
@@ -640,29 +800,6 @@
    ],
    "QB": [
     {
-     "id": "00-0035289",
-     "name": "Gardner Minshew",
-     "team": "ARI",
-     "position": "QB",
-     "games": 2,
-     "shares": {
-      "attempts": 0.1157
-     },
-     "per_game": {
-      "attempts": 26.5,
-      "passing_tds": 1.5,
-      "passing_yards": 177.0,
-      "rushing_yards": 2.0
-     },
-     "status": "active",
-     "depth": {
-      "attempts": 1
-     },
-     "roles": {
-      "attempts": "committee"
-     }
-    },
-    {
      "id": "00-0026300",
      "name": "Josh Johnson",
      "team": "ARI",
@@ -679,7 +816,7 @@
      },
      "status": "active",
      "depth": {
-      "attempts": 2
+      "attempts": 1
      },
      "roles": {
       "attempts": "committee"
@@ -702,7 +839,7 @@
      },
      "status": "active",
      "depth": {
-      "attempts": 3
+      "attempts": 2
      },
      "roles": {
       "attempts": "committee"
@@ -724,6 +861,29 @@
       "rushing_yards": 1.0
      },
      "status": "active",
+     "depth": {
+      "attempts": 3
+     },
+     "roles": {
+      "attempts": "committee"
+     }
+    },
+    {
+     "id": "00-0035289",
+     "name": "Gardner Minshew",
+     "team": "ARI",
+     "position": "QB",
+     "games": 2,
+     "shares": {
+      "attempts": 0.1157
+     },
+     "per_game": {
+      "attempts": 26.5,
+      "passing_tds": 1.5,
+      "passing_yards": 177.0,
+      "rushing_yards": 2.0
+     },
+     "status": "Out",
      "depth": {
       "attempts": 4
      },
@@ -759,6 +919,29 @@
      }
     },
     {
+     "id": "00-0041194",
+     "name": "Jack Strand",
+     "team": "ATL",
+     "position": "QB",
+     "games": 1,
+     "shares": {
+      "attempts": 0.0373
+     },
+     "per_game": {
+      "attempts": 15.0,
+      "passing_tds": 0.0,
+      "passing_yards": 59.0,
+      "rushing_yards": 16.0
+     },
+     "status": "active",
+     "depth": {
+      "attempts": 2
+     },
+     "roles": {
+      "attempts": "committee"
+     }
+    },
+    {
      "id": "00-0039917",
      "name": "Michael Penix Jr.",
      "team": "ATL",
@@ -775,10 +958,10 @@
      },
      "status": "Out",
      "depth": {
-      "attempts": 2
+      "attempts": 3
      },
      "roles": {
-      "attempts": "secondary"
+      "attempts": "committee"
      }
     },
     {
@@ -795,29 +978,6 @@
       "passing_tds": 0.5,
       "passing_yards": 114.5,
       "rushing_yards": 10.0
-     },
-     "status": "Out",
-     "depth": {
-      "attempts": 3
-     },
-     "roles": {
-      "attempts": "committee"
-     }
-    },
-    {
-     "id": "00-0041194",
-     "name": "Jack Strand",
-     "team": "ATL",
-     "position": "QB",
-     "games": 1,
-     "shares": {
-      "attempts": 0.0373
-     },
-     "per_game": {
-      "attempts": 15.0,
-      "passing_tds": 0.0,
-      "passing_yards": 59.0,
-      "rushing_yards": 16.0
      },
      "status": "Out",
      "depth": {
@@ -1658,7 +1818,7 @@
       "rushing_tds": 0.0,
       "targets": 3.58
      },
-     "status": "Out",
+     "status": "Doubtful",
      "expected_per_game": {
       "receiving_yards": 32.09
      },
@@ -2222,6 +2382,36 @@
      }
     },
     {
+     "id": "00-0041443",
+     "name": "Skyler Bell",
+     "team": "BUF",
+     "position": "WR",
+     "games": 3,
+     "shares": {
+      "targets": 0.019
+     },
+     "per_game": {
+      "rec_td_exp": 0.17,
+      "receiving_air_yards": 17.67,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.33
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 11.65
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0035500",
      "name": "Greg Dortch",
      "team": "BUF",
@@ -2245,7 +2435,7 @@
       "receiving_yards": 1.3
      },
      "depth": {
-      "targets": 5
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -2273,36 +2463,6 @@
      "status": "Out",
      "expected_per_game": {
       "receiving_yards": 28.25
-     },
-     "depth": {
-      "targets": 6
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0041443",
-     "name": "Skyler Bell",
-     "team": "BUF",
-     "position": "WR",
-     "games": 3,
-     "shares": {
-      "targets": 0.019
-     },
-     "per_game": {
-      "rec_td_exp": 0.17,
-      "receiving_air_yards": 17.67,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.33
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 11.65
      },
      "depth": {
       "targets": 7
@@ -2676,23 +2836,9 @@
      "position": "TE",
      "games": 13,
      "shares": {
-      "targets": 0.641
-     },
-     "per_game": {
-      "rec_td_exp": 0.44,
-      "receiving_air_yards": 25.23,
-      "receiving_tds": 0.61,
-      "receiving_yards": 46.85,
-      "receptions": 4.47,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 6.22
-     },
-     "status": "active",
-     "season_shares": {
       "targets": 0.3968
      },
-     "season_per_game": {
+     "per_game": {
       "rec_td_exp": 0.27,
       "receiving_air_yards": 15.62,
       "receiving_tds": 0.38,
@@ -2702,16 +2848,9 @@
       "rushing_tds": 0.0,
       "targets": 3.85
      },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Darren Waller"
-      ],
-      "since_week": null,
-      "games": 13
-     },
+     "status": "active",
      "expected_per_game": {
-      "receiving_yards": 40.41
+      "receiving_yards": 25.01
      },
      "depth": {
       "targets": 1
@@ -2721,48 +2860,27 @@
      }
     },
     {
-     "id": "00-0040187",
-     "name": "Mitchell Evans",
+     "id": "00-0031610",
+     "name": "Darren Waller",
      "team": "CAR",
      "position": "TE",
-     "games": 13,
+     "games": 12,
      "shares": {
-      "targets": 0.3462
+      "targets": 0.381
      },
      "per_game": {
-      "rec_td_exp": 0.19,
-      "receiving_air_yards": 15.04,
-      "receiving_tds": 0.24,
-      "receiving_yards": 30.57,
-      "receptions": 2.86,
+      "rec_td_exp": 0.24,
+      "receiving_air_yards": 41.17,
+      "receiving_tds": 0.42,
+      "receiving_yards": 34.17,
+      "receptions": 2.67,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 3.36
+      "targets": 4.0
      },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.2143
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.12,
-      "receiving_air_yards": 9.31,
-      "receiving_tds": 0.15,
-      "receiving_yards": 18.92,
-      "receptions": 1.77,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.08
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Darren Waller"
-      ],
-      "since_week": null,
-      "games": 13
-     },
+     "status": "Questionable",
      "expected_per_game": {
-      "receiving_yards": 22.28
+      "receiving_yards": 34.0
      },
      "depth": {
       "targets": 2
@@ -2772,29 +2890,45 @@
      }
     },
     {
+     "id": "00-0040187",
+     "name": "Mitchell Evans",
+     "team": "CAR",
+     "position": "TE",
+     "games": 13,
+     "shares": {
+      "targets": 0.2143
+     },
+     "per_game": {
+      "rec_td_exp": 0.12,
+      "receiving_air_yards": 9.31,
+      "receiving_tds": 0.15,
+      "receiving_yards": 18.92,
+      "receptions": 1.77,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.08
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 13.79
+     },
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0039356",
      "name": "Ja'Tavion Sanders",
      "team": "CAR",
      "position": "TE",
      "games": 1,
      "shares": {
-      "targets": 0.0128
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 12.92,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.62
-     },
-     "status": "active",
-     "season_shares": {
       "targets": 0.0079
      },
-     "season_per_game": {
+     "per_game": {
       "rec_td_exp": 0.0,
       "receiving_air_yards": 8.0,
       "receiving_tds": 0.0,
@@ -2804,19 +2938,12 @@
       "rushing_tds": 0.0,
       "targets": 1.0
      },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Darren Waller"
-      ],
-      "since_week": null,
-      "games": 1
-     },
+     "status": "active",
      "expected_per_game": {
-      "receiving_yards": 12.56
+      "receiving_yards": 7.76
      },
      "depth": {
-      "targets": 3
+      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -2842,59 +2969,8 @@
       "targets": 0.0
      },
      "status": "Questionable",
-     "season_shares": {
-      "targets": 0.0
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Darren Waller"
-      ],
-      "since_week": null,
-      "games": 8
-     },
      "expected_per_game": {
       "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0031610",
-     "name": "Darren Waller",
-     "team": "CAR",
-     "position": "TE",
-     "games": 12,
-     "shares": {
-      "targets": 0.381
-     },
-     "per_game": {
-      "rec_td_exp": 0.24,
-      "receiving_air_yards": 41.17,
-      "receiving_tds": 0.42,
-      "receiving_yards": 34.17,
-      "receptions": 2.67,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 4.0
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 34.0
      },
      "depth": {
       "targets": 5
@@ -3534,192 +3610,6 @@
    ],
    "RB": [
     {
-     "id": "00-0040236",
-     "name": "Kyle Monangai",
-     "team": "CHI",
-     "position": "RB",
-     "games": 8,
-     "shares": {
-      "carries": 0.6318,
-      "targets": 0.3384
-     },
-     "per_game": {
-      "carries": 27.24,
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": 3.24,
-      "receiving_tds": 0.0,
-      "receiving_yards": 19.0,
-      "receptions": 2.0,
-      "rush_td_exp": 1.32,
-      "rushing_tds": 1.5,
-      "rushing_yards": 123.5,
-      "targets": 2.76
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.3159,
-      "targets": 0.1692
-     },
-     "season_per_game": {
-      "carries": 13.62,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 1.62,
-      "receiving_tds": 0.0,
-      "receiving_yards": 9.5,
-      "receptions": 1.0,
-      "rush_td_exp": 0.66,
-      "rushing_tds": 0.75,
-      "rushing_yards": 61.75,
-      "targets": 1.38
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "D'Andre Swift"
-      ],
-      "since_week": null,
-      "games": 8
-     },
-     "expected_per_game": {
-      "receiving_yards": 17.18
-     },
-     "recent_per_game": {
-      "carries": 28.52
-     },
-     "depth": {
-      "carries": 1,
-      "targets": 1
-     },
-     "roles": {
-      "carries": "primary",
-      "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0039021",
-     "name": "Roschon Johnson",
-     "team": "CHI",
-     "position": "RB",
-     "games": 8,
-     "shares": {
-      "carries": 0.1682,
-      "targets": 0.3384
-     },
-     "per_game": {
-      "carries": 7.24,
-      "rec_td_exp": 0.16,
-      "receiving_air_yards": 6.24,
-      "receiving_tds": 0.0,
-      "receiving_yards": 21.5,
-      "receptions": 2.24,
-      "rush_td_exp": 0.3,
-      "rushing_tds": 0.24,
-      "rushing_yards": 25.76,
-      "targets": 2.76
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0841,
-      "targets": 0.1692
-     },
-     "season_per_game": {
-      "carries": 3.62,
-      "rec_td_exp": 0.08,
-      "receiving_air_yards": 3.12,
-      "receiving_tds": 0.0,
-      "receiving_yards": 10.75,
-      "receptions": 1.12,
-      "rush_td_exp": 0.15,
-      "rushing_tds": 0.12,
-      "rushing_yards": 12.88,
-      "targets": 1.38
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "D'Andre Swift"
-      ],
-      "since_week": null,
-      "games": 8
-     },
-     "expected_per_game": {
-      "receiving_yards": 17.96
-     },
-     "recent_per_game": {
-      "carries": 6.25
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "secondary",
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0036020",
-     "name": "Salvon Ahmed",
-     "team": "CHI",
-     "position": "RB",
-     "games": 4,
-     "shares": {
-      "carries": 0.1044,
-      "targets": 0.0924
-     },
-     "per_game": {
-      "carries": 9.0,
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": 4.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 11.0,
-      "receptions": 1.5,
-      "rush_td_exp": 0.1,
-      "rushing_tds": 0.0,
-      "rushing_yards": 61.5,
-      "targets": 1.5
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0522,
-      "targets": 0.0462
-     },
-     "season_per_game": {
-      "carries": 4.5,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 2.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 5.5,
-      "receptions": 0.75,
-      "rush_td_exp": 0.05,
-      "rushing_tds": 0.0,
-      "rushing_yards": 30.75,
-      "targets": 0.75
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "D'Andre Swift"
-      ],
-      "since_week": null,
-      "games": 4
-     },
-     "expected_per_game": {
-      "receiving_yards": 9.92
-     },
-     "recent_per_game": {
-      "carries": 8.74
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0036275",
      "name": "D'Andre Swift",
      "team": "CHI",
@@ -3741,12 +3631,126 @@
       "rushing_yards": 60.58,
       "targets": 3.33
      },
-     "status": "Out",
+     "status": "Questionable",
      "expected_per_game": {
       "receiving_yards": 19.2
      },
      "recent_per_game": {
       "carries": 14.63
+     },
+     "depth": {
+      "carries": 1,
+      "targets": 1
+     },
+     "roles": {
+      "carries": "primary",
+      "targets": "primary"
+     }
+    },
+    {
+     "id": "00-0040236",
+     "name": "Kyle Monangai",
+     "team": "CHI",
+     "position": "RB",
+     "games": 8,
+     "shares": {
+      "carries": 0.3159,
+      "targets": 0.1692
+     },
+     "per_game": {
+      "carries": 13.62,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 1.62,
+      "receiving_tds": 0.0,
+      "receiving_yards": 9.5,
+      "receptions": 1.0,
+      "rush_td_exp": 0.66,
+      "rushing_tds": 0.75,
+      "rushing_yards": 61.75,
+      "targets": 1.38
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 8.59
+     },
+     "recent_per_game": {
+      "carries": 14.26
+     },
+     "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0039021",
+     "name": "Roschon Johnson",
+     "team": "CHI",
+     "position": "RB",
+     "games": 8,
+     "shares": {
+      "carries": 0.0841,
+      "targets": 0.1692
+     },
+     "per_game": {
+      "carries": 3.62,
+      "rec_td_exp": 0.08,
+      "receiving_air_yards": 3.12,
+      "receiving_tds": 0.0,
+      "receiving_yards": 10.75,
+      "receptions": 1.12,
+      "rush_td_exp": 0.15,
+      "rushing_tds": 0.12,
+      "rushing_yards": 12.88,
+      "targets": 1.38
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 8.98
+     },
+     "recent_per_game": {
+      "carries": 3.13
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0036020",
+     "name": "Salvon Ahmed",
+     "team": "CHI",
+     "position": "RB",
+     "games": 4,
+     "shares": {
+      "carries": 0.0522,
+      "targets": 0.0462
+     },
+     "per_game": {
+      "carries": 4.5,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 2.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 5.5,
+      "receptions": 0.75,
+      "rush_td_exp": 0.05,
+      "rushing_tds": 0.0,
+      "rushing_yards": 30.75,
+      "targets": 0.75
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 4.96
+     },
+     "recent_per_game": {
+      "carries": 4.37
      },
      "depth": {
       "carries": 4,
@@ -4073,7 +4077,7 @@
       "passing_yards": 177.5,
       "rushing_yards": 5.0
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "attempts": 3
      },
@@ -4474,6 +4478,36 @@
      }
     },
     {
+     "id": "00-0038839",
+     "name": "Mitchell Tinsley",
+     "team": "CIN",
+     "position": "WR",
+     "games": 4,
+     "shares": {
+      "targets": 0.0393
+     },
+     "per_game": {
+      "rec_td_exp": 0.15,
+      "receiving_air_yards": 36.75,
+      "receiving_tds": 0.0,
+      "receiving_yards": 15.0,
+      "receptions": 1.25,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.75
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 24.14
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0041069",
      "name": "Colbie Young",
      "team": "CIN",
@@ -4495,36 +4529,6 @@
      "status": "active",
      "expected_per_game": {
       "receiving_yards": 10.22
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038839",
-     "name": "Mitchell Tinsley",
-     "team": "CIN",
-     "position": "WR",
-     "games": 4,
-     "shares": {
-      "targets": 0.0393
-     },
-     "per_game": {
-      "rec_td_exp": 0.15,
-      "receiving_air_yards": 36.75,
-      "receiving_tds": 0.0,
-      "receiving_yards": 15.0,
-      "receptions": 1.25,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.75
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 24.14
      },
      "depth": {
       "targets": 6
@@ -4771,6 +4775,36 @@
      }
     },
     {
+     "id": "00-0040782",
+     "name": "Isaiah Bond",
+     "team": "CLE",
+     "position": "WR",
+     "games": 8,
+     "shares": {
+      "targets": 0.0407
+     },
+     "per_game": {
+      "rec_td_exp": 0.04,
+      "receiving_air_yards": 15.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 10.75,
+      "receptions": 0.62,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.12
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 9.84
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0039920",
      "name": "Malachi Corley",
      "team": "CLE",
@@ -4792,36 +4826,6 @@
      "status": "active",
      "expected_per_game": {
       "receiving_yards": 2.58
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0040782",
-     "name": "Isaiah Bond",
-     "team": "CLE",
-     "position": "WR",
-     "games": 8,
-     "shares": {
-      "targets": 0.0407
-     },
-     "per_game": {
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": 15.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 10.75,
-      "receptions": 0.62,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.12
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 9.84
      },
      "depth": {
       "targets": 6
@@ -5079,6 +5083,68 @@
      }
     },
     {
+     "id": "00-0038794",
+     "name": "Jaleel McLaughlin",
+     "team": "CLE",
+     "position": "RB",
+     "games": 5,
+     "shares": {
+      "carries": 0.0906,
+      "targets": 0.1111
+     },
+     "per_game": {
+      "carries": 4.4,
+      "rec_td_exp": 0.03,
+      "receiving_air_yards": 1.63,
+      "receiving_tds": 0.0,
+      "receiving_yards": 4.56,
+      "receptions": 1.3,
+      "rush_td_exp": 0.02,
+      "rushing_tds": 0.4,
+      "rushing_yards": 28.8,
+      "targets": 1.96
+     },
+     "status": "active",
+     "season_shares": {
+      "carries": 0.0453,
+      "targets": 0.0682
+     },
+     "season_per_game": {
+      "carries": 2.2,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 1.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 2.8,
+      "receptions": 0.8,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.2,
+      "rushing_yards": 14.4,
+      "targets": 1.2
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Quinshon Judkins"
+      ],
+      "since_week": null,
+      "games": 5
+     },
+     "expected_per_game": {
+      "receiving_yards": 12.03
+     },
+     "recent_per_game": {
+      "carries": 4.76
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0040784",
      "name": "Quinshon Judkins",
      "team": "CLE",
@@ -5106,44 +5172,6 @@
      },
      "recent_per_game": {
       "carries": 13.06
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038794",
-     "name": "Jaleel McLaughlin",
-     "team": "CLE",
-     "position": "RB",
-     "games": 5,
-     "shares": {
-      "carries": 0.0453,
-      "targets": 0.0682
-     },
-     "per_game": {
-      "carries": 2.2,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 1.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.8,
-      "receptions": 0.8,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.2,
-      "rushing_yards": 14.4,
-      "targets": 1.2
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 7.36
-     },
-     "recent_per_game": {
-      "carries": 2.38
      },
      "depth": {
       "carries": 4,
@@ -5405,7 +5433,7 @@
       "rushing_tds": 0.0,
       "targets": 1.0
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 17.13
      },
@@ -5457,44 +5485,6 @@
      }
     },
     {
-     "id": "00-0037120",
-     "name": "Tyler Goodson",
-     "team": "DAL",
-     "position": "RB",
-     "games": 6,
-     "shares": {
-      "carries": 0.1329,
-      "targets": 0.1455
-     },
-     "per_game": {
-      "carries": 6.67,
-      "rec_td_exp": 0.08,
-      "receiving_air_yards": -0.67,
-      "receiving_tds": 0.0,
-      "receiving_yards": 3.83,
-      "receptions": 0.67,
-      "rush_td_exp": 0.07,
-      "rushing_tds": 0.0,
-      "rushing_yards": 27.17,
-      "targets": 1.33
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 7.7
-     },
-     "recent_per_game": {
-      "carries": 7.43
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0038738",
      "name": "Hunter Luepke",
      "team": "DAL",
@@ -5524,7 +5514,45 @@
       "carries": 0.5
      },
      "depth": {
-      "carries": 5,
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0037120",
+     "name": "Tyler Goodson",
+     "team": "DAL",
+     "position": "RB",
+     "games": 6,
+     "shares": {
+      "carries": 0.1329,
+      "targets": 0.1455
+     },
+     "per_game": {
+      "carries": 6.67,
+      "rec_td_exp": 0.08,
+      "receiving_air_yards": -0.67,
+      "receiving_tds": 0.0,
+      "receiving_yards": 3.83,
+      "receptions": 0.67,
+      "rush_td_exp": 0.07,
+      "rushing_tds": 0.0,
+      "rushing_yards": 27.17,
+      "targets": 1.33
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 7.7
+     },
+     "recent_per_game": {
+      "carries": 7.43
+     },
+     "depth": {
+      "carries": 3,
       "targets": 3
      },
      "roles": {
@@ -5554,7 +5582,7 @@
       "rushing_yards": 26.5,
       "targets": 0.5
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 3.35
      },
@@ -5562,7 +5590,7 @@
       "carries": 5.0
      },
      "depth": {
-      "carries": 3,
+      "carries": 4,
       "targets": 4
      },
      "roles": {
@@ -5592,7 +5620,7 @@
       "rushing_yards": 25.29,
       "targets": 1.86
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 10.34
      },
@@ -5600,7 +5628,7 @@
       "carries": 9.44
      },
      "depth": {
-      "carries": 4,
+      "carries": 5,
       "targets": 6
      },
      "roles": {
@@ -5630,7 +5658,7 @@
       "rushing_yards": 8.0,
       "targets": 1.0
      },
-     "status": "active",
+     "status": "Out",
      "expected_per_game": {
       "receiving_yards": 6.18
      },
@@ -6449,36 +6477,6 @@
      }
     },
     {
-     "id": "00-0040241",
-     "name": "Dominic Lovett",
-     "team": "DET",
-     "position": "WR",
-     "games": 1,
-     "shares": {
-      "targets": 0.0
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0031763",
      "name": "DeAndre Carter",
      "team": "DET",
@@ -6497,12 +6495,42 @@
       "rushing_tds": 0.0,
       "targets": 0.14
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 0.69
      },
      "depth": {
-      "targets": 6
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040241",
+     "name": "Dominic Lovett",
+     "team": "DET",
+     "position": "WR",
+     "games": 1,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 0.0
+     },
+     "depth": {
+      "targets": 7
      },
      "roles": {
       "targets": "committee"
@@ -6532,7 +6560,7 @@
       "receiving_yards": 0.0
      },
      "depth": {
-      "targets": 7
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -6663,192 +6691,6 @@
    ],
    "RB": [
     {
-     "id": "00-0039364",
-     "name": "Sione Vaki",
-     "team": "DET",
-     "position": "RB",
-     "games": 13,
-     "shares": {
-      "carries": 0.3502,
-      "targets": 0.372
-     },
-     "per_game": {
-      "carries": 9.08,
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": 3.08,
-      "receiving_tds": 0.0,
-      "receiving_yards": 14.76,
-      "receptions": 2.16,
-      "rush_td_exp": 0.1,
-      "rushing_tds": 0.0,
-      "rushing_yards": 41.08,
-      "targets": 2.46
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.1751,
-      "targets": 0.186
-     },
-     "season_per_game": {
-      "carries": 4.54,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 1.54,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.38,
-      "receptions": 1.08,
-      "rush_td_exp": 0.05,
-      "rushing_tds": 0.0,
-      "rushing_yards": 20.54,
-      "targets": 1.23
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Jahmyr Gibbs"
-      ],
-      "since_week": null,
-      "games": 13
-     },
-     "expected_per_game": {
-      "receiving_yards": 15.36
-     },
-     "recent_per_game": {
-      "carries": 10.96
-     },
-     "depth": {
-      "carries": 1,
-      "targets": 1
-     },
-     "roles": {
-      "carries": "primary",
-      "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0037197",
-     "name": "Isiah Pacheco",
-     "team": "DET",
-     "position": "RB",
-     "games": 1,
-     "shares": {
-      "carries": 0.089,
-      "targets": 0.0232
-     },
-     "per_game": {
-      "carries": 30.0,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 8.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 40.0,
-      "receptions": 2.0,
-      "rush_td_exp": 0.74,
-      "rushing_tds": 0.0,
-      "rushing_yards": 114.0,
-      "targets": 2.0
-     },
-     "status": "Questionable",
-     "season_shares": {
-      "carries": 0.0445,
-      "targets": 0.0116
-     },
-     "season_per_game": {
-      "carries": 15.0,
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": 4.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 20.0,
-      "receptions": 1.0,
-      "rush_td_exp": 0.37,
-      "rushing_tds": 0.0,
-      "rushing_yards": 57.0,
-      "targets": 1.0
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Jahmyr Gibbs"
-      ],
-      "since_week": null,
-      "games": 1
-     },
-     "expected_per_game": {
-      "receiving_yards": 13.92
-     },
-     "recent_per_game": {
-      "carries": 30.0
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038896",
-     "name": "Jacob Saylors",
-     "team": "DET",
-     "position": "RB",
-     "games": 12,
-     "shares": {
-      "carries": 0.0178,
-      "targets": 0.0232
-     },
-     "per_game": {
-      "carries": 0.5,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.66,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.66,
-      "receptions": 0.16,
-      "rush_td_exp": 0.02,
-      "rushing_tds": 0.0,
-      "rushing_yards": 1.66,
-      "targets": 0.16
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0089,
-      "targets": 0.0116
-     },
-     "season_per_game": {
-      "carries": 0.25,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.33,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.33,
-      "receptions": 0.08,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.83,
-      "targets": 0.08
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Jahmyr Gibbs"
-      ],
-      "since_week": null,
-      "games": 12
-     },
-     "expected_per_game": {
-      "receiving_yards": 1.12
-     },
-     "recent_per_game": {
-      "carries": 0.73
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0039139",
      "name": "Jahmyr Gibbs",
      "team": "DET",
@@ -6870,7 +6712,7 @@
       "rushing_yards": 111.42,
       "targets": 5.67
      },
-     "status": "Out",
+     "status": "Questionable",
      "expected_per_game": {
       "receiving_yards": 34.2
      },
@@ -6878,8 +6720,122 @@
       "carries": 21.18
      },
      "depth": {
-      "carries": 4,
+      "carries": 1,
+      "targets": 1
+     },
+     "roles": {
+      "carries": "primary",
+      "targets": "primary"
+     }
+    },
+    {
+     "id": "00-0039364",
+     "name": "Sione Vaki",
+     "team": "DET",
+     "position": "RB",
+     "games": 13,
+     "shares": {
+      "carries": 0.1751,
+      "targets": 0.186
+     },
+     "per_game": {
+      "carries": 4.54,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 1.54,
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.38,
+      "receptions": 1.08,
+      "rush_td_exp": 0.05,
+      "rushing_tds": 0.0,
+      "rushing_yards": 20.54,
+      "targets": 1.23
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 7.68
+     },
+     "recent_per_game": {
+      "carries": 5.48
+     },
+     "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0037197",
+     "name": "Isiah Pacheco",
+     "team": "DET",
+     "position": "RB",
+     "games": 1,
+     "shares": {
+      "carries": 0.0445,
+      "targets": 0.0116
+     },
+     "per_game": {
+      "carries": 15.0,
+      "rec_td_exp": 0.01,
+      "receiving_air_yards": 4.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 20.0,
+      "receptions": 1.0,
+      "rush_td_exp": 0.37,
+      "rushing_tds": 0.0,
+      "rushing_yards": 57.0,
+      "targets": 1.0
+     },
+     "status": "Questionable",
+     "expected_per_game": {
+      "receiving_yards": 6.96
+     },
+     "recent_per_game": {
+      "carries": 15.0
+     },
+     "depth": {
+      "carries": 3,
       "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038896",
+     "name": "Jacob Saylors",
+     "team": "DET",
+     "position": "RB",
+     "games": 12,
+     "shares": {
+      "carries": 0.0089,
+      "targets": 0.0116
+     },
+     "per_game": {
+      "carries": 0.25,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.33,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.33,
+      "receptions": 0.08,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.83,
+      "targets": 0.08
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 0.56
+     },
+     "recent_per_game": {
+      "carries": 0.36
+     },
+     "depth": {
+      "carries": 4,
+      "targets": 3
      },
      "roles": {
       "carries": "committee",
@@ -7219,36 +7175,6 @@
      }
     },
     {
-     "id": "00-0040352",
-     "name": "Coleman Owen",
-     "team": "GB",
-     "position": "WR",
-     "games": 5,
-     "shares": {
-      "targets": 0.0034
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 4.6,
-      "receiving_tds": 0.0,
-      "receiving_yards": 4.6,
-      "receptions": 0.2,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.2
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 2.23
-     },
-     "depth": {
-      "targets": 6
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0038090",
      "name": "Skyy Moore",
      "team": "GB",
@@ -7272,7 +7198,7 @@
       "receiving_yards": 12.56
      },
      "depth": {
-      "targets": 7
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -7302,6 +7228,36 @@
       "receiving_yards": 27.42
      },
      "depth": {
+      "targets": 7
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040352",
+     "name": "Coleman Owen",
+     "team": "GB",
+     "position": "WR",
+     "games": 5,
+     "shares": {
+      "targets": 0.0034
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 4.6,
+      "receiving_tds": 0.0,
+      "receiving_yards": 4.6,
+      "receptions": 0.2,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.2
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 2.23
+     },
+     "depth": {
       "targets": 8
      },
      "roles": {
@@ -7317,8 +7273,8 @@
      "position": "RB",
      "games": 5,
      "shares": {
-      "carries": 0.8222,
-      "targets": 0.5833
+      "carries": 0.5211,
+      "targets": 0.2917
      },
      "per_game": {
       "carries": 18.5,
@@ -7352,10 +7308,9 @@
      "basis": {
       "kind": "without",
       "without": [
-       "MarShawn Lloyd",
        "Pierre Strong"
       ],
-      "since_week": 13,
+      "since_week": 10,
       "games": 2
      },
      "expected_per_game": {
@@ -7366,11 +7321,11 @@
      },
      "depth": {
       "carries": 1,
-      "targets": 1
+      "targets": 2
      },
      "roles": {
       "carries": "primary",
-      "targets": "primary"
+      "targets": "secondary"
      }
     },
     {
@@ -7380,20 +7335,20 @@
      "position": "RB",
      "games": 8,
      "shares": {
-      "carries": 0.0667,
-      "targets": 0.4167
+      "carries": 0.0845,
+      "targets": 0.4583
      },
      "per_game": {
       "carries": 1.5,
       "rec_td_exp": 0.01,
-      "receiving_air_yards": -5.0,
+      "receiving_air_yards": 3.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 19.0,
-      "receptions": 2.0,
-      "rush_td_exp": 0.01,
+      "receiving_yards": 15.5,
+      "receptions": 2.25,
+      "rush_td_exp": 0.02,
       "rushing_tds": 0.0,
-      "rushing_yards": 8.0,
-      "targets": 2.5
+      "rushing_yards": 5.25,
+      "targets": 2.75
      },
      "status": "active",
      "season_shares": {
@@ -7415,25 +7370,24 @@
      "basis": {
       "kind": "without",
       "without": [
-       "MarShawn Lloyd",
        "Pierre Strong"
       ],
-      "since_week": 13,
-      "games": 2
+      "since_week": 10,
+      "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 13.5
+      "receiving_yards": 17.06
      },
      "recent_per_game": {
       "carries": 1.46
      },
      "depth": {
       "carries": 3,
-      "targets": 2
+      "targets": 1
      },
      "roles": {
       "carries": "committee",
-      "targets": "secondary"
+      "targets": "primary"
      }
     },
     {
@@ -7443,20 +7397,20 @@
      "position": "RB",
      "games": 10,
      "shares": {
-      "carries": 0.1111,
-      "targets": 0.0
+      "carries": 0.3239,
+      "targets": 0.0833
      },
      "per_game": {
-      "carries": 5.0,
+      "carries": 7.67,
       "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
+      "receiving_air_yards": -1.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.27,
+      "receiving_yards": 6.33,
+      "receptions": 0.33,
+      "rush_td_exp": 0.12,
       "rushing_tds": 0.0,
-      "rushing_yards": 12.0,
-      "targets": 0.0
+      "rushing_yards": 22.33,
+      "targets": 0.67
      },
      "status": "active",
      "season_shares": {
@@ -7478,24 +7432,23 @@
      "basis": {
       "kind": "without",
       "without": [
-       "MarShawn Lloyd",
        "Pierre Strong"
       ],
-      "since_week": 13,
-      "games": 1
+      "since_week": 10,
+      "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 0.0
+      "receiving_yards": 3.71
      },
      "recent_per_game": {
-      "carries": 5.0
+      "carries": 7.38
      },
      "depth": {
       "carries": 2,
-      "targets": 3
+      "targets": 4
      },
      "roles": {
-      "carries": "committee",
+      "carries": "secondary",
       "targets": "committee"
      }
     },
@@ -7506,10 +7459,27 @@
      "position": "RB",
      "games": 10,
      "shares": {
+      "carries": 0.0704,
+      "targets": 0.1667
+     },
+     "per_game": {
+      "carries": 2.5,
+      "rec_td_exp": 0.01,
+      "receiving_air_yards": -1.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 16.0,
+      "receptions": 2.0,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 11.5,
+      "targets": 2.0
+     },
+     "status": "active",
+     "season_shares": {
       "carries": 0.252,
       "targets": 0.2838
      },
-     "per_game": {
+     "season_per_game": {
       "carries": 6.2,
       "rec_td_exp": 0.09,
       "receiving_air_yards": -1.5,
@@ -7521,16 +7491,23 @@
       "rushing_yards": 17.2,
       "targets": 2.1
      },
-     "status": "Out",
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Pierre Strong"
+      ],
+      "since_week": 10,
+      "games": 2
+     },
      "expected_per_game": {
-      "receiving_yards": 12.04
+      "receiving_yards": 11.58
      },
      "recent_per_game": {
-      "carries": 5.05
+      "carries": 2.37
      },
      "depth": {
       "carries": 4,
-      "targets": 4
+      "targets": 3
      },
      "roles": {
       "carries": "committee",
@@ -7718,7 +7695,7 @@
       "rushing_tds": 0.0,
       "targets": 0.4
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 2.33
      },
@@ -7856,68 +7833,6 @@
      }
     },
     {
-     "id": "00-0039405",
-     "name": "Jawhar Jordan",
-     "team": "HOU",
-     "position": "RB",
-     "games": 2,
-     "shares": {
-      "carries": 0.1035,
-      "targets": 0.0816
-     },
-     "per_game": {
-      "carries": 14.07,
-      "rec_td_exp": 0.03,
-      "receiving_air_yards": 2.08,
-      "receiving_tds": 0.0,
-      "receiving_yards": 9.71,
-      "receptions": 2.78,
-      "rush_td_exp": 0.17,
-      "rushing_tds": 0.78,
-      "rushing_yards": 56.28,
-      "targets": 2.78
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0662,
-      "targets": 0.0588
-     },
-     "season_per_game": {
-      "carries": 9.0,
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": 1.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.0,
-      "receptions": 2.0,
-      "rush_td_exp": 0.11,
-      "rushing_tds": 0.5,
-      "rushing_yards": 36.0,
-      "targets": 2.0
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "David Montgomery"
-      ],
-      "since_week": null,
-      "games": 2
-     },
-     "expected_per_game": {
-      "receiving_yards": 17.0
-     },
-     "recent_per_game": {
-      "carries": 14.47
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0035685",
      "name": "David Montgomery",
      "team": "HOU",
@@ -7945,6 +7860,44 @@
      },
      "recent_per_game": {
       "carries": 12.09
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0039405",
+     "name": "Jawhar Jordan",
+     "team": "HOU",
+     "position": "RB",
+     "games": 2,
+     "shares": {
+      "carries": 0.0662,
+      "targets": 0.0588
+     },
+     "per_game": {
+      "carries": 9.0,
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 1.5,
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.0,
+      "receptions": 2.0,
+      "rush_td_exp": 0.11,
+      "rushing_tds": 0.5,
+      "rushing_yards": 36.0,
+      "targets": 2.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 12.23
+     },
+     "recent_per_game": {
+      "carries": 9.26
      },
      "depth": {
       "carries": 4,
@@ -8568,6 +8521,46 @@
    ],
    "QB": [
     {
+     "id": "00-0039164",
+     "name": "Anthony Richardson",
+     "team": "IND",
+     "position": "QB",
+     "games": 4,
+     "shares": {
+      "attempts": 1.0
+     },
+     "per_game": {
+      "attempts": 28.0,
+      "passing_tds": 1.5,
+      "passing_yards": 204.0,
+      "rushing_yards": 57.0
+     },
+     "status": "active",
+     "season_shares": {
+      "attempts": 0.146
+     },
+     "season_per_game": {
+      "attempts": 15.0,
+      "passing_tds": 0.75,
+      "passing_yards": 104.0,
+      "rushing_yards": 30.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Daniel Jones"
+      ],
+      "since_week": 12,
+      "games": 2
+     },
+     "depth": {
+      "attempts": 1
+     },
+     "roles": {
+      "attempts": "primary"
+     }
+    },
+    {
      "id": "00-0035710",
      "name": "Daniel Jones",
      "team": "IND",
@@ -8582,35 +8575,12 @@
       "passing_yards": 179.45,
       "rushing_yards": 8.91
      },
-     "status": "active",
-     "depth": {
-      "attempts": 1
-     },
-     "roles": {
-      "attempts": "primary"
-     }
-    },
-    {
-     "id": "00-0039164",
-     "name": "Anthony Richardson",
-     "team": "IND",
-     "position": "QB",
-     "games": 4,
-     "shares": {
-      "attempts": 0.146
-     },
-     "per_game": {
-      "attempts": 15.0,
-      "passing_tds": 0.75,
-      "passing_yards": 104.0,
-      "rushing_yards": 30.0
-     },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "attempts": 2
      },
      "roles": {
-      "attempts": "committee"
+      "attempts": "secondary"
      }
     }
    ],
@@ -8622,27 +8592,10 @@
      "position": "RB",
      "games": 13,
      "shares": {
-      "carries": 0.9286,
-      "targets": 0.8
-     },
-     "per_game": {
-      "carries": 26.0,
-      "rec_td_exp": 0.38,
-      "receiving_air_yards": 0.5,
-      "receiving_tds": 0.5,
-      "receiving_yards": 37.0,
-      "receptions": 3.5,
-      "rush_td_exp": 0.63,
-      "rushing_tds": 1.0,
-      "rushing_yards": 120.0,
-      "targets": 4.0
-     },
-     "status": "active",
-     "season_shares": {
       "carries": 0.7767,
       "targets": 0.8413
      },
-     "season_per_game": {
+     "per_game": {
       "carries": 18.46,
       "rec_td_exp": 0.09,
       "receiving_air_yards": -4.69,
@@ -8654,19 +8607,12 @@
       "rushing_yards": 76.92,
       "targets": 4.08
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Seth McGowan"
-      ],
-      "since_week": 12,
-      "games": 2
-     },
+     "status": "active",
      "expected_per_game": {
-      "receiving_yards": 23.81
+      "receiving_yards": 22.94
      },
      "recent_per_game": {
-      "carries": 26.43
+      "carries": 18.91
      },
      "depth": {
       "carries": 1,
@@ -8675,130 +8621,6 @@
      "roles": {
       "carries": "primary",
       "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0040179",
-     "name": "DJ Giddens",
-     "team": "IND",
-     "position": "RB",
-     "games": 4,
-     "shares": {
-      "carries": 0.0714,
-      "targets": 0.1
-     },
-     "per_game": {
-      "carries": 2.0,
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": 1.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.5,
-      "receptions": 0.5,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "rushing_yards": 2.5,
-      "targets": 0.5
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0356,
-      "targets": 0.0317
-     },
-     "season_per_game": {
-      "carries": 2.75,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 1.75,
-      "receiving_tds": 0.0,
-      "receiving_yards": 4.0,
-      "receptions": 0.5,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "rushing_yards": 13.25,
-      "targets": 0.5
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Seth McGowan"
-      ],
-      "since_week": 12,
-      "games": 2
-     },
-     "expected_per_game": {
-      "receiving_yards": 3.35
-     },
-     "recent_per_game": {
-      "carries": 2.09
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0041277",
-     "name": "Davon Booth",
-     "team": "IND",
-     "position": "RB",
-     "games": 1,
-     "shares": {
-      "carries": 0.0,
-      "targets": 0.1
-     },
-     "per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.0,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 1.0
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0,
-      "targets": 0.0159
-     },
-     "season_per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.0,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 1.0
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Seth McGowan"
-      ],
-      "since_week": 12,
-      "games": 1
-     },
-     "expected_per_game": {
-      "receiving_yards": 5.92
-     },
-     "recent_per_game": {
-      "carries": 0.0
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
      }
     },
     {
@@ -8823,12 +8645,88 @@
       "rushing_yards": 26.55,
       "targets": 0.64
      },
-     "status": "Out",
+     "status": "Questionable",
      "expected_per_game": {
       "receiving_yards": 3.77
      },
      "recent_per_game": {
       "carries": 6.07
+     },
+     "depth": {
+      "carries": 2,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040179",
+     "name": "DJ Giddens",
+     "team": "IND",
+     "position": "RB",
+     "games": 4,
+     "shares": {
+      "carries": 0.0356,
+      "targets": 0.0317
+     },
+     "per_game": {
+      "carries": 2.75,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 1.75,
+      "receiving_tds": 0.0,
+      "receiving_yards": 4.0,
+      "receptions": 0.5,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 13.25,
+      "targets": 0.5
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 3.42
+     },
+     "recent_per_game": {
+      "carries": 2.58
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0041277",
+     "name": "Davon Booth",
+     "team": "IND",
+     "position": "RB",
+     "games": 1,
+     "shares": {
+      "carries": 0.0,
+      "targets": 0.0159
+     },
+     "per_game": {
+      "carries": 0.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.0,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.0,
+      "targets": 1.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 5.92
+     },
+     "recent_per_game": {
+      "carries": 0.0
      },
      "depth": {
       "carries": 4,
@@ -9002,51 +8900,27 @@
      "position": "RB",
      "games": 11,
      "shares": {
-      "carries": 0.7672,
-      "targets": 0.5582
-     },
-     "per_game": {
-      "carries": 21.9,
-      "rec_td_exp": 0.15,
-      "receiving_air_yards": -7.44,
-      "receiving_tds": 0.32,
-      "receiving_yards": 24.37,
-      "receptions": 2.27,
-      "rush_td_exp": 0.76,
-      "rushing_tds": 0.74,
-      "rushing_yards": 88.71,
-      "targets": 2.59
-     },
-     "status": "Questionable",
-     "season_shares": {
       "carries": 0.5669,
       "targets": 0.4706
      },
-     "season_per_game": {
+     "per_game": {
       "carries": 16.18,
       "rec_td_exp": 0.13,
       "receiving_air_yards": -6.27,
       "receiving_tds": 0.27,
       "receiving_yards": 20.55,
       "receptions": 1.91,
-      "rush_td_exp": 0.56,
+      "rush_td_exp": 0.51,
       "rushing_tds": 0.55,
       "rushing_yards": 65.55,
       "targets": 2.18
      },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Rodriguez Jr."
-      ],
-      "since_week": null,
-      "games": 11
-     },
+     "status": "Questionable",
      "expected_per_game": {
-      "receiving_yards": 13.4
+      "receiving_yards": 11.28
      },
      "recent_per_game": {
-      "carries": 22.5
+      "carries": 16.62
      },
      "depth": {
       "carries": 1,
@@ -9055,192 +8929,6 @@
      "roles": {
       "carries": "primary",
       "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0040238",
-     "name": "LeQuint Allen Jr.",
-     "team": "JAX",
-     "position": "RB",
-     "games": 11,
-     "shares": {
-      "carries": 0.0087,
-      "targets": 0.2791
-     },
-     "per_game": {
-      "carries": 0.24,
-      "rec_td_exp": 0.06,
-      "receiving_air_yards": 2.59,
-      "receiving_tds": 0.0,
-      "receiving_yards": 3.13,
-      "receptions": 0.65,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.24,
-      "targets": 1.29
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0064,
-      "targets": 0.2353
-     },
-     "season_per_game": {
-      "carries": 0.18,
-      "rec_td_exp": 0.05,
-      "receiving_air_yards": 2.18,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.64,
-      "receptions": 0.55,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.18,
-      "targets": 1.09
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Rodriguez Jr."
-      ],
-      "since_week": null,
-      "games": 11
-     },
-     "expected_per_game": {
-      "receiving_yards": 8.31
-     },
-     "recent_per_game": {
-      "carries": 0.3
-     },
-     "depth": {
-      "carries": 4,
-      "targets": 2
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0032104",
-     "name": "Ameer Abdullah",
-     "team": "JAX",
-     "position": "RB",
-     "games": 12,
-     "shares": {
-      "carries": 0.1853,
-      "targets": 0.1629
-     },
-     "per_game": {
-      "carries": 4.85,
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": -2.17,
-      "receiving_tds": 0.0,
-      "receiving_yards": 4.15,
-      "receptions": 0.59,
-      "rush_td_exp": 0.11,
-      "rushing_tds": 0.0,
-      "rushing_yards": 20.53,
-      "targets": 0.69
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.1369,
-      "targets": 0.1373
-     },
-     "season_per_game": {
-      "carries": 3.58,
-      "rec_td_exp": 0.03,
-      "receiving_air_yards": -1.83,
-      "receiving_tds": 0.0,
-      "receiving_yards": 3.5,
-      "receptions": 0.5,
-      "rush_td_exp": 0.08,
-      "rushing_tds": 0.0,
-      "rushing_yards": 15.17,
-      "targets": 0.58
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Rodriguez Jr."
-      ],
-      "since_week": null,
-      "games": 12
-     },
-     "expected_per_game": {
-      "receiving_yards": 3.52
-     },
-     "recent_per_game": {
-      "carries": 5.79
-     },
-     "depth": {
-      "carries": 2,
-      "targets": 3
-     },
-     "roles": {
-      "carries": "secondary",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0036158",
-     "name": "J.K. Dobbins",
-     "team": "JAX",
-     "position": "RB",
-     "games": 11,
-     "shares": {
-      "carries": 0.0388,
-      "targets": 0.0
-     },
-     "per_game": {
-      "carries": 13.29,
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": -0.76,
-      "receiving_tds": 0.0,
-      "receiving_yards": 3.34,
-      "receptions": 0.97,
-      "rush_td_exp": 0.61,
-      "rushing_tds": 0.49,
-      "rushing_yards": 45.65,
-      "targets": 1.08
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0287,
-      "targets": 0.0
-     },
-     "season_per_game": {
-      "carries": 9.82,
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": -0.64,
-      "receiving_tds": 0.0,
-      "receiving_yards": 2.82,
-      "receptions": 0.82,
-      "rush_td_exp": 0.45,
-      "rushing_tds": 0.36,
-      "rushing_yards": 33.73,
-      "targets": 0.91
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Rodriguez Jr."
-      ],
-      "since_week": null,
-      "games": 11
-     },
-     "expected_per_game": {
-      "receiving_yards": 6.2
-     },
-     "recent_per_game": {
-      "carries": 11.22
-     },
-     "depth": {
-      "carries": 3,
-      "targets": 4
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
      }
     },
     {
@@ -9265,7 +8953,7 @@
       "rushing_yards": 26.33,
       "targets": 0.67
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 3.92
      },
@@ -9273,7 +8961,121 @@
       "carries": 7.17
      },
      "depth": {
+      "carries": 2,
+      "targets": 3
+     },
+     "roles": {
+      "carries": "secondary",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040238",
+     "name": "LeQuint Allen Jr.",
+     "team": "JAX",
+     "position": "RB",
+     "games": 11,
+     "shares": {
+      "carries": 0.0064,
+      "targets": 0.2353
+     },
+     "per_game": {
+      "carries": 0.18,
+      "rec_td_exp": 0.05,
+      "receiving_air_yards": 2.18,
+      "receiving_tds": 0.0,
+      "receiving_yards": 2.64,
+      "receptions": 0.55,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.18,
+      "targets": 1.09
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 7.02
+     },
+     "recent_per_game": {
+      "carries": 0.22
+     },
+     "depth": {
       "carries": 5,
+      "targets": 2
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0032104",
+     "name": "Ameer Abdullah",
+     "team": "JAX",
+     "position": "RB",
+     "games": 12,
+     "shares": {
+      "carries": 0.1369,
+      "targets": 0.1373
+     },
+     "per_game": {
+      "carries": 3.58,
+      "rec_td_exp": 0.03,
+      "receiving_air_yards": -1.83,
+      "receiving_tds": 0.0,
+      "receiving_yards": 3.5,
+      "receptions": 0.5,
+      "rush_td_exp": 0.08,
+      "rushing_tds": 0.0,
+      "rushing_yards": 15.17,
+      "targets": 0.58
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 2.96
+     },
+     "recent_per_game": {
+      "carries": 4.28
+     },
+     "depth": {
+      "carries": 3,
+      "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0036158",
+     "name": "J.K. Dobbins",
+     "team": "JAX",
+     "position": "RB",
+     "games": 11,
+     "shares": {
+      "carries": 0.0287,
+      "targets": 0.0
+     },
+     "per_game": {
+      "carries": 9.82,
+      "rec_td_exp": 0.01,
+      "receiving_air_yards": -0.64,
+      "receiving_tds": 0.0,
+      "receiving_yards": 2.82,
+      "receptions": 0.82,
+      "rush_td_exp": 0.38,
+      "rushing_tds": 0.36,
+      "rushing_yards": 33.73,
+      "targets": 0.91
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 5.22
+     },
+     "recent_per_game": {
+      "carries": 8.29
+     },
+     "depth": {
+      "carries": 4,
       "targets": 5
      },
      "roles": {
@@ -9344,7 +9146,7 @@
       "passing_yards": 0.0,
       "rushing_yards": -3.0
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "attempts": 3
      },
@@ -9364,7 +9166,7 @@
       "targets": 0.5469
      },
      "per_game": {
-      "rec_td_exp": 0.88,
+      "rec_td_exp": 0.78,
       "receiving_air_yards": 94.33,
       "receiving_tds": 0.33,
       "receiving_yards": 77.0,
@@ -9378,7 +9180,7 @@
       "targets": 0.352
      },
      "season_per_game": {
-      "rec_td_exp": 0.55,
+      "rec_td_exp": 0.53,
       "receiving_air_yards": 68.23,
       "receiving_tds": 0.23,
       "receiving_yards": 55.69,
@@ -9415,7 +9217,7 @@
       "targets": 0.2812
      },
      "per_game": {
-      "rec_td_exp": 0.3,
+      "rec_td_exp": 0.34,
       "receiving_air_yards": 25.67,
       "receiving_tds": 0.0,
       "receiving_yards": 40.67,
@@ -9429,7 +9231,7 @@
       "targets": 0.168
      },
      "season_per_game": {
-      "rec_td_exp": 0.22,
+      "rec_td_exp": 0.23,
       "receiving_air_yards": 24.54,
       "receiving_tds": 0.23,
       "receiving_yards": 27.38,
@@ -9466,7 +9268,7 @@
       "targets": 0.1406
      },
      "per_game": {
-      "rec_td_exp": 0.12,
+      "rec_td_exp": 0.24,
       "receiving_air_yards": 75.67,
       "receiving_tds": 0.0,
       "receiving_yards": 5.67,
@@ -9480,7 +9282,7 @@
       "targets": 0.148
      },
      "season_per_game": {
-      "rec_td_exp": 0.26,
+      "rec_td_exp": 0.29,
       "receiving_air_yards": 47.67,
       "receiving_tds": 0.25,
       "receiving_yards": 15.08,
@@ -9502,6 +9304,57 @@
      },
      "depth": {
       "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0041106",
+     "name": "C.J. Williams",
+     "team": "JAX",
+     "position": "WR",
+     "games": 2,
+     "shares": {
+      "targets": 0.0312
+     },
+     "per_game": {
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": -2.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 5.5,
+      "receptions": 0.5,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.0
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.008
+     },
+     "season_per_game": {
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": -2.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 5.5,
+      "receptions": 0.5,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Parker Washington"
+      ],
+      "since_week": 12,
+      "games": 2
+     },
+     "expected_per_game": {
+      "receiving_yards": 4.96
+     },
+     "depth": {
+      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -9552,7 +9405,7 @@
       "receiving_yards": 0.0
      },
      "depth": {
-      "targets": 4
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -9580,36 +9433,6 @@
      "status": "Out",
      "expected_per_game": {
       "receiving_yards": 71.04
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0041106",
-     "name": "C.J. Williams",
-     "team": "JAX",
-     "position": "WR",
-     "games": 2,
-     "shares": {
-      "targets": 0.008
-     },
-     "per_game": {
-      "rec_td_exp": 0.02,
-      "receiving_air_yards": -2.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 5.5,
-      "receptions": 0.5,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.0
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 4.96
      },
      "depth": {
       "targets": 6
@@ -10713,68 +10536,6 @@
      }
     },
     {
-     "id": "00-0040039",
-     "name": "Amar Johnson",
-     "team": "LAC",
-     "position": "RB",
-     "games": 2,
-     "shares": {
-      "carries": 0.0,
-      "targets": 0.0
-     },
-     "per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 0.0
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0,
-      "targets": 0.0
-     },
-     "season_per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 0.0
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Kimani Vidal"
-      ],
-      "since_week": 13,
-      "games": 2
-     },
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "recent_per_game": {
-      "carries": 0.0
-     },
-     "depth": {
-      "carries": 4,
-      "targets": 4
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0038614",
      "name": "Scott Matlock",
      "team": "LAC",
@@ -10866,6 +10627,44 @@
       "carries": 5.41
      },
      "depth": {
+      "carries": 4,
+      "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040039",
+     "name": "Amar Johnson",
+     "team": "LAC",
+     "position": "RB",
+     "games": 2,
+     "shares": {
+      "carries": 0.0,
+      "targets": 0.0
+     },
+     "per_game": {
+      "carries": 0.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.0,
+      "targets": 0.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 0.0
+     },
+     "recent_per_game": {
+      "carries": 0.0
+     },
+     "depth": {
       "carries": 5,
       "targets": 5
      },
@@ -10883,23 +10682,9 @@
      "position": "WR",
      "games": 10,
      "shares": {
-      "targets": 0.3913
-     },
-     "per_game": {
-      "rec_td_exp": 0.42,
-      "receiving_air_yards": 83.04,
-      "receiving_tds": 0.55,
-      "receiving_yards": 73.77,
-      "receptions": 4.98,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 7.47
-     },
-     "status": "active",
-     "season_shares": {
       "targets": 0.2827
      },
-     "season_per_game": {
+     "per_game": {
       "rec_td_exp": 0.3,
       "receiving_air_yards": 60.0,
       "receiving_tds": 0.4,
@@ -10909,175 +10694,15 @@
       "rushing_tds": 0.0,
       "targets": 5.4
      },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Tre Harris"
-      ],
-      "since_week": null,
-      "games": 10
-     },
+     "status": "active",
      "expected_per_game": {
-      "receiving_yards": 61.4
+      "receiving_yards": 44.38
      },
      "depth": {
       "targets": 1
      },
      "roles": {
       "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0038544",
-     "name": "Quentin Johnston",
-     "team": "LAC",
-     "position": "WR",
-     "games": 12,
-     "shares": {
-      "targets": 0.3478
-     },
-     "per_game": {
-      "rec_td_exp": 0.17,
-      "receiving_air_yards": 77.85,
-      "receiving_tds": 0.24,
-      "receiving_yards": 52.14,
-      "receptions": 2.66,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 5.54
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.2513
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.12,
-      "receiving_air_yards": 56.25,
-      "receiving_tds": 0.17,
-      "receiving_yards": 37.67,
-      "receptions": 1.92,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 4.0
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Tre Harris"
-      ],
-      "since_week": null,
-      "games": 12
-     },
-     "expected_per_game": {
-      "receiving_yards": 49.58
-     },
-     "depth": {
-      "targets": 2
-     },
-     "roles": {
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0040184",
-     "name": "KeAndre Lambert-Smith",
-     "team": "LAC",
-     "position": "WR",
-     "games": 6,
-     "shares": {
-      "targets": 0.1232
-     },
-     "per_game": {
-      "rec_td_exp": 0.1,
-      "receiving_air_yards": 48.9,
-      "receiving_tds": 0.0,
-      "receiving_yards": 24.46,
-      "receptions": 1.62,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 3.92
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.089
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.07,
-      "receiving_air_yards": 35.33,
-      "receiving_tds": 0.0,
-      "receiving_yards": 17.67,
-      "receptions": 1.17,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.83
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Tre Harris"
-      ],
-      "since_week": null,
-      "games": 6
-     },
-     "expected_per_game": {
-      "receiving_yards": 33.55
-     },
-     "depth": {
-      "targets": 3
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038573",
-     "name": "Derius Davis",
-     "team": "LAC",
-     "position": "WR",
-     "games": 12,
-     "shares": {
-      "targets": 0.0435
-     },
-     "per_game": {
-      "rec_td_exp": 0.06,
-      "receiving_air_yards": 12.46,
-      "receiving_tds": 0.11,
-      "receiving_yards": 4.04,
-      "receptions": 0.35,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.69
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.0314
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.04,
-      "receiving_air_yards": 9.0,
-      "receiving_tds": 0.08,
-      "receiving_yards": 2.92,
-      "receptions": 0.25,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.5
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Tre Harris"
-      ],
-      "since_week": null,
-      "games": 12
-     },
-     "expected_per_game": {
-      "receiving_yards": 6.86
-     },
-     "depth": {
-      "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
      }
     },
     {
@@ -11099,9 +10724,99 @@
       "rushing_tds": 0.0,
       "targets": 4.82
      },
-     "status": "Out",
+     "status": "Questionable",
      "expected_per_game": {
       "receiving_yards": 38.37
+     },
+     "depth": {
+      "targets": 2
+     },
+     "roles": {
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0038544",
+     "name": "Quentin Johnston",
+     "team": "LAC",
+     "position": "WR",
+     "games": 12,
+     "shares": {
+      "targets": 0.2513
+     },
+     "per_game": {
+      "rec_td_exp": 0.12,
+      "receiving_air_yards": 56.25,
+      "receiving_tds": 0.17,
+      "receiving_yards": 37.67,
+      "receptions": 1.92,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 4.0
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 35.81
+     },
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040184",
+     "name": "KeAndre Lambert-Smith",
+     "team": "LAC",
+     "position": "WR",
+     "games": 6,
+     "shares": {
+      "targets": 0.089
+     },
+     "per_game": {
+      "rec_td_exp": 0.07,
+      "receiving_air_yards": 35.33,
+      "receiving_tds": 0.0,
+      "receiving_yards": 17.67,
+      "receptions": 1.17,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.83
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 24.22
+     },
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038573",
+     "name": "Derius Davis",
+     "team": "LAC",
+     "position": "WR",
+     "games": 12,
+     "shares": {
+      "targets": 0.0314
+     },
+     "per_game": {
+      "rec_td_exp": 0.04,
+      "receiving_air_yards": 9.0,
+      "receiving_tds": 0.08,
+      "receiving_yards": 2.92,
+      "receptions": 0.25,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.5
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 4.96
      },
      "depth": {
       "targets": 5
@@ -11461,6 +11176,58 @@
      }
     },
     {
+     "id": "00-0040597",
+     "name": "Brennan Presley",
+     "team": "LAR",
+     "position": "WR",
+     "games": 2,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0
+     },
+     "season_per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Davante Adams",
+       "Puka Nacua"
+      ],
+      "since_week": 10,
+      "games": 2
+     },
+     "expected_per_game": {
+      "receiving_yards": 0.0
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0039075",
      "name": "Puka Nacua",
      "team": "LAR",
@@ -11484,7 +11251,7 @@
       "receiving_yards": 98.81
      },
      "depth": {
-      "targets": 5
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -11514,7 +11281,7 @@
       "receiving_yards": 76.02
      },
      "depth": {
-      "targets": 6
+      "targets": 7
      },
      "roles": {
       "targets": "committee"
@@ -11544,7 +11311,7 @@
       "receiving_yards": 4.4
      },
      "depth": {
-      "targets": 7
+      "targets": 8
      },
      "roles": {
       "targets": "committee"
@@ -11556,36 +11323,6 @@
      "team": "LAR",
      "position": "WR",
      "games": 5,
-     "shares": {
-      "targets": 0.0
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 8
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0040597",
-     "name": "Brennan Presley",
-     "team": "LAR",
-     "position": "WR",
-     "games": 2,
      "shares": {
       "targets": 0.0
      },
@@ -12041,6 +11778,36 @@
      }
     },
     {
+     "id": "00-0040894",
+     "name": "Malik Benson",
+     "team": "LV",
+     "position": "WR",
+     "games": 8,
+     "shares": {
+      "targets": 0.0497
+     },
+     "per_game": {
+      "rec_td_exp": 0.07,
+      "receiving_air_yards": 17.62,
+      "receiving_tds": 0.0,
+      "receiving_yards": 1.5,
+      "receptions": 0.25,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.12
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 10.49
+     },
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0037093",
      "name": "Dareke Young",
      "team": "LV",
@@ -12064,7 +11831,7 @@
       "receiving_yards": 3.15
      },
      "depth": {
-      "targets": 4
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -12089,39 +11856,9 @@
       "rushing_tds": 0.0,
       "targets": 1.5
      },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 10.42
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0040894",
-     "name": "Malik Benson",
-     "team": "LV",
-     "position": "WR",
-     "games": 8,
-     "shares": {
-      "targets": 0.0497
-     },
-     "per_game": {
-      "rec_td_exp": 0.07,
-      "receiving_air_yards": 17.62,
-      "receiving_tds": 0.0,
-      "receiving_yards": 1.5,
-      "receptions": 0.25,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.12
-     },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 10.49
+      "receiving_yards": 10.42
      },
      "depth": {
       "targets": 6
@@ -12241,7 +11978,7 @@
       "rushing_tds": 0.0,
       "targets": 0.0
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 0.0
      },
@@ -13114,69 +12851,6 @@
      }
     },
     {
-     "id": "00-0038930",
-     "name": "Carlos Washington",
-     "team": "MIA",
-     "position": "RB",
-     "games": 2,
-     "shares": {
-      "carries": 0.0,
-      "targets": 0.0851
-     },
-     "per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 7.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 15.0,
-      "receptions": 2.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 2.0
-     },
-     "status": "active",
-     "season_shares": {
-      "carries": 0.0,
-      "targets": 0.0308
-     },
-     "season_per_game": {
-      "carries": 0.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 3.5,
-      "receiving_tds": 0.0,
-      "receiving_yards": 7.5,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 0.0,
-      "targets": 1.0
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "De'Von Achane",
-       "Ollie Gordon II"
-      ],
-      "since_week": 4,
-      "games": 2
-     },
-     "expected_per_game": {
-      "receiving_yards": 13.66
-     },
-     "recent_per_game": {
-      "carries": 0.0
-     },
-     "depth": {
-      "carries": 4,
-      "targets": 4
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0040198",
      "name": "Ollie Gordon II",
      "team": "MIA",
@@ -13198,7 +12872,7 @@
       "rushing_yards": 64.09,
       "targets": 2.45
      },
-     "status": "Out",
+     "status": "Doubtful",
      "expected_per_game": {
       "receiving_yards": 13.92
      },
@@ -13206,8 +12880,8 @@
       "carries": 14.33
      },
      "depth": {
-      "carries": 5,
-      "targets": 5
+      "carries": 4,
+      "targets": 4
      },
      "roles": {
       "carries": "committee",
@@ -13244,6 +12918,44 @@
       "carries": 10.83
      },
      "depth": {
+      "carries": 5,
+      "targets": 5
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038930",
+     "name": "Carlos Washington",
+     "team": "MIA",
+     "position": "RB",
+     "games": 2,
+     "shares": {
+      "carries": 0.0,
+      "targets": 0.0308
+     },
+     "per_game": {
+      "carries": 0.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 3.5,
+      "receiving_tds": 0.0,
+      "receiving_yards": 7.5,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 0.0,
+      "targets": 1.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 6.83
+     },
+     "recent_per_game": {
+      "carries": 0.0
+     },
+     "depth": {
       "carries": 6,
       "targets": 6
      },
@@ -13263,32 +12975,15 @@
      "position": "QB",
      "games": 14,
      "shares": {
-      "attempts": 1.0
-     },
-     "per_game": {
-      "attempts": 36.33,
-      "passing_tds": 1.0,
-      "passing_yards": 278.0,
-      "rushing_yards": 0.33
-     },
-     "status": "active",
-     "season_shares": {
       "attempts": 0.4363
      },
-     "season_per_game": {
+     "per_game": {
       "attempts": 35.21,
       "passing_tds": 1.79,
       "passing_yards": 258.29,
       "rushing_yards": 1.36
      },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Carson Wentz"
-      ],
-      "since_week": 12,
-      "games": 3
-     },
+     "status": "active",
      "depth": {
       "attempts": 1
      },
@@ -13334,7 +13029,7 @@
       "passing_yards": 96.5,
       "rushing_yards": 1.25
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "attempts": 3
      },
@@ -13357,7 +13052,7 @@
       "passing_yards": 58.0,
       "rushing_yards": 0.0
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "attempts": 4
      },
@@ -14138,6 +13833,36 @@
      }
     },
     {
+     "id": "00-0040131",
+     "name": "Kyle Williams",
+     "team": "NE",
+     "position": "WR",
+     "games": 12,
+     "shares": {
+      "targets": 0.0833
+     },
+     "per_game": {
+      "rec_td_exp": 0.13,
+      "receiving_air_yards": 34.92,
+      "receiving_tds": 0.17,
+      "receiving_yards": 15.83,
+      "receptions": 0.58,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.5
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 16.86
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0035676",
      "name": "A.J. Brown",
      "team": "NE",
@@ -14159,36 +13884,6 @@
      "status": "Out",
      "expected_per_game": {
       "receiving_yards": 56.16
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0040131",
-     "name": "Kyle Williams",
-     "team": "NE",
-     "position": "WR",
-     "games": 12,
-     "shares": {
-      "targets": 0.0833
-     },
-     "per_game": {
-      "rec_td_exp": 0.13,
-      "receiving_air_yards": 34.92,
-      "receiving_tds": 0.17,
-      "receiving_yards": 15.83,
-      "receptions": 0.58,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.5
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 16.86
      },
      "depth": {
       "targets": 6
@@ -14999,36 +14694,6 @@
      }
     },
     {
-     "id": "00-0038740",
-     "name": "Jalen Cropper",
-     "team": "NO",
-     "position": "WR",
-     "games": 2,
-     "shares": {
-      "targets": 0.0
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0041067",
      "name": "Bryce Lance",
      "team": "NO",
@@ -15047,12 +14712,12 @@
       "rushing_tds": 0.0,
       "targets": 2.18
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 18.67
      },
      "depth": {
-      "targets": 5
+      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -15082,7 +14747,7 @@
       "receiving_yards": 4.6
      },
      "depth": {
-      "targets": 6
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -15110,6 +14775,36 @@
      "status": "Out",
      "expected_per_game": {
       "receiving_yards": 6.95
+     },
+     "depth": {
+      "targets": 6
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038740",
+     "name": "Jalen Cropper",
+     "team": "NO",
+     "position": "WR",
+     "games": 2,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 0.0
      },
      "depth": {
       "targets": 7
@@ -15331,8 +15026,46 @@
       "carries": 0.27
      },
      "depth": {
-      "carries": 4,
+      "carries": 5,
       "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0041376",
+     "name": "Gregory Desrosiers",
+     "team": "NYG",
+     "position": "RB",
+     "games": 4,
+     "shares": {
+      "carries": 0.0178,
+      "targets": 0.0175
+     },
+     "per_game": {
+      "carries": 1.25,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": -1.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.75,
+      "receptions": 0.25,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "rushing_yards": 6.0,
+      "targets": 0.25
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 1.22
+     },
+     "recent_per_game": {
+      "carries": 1.2
+     },
+     "depth": {
+      "carries": 4,
+      "targets": 5
      },
      "roles": {
       "carries": "committee",
@@ -15369,8 +15102,8 @@
       "carries": 6.02
      },
      "depth": {
-      "carries": 5,
-      "targets": 5
+      "carries": 6,
+      "targets": 6
      },
      "roles": {
       "carries": "committee",
@@ -15407,46 +15140,8 @@
       "carries": 6.0
      },
      "depth": {
-      "carries": 6,
-      "targets": 7
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0041376",
-     "name": "Gregory Desrosiers",
-     "team": "NYG",
-     "position": "RB",
-     "games": 4,
-     "shares": {
-      "carries": 0.0178,
-      "targets": 0.0175
-     },
-     "per_game": {
-      "carries": 1.25,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": -1.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.75,
-      "receptions": 0.25,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "rushing_yards": 6.0,
-      "targets": 0.25
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 1.22
-     },
-     "recent_per_game": {
-      "carries": 1.2
-     },
-     "depth": {
       "carries": 7,
-      "targets": 6
+      "targets": 7
      },
      "roles": {
       "carries": "committee",
@@ -15758,6 +15453,36 @@
      }
     },
     {
+     "id": "00-0039847",
+     "name": "Theo Johnson",
+     "team": "NYG",
+     "position": "TE",
+     "games": 6,
+     "shares": {
+      "targets": 0.1032
+     },
+     "per_game": {
+      "rec_td_exp": 0.15,
+      "receiving_air_yards": 22.17,
+      "receiving_tds": 0.17,
+      "receiving_yards": 13.0,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.17
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 18.39
+     },
+     "depth": {
+      "targets": 2
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0040225",
      "name": "Thomas Fidone II",
      "team": "NYG",
@@ -15781,7 +15506,7 @@
       "receiving_yards": 6.8
      },
      "depth": {
-      "targets": 2
+      "targets": 3
      },
      "roles": {
       "targets": "committee"
@@ -15809,36 +15534,6 @@
      "status": "active",
      "expected_per_game": {
       "receiving_yards": 1.75
-     },
-     "depth": {
-      "targets": 3
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039847",
-     "name": "Theo Johnson",
-     "team": "NYG",
-     "position": "TE",
-     "games": 6,
-     "shares": {
-      "targets": 0.1032
-     },
-     "per_game": {
-      "rec_td_exp": 0.15,
-      "receiving_air_yards": 22.17,
-      "receiving_tds": 0.17,
-      "receiving_yards": 13.0,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.17
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 18.39
      },
      "depth": {
       "targets": 4
@@ -16091,6 +15786,36 @@
      }
     },
     {
+     "id": "00-0033375",
+     "name": "Tim Patrick",
+     "team": "NYJ",
+     "position": "WR",
+     "games": 4,
+     "shares": {
+      "targets": 0.0326
+     },
+     "per_game": {
+      "rec_td_exp": 0.01,
+      "receiving_air_yards": 11.25,
+      "receiving_tds": 0.0,
+      "receiving_yards": 11.5,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.75
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 12.35
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0041267",
      "name": "Malik McClain",
      "team": "NYJ",
@@ -16112,36 +15837,6 @@
      "status": "active",
      "expected_per_game": {
       "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0033375",
-     "name": "Tim Patrick",
-     "team": "NYJ",
-     "position": "WR",
-     "games": 4,
-     "shares": {
-      "targets": 0.0326
-     },
-     "per_game": {
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": 11.25,
-      "receiving_tds": 0.0,
-      "receiving_yards": 11.5,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.75
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 12.35
      },
      "depth": {
       "targets": 6
@@ -16351,7 +16046,7 @@
       "rushing_tds": 0.0,
       "targets": 0.83
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 5.6
      },
@@ -17561,7 +17256,7 @@
       "targets": 0.4027
      },
      "per_game": {
-      "rec_td_exp": 0.36,
+      "rec_td_exp": 0.37,
       "receiving_air_yards": 94.54,
       "receiving_tds": 0.23,
       "receiving_yards": 47.69,
@@ -17621,7 +17316,7 @@
       "targets": 0.1504
      },
      "per_game": {
-      "rec_td_exp": 0.19,
+      "rec_td_exp": 0.2,
       "receiving_air_yards": 62.11,
       "receiving_tds": 0.22,
       "receiving_yards": 35.44,
@@ -17702,6 +17397,36 @@
      }
     },
     {
+     "id": "00-0041397",
+     "name": "Kaden Wetjen",
+     "team": "PIT",
+     "position": "WR",
+     "games": 9,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 0.0
+     },
+     "depth": {
+      "targets": 6
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0036862",
      "name": "Ben Skowronek",
      "team": "PIT",
@@ -17725,7 +17450,7 @@
       "receiving_yards": 6.9
      },
      "depth": {
-      "targets": 6
+      "targets": 7
      },
      "roles": {
       "targets": "committee"
@@ -17755,7 +17480,7 @@
       "receiving_yards": 11.02
      },
      "depth": {
-      "targets": 7
+      "targets": 8
      },
      "roles": {
       "targets": "committee"
@@ -17785,36 +17510,6 @@
       "receiving_yards": 6.95
      },
      "depth": {
-      "targets": 8
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0041397",
-     "name": "Kaden Wetjen",
-     "team": "PIT",
-     "position": "WR",
-     "games": 9,
-     "shares": {
-      "targets": 0.0
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "depth": {
       "targets": 9
      },
      "roles": {
@@ -17835,7 +17530,7 @@
      },
      "per_game": {
       "carries": 14.31,
-      "rec_td_exp": 0.08,
+      "rec_td_exp": 0.09,
       "receiving_air_yards": -7.0,
       "receiving_tds": 0.08,
       "receiving_yards": 28.23,
@@ -17878,7 +17573,7 @@
       "receiving_tds": 0.0,
       "receiving_yards": 11.2,
       "receptions": 2.4,
-      "rush_td_exp": 0.07,
+      "rush_td_exp": 0.08,
       "rushing_tds": 0.1,
       "rushing_yards": 29.4,
       "targets": 2.9
@@ -17997,7 +17692,7 @@
       "rushing_yards": 0.0,
       "targets": 0.0
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 0.0
      },
@@ -18994,7 +18689,7 @@
       "receiving_yards": 22.59
      },
      "depth": {
-      "targets": 5
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -19019,12 +18714,12 @@
       "rushing_tds": 0.0,
       "targets": 0.92
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 7.77
      },
      "depth": {
-      "targets": 6
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -19049,7 +18744,7 @@
       "rushing_tds": 0.0,
       "targets": 2.0
      },
-     "status": "Out",
+     "status": "active",
      "expected_per_game": {
       "receiving_yards": 16.28
      },
@@ -19357,23 +19052,9 @@
      "position": "WR",
      "games": 11,
      "shares": {
-      "targets": 0.4765
-     },
-     "per_game": {
-      "rec_td_exp": 0.51,
-      "receiving_air_yards": 90.68,
-      "receiving_tds": 0.36,
-      "receiving_yards": 55.82,
-      "receptions": 6.0,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.09,
-      "targets": 9.7
-     },
-     "status": "active",
-     "season_shares": {
       "targets": 0.3616
      },
-     "season_per_game": {
+     "per_game": {
       "rec_td_exp": 0.39,
       "receiving_air_yards": 68.82,
       "receiving_tds": 0.27,
@@ -19383,226 +19064,15 @@
       "rushing_tds": 0.09,
       "targets": 7.36
      },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Godwin Jr."
-      ],
-      "since_week": null,
-      "games": 11
-     },
+     "status": "active",
      "expected_per_game": {
-      "receiving_yards": 75.48
+      "receiving_yards": 57.27
      },
      "depth": {
       "targets": 1
      },
      "roles": {
       "targets": "primary"
-     }
-    },
-    {
-     "id": "00-0041048",
-     "name": "Ted Hurst III",
-     "team": "TB",
-     "position": "WR",
-     "games": 12,
-     "shares": {
-      "targets": 0.2941
-     },
-     "per_game": {
-      "rec_td_exp": 0.45,
-      "receiving_air_yards": 78.3,
-      "receiving_tds": 0.55,
-      "receiving_yards": 41.94,
-      "receptions": 2.96,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 5.49
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.2232
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.34,
-      "receiving_air_yards": 59.42,
-      "receiving_tds": 0.42,
-      "receiving_yards": 31.83,
-      "receptions": 2.25,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 4.17
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Godwin Jr."
-      ],
-      "since_week": null,
-      "games": 12
-     },
-     "expected_per_game": {
-      "receiving_yards": 49.42
-     },
-     "depth": {
-      "targets": 2
-     },
-     "roles": {
-      "targets": "secondary"
-     }
-    },
-    {
-     "id": "00-0040237",
-     "name": "Tez Johnson",
-     "team": "TB",
-     "position": "WR",
-     "games": 13,
-     "shares": {
-      "targets": 0.1764
-     },
-     "per_game": {
-      "rec_td_exp": 0.14,
-      "receiving_air_yards": 47.33,
-      "receiving_tds": 0.11,
-      "receiving_yards": 31.22,
-      "receptions": 1.62,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "targets": 3.04
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.1339
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.11,
-      "receiving_air_yards": 35.92,
-      "receiving_tds": 0.08,
-      "receiving_yards": 23.69,
-      "receptions": 1.23,
-      "rush_td_exp": 0.01,
-      "rushing_tds": 0.0,
-      "targets": 2.31
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Godwin Jr."
-      ],
-      "since_week": null,
-      "games": 13
-     },
-     "expected_per_game": {
-      "receiving_yards": 28.35
-     },
-     "depth": {
-      "targets": 3
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039855",
-     "name": "Jalen McMillan",
-     "team": "TB",
-     "position": "WR",
-     "games": 3,
-     "shares": {
-      "targets": 0.0411
-     },
-     "per_game": {
-      "rec_td_exp": 0.16,
-      "receiving_air_yards": 29.87,
-      "receiving_tds": 0.43,
-      "receiving_yards": 9.66,
-      "receptions": 1.32,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 3.07
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.0312
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.12,
-      "receiving_air_yards": 22.67,
-      "receiving_tds": 0.33,
-      "receiving_yards": 7.33,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.33
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Godwin Jr."
-      ],
-      "since_week": null,
-      "games": 3
-     },
-     "expected_per_game": {
-      "receiving_yards": 24.18
-     },
-     "depth": {
-      "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039589",
-     "name": "Kameron Johnson",
-     "team": "TB",
-     "position": "WR",
-     "games": 11,
-     "shares": {
-      "targets": 0.0117
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.24,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.36,
-      "receptions": 0.12,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.24
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.0089
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.18,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.27,
-      "receptions": 0.09,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.18
-     },
-     "basis": {
-      "kind": "estimated",
-      "without": [
-       "Chris Godwin Jr."
-      ],
-      "since_week": null,
-      "games": 11
-     },
-     "expected_per_game": {
-      "receiving_yards": 1.37
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
      }
     },
     {
@@ -19624,9 +19094,129 @@
       "rushing_tds": 0.0,
       "targets": 4.5
      },
-     "status": "Out",
+     "status": "Questionable",
      "expected_per_game": {
       "receiving_yards": 29.89
+     },
+     "depth": {
+      "targets": 2
+     },
+     "roles": {
+      "targets": "secondary"
+     }
+    },
+    {
+     "id": "00-0041048",
+     "name": "Ted Hurst III",
+     "team": "TB",
+     "position": "WR",
+     "games": 12,
+     "shares": {
+      "targets": 0.2232
+     },
+     "per_game": {
+      "rec_td_exp": 0.34,
+      "receiving_air_yards": 59.42,
+      "receiving_tds": 0.42,
+      "receiving_yards": 31.83,
+      "receptions": 2.25,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 4.17
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 37.52
+     },
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0040237",
+     "name": "Tez Johnson",
+     "team": "TB",
+     "position": "WR",
+     "games": 13,
+     "shares": {
+      "targets": 0.1339
+     },
+     "per_game": {
+      "rec_td_exp": 0.11,
+      "receiving_air_yards": 35.92,
+      "receiving_tds": 0.08,
+      "receiving_yards": 23.69,
+      "receptions": 1.23,
+      "rush_td_exp": 0.01,
+      "rushing_tds": 0.0,
+      "targets": 2.31
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 21.53
+     },
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0039855",
+     "name": "Jalen McMillan",
+     "team": "TB",
+     "position": "WR",
+     "games": 3,
+     "shares": {
+      "targets": 0.0312
+     },
+     "per_game": {
+      "rec_td_exp": 0.12,
+      "receiving_air_yards": 22.67,
+      "receiving_tds": 0.33,
+      "receiving_yards": 7.33,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.33
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 18.35
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0039589",
+     "name": "Kameron Johnson",
+     "team": "TB",
+     "position": "WR",
+     "games": 11,
+     "shares": {
+      "targets": 0.0089
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.18,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.27,
+      "receptions": 0.09,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.18
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 1.03
      },
      "depth": {
       "targets": 6
@@ -20694,57 +20284,6 @@
      }
     },
     {
-     "id": "00-0036345",
-     "name": "K.J. Osborn",
-     "team": "TEN",
-     "position": "WR",
-     "games": 2,
-     "shares": {
-      "targets": 0.0
-     },
-     "per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "status": "active",
-     "season_shares": {
-      "targets": 0.0
-     },
-     "season_per_game": {
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 0.0
-     },
-     "basis": {
-      "kind": "without",
-      "without": [
-       "Wan'Dale Robinson"
-      ],
-      "since_week": 11,
-      "games": 2
-     },
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0038117",
      "name": "Wan'Dale Robinson",
      "team": "TEN",
@@ -20768,7 +20307,7 @@
       "receiving_yards": 42.08
      },
      "depth": {
-      "targets": 6
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -20796,6 +20335,36 @@
      "status": "Out",
      "expected_per_game": {
       "receiving_yards": 20.68
+     },
+     "depth": {
+      "targets": 6
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0036345",
+     "name": "K.J. Osborn",
+     "team": "TEN",
+     "position": "WR",
+     "games": 2,
+     "shares": {
+      "targets": 0.0
+     },
+     "per_game": {
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 0.0
      },
      "depth": {
       "targets": 7
@@ -21038,36 +20607,6 @@
      }
     },
     {
-     "id": "00-0041176",
-     "name": "Jaden Bradley",
-     "team": "WAS",
-     "position": "WR",
-     "games": 1,
-     "shares": {
-      "targets": 0.0042
-     },
-     "per_game": {
-      "rec_td_exp": 0.01,
-      "receiving_air_yards": 11.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 12.0,
-      "receptions": 1.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 1.0
-     },
-     "status": "active",
-     "expected_per_game": {
-      "receiving_yards": 8.19
-     },
-     "depth": {
-      "targets": 5
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
      "id": "00-0041040",
      "name": "Antonio Williams",
      "team": "WAS",
@@ -21091,7 +20630,7 @@
       "receiving_yards": 39.96
      },
      "depth": {
-      "targets": 6
+      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -21121,7 +20660,7 @@
       "receiving_yards": 46.72
      },
      "depth": {
-      "targets": 7
+      "targets": 6
      },
      "roles": {
       "targets": "committee"
@@ -21151,7 +20690,7 @@
       "receiving_yards": 2.85
      },
      "depth": {
-      "targets": 9
+      "targets": 8
      },
      "roles": {
       "targets": "committee"
@@ -21181,7 +20720,37 @@
       "receiving_yards": 2.36
      },
      "depth": {
-      "targets": 8
+      "targets": 7
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0041176",
+     "name": "Jaden Bradley",
+     "team": "WAS",
+     "position": "WR",
+     "games": 1,
+     "shares": {
+      "targets": 0.0042
+     },
+     "per_game": {
+      "rec_td_exp": 0.01,
+      "receiving_air_yards": 11.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 12.0,
+      "receptions": 1.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 1.0
+     },
+     "status": "Out",
+     "expected_per_game": {
+      "receiving_yards": 8.19
+     },
+     "depth": {
+      "targets": 9
      },
      "roles": {
       "targets": "committee"
@@ -21456,6 +21025,44 @@
      }
     },
     {
+     "id": "00-0041178",
+     "name": "Robert Henry Jr.",
+     "team": "WAS",
+     "position": "RB",
+     "games": 1,
+     "shares": {
+      "carries": 0.0072,
+      "targets": 0.0
+     },
+     "per_game": {
+      "carries": 2.0,
+      "rec_td_exp": 0.0,
+      "receiving_air_yards": 0.0,
+      "receiving_tds": 0.0,
+      "receiving_yards": 0.0,
+      "receptions": 0.0,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "rushing_yards": 4.0,
+      "targets": 0.0
+     },
+     "status": "active",
+     "expected_per_game": {
+      "receiving_yards": 0.0
+     },
+     "recent_per_game": {
+      "carries": 2.0
+     },
+     "depth": {
+      "carries": 4,
+      "targets": 4
+     },
+     "roles": {
+      "carries": "committee",
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0033955",
      "name": "Jeremy McNichols",
      "team": "WAS",
@@ -21485,44 +21092,6 @@
       "carries": 5.0
      },
      "depth": {
-      "carries": 4,
-      "targets": 4
-     },
-     "roles": {
-      "carries": "committee",
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0035567",
-     "name": "Craig Reynolds",
-     "team": "WAS",
-     "position": "RB",
-     "games": 1,
-     "shares": {
-      "carries": 0.0072,
-      "targets": 0.0
-     },
-     "per_game": {
-      "carries": 2.0,
-      "rec_td_exp": 0.0,
-      "receiving_air_yards": 0.0,
-      "receiving_tds": 0.0,
-      "receiving_yards": 0.0,
-      "receptions": 0.0,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "rushing_yards": 4.0,
-      "targets": 0.0
-     },
-     "status": "Out",
-     "expected_per_game": {
-      "receiving_yards": 0.0
-     },
-     "recent_per_game": {
-      "carries": 2.0
-     },
-     "depth": {
       "carries": 5,
       "targets": 5
      },
@@ -21532,8 +21101,8 @@
      }
     },
     {
-     "id": "00-0041178",
-     "name": "Robert Henry Jr.",
+     "id": "00-0035567",
+     "name": "Craig Reynolds",
      "team": "WAS",
      "position": "RB",
      "games": 1,
@@ -21632,7 +21201,7 @@
       "passing_yards": 186.0,
       "rushing_yards": 16.0
      },
-     "status": "Out",
+     "status": "active",
      "depth": {
       "attempts": 3
      },
