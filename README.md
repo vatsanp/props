@@ -17,16 +17,21 @@ Two questions, answered from public data:
 When the books have posted, each card also shows pregame player-prop lines
 from FanDuel, DraftKings, theScore Bet and BetMGM (via The Odds API). Each line
 is judged as a bet:
-- **His chance of clearing it:** how often he actually has, blended with a
-  distribution around the matchup projection, then leaned halfway toward the
-  book's own number. The projection is his average, leaned toward something
-  steadier where a backtest showed it helps: what his targets and air yards are
-  usually worth (receiving yards), his recent carries (backs), or what his
-  touches are worth given where on the field they happened (anytime TD). Then
-  it is stretched, at half strength, by the matchup, and for touchdowns and
-  passing by Vegas's implied team total against the team's usual one. A back's
-  carries and rushing yards follow his recent snap share, and outdoor passing
-  props are trimmed for the kickoff wind forecast (Open-Meteo).
+- **His chance of clearing it:** a distribution around the matchup projection,
+  with each market's spread fitted on the 2025 season and checked on 2026,
+  lightly blended with how often he actually has cleared it, then leaned
+  halfway toward the book's own number. The projection is his average, leaned
+  toward something steadier where a backtest showed it helps: what his targets
+  and air yards are usually worth (receiving yards), his recent carries
+  (backs), or what his touches are worth given where on the field they
+  happened (anytime TD). Big averages are pulled back toward the typical one
+  (a player picked for a good average tends to come back down). Then it is
+  stretched, at half strength, by the matchup, and for touchdowns and passing
+  by Vegas's implied team total against the team's usual one. A back's
+  carries and rushing yards follow his recent snap share, outdoor passing
+  props are trimmed for the kickoff wind forecast (Open-Meteo), and a
+  receiver's catches and yards are trimmed when a fresh backup starts at
+  quarterback.
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
 
@@ -41,7 +46,8 @@ Every card is graded. The last data run before each kickoff freezes that
 game's cards with the lines then, and the next day's box scores settle them
 (`data/v1/results.json`). The app's Track record screen (in Settings) re-scores
 them with the current scoring and shows hit rate and profit by score band and
-market. `npm run record -- --fair-ceiling 0.75` (in `app/`) does the same in
+market, and, once there are enough bets, how often the bets we gave a 60%
+chance actually won. `npm run record -- --fair-ceiling 0.75` (in `app/`) does the same in
 the terminal and compares tuning.
 
 ## How it fits together

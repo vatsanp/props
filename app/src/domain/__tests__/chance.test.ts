@@ -5,18 +5,22 @@
  */
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import type { Recommendation } from '../../api/schemas';
 import {
   americanToDecimal,
   chanceOver,
   chanceTd,
+  countOver,
   DEFAULT_LINE_MODEL,
   expectedValue,
   gammaOver,
   gammaP,
   noVig,
   poissonOver,
+  yardsCv,
 } from '../chance';
 
 const tests: Array<[string, () => void]> = [];
@@ -150,6 +154,41 @@ test('chance: anytime TD counts games with a touchdown', () => {
   assert.equal(got.hits, 2);
   near(got.p, (2 + 4 * 0.4) / 10, 1e-12);
   assert.equal(chanceTd(card({ td_prob: null, projection: null })), null);
+});
+
+test('counts: dispersion widens or narrows the tails; whole lines push half', () => {
+  assert.ok(countOver(5, 2, 8.5) > poissonOver(5, 8.5));
+  assert.ok(poissonOver(5, 8.5) > countOver(5, 0.6, 8.5));
+  near(countOver(5, 1, 4.5), poissonOver(5, 4.5), 1e-12);
+  for (const d of [0.7, 2]) {
+    const at = countOver(3, d, 2.5) - countOver(3, d, 3.5);
+    near(countOver(3, d, 3), countOver(3, d, 3.5) + at / 2, 1e-12);
+  }
+});
+
+test('yards spread: market, then metric (older payloads), then default', () => {
+  const model = { ...DEFAULT_LINE_MODEL, yards_cv: { wr_receiving_yards: 1.1, receiving_yards: 0.9, default: 0.6 } };
+  assert.equal(yardsCv(model, { market: 'wr_receiving_yards', metric: 'receiving_yards' }), 1.1);
+  assert.equal(yardsCv(model, { market: 'te_receiving_yards', metric: 'receiving_yards' }), 0.9);
+  assert.equal(yardsCv(model, { market: 'rb_rushing_yards', metric: 'rushing_yards' }), 0.6);
+  assert.equal(yardsCv(DEFAULT_LINE_MODEL, { market: 'qb_passing_yards', metric: 'passing_yards' }), 0.3);
+});
+
+test('parity: the pipeline port gives the same chances (shared fixture)', () => {
+  const path = join(import.meta.dirname, '..', '..', '..', '..', 'pipeline', 'tests', 'fixtures', 'chance_parity.json');
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  assert.ok(data.cases.length > 100);
+  for (const c of data.cases) {
+    const model = data.models[c.model];
+    const rec = card({
+      market: c.card.market, metric: c.card.metric, projection: c.card.projection,
+      td_prob: c.card.td_prob, log: c.card.log,
+    }, { per_game: c.card.player.per_game });
+    const got = c.line === null ? chanceTd(rec, model)! : chanceOver(rec, c.line, model)!;
+    const where = `${c.card.market} ${c.model} line ${c.line}`;
+    near(got.p, c.p, 1e-7, where);
+    near(got.pDist, c.p_dist, 1e-7, where);
+  }
 });
 
 // --------------------------------------------------------------------------

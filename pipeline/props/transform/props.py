@@ -19,8 +19,8 @@ The `projection` a line is judged against is his average, adjusted where a
 walk-forward backtest of 2026 (weeks 5-13, each predicted from the weeks
 before) showed it helps:
 
-    projection = base x matchup_factor x game_script.factor
-                 x snap_factor x weather.factor
+    projection = base x regression x matchup_factor x game_script.factor
+                 x snap_factor x weather.factor x qb_change.factor
 
 `base` is his average, except:
 
@@ -35,6 +35,18 @@ before) showed it helps:
   to score are mostly noise and the red-zone targets behind them are not.
   Backs lean only 30%: for them it helped weeks 5-9 and hurt weeks 10-13, the
   model rating goal-line carries below what featured backs convert.
+
+`regression` pulls a big average back toward the market's typical one. A
+player qualifies for a card on a good average, and his next game regresses:
+across 2025 the top quarter of averages came in 12-27% under, the bottom
+quarter slightly over. His base is blended with a fraction of the mean base
+of every qualifying player, as if that were a few extra games (REGRESSION),
+fitted on 2025 and kept where it also cut the 2026 error: passing yards and
+TDs, a quarterback's rushing yards, a back's carries, rushing yards and
+catches, a tight end's catches (-3% to -9%), and backs' and receivers'
+anytime TD. Receivers' catches get a flat trim instead (REGRESSION_SCALE).
+Like snap_factor, never on a card whose role is rebuilt around an injured
+teammate (`basis`): the games since measure the new role.
 
 `matchup_factor` is the defense's allowed-per-game over the league average,
 bounded, then raised to MATCHUP_STRENGTH. At full strength the stretch made 11
@@ -61,6 +73,11 @@ the forecast) and confirmed on 2025-26: in games at 12+ mph it cut the error
 2-9% for passing yards and TDs and for receivers' and tight ends' yards and
 catches. Backs' and rushing markets showed no effect and get none; neither do
 touchdown props, where the fit was noise.
+
+`qb_change.factor` trims a receiver's catches (x0.91) and yards (x0.89) when
+a fresh backup starts at quarterback -- one with under two starts this season
+in place of the man who has thrown the most. Fitted on 2019-2024 and
+confirmed on 2025-26; tight ends and backs showed no effect.
 
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
@@ -107,7 +124,12 @@ LINE_WEIGHT = 0.20
 #: Superseded by LINE_MODEL; still published for app builds that predate it.
 VALUE_SCALE = 0.25
 
-#: How the app turns a line into a score adjustment (app/src/domain/score.ts).
+#: How the app turns a line into a score adjustment (app/src/domain/score.ts)
+#: and a projection into his chance of clearing it (chance.ts, mirrored in
+#: props/chance.py). The chance settings were fitted on the 2025 season's
+#: cards (weeks 5-18, each projected from the weeks before) scored at lines
+#: around each projection, and confirmed on 2026 weeks 5-14: log loss fell
+#: 2.5-6% in every over/under market and 2-7% for anytime TD.
 LINE_MODEL = {
     # Expected value per unit staked at which the adjustment saturates and the
     # ceiling reaches 100.
@@ -115,13 +137,43 @@ LINE_MODEL = {
     # The most a card can score when the bet has no edge at its price.
     "fair_ceiling": 0.80,
     # Weight on our chance of clearing the line; the rest is the books' no-vig
-    # chance. Our model is crude: trusting it fully invents edges.
+    # chance. Our model is crude: trusting it fully invents edges. Untested:
+    # there are not yet enough real lines to fit it.
     "model_weight": 0.5,
     # Pseudo-games the distribution is worth when blended with his hit rate.
-    "hit_prior_games": 4,
-    # Spread of a yardage game around its mean, relative to the mean, used
-    # when his game log is too short to measure it.
-    "yards_cv": {"passing_yards": 0.3, "default": 0.6},
+    # It was 4, which let a ten-game hit rate outweigh the projection 70/30;
+    # how often he happened to clear a number is mostly noise, and the fit
+    # wanted 16-64 in every market.
+    "hit_prior_games": 32,
+    # Pseudo-games the default spread is worth against his own game-to-game
+    # spread (it used to share hit_prior_games).
+    "spread_prior_games": 16,
+    # Spread of a yardage game around its projection, relative to it. Looked
+    # up by market, then metric (what older app builds read), then default.
+    # Wider than the old 0.6 for receivers: a 60-yard receiver's next game
+    # really is anywhere from 10 to 130.
+    "yards_cv": {
+        "qb_passing_yards": 0.35,
+        "qb_rushing_yards": 0.7,
+        "rb_rushing_yards": 0.6,
+        "rb_receiving_yards": 1.2,
+        "wr_receiving_yards": 1.1,
+        "te_receiving_yards": 0.7,
+        "passing_yards": 0.35,
+        "rushing_yards": 0.6,
+        "receiving_yards": 1.1,
+        "default": 0.6,
+    },
+    # Count markets' variance over their mean: above 1 a negative binomial
+    # (carries swing with game script), below 1 a binomial (passing TDs are
+    # steadier than Poisson). Absent means Poisson.
+    "count_dispersion": {
+        "wr_receptions": 1.25,
+        "te_receptions": 1.25,
+        "rb_receptions": 2.0,
+        "rb_carries": 2.0,
+        "qb_passing_tds": 0.8,
+    },
 }
 
 #: How far a receiving-yards projection leans from his average toward what his
@@ -192,6 +244,49 @@ WIND_FLOOR = 0.7
 
 #: A weather factor at or below this gets a sentence on the card.
 WEATHER_NOTE_FACTOR = 0.97
+
+#: Regression to the mean: market -> (pseudo-games, prior fraction). His base
+#: is blended with `fraction` x the market's typical base (the mean over every
+#: player in the league who qualifies for the market this week), weighted as
+#: if the prior were `pseudo-games` extra games:
+#:
+#:     base' = (n x base + g x fraction x typical) / (n + g)
+#:
+#: Fitted on the 2025 season (weeks 5-18, each predicted from the weeks
+#: before) and kept only where it also cut the error on 2026 weeks 5-14.
+#: The fraction sits below 1 because a man who qualifies for a card was
+#: selected on a good average, and the next game regresses past the group's
+#: mean. Not applied to receivers' yards and catches, a back's receiving
+#: yards or a tight end's yards (opportunity already steadies those; the
+#: 2026 gain was under 1%) or a tight end's touchdowns (it hurt).
+REGRESSION = {
+    "qb_passing_yards": (3, 0.80),
+    "qb_passing_tds": (12, 0.80),
+    "qb_rushing_yards": (8, 0.80),
+    "rb_carries": (2, 0.75),
+    "rb_rushing_yards": (4, 0.75),
+    "rb_receptions": (3, 0.55),
+    "te_receptions": (3, 0.80),
+    "rb_anytime_td": (4, 0.60),
+    "wr_anytime_td": (8, 0.60),
+}
+
+#: Markets whose projection is trimmed flat: a receiver's catches ran 13% under
+#: his average the next week across 2025 (8% in 2026), more than regressing
+#: toward the group's mean explained. With it, log loss on 2026 fell 3.5%
+#: (2.7% without).
+REGRESSION_SCALE = {"wr_receptions": 0.85}
+
+#: A regression factor at or below this gets a sentence on the card.
+REGRESSION_NOTE_FACTOR = 0.92
+
+#: A fresh backup quarterback (usage.py `qb_change`): what his receivers keep
+#: of their usual numbers. Fitted on 2019-2024 (260 team-games where a
+#: quarterback with under two starts took over), relative to the same
+#: receivers' normal weeks, and confirmed on 2025-26 (89 team-games: 0.91
+#: and 0.89 again). Tight ends' and backs' numbers held up, and receivers'
+#: touchdowns, though lower, were not clear of noise, so they get none.
+QB_CHANGE_FACTOR = {"wr_receptions": 0.91, "wr_receiving_yards": 0.89}
 
 
 def league_averages(dvp_payload: dict) -> Dict[Tuple[str, str], float]:
@@ -329,6 +424,7 @@ def build(
 
     usage_pcts = _usage_percentiles(usage_payload)
     averages = league_averages(dvp_payload)
+    typical = typical_bases(usage_payload)
     recommendations: List[dict] = []
 
     for game in games:
@@ -354,6 +450,7 @@ def build(
                     card = _card(
                         game, market, offense, defense, cell, player, usage_pcts,
                         averages.get((market.position, market.metric)), script,
+                        typical.get(market.id),
                     )
                     if card is not None:
                         recommendations.append(card)
@@ -384,6 +481,7 @@ def _card(
     usage_pcts: Dict[str, Dict[str, float]],
     league_avg: Optional[float] = None,
     script: Optional[dict] = None,
+    typical: Optional[float] = None,
 ) -> Optional[dict]:
     if not usage_module.available(player):
         return None
@@ -402,6 +500,12 @@ def _card(
     gate = max(produced, base) if how == "expected_tds" else produced
     if gate < market.min_per_game:
         return None
+    log = _game_log(player, market)
+    # Not on a card rebuilt around an injured teammate: its few games since
+    # measure a new role, not a lucky stretch, and the backtest never saw one.
+    regression = (
+        None if player.get("basis") else regression_factor(base, len(log), typical, market)
+    )
 
     share = player["shares"][share_column]
     usage_pct = usage_pcts.get(market.position, {}).get(share_column, {}).get(
@@ -418,7 +522,11 @@ def _card(
     snaps = snap_factor(player, market)
     weather = game.get("weather")
     wind = weather_factor(weather, market)
-    projected = round(base * matchup * vegas * (snaps or 1.0) * wind, 2)
+    qb_change = player.get("qb_change")
+    qb_factor = QB_CHANGE_FACTOR.get(market.id, 1.0) if qb_change else 1.0
+    projected = round(
+        base * (regression or 1.0) * matchup * vegas * (snaps or 1.0) * wind * qb_factor, 2
+    )
     signals = _market_signals(player, market)
     weather_field = (
         {"wind_mph": weather["wind_mph"], "temp_f": weather.get("temp_f"), "factor": round(wind, 3)}
@@ -479,6 +587,20 @@ def _card(
         # "expected_tds" (anytime TD).
         "projection_base": round(base, 2),
         "projection_basis": how,
+        # Pulled toward the market's typical base, where that is applied.
+        **(
+            {"regression": {
+                "factor": round(regression, 3),
+                "games": len(log),
+                **(
+                    {"typical": round(REGRESSION[market.id][1] * typical, 2)}
+                    if market.id in REGRESSION and typical is not None
+                    else {}
+                ),
+            }}
+            if regression is not None
+            else {}
+        ),
         # The defense's stretch at this market's strength, then Vegas's.
         "matchup_factor": round(matchup, 3),
         **({"game_script": script_field} if script_field else {}),
@@ -486,10 +608,21 @@ def _card(
         **({"snap_factor": round(snaps, 3)} if snaps is not None else {}),
         # The forecast at an outdoor stadium, and its toll on this market.
         **({"weather": weather_field} if weather_field else {}),
+        # A fresh backup at quarterback, and his toll on this market (1 where
+        # the fit showed none).
+        **(
+            {"qb_change": {
+                "starter": qb_change["starter"],
+                "usual": qb_change["usual"],
+                "factor": qb_factor,
+            }}
+            if qb_change
+            else {}
+        ),
         "projection": projected,
         # This market's value in each game his per_game was averaged from, so
         # the app can count how often he cleared a line.
-        "log": _game_log(player, market),
+        "log": log,
         # Only the anytime-TD markets are priced as yes/no rather than a line.
         "td_prob": td_probability(projected) if market.odds_market == "player_anytime_td" else None,
         "score": total,
@@ -501,10 +634,80 @@ def _card(
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
         ) + _base_sentence(market, produced, base, how, signals)
+        + _regression_sentence(market, base, regression, typical)
         + _snap_sentence(player.get("snap_share"))
         + _script_sentence(offense, script_field)
-        + _weather_sentence(game, weather_field),
+        + _weather_sentence(game, weather_field)
+        + _qb_sentence(qb_change, qb_factor),
     }
+
+
+def typical_bases(usage_payload: dict) -> Dict[str, float]:
+    """Per market in REGRESSION: the mean base over every player in the league
+    who qualifies for it (a real role and enough volume), whatever the
+    matchup. The prior a projection regresses toward."""
+    sums: Dict[str, List[float]] = {}
+    for positions in usage_payload["teams"].values():
+        for market_id in REGRESSION:
+            market = MARKETS[market_id]
+            for player in positions.get(market.position, []):
+                share_column = share_column_for(market)
+                if player["roles"][share_column] == "committee":
+                    continue
+                produced = sum(player["per_game"].get(c, 0.0) for c in market.columns)
+                base, how = projection_base(player, market, produced)
+                gate = max(produced, base) if how == "expected_tds" else produced
+                if gate < market.min_per_game:
+                    continue
+                acc = sums.setdefault(market_id, [0.0, 0.0])
+                acc[0] += base
+                acc[1] += 1
+    return {m: total / n for m, (total, n) in sums.items() if n}
+
+
+def regression_factor(
+    base: float, games: int, typical: Optional[float], market: Market
+) -> Optional[float]:
+    """base' / base, where base' blends his base with the market's prior.
+    None where the market does not regress or there is nothing to go on."""
+    scale = REGRESSION_SCALE.get(market.id)
+    if base <= 0 or (scale is None and (market.id not in REGRESSION or typical is None)):
+        return None
+    factor = scale if scale is not None else 1.0
+    if market.id in REGRESSION and typical is not None:
+        pseudo, fraction = REGRESSION[market.id]
+        factor *= (games * base + pseudo * fraction * typical) / (games + pseudo) / base
+    return factor
+
+
+def _regression_sentence(
+    market: Market, base: float, factor: Optional[float], typical: Optional[float]
+) -> str:
+    if (
+        factor is None or factor > REGRESSION_NOTE_FACTOR
+        or typical is None or market.id not in REGRESSION
+    ):
+        return ""
+    prior = REGRESSION[market.id][1] * typical
+    return (
+        f" Big averages tend to come back down: projection pulled"
+        f" {round(100 * (1 - factor))}% toward {_fmt(prior)} {market.noun} a game."
+    )
+
+
+def _fmt(value: float) -> str:
+    if value < 1:
+        return f"{value:.2f}"
+    return f"{value:.1f}" if value < 10 else f"{value:.0f}"
+
+
+def _qb_sentence(change: Optional[dict], factor: float) -> str:
+    if not change:
+        return ""
+    lead = f" Backup {change['starter']} starts for {change['usual']}"
+    if factor < 1:
+        return f"{lead}: projection trimmed {round(100 * (1 - factor))}%."
+    return f"{lead}."
 
 
 def _game_log(player: dict, market: Market) -> List[float]:

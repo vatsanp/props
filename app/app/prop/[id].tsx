@@ -657,6 +657,14 @@ function Caveats({ card, hasLine }: { card: Recommendation; hasLine: boolean }) 
       `Windy: ${Math.round(card.weather.wind_mph)} mph forecast at kickoff. Wind cuts passing; forecasts change, so check again closer to the game.`,
     );
   }
+  if (card.qb_change) {
+    const { starter, usual, factor } = card.qb_change;
+    notes.push(
+      factor < 1
+        ? `Backup QB: ${starter} starts for ${usual}. Receivers have lost about ${Math.round((1 - factor) * 100)}% of this with a fresh backup, and the projection is trimmed to match.`
+        : `Backup QB: ${starter} starts for ${usual}. For this market that has not mattered much in the past, so the projection is unchanged.`,
+    );
+  }
   if (player.basis?.kind === 'estimated') {
     notes.push(
       'His bigger role is an estimate: the work his injured teammates leave is shared out in proportion to what everyone else already gets. It costs the score some confidence.',

@@ -1,0 +1,5014 @@
+{
+ "models": {
+  "default": {
+   "ev_scale": 0.1,
+   "fair_ceiling": 0.8,
+   "model_weight": 0.5,
+   "hit_prior_games": 4,
+   "yards_cv": {
+    "passing_yards": 0.3,
+    "default": 0.6
+   }
+  },
+  "current": {
+   "ev_scale": 0.1,
+   "fair_ceiling": 0.8,
+   "model_weight": 0.5,
+   "hit_prior_games": 32,
+   "spread_prior_games": 16,
+   "yards_cv": {
+    "qb_passing_yards": 0.35,
+    "qb_rushing_yards": 0.7,
+    "rb_rushing_yards": 0.6,
+    "rb_receiving_yards": 1.2,
+    "wr_receiving_yards": 1.1,
+    "te_receiving_yards": 0.7,
+    "passing_yards": 0.35,
+    "rushing_yards": 0.6,
+    "receiving_yards": 1.1,
+    "default": 0.6
+   },
+   "count_dispersion": {
+    "wr_receptions": 1.25,
+    "te_receptions": 1.25,
+    "rb_receptions": 2.0,
+    "rb_carries": 2.0,
+    "qb_passing_tds": 0.8
+   }
+  }
+ },
+ "cases": [
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 1.0,
+   "model": "default",
+   "p": 0.6263090253672526,
+   "p_dist": 0.5657725634181318
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 1.5,
+   "model": "default",
+   "p": 0.456314154992862,
+   "p_dist": 0.39078538748215497
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 2.0,
+   "model": "default",
+   "p": 0.3090676174901482,
+   "p_dist": 0.2726690437253706
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 1.0,
+   "model": "current",
+   "p": 0.6030772964943488,
+   "p_dist": 0.5911542895870392
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 1.5,
+   "model": "current",
+   "p": 0.4192045517143317,
+   "p_dist": 0.4040554051607689
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.35,
+    "td_prob": null,
+    "log": [
+     2.0,
+     3.0,
+     0.0,
+     1.0,
+     1.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": 2.0,
+   "model": "current",
+   "p": 0.27964470061422075,
+   "p_dist": 0.26957808197938715
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 0.5,
+   "model": "default",
+   "p": 0.6158134702513071,
+   "p_dist": 0.6737202053769605
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 1.0,
+   "model": "default",
+   "p": 0.4940023469253723,
+   "p_dist": 0.49100352038805845
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 1.5,
+   "model": "default",
+   "p": 0.37219122359943757,
+   "p_dist": 0.30828683539915636
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 0.5,
+   "model": "current",
+   "p": 0.7008298282242008,
+   "p_dist": 0.7133816924882134
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 1.0,
+   "model": "current",
+   "p": 0.511998943275259,
+   "p_dist": 0.5127488772299627
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.12,
+    "td_prob": null,
+    "log": [
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.0
+    }
+   },
+   "line": 1.5,
+   "model": "current",
+   "p": 0.32316805832631723,
+   "p_dist": 0.31211606197171204
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 1.0,
+   "model": "default",
+   "p": 0.8520913005541182,
+   "p_dist": 0.6812739016623545
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 2.0,
+   "model": "default",
+   "p": 0.59086922471395,
+   "p_dist": 0.39760767414185
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 2.5,
+   "model": "default",
+   "p": 0.4213431325634652,
+   "p_dist": 0.26402939769039546
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 1.0,
+   "model": "current",
+   "p": 0.7555536253448568,
+   "p_dist": 0.710067031681071
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 2.0,
+   "model": "current",
+   "p": 0.46278194281934437,
+   "p_dist": 0.40660242852418055
+  },
+  {
+   "card": {
+    "market": "qb_passing_tds",
+    "metric": "passing_tds",
+    "projection": 1.78,
+    "td_prob": null,
+    "log": [
+     3.0,
+     3.0,
+     3.0,
+     2.0,
+     1.0,
+     2.0,
+     2.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.38
+    }
+   },
+   "line": 2.5,
+   "model": "current",
+   "p": 0.30465953452050504,
+   "p_dist": 0.2558244181506313
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 142.5,
+   "model": "default",
+   "p": 0.9895489777011539,
+   "p_dist": 0.9634214219540386
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 237.5,
+   "model": "default",
+   "p": 0.6330938913864844,
+   "p_dist": 0.46582861985269575
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 332.5,
+   "model": "default",
+   "p": 0.09024847929521994,
+   "p_dist": 0.06586967753326978
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 142.5,
+   "model": "current",
+   "p": 0.9403448508627079,
+   "p_dist": 0.9217026167573042
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 237.5,
+   "model": "current",
+   "p": 0.5157950217562286,
+   "p_dist": 0.4582309660550501
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 237.37,
+    "td_prob": null,
+    "log": [
+     361.0,
+     287.0,
+     291.0,
+     329.0,
+     281.0,
+     163.0,
+     209.0,
+     276.0,
+     200.0,
+     254.0
+    ],
+    "player": {
+     "per_game": 265.1
+    }
+   },
+   "line": 332.5,
+   "model": "current",
+   "p": 0.10336533031611882,
+   "p_dist": 0.10441699603990595
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 119.5,
+   "model": "default",
+   "p": 0.9863745562563948,
+   "p_dist": 0.9727491125127896
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 199.5,
+   "model": "default",
+   "p": 0.48334763065755243,
+   "p_dist": 0.46669526131510486
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 279.0,
+   "model": "default",
+   "p": 0.02779287977155781,
+   "p_dist": 0.05558575954311562
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 119.5,
+   "model": "current",
+   "p": 0.9232745081911933,
+   "p_dist": 0.9136838217150924
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 199.5,
+   "model": "current",
+   "p": 0.46088736093906973,
+   "p_dist": 0.45599828105645346
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 199.26,
+    "td_prob": null,
+    "log": [
+     245.0,
+     189.0,
+     182.0,
+     227.0
+    ],
+    "player": {
+     "per_game": 210.75
+    }
+   },
+   "line": 279.0,
+   "model": "current",
+   "p": 0.09894637435178764,
+   "p_dist": 0.1113146711457611
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 127.0,
+   "model": "default",
+   "p": 0.9823632338492172,
+   "p_dist": 0.9647264676984343
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 211.5,
+   "model": "default",
+   "p": 0.3590764792084334,
+   "p_dist": 0.46815295841686677
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 296.5,
+   "model": "default",
+   "p": 0.03227873837288775,
+   "p_dist": 0.0645574767457755
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 127.0,
+   "model": "current",
+   "p": 0.9202824462139794,
+   "p_dist": 0.9103177519907268
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 211.5,
+   "model": "current",
+   "p": 0.4347787363919939,
+   "p_dist": 0.4578760784409931
+  },
+  {
+   "card": {
+    "market": "qb_passing_yards",
+    "metric": "passing_yards",
+    "projection": 211.66,
+    "td_prob": null,
+    "log": [
+     178.0,
+     208.0,
+     199.0,
+     269.0
+    ],
+    "player": {
+     "per_game": 213.5
+    }
+   },
+   "line": 296.5,
+   "model": "current",
+   "p": 0.10080967207668017,
+   "p_dist": 0.11341088108626518
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 10.5,
+   "model": "default",
+   "p": 0.6370722217205611,
+   "p_dist": 0.614876388010982
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 17.5,
+   "model": "default",
+   "p": 0.3647319042656281,
+   "p_dist": 0.38828083246484923
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 24.5,
+   "model": "default",
+   "p": 0.2776683453419122,
+   "p_dist": 0.23591960434834636
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 10.5,
+   "model": "current",
+   "p": 0.6375332023682838,
+   "p_dist": 0.6348019400903104
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 17.5,
+   "model": "current",
+   "p": 0.38899491830678407,
+   "p_dist": 0.39421319189804505
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 17.33,
+    "td_prob": null,
+    "log": [
+     3.0,
+     11.0,
+     35.0
+    ],
+    "player": {
+     "per_game": 16.33
+    }
+   },
+   "line": 24.5,
+   "model": "current",
+   "p": 0.24071236044538813,
+   "p_dist": 0.23202914423714327
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 16.0,
+   "model": "default",
+   "p": 0.7505160059330479,
+   "p_dist": 0.6886610133493578
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 27.0,
+   "model": "default",
+   "p": 0.5155574471406638,
+   "p_dist": 0.4100042560664934
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 37.5,
+   "model": "default",
+   "p": 0.3233689356144692,
+   "p_dist": 0.22758010513255578
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 16.0,
+   "model": "current",
+   "p": 0.6867295271714389,
+   "p_dist": 0.6690310157919762
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 27.0,
+   "model": "current",
+   "p": 0.43123854880418794,
+   "p_dist": 0.4048695720548423
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 26.91,
+    "td_prob": null,
+    "log": [
+     29.0,
+     2.0,
+     17.0,
+     40.0,
+     54.0
+    ],
+    "player": {
+     "per_game": 28.4
+    }
+   },
+   "line": 37.5,
+   "model": "current",
+   "p": 0.2553021550500575,
+   "p_dist": 0.23269311677662896
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 18.0,
+   "model": "default",
+   "p": 0.7527102143216768,
+   "p_dist": 0.7581306429650305
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 30.5,
+   "model": "default",
+   "p": 0.30774676404367496,
+   "p_dist": 0.4232402921310249
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 42.5,
+   "model": "default",
+   "p": 0.06671957115478784,
+   "p_dist": 0.20015871346436354
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 18.0,
+   "model": "current",
+   "p": 0.7094835662944032,
+   "p_dist": 0.699354457868004
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 30.5,
+   "model": "current",
+   "p": 0.3783737346133299,
+   "p_dist": 0.4104671682666624
+  },
+  {
+   "card": {
+    "market": "qb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 30.29,
+    "td_prob": null,
+    "log": [
+     29.0,
+     30.0,
+     34.0,
+     29.0,
+     6.0,
+     28.0,
+     5.0,
+     40.0
+    ],
+    "player": {
+     "per_game": 25.12
+    }
+   },
+   "line": 42.5,
+   "model": "current",
+   "p": 0.176841052059764,
+   "p_dist": 0.221051315074705
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 1.31,
+    "td_prob": 0.7302,
+    "log": [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0,
+     1.0,
+     3.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 1.11
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.6092923076923077,
+   "p_dist": 0.7302
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 1.31,
+    "td_prob": 0.7302,
+    "log": [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0,
+     1.0,
+     3.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 1.11
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.6918634146341464,
+   "p_dist": 0.7302
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.69,
+    "td_prob": 0.4984,
+    "log": [
+     2.0,
+     2.0,
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.6242,
+   "p_dist": 0.4984
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.69,
+    "td_prob": 0.4984,
+    "log": [
+     2.0,
+     2.0,
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 1.5
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.5263555555555555,
+   "p_dist": 0.4984
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.7,
+    "td_prob": 0.5034,
+    "log": [
+     0.0,
+     0.0,
+     2.5
+    ],
+    "player": {
+     "per_game": 0.82
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.4305142857142857,
+   "p_dist": 0.5034
+  },
+  {
+   "card": {
+    "market": "rb_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.7,
+    "td_prob": 0.5034,
+    "log": [
+     0.0,
+     0.0,
+     2.5
+    ],
+    "player": {
+     "per_game": 0.82
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.4888228571428571,
+   "p_dist": 0.5034
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 6.5,
+   "model": "default",
+   "p": 0.9322449995222953,
+   "p_dist": 0.8983674992834431
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 10.5,
+   "model": "default",
+   "p": 0.31950791439088305,
+   "p_dist": 0.4792618715863246
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 14.5,
+   "model": "default",
+   "p": 0.07474141491467083,
+   "p_dist": 0.11211212237200625
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 6.5,
+   "model": "current",
+   "p": 0.816607072590311,
+   "p_dist": 0.8051450146272054
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 10.5,
+   "model": "current",
+   "p": 0.42938493639998027,
+   "p_dist": 0.45622149492497904
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 10.5,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0
+    ],
+    "player": {
+     "per_game": 9.0
+    }
+   },
+   "line": 14.5,
+   "model": "current",
+   "p": 0.17113125503350754,
+   "p_dist": 0.18182695847310176
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 10.5,
+   "model": "default",
+   "p": 0.8961129901931624,
+   "p_dist": 0.9643107230311965
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 17.5,
+   "model": "default",
+   "p": 0.545531061144765,
+   "p_dist": 0.5002104181481036
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 24.5,
+   "model": "default",
+   "p": 0.11200299453335377,
+   "p_dist": 0.05800823496672285
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 10.5,
+   "model": "current",
+   "p": 0.8906610570756579,
+   "p_dist": 0.8979931633109582
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 17.5,
+   "model": "current",
+   "p": 0.49453016212058654,
+   "p_dist": 0.4777086350844648
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 17.67,
+    "td_prob": null,
+    "log": [
+     8.0,
+     16.0,
+     19.5,
+     18.3,
+     16.0,
+     21.8,
+     28.7
+    ],
+    "player": {
+     "per_game": 18.34
+    }
+   },
+   "line": 24.5,
+   "model": "current",
+   "p": 0.13063041932548022,
+   "p_dist": 0.12795582355292903
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 9.0,
+   "model": "default",
+   "p": 0.968585959828358,
+   "p_dist": 0.9371719196567161
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 14.5,
+   "model": "default",
+   "p": 0.5001035374399153,
+   "p_dist": 0.5002070748798306
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 20.5,
+   "model": "default",
+   "p": 0.28496299457070573,
+   "p_dist": 0.06992598914141152
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 9.0,
+   "model": "current",
+   "p": 0.8732391843806582,
+   "p_dist": 0.8573940824282404
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 14.5,
+   "model": "current",
+   "p": 0.478224745930144,
+   "p_dist": 0.475502839171412
+  },
+  {
+   "card": {
+    "market": "rb_carries",
+    "metric": "carries",
+    "projection": 14.67,
+    "td_prob": null,
+    "log": [
+     13.0,
+     21.0,
+     24.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 17.5
+    }
+   },
+   "line": 20.5,
+   "model": "current",
+   "p": 0.180984827601186,
+   "p_dist": 0.14110793105133426
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 16.0,
+   "model": "default",
+   "p": 0.4914902041193886,
+   "p_dist": 0.61010785720893
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 27.0,
+   "model": "default",
+   "p": 0.36380862463615193,
+   "p_dist": 0.3866650931132659
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 37.5,
+   "model": "default",
+   "p": 0.28157413926425745,
+   "p_dist": 0.24275474371245054
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 16.0,
+   "model": "current",
+   "p": 0.4834091156470435,
+   "p_dist": 0.4974787202389538
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 27.0,
+   "model": "current",
+   "p": 0.3426487652923164,
+   "p_dist": 0.3435220870384711
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 26.85,
+    "td_prob": null,
+    "log": [
+     10.8,
+     7.7,
+     54.0
+    ],
+    "player": {
+     "per_game": 24.16
+    }
+   },
+   "line": 37.5,
+   "model": "current",
+   "p": 0.25312131461144877,
+   "p_dist": 0.2456014378562721
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 20.0,
+   "model": "default",
+   "p": 0.5411730091526873,
+   "p_dist": 0.6235190274580619
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 33.0,
+   "model": "default",
+   "p": 0.29833390694811546,
+   "p_dist": 0.39500172084434637
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 46.0,
+   "model": "default",
+   "p": 0.20483514910150616,
+   "p_dist": 0.2395054473045185
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 20.0,
+   "model": "current",
+   "p": 0.5119431065390291,
+   "p_dist": 0.5149288831737864
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 33.0,
+   "model": "current",
+   "p": 0.3338206652571117,
+   "p_dist": 0.3547758315713896
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 32.94,
+    "td_prob": null,
+    "log": [
+     22.0,
+     2.0,
+     8.0,
+     71.0,
+     21.0,
+     19.0,
+     46.0,
+     18.0
+    ],
+    "player": {
+     "per_game": 25.88
+    }
+   },
+   "line": 46.0,
+   "model": "current",
+   "p": 0.23520978014038407,
+   "p_dist": 0.2471372251754801
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 21.5,
+   "model": "default",
+   "p": 0.665999345238483,
+   "p_dist": 0.5819986904769661
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 35.5,
+   "model": "default",
+   "p": 0.441282903245517,
+   "p_dist": 0.382565806491034
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 50.0,
+   "model": "default",
+   "p": 0.2467484848405757,
+   "p_dist": 0.24349696968115142
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 21.5,
+   "model": "current",
+   "p": 0.5215605966234852,
+   "p_dist": 0.4930056712014208
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 35.5,
+   "model": "current",
+   "p": 0.3629466588586404,
+   "p_dist": 0.3458149912159705
+  },
+  {
+   "card": {
+    "market": "rb_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 35.62,
+    "td_prob": null,
+    "log": [
+     0.0,
+     38.0,
+     30.0,
+     126.0
+    ],
+    "player": {
+     "per_game": 48.5
+    }
+   },
+   "line": 50.0,
+   "model": "current",
+   "p": 0.24472792752208722,
+   "p_dist": 0.24406891846234813
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 2.0,
+   "model": "default",
+   "p": 0.9029408283504508,
+   "p_dist": 0.7816168637885144
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 3.5,
+   "model": "default",
+   "p": 0.545952921267474,
+   "p_dist": 0.47839407285181645
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 5.0,
+   "model": "default",
+   "p": 0.31991333307725306,
+   "p_dist": 0.21980499942381937
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 2.0,
+   "model": "current",
+   "p": 0.7229300362556039,
+   "p_dist": 0.679637854420542
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 3.5,
+   "model": "current",
+   "p": 0.4567493629638518,
+   "p_dist": 0.4343664509269537
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 3.57,
+    "td_prob": null,
+    "log": [
+     6.0,
+     4.0,
+     3.0,
+     6.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 4.4
+    }
+   },
+   "line": 5.0,
+   "model": "current",
+   "p": 0.27364074012754885,
+   "p_dist": 0.25389710577247837
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 1.0,
+   "model": "default",
+   "p": 0.6786430694958233,
+   "p_dist": 0.7412684411135139
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 2.0,
+   "model": "default",
+   "p": 0.5362817947128847,
+   "p_dist": 0.47477493546043303
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 3.0,
+   "model": "default",
+   "p": 0.3169857294635803,
+   "p_dist": 0.24671075602484577
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 1.0,
+   "model": "current",
+   "p": 0.6377876634301999,
+   "p_dist": 0.636678714805556
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 2.0,
+   "model": "current",
+   "p": 0.4461062064325213,
+   "p_dist": 0.4186919390896353
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.06,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.0,
+     3.0,
+     5.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "player": {
+     "per_game": 2.14
+    }
+   },
+   "line": 3.0,
+   "model": "current",
+   "p": 0.2776639370651235,
+   "p_dist": 0.2602779232981193
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 1.5,
+   "model": "default",
+   "p": 0.5074611167957991,
+   "p_dist": 0.6380569543926483
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 2.0,
+   "model": "default",
+   "p": 0.4306538338998793,
+   "p_dist": 0.5036442093247888
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 3.0,
+   "model": "default",
+   "p": 0.2982892830425777,
+   "p_dist": 0.27200624532451084
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 1.5,
+   "model": "current",
+   "p": 0.5192601165183314,
+   "p_dist": 0.536690752441925
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 2.0,
+   "model": "current",
+   "p": 0.43191354624009254,
+   "p_dist": 0.4411554412001012
+  },
+  {
+   "card": {
+    "market": "rb_receptions",
+    "metric": "receptions",
+    "projection": 2.17,
+    "td_prob": null,
+    "log": [
+     0.0,
+     1.2,
+     6.0
+    ],
+    "player": {
+     "per_game": 2.42
+    }
+   },
+   "line": 3.0,
+   "model": "current",
+   "p": 0.2838611096184775,
+   "p_dist": 0.2792230886452098
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 22.0,
+   "model": "default",
+   "p": 0.8344158357662252,
+   "p_dist": 0.712663343064901
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 36.5,
+   "model": "default",
+   "p": 0.6054462049518752,
+   "p_dist": 0.4217848198075007
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 51.5,
+   "model": "default",
+   "p": 0.36616908522717107,
+   "p_dist": 0.21467634090868426
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 22.0,
+   "model": "current",
+   "p": 0.7584630249994722,
+   "p_dist": 0.7147616593742743
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 36.5,
+   "model": "current",
+   "p": 0.488949804005773,
+   "p_dist": 0.4223059805079379
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 36.66,
+    "td_prob": null,
+    "log": [
+     40.0,
+     105.0,
+     58.0,
+     94.0,
+     113.0,
+     26.0,
+     22.0,
+     16.0,
+     47.0,
+     30.0,
+     40.0,
+     56.0
+    ],
+    "player": {
+     "per_game": 53.92
+    }
+   },
+   "line": 51.5,
+   "model": "current",
+   "p": 0.26924438773520193,
+   "p_dist": 0.21396103313590265
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 24.5,
+   "model": "default",
+   "p": 0.7095714807417608,
+   "p_dist": 0.7335001825961629
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 40.5,
+   "model": "default",
+   "p": 0.4793427109421512,
+   "p_dist": 0.427699488297529
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 57.0,
+   "model": "default",
+   "p": 0.2024488093668003,
+   "p_dist": 0.20857083278380106
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 24.5,
+   "model": "current",
+   "p": 0.7192904111034195,
+   "p_dist": 0.7253186645732381
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 40.5,
+   "model": "current",
+   "p": 0.44342213256485374,
+   "p_dist": 0.4257415489913705
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 40.71,
+    "td_prob": null,
+    "log": [
+     51.0,
+     43.0,
+     22.0,
+     47.0,
+     64.0,
+     36.0,
+     22.0,
+     82.0,
+     32.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 40.3
+    }
+   },
+   "line": 57.0,
+   "model": "current",
+   "p": 0.20882009434280127,
+   "p_dist": 0.21157637382492667
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 27.5,
+   "model": "default",
+   "p": 0.7571213197540322,
+   "p_dist": 0.7642426395080644
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 45.5,
+   "model": "default",
+   "p": 0.5918416247448937,
+   "p_dist": 0.4336832494897872
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 64.0,
+   "model": "default",
+   "p": 0.34780787720809886,
+   "p_dist": 0.19561575441619772
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 27.5,
+   "model": "current",
+   "p": 0.735503781552063,
+   "p_dist": 0.7336917542460708
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 45.5,
+   "model": "current",
+   "p": 0.4627318669221465,
+   "p_dist": 0.4268233502874148
+  },
+  {
+   "card": {
+    "market": "rb_rushing_yards",
+    "metric": "rushing_yards",
+    "projection": 45.67,
+    "td_prob": null,
+    "log": [
+     68.0,
+     23.0,
+     75.0,
+     52.0
+    ],
+    "player": {
+     "per_game": 54.5
+    }
+   },
+   "line": 64.0,
+   "model": "current",
+   "p": 0.24036925890429395,
+   "p_dist": 0.20791541626733068
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.45,
+    "td_prob": 0.3624,
+    "log": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 0.41
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.2781,
+   "p_dist": 0.3624
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.45,
+    "td_prob": 0.3624,
+    "log": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 0.41
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.33174545454545457,
+   "p_dist": 0.3624
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.27,
+    "td_prob": 0.2366,
+    "log": [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.33
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.19464,
+   "p_dist": 0.2366
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.27,
+    "td_prob": 0.2366,
+    "log": [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.33
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.22555789473684212,
+   "p_dist": 0.2366
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.25,
+    "td_prob": 0.2212,
+    "log": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.2
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.20942222222222223,
+   "p_dist": 0.2212
+  },
+  {
+   "card": {
+    "market": "te_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.25,
+    "td_prob": 0.2212,
+    "log": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.2
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.21833513513513514,
+   "p_dist": 0.2212
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 30.5,
+   "model": "default",
+   "p": 0.8249159280673641,
+   "p_dist": 0.7996637122694565
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 50.5,
+   "model": "default",
+   "p": 0.6719762266802932,
+   "p_dist": 0.43790490672117277
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 70.5,
+   "model": "default",
+   "p": 0.29515341697956154,
+   "p_dist": 0.18061366791824618
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 30.5,
+   "model": "current",
+   "p": 0.7496579153197994,
+   "p_dist": 0.7182796335647241
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 50.5,
+   "model": "current",
+   "p": 0.5106186353324973,
+   "p_dist": 0.42085062358218384
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 50.48,
+    "td_prob": null,
+    "log": [
+     12.0,
+     80.0,
+     82.0,
+     70.0,
+     24.0,
+     69.0,
+     88.0,
+     58.0,
+     74.0,
+     34.0,
+     55.0,
+     58.0
+    ],
+    "player": {
+     "per_game": 58.67
+    }
+   },
+   "line": 70.5,
+   "model": "current",
+   "p": 0.24712386206168793,
+   "p_dist": 0.2147953103348209
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 24.0,
+   "model": "default",
+   "p": 0.587848985798851,
+   "p_dist": 0.5726602180474146
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 40.0,
+   "model": "default",
+   "p": 0.27890089195723805,
+   "p_dist": 0.3775270069037856
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 56.0,
+   "model": "default",
+   "p": 0.2205605523336609,
+   "p_dist": 0.24626124275073702
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 24.0,
+   "model": "current",
+   "p": 0.6115485858713577,
+   "p_dist": 0.6133530524137574
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 40.0,
+   "model": "current",
+   "p": 0.3658584430749277,
+   "p_dist": 0.39177382480538514
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 40.08,
+    "td_prob": null,
+    "log": [
+     36.0,
+     29.0,
+     11.0,
+     119.0,
+     7.0
+    ],
+    "player": {
+     "per_game": 40.4
+    }
+   },
+   "line": 56.0,
+   "model": "current",
+   "p": 0.2362018482189363,
+   "p_dist": 0.2418583870031451
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 27.0,
+   "model": "default",
+   "p": 0.8153654248879708,
+   "p_dist": 0.74225491844192
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 45.0,
+   "model": "default",
+   "p": 0.5181385583455419,
+   "p_dist": 0.42488103545024003
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 63.0,
+   "model": "default",
+   "p": 0.1653386266884719,
+   "p_dist": 0.20468122339329775
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 27.0,
+   "model": "current",
+   "p": 0.7188334764421095,
+   "p_dist": 0.6885782994138209
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 45.0,
+   "model": "current",
+   "p": 0.4408190224002496,
+   "p_dist": 0.41224818355030424
+  },
+  {
+   "card": {
+    "market": "te_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 44.93,
+    "td_prob": null,
+    "log": [
+     77.0,
+     4.0,
+     38.0,
+     61.0,
+     48.0,
+     30.0,
+     50.0
+    ],
+    "player": {
+     "per_game": 44.0
+    }
+   },
+   "line": 63.0,
+   "model": "current",
+   "p": 0.20869309946251918,
+   "p_dist": 0.22309471496994526
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 2.5,
+   "model": "default",
+   "p": 0.8641926063247363,
+   "p_dist": 0.7962889094871043
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 4.0,
+   "model": "default",
+   "p": 0.6778900412991962,
+   "p_dist": 0.5168350619487942
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 6.0,
+   "model": "default",
+   "p": 0.13112462401122113,
+   "p_dist": 0.1966869360168317
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 2.5,
+   "model": "current",
+   "p": 0.7770453266826465,
+   "p_dist": 0.7631106596003119
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 4.0,
+   "model": "current",
+   "p": 0.530608355072932,
+   "p_dist": 0.5012713772649903
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 4.25,
+    "td_prob": null,
+    "log": [
+     5.0,
+     5.0
+    ],
+    "player": {
+     "per_game": 5.0
+    }
+   },
+   "line": 6.0,
+   "model": "current",
+   "p": 0.20103273951929468,
+   "p_dist": 0.2135972857392506
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 1.5,
+   "model": "default",
+   "p": 0.6893061473276169,
+   "p_dist": 0.7402449788147547
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 2.5,
+   "model": "default",
+   "p": 0.6127893005122032,
+   "p_dist": 0.4915652266646605
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 3.5,
+   "model": "default",
+   "p": 0.3146852445454086,
+   "p_dist": 0.2727270447725777
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 1.5,
+   "model": "current",
+   "p": 0.6966660229511172,
+   "p_dist": 0.7051033419061189
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 2.5,
+   "model": "current",
+   "p": 0.5160949693101906,
+   "p_dist": 0.4737466794286818
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 2.64,
+    "td_prob": null,
+    "log": [
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     3.0,
+     1.0,
+     0.0,
+     4.0,
+     1.0
+    ],
+    "player": {
+     "per_game": 2.67
+    }
+   },
+   "line": 3.5,
+   "model": "current",
+   "p": 0.29172607535420436,
+   "p_dist": 0.2800240340475743
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 3.5,
+   "model": "default",
+   "p": 0.8146530447471694,
+   "p_dist": 0.8329693506811312
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 6.0,
+   "model": "default",
+   "p": 0.5317902960867311,
+   "p_dist": 0.4465281661951451
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 8.0,
+   "model": "default",
+   "p": 0.24859564487193403,
+   "p_dist": 0.18434020096185155
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 3.5,
+   "model": "current",
+   "p": 0.8011196221855271,
+   "p_dist": 0.8012945631520157
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 6.0,
+   "model": "current",
+   "p": 0.4616538023346986,
+   "p_dist": 0.4400372089494953
+  },
+  {
+   "card": {
+    "market": "te_receptions",
+    "metric": "receptions",
+    "projection": 5.83,
+    "td_prob": null,
+    "log": [
+     8.0,
+     5.0,
+     2.0,
+     7.0,
+     11.0
+    ],
+    "player": {
+     "per_game": 6.6
+    }
+   },
+   "line": 8.0,
+   "model": "current",
+   "p": 0.2165995400127642,
+   "p_dist": 0.20356821813975862
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.35,
+    "td_prob": 0.2953,
+    "log": [
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.43
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.38010909090909095,
+   "p_dist": 0.2953
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.35,
+    "td_prob": 0.2953,
+    "log": [
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.43
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.31922051282051284,
+   "p_dist": 0.2953
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.3,
+    "td_prob": 0.2592,
+    "log": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.5
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.3796,
+   "p_dist": 0.2592
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.3,
+    "td_prob": 0.2592,
+    "log": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.5
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.2859555555555555,
+   "p_dist": 0.2592
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.55,
+    "td_prob": 0.4231,
+    "log": [
+     2.0,
+     2.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.67
+    }
+   },
+   "line": null,
+   "model": "default",
+   "p": 0.418275,
+   "p_dist": 0.4231
+  },
+  {
+   "card": {
+    "market": "wr_anytime_td",
+    "metric": "rushing_tds_receiving_tds",
+    "projection": 0.55,
+    "td_prob": 0.4231,
+    "log": [
+     2.0,
+     2.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "player": {
+     "per_game": 0.67
+    }
+   },
+   "line": null,
+   "model": "current",
+   "p": 0.4213454545454546,
+   "p_dist": 0.4231
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 33.0,
+   "model": "default",
+   "p": 0.503016681401185,
+   "p_dist": 0.6317875331526663
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 55.0,
+   "model": "default",
+   "p": 0.2882046400131407,
+   "p_dist": 0.3984604400295666
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 77.5,
+   "model": "default",
+   "p": 0.21647811013999485,
+   "p_dist": 0.2370757478149884
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 33.0,
+   "model": "current",
+   "p": 0.5147889668097622,
+   "p_dist": 0.5327247428737875
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 55.0,
+   "model": "current",
+   "p": 0.3403458448642273,
+   "p_dist": 0.3622748831242628
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 55.23,
+    "td_prob": null,
+    "log": [
+     40.0,
+     27.0,
+     31.0,
+     115.0,
+     12.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 77.5,
+   "model": "current",
+   "p": 0.23972798000810494,
+   "p_dist": 0.24593547688437134
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 28.0,
+   "model": "default",
+   "p": 0.6306462506014175,
+   "p_dist": 0.6092771891538982
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 46.5,
+   "model": "default",
+   "p": 0.32412771328798184,
+   "p_dist": 0.3913512115419501
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 65.5,
+   "model": "default",
+   "p": 0.17832334678856548,
+   "p_dist": 0.2403892036685551
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 28.0,
+   "model": "current",
+   "p": 0.5519730454511593,
+   "p_dist": 0.5320921491436004
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 46.5,
+   "model": "current",
+   "p": 0.34857033188044245,
+   "p_dist": 0.36232009197928927
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 46.66,
+    "td_prob": null,
+    "log": [
+     43.0,
+     28.0,
+     9.0,
+     64.0,
+     5.0,
+     37.0,
+     129.0
+    ],
+    "player": {
+     "per_game": 45.0
+    }
+   },
+   "line": 65.5,
+   "model": "current",
+   "p": 0.22733493996868967,
+   "p_dist": 0.24581445808684055
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 36.5,
+   "model": "default",
+   "p": 0.6606476487308497,
+   "p_dist": 0.7319429461925491
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 61.0,
+   "model": "default",
+   "p": 0.39047549027523437,
+   "p_dist": 0.4214264708257033
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 85.0,
+   "model": "default",
+   "p": 0.3201875477589552,
+   "p_dist": 0.21056264327686558
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 36.5,
+   "model": "current",
+   "p": 0.5758944939659022,
+   "p_dist": 0.5636181174573778
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 61.0,
+   "model": "current",
+   "p": 0.37295916542225094,
+   "p_dist": 0.37244895677781364
+  },
+  {
+   "card": {
+    "market": "wr_receiving_yards",
+    "metric": "receiving_yards",
+    "projection": 60.81,
+    "td_prob": null,
+    "log": [
+     56.0,
+     18.0,
+     89.0,
+     95.0,
+     30.0,
+     32.0,
+     55.0,
+     111.0
+    ],
+    "player": {
+     "per_game": 60.75
+    }
+   },
+   "line": 85.0,
+   "model": "current",
+   "p": 0.2722772590692153,
+   "p_dist": 0.24659657383651912
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 3.5,
+   "model": "default",
+   "p": 0.7766785045882418,
+   "p_dist": 0.8591873830294232
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 6.0,
+   "model": "default",
+   "p": 0.5675319328278,
+   "p_dist": 0.4931808824486501
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 8.5,
+   "model": "default",
+   "p": 0.0945130576178683,
+   "p_dist": 0.1653978508312695
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 3.5,
+   "model": "current",
+   "p": 0.814740152919221,
+   "p_dist": 0.8286220422553979
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 6.0,
+   "model": "current",
+   "p": 0.4979510529385309,
+   "p_dist": 0.4821339641515182
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 6.12,
+    "td_prob": null,
+    "log": [
+     8.0,
+     8.0,
+     2.0
+    ],
+    "player": {
+     "per_game": 6.0
+    }
+   },
+   "line": 8.5,
+   "model": "current",
+   "p": 0.1706269221461132,
+   "p_dist": 0.18662319609731132
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 3.0,
+   "model": "default",
+   "p": 0.8543509150889488,
+   "p_dist": 0.7766404740390835
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 5.0,
+   "model": "default",
+   "p": 0.4397609217361401,
+   "p_dist": 0.42922299564245525
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 6.5,
+   "model": "default",
+   "p": 0.13957899803637197,
+   "p_dist": 0.2036317436182089
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 3.0,
+   "model": "current",
+   "p": 0.7772715370292878,
+   "p_dist": 0.7458791568187749
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 5.0,
+   "model": "current",
+   "p": 0.42794853553670376,
+   "p_dist": 0.42330906115640166
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 4.76,
+    "td_prob": null,
+    "log": [
+     3.6,
+     4.8,
+     6.0,
+     6.0,
+     7.2,
+     3.6,
+     6.0,
+     2.4,
+     3.6
+    ],
+    "player": {
+     "per_game": 4.81
+    }
+   },
+   "line": 6.5,
+   "model": "current",
+   "p": 0.19706708103530587,
+   "p_dist": 0.2212421975764857
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 4.5,
+   "model": "default",
+   "p": 0.8398168782098585,
+   "p_dist": 0.8895879759721816
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 8.0,
+   "model": "default",
+   "p": 0.5342196226817078,
+   "p_dist": 0.4519941510338423
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 11.0,
+   "model": "default",
+   "p": 0.05911735786994013,
+   "p_dist": 0.13301405520736528
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 4.5,
+   "model": "current",
+   "p": 0.853041007196843,
+   "p_dist": 0.8613286645713496
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 8.0,
+   "model": "current",
+   "p": 0.46728308498887705,
+   "p_dist": 0.44654606701838906
+  },
+  {
+   "card": {
+    "market": "wr_receptions",
+    "metric": "receptions",
+    "projection": 7.82,
+    "td_prob": null,
+    "log": [
+     10.0,
+     8.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "player": {
+     "per_game": 7.8
+    }
+   },
+   "line": 11.0,
+   "model": "current",
+   "p": 0.13466454652291,
+   "p_dist": 0.15570588191711468
+  }
+ ]
+}

@@ -113,6 +113,8 @@ export function projectionSteps(card: {
   game_script?: { implied: number; usual: number; factor: number };
   snap_factor?: number;
   weather?: { wind_mph: number; factor: number };
+  regression?: { factor: number; games: number; typical?: number };
+  qb_change?: { starter: string; factor: number };
   defense: { team: string };
   player: {
     per_game: number;
@@ -147,6 +149,17 @@ export function projectionSteps(card: {
     steps.push({ label: 'Where his touches happen, worth', value: `${fig(player.expected_tds)} ${unit}` });
     steps.push({ label: 'Leaning toward that', value: `${fig(base)} ${unit}` });
   }
+  if (card.regression) {
+    const { typical } = card.regression;
+    steps.push(
+      ...factorStep(
+        typical !== undefined
+          ? `Toward the typical ${fig(typical)} ${unit} (${card.regression.games} games of his)`
+          : 'Averages like his run high the next week',
+        card.regression.factor,
+      ),
+    );
+  }
   if (card.matchup_factor !== undefined) {
     steps.push(...factorStep(`Matchup vs ${card.defense.team}`, card.matchup_factor));
     const script = card.game_script;
@@ -169,6 +182,9 @@ export function projectionSteps(card: {
     }
     if (card.weather) {
       steps.push(...factorStep(`Wind ${Math.round(card.weather.wind_mph)} mph`, card.weather.factor));
+    }
+    if (card.qb_change) {
+      steps.push(...factorStep(`Backup QB ${card.qb_change.starter} starting`, card.qb_change.factor));
     }
   } else if (base > 0) {
     // Older payloads: one combined matchup factor.

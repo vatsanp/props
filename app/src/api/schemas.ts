@@ -188,6 +188,9 @@ export const lineModelSchema = z.object({
   model_weight: z.number(),
   hit_prior_games: z.number(),
   yards_cv: z.record(z.string(), z.number()),
+  // Added with the 2025-fitted model; absent in older payloads.
+  spread_prior_games: z.number().optional(),
+  count_dispersion: z.record(z.string(), z.number()).optional(),
 });
 
 export const recommendationSchema = z.object({
@@ -246,6 +249,12 @@ export const recommendationSchema = z.object({
   game_script: z.object({ implied: z.number(), usual: z.number(), factor: z.number() }).optional(),
   /** Recent snap share over season, where the projection uses it. */
   snap_factor: z.number().optional(),
+  // A fresh backup at quarterback, and his toll on this market (1 = none).
+  qb_change: z.object({ starter: z.string(), usual: z.string(), factor: z.number() }).optional(),
+  // Pulled toward the market's typical base (pipeline REGRESSION).
+  regression: z
+    .object({ factor: z.number(), games: z.number(), typical: z.number().optional() })
+    .optional(),
   /** The kickoff forecast at an outdoor stadium, and its toll on this market. */
   weather: z.object({ wind_mph: z.number(), temp_f: nullableNumber, factor: z.number() }).optional(),
   /** This market's value in each game `per_game` was averaged from. */

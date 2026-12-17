@@ -110,6 +110,33 @@ assert.equal(
     ['Wind 19 mph', '× 0.94'],
     ['Projection', '73.3 yds'],
   ]);
+  const regressed = projectionSteps({
+    defense: { team: 'DEN' }, projection: 17.6, projection_base: 20, projection_basis: 'recent',
+    matchup_factor: 1.0, regression: { factor: 0.88, games: 6, typical: 12.3 },
+    player: { per_game: 18, unit: 'att', recent_carries: 20, season_carries: 18 },
+  });
+  assert.deepEqual(regressed.slice(-2).map((s) => [s.label, s.value]), [
+    ['Toward the typical 12.3 att (6 games of his)', '× 0.88'],
+    ['Projection', '17.6 att'],
+  ]);
+  const backup = projectionSteps({
+    defense: { team: 'DEN' }, projection: 64.1, projection_base: 72, matchup_factor: 1.0,
+    qb_change: { starter: 'Tyson Bagent', factor: 0.89 }, player: { per_game: 70, unit: 'yds' },
+  });
+  assert.deepEqual(backup.slice(-2).map((s) => [s.label, s.value]), [
+    ['Backup QB Tyson Bagent starting', '× 0.89'],
+    ['Projection', '64.1 yds'],
+  ]);
+  const unchanged = projectionSteps({
+    defense: { team: 'DEN' }, projection: 45, projection_base: 45, matchup_factor: 1.0,
+    qb_change: { starter: 'Tyson Bagent', factor: 1 }, player: { per_game: 45, unit: 'yds' },
+  });
+  assert.ok(!unchanged.some((s) => s.label.startsWith('Backup QB')), 'no step when nothing is trimmed');
+  const trimmed = projectionSteps({
+    defense: { team: 'DEN' }, projection: 4.25, projection_base: 5, matchup_factor: 1.0,
+    regression: { factor: 0.85, games: 8 }, player: { per_game: 5, unit: 'rec' },
+  });
+  assert.equal(trimmed[1]!.label, 'Averages like his run high the next week');
   const split = projectionSteps({
     ...base, projection: 66, projection_base: 60, matchup_factor: 1.1,
   });

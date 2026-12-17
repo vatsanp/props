@@ -8,11 +8,13 @@
  *      averaging 3.6 catches who clears 3.5 in half his games is a coin flip,
  *      whatever his average says.
  *   2. A distribution around the projection -- his average stretched by the
- *      matchup -- which is where a soft defense or a bigger role comes in:
- *      Poisson for counts (receptions, carries, passing TDs), Gamma for yards.
- *      Gamma is right-skewed like real yardage, so the median sits below the
- *      average. Its spread is his own game-to-game spread, scaled to the
- *      projection and shrunk toward a default while his log is short.
+ *      matchup -- which is where a soft defense or a bigger role comes in.
+ *      Counts (receptions, carries, passing TDs) are Poisson, or a negative
+ *      binomial / binomial where the market swings more / less than Poisson
+ *      (`count_dispersion`). Yards are Gamma: right-skewed like real yardage,
+ *      so the median sits below the average. Its spread is his own
+ *      game-to-game spread, scaled to the projection and shrunk toward the
+ *      market's default (`yards_cv`) while his log is short.
  *
  *   p_model = (hits + K * p_dist) / (games + K)          K = hit_prior_games
  *
@@ -24,11 +26,17 @@
  *
  * A -150 over needs p > 60% to break even; a +100 over only 50%.
  *
+ * The numbers come from the payload's line_model (pipeline/props/transform/
+ * props.py), fitted against what happened; pipeline/props/chance.py is a port
+ * of this file, and a shared fixture (pipeline/tests/fixtures/
+ * chance_parity.json) keeps the two in step.
+ *
  * Pure -- no React, no network -- so chance.test.ts runs it under plain tsx.
  */
 
 import type { LineModel, PropsPayload, Recommendation } from '../api/schemas';
 
+/** The model for a payload that publishes none (data from before it). */
 export const DEFAULT_LINE_MODEL: LineModel = {
   ev_scale: 0.1,
   fair_ceiling: 0.8,
@@ -145,6 +153,67 @@ export function poissonOver(mean: number, line: number): number {
   return Number.isInteger(line) ? 1 - cdf - pmf / 2 : 1 - cdf - pmf;
 }
 
+/** P(X > line) from a pmf over 0..floor(line), a push counting half. */
+function overFromPmf(pmf: (k: number) => number, line: number): number {
+  if (line < 0) return 1;
+  const floor = Math.floor(line);
+  let cdf = 0;
+  for (let k = 0; k < floor; k++) cdf += pmf(k);
+  const at = pmf(floor);
+  return Math.max(0, Number.isInteger(line) ? 1 - cdf - at / 2 : 1 - cdf - at);
+}
+
+/** Negative binomial with variance = dispersion x mean (dispersion > 1). */
+export function negBinOver(mean: number, dispersion: number, line: number): number {
+  if (mean <= 0) return line < 0 ? 1 : 0;
+  if (dispersion <= 1) return poissonOver(mean, line);
+  const r = mean / (dispersion - 1);
+  const p = 1 / dispersion;
+  const lgR = logGamma(r);
+  return overFromPmf(
+    (k) =>
+      Math.exp(
+        logGamma(k + r) - logGamma(k + 1) - lgR + r * Math.log(p) + k * Math.log(1 - p),
+      ),
+    line,
+  );
+}
+
+/**
+ * Binomial with variance = dispersion x mean (dispersion < 1). The trial count
+ * is fractional in general, so the pmf uses Gamma functions; there is no mass
+ * past it.
+ */
+export function binomialOver(mean: number, dispersion: number, line: number): number {
+  if (mean <= 0) return line < 0 ? 1 : 0;
+  if (dispersion >= 1) return poissonOver(mean, line);
+  const q = 1 - dispersion;
+  const n = mean / q;
+  const lgN = logGamma(n + 1);
+  return overFromPmf(
+    (k) =>
+      k > n
+        ? 0
+        : Math.exp(
+            lgN - logGamma(k + 1) - logGamma(n - k + 1) + k * Math.log(q) + (n - k) * Math.log(1 - q),
+          ),
+    line,
+  );
+}
+
+export function countOver(mean: number, dispersion: number, line: number): number {
+  if (dispersion > 1) return negBinOver(mean, dispersion, line);
+  if (dispersion < 1) return binomialOver(mean, dispersion, line);
+  return poissonOver(mean, line);
+}
+
+/** The spread of his yardage relative to the projection: market, then metric
+ * (all an older payload has), then default. */
+export function yardsCv(model: LineModel, card: Pick<Recommendation, 'market' | 'metric'>): number {
+  const table = model.yards_cv;
+  return table[card.market] ?? table[card.metric] ?? table.default ?? 0.6;
+}
+
 // --------------------------------------------------------------------------
 // His chance
 
@@ -180,7 +249,7 @@ export function chanceOver(
 
   let pDist: number;
   if (isYards(card.metric)) {
-    const cv = model.yards_cv[card.metric] ?? model.yards_cv.default ?? 0.6;
+    const cv = yardsCv(model, card);
     const prior = (cv * mean) ** 2;
     let variance = prior;
     if (n >= 2) {
@@ -189,11 +258,12 @@ export function chanceOver(
       const log = raw.map((v) => v * factor);
       const avg = log.reduce((a, b) => a + b, 0) / n;
       const sample = log.reduce((a, b) => a + (b - avg) ** 2, 0) / (n - 1);
-      variance = (n * sample + k * prior) / (n + k);
+      const ks = Math.max(0, model.spread_prior_games ?? k);
+      variance = (n * sample + ks * prior) / (n + ks);
     }
     pDist = gammaOver(mean, Math.sqrt(variance), line);
   } else {
-    pDist = poissonOver(mean, line);
+    pDist = countOver(mean, model.count_dispersion?.[card.market] ?? 1, line);
   }
 
   const hits = raw.reduce((a, v) => a + (v > line ? 1 : v === line ? 0.5 : 0), 0);

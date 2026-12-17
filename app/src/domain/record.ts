@@ -31,7 +31,7 @@ import { liveScore } from './score';
 
 export type Outcome = 'win' | 'loss' | 'push';
 
-export interface Overrides extends Partial<Omit<LineModel, 'yards_cv'>> {
+export interface Overrides extends Partial<Omit<LineModel, 'yards_cv' | 'count_dispersion'>> {
   line_weight?: number;
 }
 
@@ -54,6 +54,10 @@ export interface GradedBet {
   /** Which way the best book's line moved before kickoff; null when unknown
    * (no book's quote was seen to move, so we cannot tell one fetch from none). */
   move: 'toward' | 'against' | 'none' | null;
+  /** Our chance of the over (or a TD) at the best book's line, before it is
+   * leaned toward the book's, and the book's own no-vig chance. */
+  chance: number | null;
+  pBook: number | null;
 }
 
 export interface GradedNoLine {
@@ -84,6 +88,9 @@ export interface Bucket {
   roi: number | null;
   /** The EV the model claimed, on average. Bets only. */
   avgEv: number | null;
+  /** Our chance and the books' no-vig chance, on average. Bets only. */
+  avgChance: number | null;
+  avgBook: number | null;
 }
 
 export interface Summary {
@@ -98,6 +105,8 @@ export interface Summary {
   byCap: Bucket[];
   /** Bets whose line movement is known, by direction. Empty until then. */
   byMove: Bucket[];
+  /** Bets by our chance of winning, to set against how often they won. */
+  byChance: Bucket[];
   noLineByScore: Bucket[];
 }
 
@@ -113,6 +122,21 @@ export const SCORE_BANDS: Array<[string, number]> = [
   ['70–79', 0.7],
   ['Under 70', 0],
 ];
+
+export const CHANCE_BANDS: Array<[string, number]> = [
+  ['70% or more', 0.7],
+  ['60–69%', 0.6],
+  ['50–59%', 0.5],
+  ['40–49%', 0.4],
+  ['Under 40%', 0],
+];
+
+/** Settled bets a calibration table needs before it reads as more than noise. */
+export const MIN_CALIBRATION_BETS = 50;
+
+export function chanceBand(p: number): string {
+  return CHANCE_BANDS.find(([, low]) => p >= low)![0];
+}
 
 export function band(score: number): string {
   // Bands follow the whole number shown (89.6 shows as 90).
@@ -195,6 +219,8 @@ export function gradeEntry(
       : opens.length
         ? 'none'
         : null,
+    chance: best.chance?.p ?? null,
+    pBook: best.pBook,
   };
 }
 
@@ -215,7 +241,14 @@ export function bucket(label: string, graded: Graded[]): Bucket {
     units,
     roi: decidedBets ? units / decidedBets : null,
     avgEv: bets.length ? bets.reduce((a, b) => a + b.ev, 0) / bets.length : null,
+    avgChance: mean(bets.map((b) => b.chance)),
+    avgBook: mean(bets.map((b) => b.pBook)),
   };
+}
+
+function mean(values: Array<number | null>): number | null {
+  const known = values.filter((v): v is number => v !== null);
+  return known.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
 }
 
 function grouped<T extends Graded>(items: T[], key: (g: T) => string, order?: string[]): Bucket[] {
@@ -262,6 +295,11 @@ export function summarize(results: Results, overrides: Overrides = {}): Summary 
       bets.filter((b) => b.move !== null),
       (b) => MOVE_LABELS[b.move!],
       [MOVE_LABELS.toward, MOVE_LABELS.none, MOVE_LABELS.against],
+    ),
+    byChance: grouped(
+      bets.filter((b) => b.chance !== null),
+      (b) => chanceBand(b.chance!),
+      CHANCE_BANDS.map(([label]) => label),
     ),
     noLineByScore: grouped(noLine, (b) => band(b.score), bands),
   };

@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useResults } from '../src/api/queries';
 import { Card, Empty, ErrorNote, Loading, SectionTitle } from '../src/components/common';
 import { bookShort, formatAmerican } from '../src/domain/odds';
-import { summarize, type Bucket, type GradedBet } from '../src/domain/record';
+import { MIN_CALIBRATION_BETS, summarize, type Bucket, type GradedBet } from '../src/domain/record';
 import { trim } from '../src/format';
 import { useTheme } from '../src/theme';
 
@@ -69,6 +69,13 @@ export default function RecordScreen() {
         </>
       ) : null}
 
+      {summary.bets.length >= MIN_CALIBRATION_BETS && summary.byChance.length ? (
+        <>
+          <SectionTitle>Our chance vs how often it hit</SectionTitle>
+          <BucketTable rows={summary.byChance} calibration />
+        </>
+      ) : null}
+
       {summary.noLine.length ? (
         <>
           <SectionTitle>No line: beat his average?</SectionTitle>
@@ -109,7 +116,16 @@ const pct = (x: number | null) => (x === null ? '—' : `${Math.round(x * 100)}%
 const signedPct = (x: number | null) =>
   x === null ? '—' : `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x * 100))}%`;
 
-function BucketTable({ rows, bets = true }: { rows: Bucket[]; bets?: boolean }) {
+function BucketTable({
+  rows,
+  bets = true,
+  calibration = false,
+}: {
+  rows: Bucket[];
+  bets?: boolean;
+  /** Rows are chance bands: the subline says what we and the books expected. */
+  calibration?: boolean;
+}) {
   const theme = useTheme();
   const head = { color: theme.faint, fontSize: 11, fontWeight: '700' as const, textAlign: 'right' as const };
   return (
@@ -134,11 +150,18 @@ function BucketTable({ rows, bets = true }: { rows: Bucket[]; bets?: boolean }) 
             }}
           >
             <View style={{ flex: 1 }}>
-              <Text style={{ color: theme.text, fontWeight: index === 0 && bets ? '700' : '500' }}>
+              <Text
+                style={{ color: theme.text, fontWeight: index === 0 && bets && !calibration ? '700' : '500' }}
+              >
                 {row.label}
               </Text>
               <Text style={{ color: theme.faint, fontSize: 11 }}>
-                {row.count} {bets && row.avgEv !== null ? `· model said ${signedPct(row.avgEv)}` : ''}
+                {row.count}{' '}
+                {calibration
+                  ? `· we said ${pct(row.avgChance)}, books ${pct(row.avgBook)}`
+                  : bets && row.avgEv !== null
+                    ? `· model said ${signedPct(row.avgEv)}`
+                    : ''}
               </Text>
             </View>
             <Text style={{ width: 70, textAlign: 'right', color: theme.muted, fontSize: 13 }}>

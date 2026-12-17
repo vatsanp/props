@@ -1141,3 +1141,166 @@ def test_validation_catches_bad_weather_and_snaps(tmp_path):
     validate._check_props(tmp_path, problems)
     assert any("weather factor" in p for p in problems)
     assert any("snap_share" in p for p in problems)
+
+
+# -- regression to the mean --------------------------------------------------
+
+
+def test_regression_blends_his_base_with_the_markets_typical_one():
+    market = MARKETS["rb_carries"]
+    games, fraction = recommender.REGRESSION["rb_carries"]
+    # 20 carries over 6 games, against a typical 16: prior = fraction x 16.
+    got = recommender.regression_factor(20.0, 6, 16.0, market)
+    assert got == pytest.approx((6 * 20 + games * fraction * 16) / (6 + games) / 20)
+    assert got < 1
+    # A light average is pulled up, and more games mean less pull.
+    assert recommender.regression_factor(8.0, 6, 16.0, market) > 1
+    assert recommender.regression_factor(20.0, 14, 16.0, market) > got
+
+
+def test_regression_only_where_it_was_fitted():
+    assert recommender.regression_factor(60.0, 6, 50.0, MARKETS["wr_receiving_yards"]) is None
+    assert recommender.regression_factor(0.0, 6, 16.0, MARKETS["rb_carries"]) is None
+    assert recommender.regression_factor(20.0, 6, None, MARKETS["rb_carries"]) is None
+    # Receivers' catches: a flat trim, typical or not.
+    assert recommender.regression_factor(5.0, 6, None, MARKETS["wr_receptions"]) == 0.85
+
+
+def test_typical_base_is_the_mean_over_qualifying_players():
+    _, _, usage_payload = _fixture_payloads()
+    typical = recommender.typical_bases(usage_payload)
+    # The blocking tight end is a committee role and does not count.
+    assert typical["te_receptions"] == pytest.approx(7.0)
+    assert "wr_receiving_yards" not in typical
+
+
+def test_cards_carry_the_regression_and_say_when_it_bites():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    dvp_payload = dvp.build(
+        [week_row(week=w, opponent_team="DEN", player_id=f"x{w}", receptions=9, targets=11,
+                  receiving_yards=120) for w in range(1, 7)]
+        + [week_row(week=w, opponent_team="LV", player_id=f"y{w}", receptions=1) for w in range(1, 7)],
+        season=2026,
+    )
+    payload = recommender.build(schedule_payload, dvp_payload, usage_payload, max_rank=32)
+    card = next(c for c in payload["recommendations"] if c["market"] == "te_receptions")
+    games, fraction = recommender.REGRESSION["te_receptions"]
+    factor = (6 * 7 + games * fraction * 7) / (6 + games) / 7
+    assert card["regression"] == {
+        "factor": round(factor, 3), "games": 6, "typical": round(fraction * 7, 2)
+    }
+    assert card["projection"] == pytest.approx(
+        7 * factor * card["matchup_factor"], abs=0.02
+    )
+    yards = next(c for c in payload["recommendations"] if c["market"] == "te_receiving_yards")
+    assert "regression" not in yards
+    # 6.5% is under the note threshold; a bigger pull gets a sentence.
+    assert "come back down" not in card["rationale"]
+    sentence = recommender._regression_sentence(MARKETS["rb_carries"], 22.0, 0.85, 16.0)
+    assert "pulled 15% toward 12 carries a game" in sentence
+
+
+def test_validation_catches_a_wild_regression_and_line_model(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["regression"] = {"factor": 0.1, "games": 6}
+    result["line_model"] = {
+        **result["line_model"],
+        "yards_cv": {"default": 9.0},
+        "count_dispersion": {"wr_receptions": 0.0},
+        "spread_prior_games": -1,
+    }
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    for needle in ("regression", "yards_cv.default", "count_dispersion.wr_receptions",
+                   "spread_prior_games"):
+        assert any(needle in p for p in problems), needle
+
+
+# -- a fresh backup at quarterback ---------------------------------------------
+
+QB_LINE = {"attempts": 35, "passing_yards": 250}
+MOP_UP = {"attempts": 2, "passing_yards": 10}
+WR_LINE = {"targets": 9, "receptions": 6, "receiving_yards": 80}
+
+
+def _qb_room(starter_spells, backup_spells, status="Out", week=7):
+    rows = _room("QB", {"Starter": starter_spells, "Backup": backup_spells})
+    rows += _room("WR", {"Receiver": [(range(1, week), WR_LINE)]})
+    rows += _room("TE", {"Tight End": [(range(1, week), {"targets": 6, "receptions": 4,
+                                                          "receiving_yards": 45})]})
+    injuries = (
+        [{"season": "2026", "week": str(week), "team": "KC", "full_name": "Starter",
+          "position": "QB", "report_status": status}]
+        if status else []
+    )
+    return usage.build(rows, injuries, season=2026, week=week)
+
+
+def test_a_fresh_backup_is_flagged_on_his_teams_pass_catchers():
+    payload = _qb_room([(range(1, 7), QB_LINE)], [(range(1, 7), MOP_UP)])
+    change = {"starter": "Backup", "usual": "Starter", "starts": 0}
+    assert _by_name(payload, "WR")["Receiver"]["qb_change"] == change
+    assert _by_name(payload, "TE")["Tight End"]["qb_change"] == change
+    assert "qb_change" not in _by_name(payload, "QB")["Backup"]
+
+
+@pytest.mark.parametrize("status", [None, "Questionable"])
+def test_no_flag_while_the_usual_starter_plays(status):
+    payload = _qb_room([(range(1, 7), QB_LINE)], [(range(1, 7), MOP_UP)], status=status)
+    assert "qb_change" not in _by_name(payload, "WR")["Receiver"]
+
+
+def test_no_flag_once_the_backup_has_started_twice():
+    payload = _qb_room(
+        [(range(1, 5), QB_LINE)], [(range(1, 5), MOP_UP), (range(5, 7), QB_LINE)]
+    )
+    assert "qb_change" not in _by_name(payload, "WR")["Receiver"]
+    one = _qb_room(
+        [(range(1, 6), QB_LINE), (range(6, 7), MOP_UP)],
+        [(range(1, 6), MOP_UP), (range(6, 7), QB_LINE)],
+    )
+    assert one["teams"]["KC"]["WR"][0]["qb_change"]["starts"] == 1
+
+
+def test_no_flag_before_the_usual_starter_has_two_starts():
+    payload = _qb_room([(range(1, 2), QB_LINE)], [(range(1, 2), MOP_UP)], week=2)
+    assert "qb_change" not in _by_name(payload, "WR")["Receiver"]
+
+
+def test_cards_trim_receivers_for_a_fresh_backup_and_say_so():
+    usage_payload = _qb_room([(range(1, 7), QB_LINE)], [(range(1, 7), MOP_UP)])
+    dvp_payload = dvp.build(
+        [week_row(week=w, opponent_team="DEN", player_id=f"x{w}", position=pos,
+                  position_group=pos, targets=10, receptions=7, receiving_yards=90)
+         for w in range(1, 7) for pos in ("WR", "TE")],
+        season=2026,
+    )
+    schedule_payload = {
+        "season": 2026, "current_week": 7,
+        "games": [{"id": "2026_07_KC_DEN", "week": 7, "kickoff": "2026-10-18T17:00:00Z",
+                   "home": "DEN", "away": "KC", "type": "REG"}],
+    }
+    cards = recommender.build(schedule_payload, dvp_payload, usage_payload, max_rank=32)
+    by_market = {c["market"]: c for c in cards["recommendations"]}
+    yards = by_market["wr_receiving_yards"]
+    assert yards["qb_change"] == {"starter": "Backup", "usual": "Starter", "factor": 0.89}
+    assert "Backup Backup starts for Starter: projection trimmed 11%." in yards["rationale"]
+    assert yards["projection"] == pytest.approx(
+        yards["projection_base"] * yards["matchup_factor"] * 0.89, abs=0.02
+    )
+    tight_end = by_market["te_receiving_yards"]
+    assert tight_end["qb_change"]["factor"] == 1.0
+    assert tight_end["rationale"].endswith("Backup Backup starts for Starter.")
+
+
+def test_no_regression_on_a_card_rebuilt_around_an_injured_teammate():
+    payload = _fresh_injury_room()
+    cards = _rb_recommendations(payload)
+    rebuilt = [c for c in cards if c["player"].get("basis") and c["market"] == "rb_carries"]
+    assert rebuilt, "the backup's carries card exists"
+    assert all("regression" not in c for c in rebuilt)

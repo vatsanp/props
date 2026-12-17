@@ -7,7 +7,8 @@
  *
  * With any tuning flag, prints the record as the app scores it now and again
  * with the overrides, so the two can be compared band by band. Flags:
- * --ev-scale, --fair-ceiling, --model-weight, --hit-prior-games, --line-weight.
+ * --ev-scale, --fair-ceiling, --model-weight, --hit-prior-games,
+ * --spread-prior-games, --line-weight.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -21,6 +22,7 @@ const FLAGS: Record<string, keyof Overrides> = {
   '--fair-ceiling': 'fair_ceiling',
   '--model-weight': 'model_weight',
   '--hit-prior-games': 'hit_prior_games',
+  '--spread-prior-games': 'spread_prior_games',
   '--line-weight': 'line_weight',
 };
 
@@ -80,6 +82,15 @@ function report(heading: string, s: Summary): void {
   table('Cap', s.byCap);
   table('Market', s.byMarket);
   if (s.byMove.length) table('Line movement (best book, before kickoff)', s.byMove);
+  if (s.byChance.length) {
+    console.log('\nOur chance vs hit rate (we said / books said)');
+    for (const r of s.byChance) {
+      console.log(
+        `  ${r.label.padEnd(24)} ${String(r.count).padStart(4)}  hit ${pct(r.hitRate)}  ` +
+          `we ${pct(r.avgChance)}  books ${pct(r.avgBook)}`,
+      );
+    }
+  }
   table('No line: did he beat his average? (pipeline score)', s.noLineByScore, false);
 }
 

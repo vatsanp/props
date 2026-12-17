@@ -200,6 +200,15 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"props: line_model.{key} {value!r} out of range")
         if not isinstance(model.get("hit_prior_games"), (int, float)) or model["hit_prior_games"] < 0:
             problems.append(f"props: line_model.hit_prior_games {model.get('hit_prior_games')!r}")
+        spread = model.get("spread_prior_games")
+        if spread is not None and (not isinstance(spread, (int, float)) or spread < 0):
+            problems.append(f"props: line_model.spread_prior_games {spread!r}")
+        for key, value in (model.get("yards_cv") or {}).items():
+            if not isinstance(value, (int, float)) or not 0.05 <= value <= 3.0:
+                problems.append(f"props: line_model.yards_cv.{key} {value!r} out of range")
+        for key, value in (model.get("count_dispersion") or {}).items():
+            if not isinstance(value, (int, float)) or not 0.1 <= value <= 10.0:
+                problems.append(f"props: line_model.count_dispersion.{key} {value!r} out of range")
 
     for card in payload.get("recommendations", []):
         player = card["player"]
@@ -232,6 +241,14 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
         factor = card.get("matchup_factor")
         if factor is not None and not 0.5 <= factor <= 2.0:
             problems.append(f"props: {player['name']} matchup_factor {factor}")
+        qb = card.get("qb_change")
+        if qb is not None and (
+            not 0.5 <= qb.get("factor", 0) <= 1.0 or not qb.get("starter") or not qb.get("usual")
+        ):
+            problems.append(f"props: {player['name']} qb_change {qb!r}")
+        regression = card.get("regression")
+        if regression is not None and not 0.3 <= regression.get("factor", 0) <= 1.6:
+            problems.append(f"props: {player['name']} regression {regression!r}")
         snap = card.get("snap_factor")
         if snap is not None and not 0.75 <= snap <= 1.3:
             problems.append(f"props: {player['name']} snap_factor {snap}")

@@ -40,6 +40,11 @@ from the ones before it) said it helps:
   projections toward these (props.py). A game the file does not cover yet uses
   the touchdowns he actually scored, so a lagging file never drags him to zero.
 
+- `qb_change` ({starter, usual, starts}) on every non-QB entry of a team whose
+  expected starter is a fresh backup: not the man who has thrown the most
+  this season, with fewer than MIN_QB_STARTS starts. The recommender trims
+  the markets where that showed (props.py QB_CHANGE_FACTOR).
+
 - `snap_share` ({season, recent}): the share of his team's offensive snaps he
   was on the field for, over the season and weighted toward his latest games
   (half-life SNAP_HALF_LIFE). Snap share moves before targets and carries do,
@@ -104,6 +109,13 @@ SNAP_HALF_LIFE = 2.0
 
 #: Games of snap counts a player needs before his snap share is published.
 MIN_SNAP_GAMES = 3
+
+#: Starts (games as his team's main passer) below which the quarterback
+#: taking over is a fresh backup, whose pass catchers the recommender trims.
+MIN_QB_STARTS = 2
+
+#: Attempts a quarterback needs in a game to count as its main passer.
+MAIN_PASSER_ATTEMPTS = 10
 
 
 def _metric_columns() -> Dict[str, set]:
@@ -228,6 +240,14 @@ def build(
             entry["snap_share"] = share
         out.setdefault(player["team"], {}).setdefault(position, []).append(entry)
         weekly[id(entry)] = player["weeks"]
+
+    for team, positions in out.items():
+        change = _qb_change(positions.get("QB", []), weekly)
+        if change:
+            for position, entries in positions.items():
+                if position != "QB":
+                    for entry in entries:
+                        entry["qb_change"] = change
 
     for team, positions in out.items():
         for position, entries in positions.items():
@@ -511,6 +531,40 @@ def _inherit(
             "since_week": window[0] if window else None,
             "games": games,
         }
+
+
+def _qb_change(quarterbacks: List[dict], weekly: Dict[int, list]) -> Optional[dict]:
+    """{starter, usual, starts} when the quarterback expected to start is not
+    the one who has thrown the most this season and has started fewer than
+    MIN_QB_STARTS of the team's games: a fresh backup. Otherwise None.
+
+    A backup who has already started a few games gets nothing: across
+    2019-2024 his receivers' numbers held up (catches 0.97, yards 1.00 of
+    their usual), and rebuilding their averages from only his games made
+    every market worse -- five or six games are noisier than a season."""
+    if not quarterbacks:
+        return None
+    attempts = lambda e: e["shares"].get("attempts", 0.0)
+    usual = max(quarterbacks, key=lambda e: (attempts(e), e["games"], e["name"]))
+    able = [e for e in quarterbacks if available(e)]
+    if not able:
+        return None
+    starter = max(able, key=lambda e: (attempts(e), e["games"], e["name"]))
+    if starter is usual:
+        return None
+    team = usual["team"]
+    by_week: Dict[int, tuple] = {}
+    for entry in quarterbacks:
+        for week, played_for, values in weekly.get(id(entry), []):
+            thrown = values.get("attempts", 0.0)
+            if played_for == team and thrown >= MAIN_PASSER_ATTEMPTS:
+                if week not in by_week or thrown > by_week[week][0]:
+                    by_week[week] = (thrown, entry)
+    starts = sum(1 for _, entry in by_week.values() if entry is starter)
+    usual_starts = sum(1 for _, entry in by_week.values() if entry is usual)
+    if starts >= MIN_QB_STARTS or usual_starts < MIN_QB_STARTS:
+        return None
+    return {"starter": starter["name"], "usual": usual["name"], "starts": starts}
 
 
 def _role(index: int, share: float) -> str:

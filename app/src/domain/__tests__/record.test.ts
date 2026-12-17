@@ -8,10 +8,19 @@ import assert from 'node:assert/strict';
 
 import type { Recommendation, Results, ResultsEntry, ResultsWeek } from '../../api/schemas';
 import { DEFAULT_LINE_MODEL } from '../chance';
-import { band, gradeEntry, summarize, type GradedBet, type GradedNoLine } from '../record';
+import {
+  band,
+  CHANCE_BANDS,
+  chanceBand,
+  gradeEntry,
+  summarize,
+  type GradedBet,
+  type GradedNoLine,
+} from '../record';
 
 const tests: Array<[string, () => void]> = [];
 const test = (name: string, run: () => void) => tests.push([name, run]);
+const near = (a: number, b: number, tol: number) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
 
 const WEEK: ResultsWeek = {
   weights: { softness: 0.45, usage: 0.35, confidence: 0.2 },
@@ -100,6 +109,34 @@ test('movement: bets split by which way the best line moved, unknown left out', 
   ]);
   const quiet: Results = { season: 2026, weeks: { '14': { ...WEEK, cards: { d: entry(63) } } } };
   assert.deepEqual(summarize(quiet).byMove, [], 'nothing to show until a line has moved');
+});
+
+test('calibration: bets grouped by our chance, beside the books\' chance', () => {
+  const one = bet(entry(63));
+  assert.ok(one.chance !== null && one.chance > 0.5, 'a 66 projection over 54.5');
+  near(one.pBook!, 0.5, 1e-9);
+  const results: Results = {
+    season: 2026,
+    weeks: {
+      '14': {
+        ...WEEK,
+        cards: {
+          a: { ...entry(63), card: card({ id: 'a' }) },
+          b: { ...entry(40), card: card({ id: 'b' }) },
+          c: { ...entry(10, { fanduel: [90.5, -110, -110] }), card: card({ id: 'c' }) },
+        },
+      },
+    },
+  };
+  const summary = summarize(results);
+  const labels = summary.byChance.map((b) => b.label);
+  assert.deepEqual(labels, [...labels].sort((x, y) => CHANCE_BANDS.findIndex(([l]) => l === x) - CHANCE_BANDS.findIndex(([l]) => l === y)));
+  assert.equal(summary.byChance.reduce((a, b) => a + b.count, 0), 3);
+  const top = summary.byChance[0]!;
+  assert.ok(top.avgChance! > top.avgBook! - 1e-9);
+  assert.equal(chanceBand(0.7), '70% or more');
+  assert.equal(chanceBand(0.69), '60–69%');
+  assert.equal(chanceBand(0.12), 'Under 40%');
 });
 
 test('settling: over, under, push on the best line', () => {
