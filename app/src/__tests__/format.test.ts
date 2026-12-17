@@ -132,6 +132,12 @@ assert.equal(
     qb_change: { starter: 'Tyson Bagent', factor: 1 }, player: { per_game: 45, unit: 'yds' },
   });
   assert.ok(!unchanged.some((s) => s.label.startsWith('Backup QB')), 'no step when nothing is trimmed');
+  const own = projectionSteps({
+    defense: { team: 'DEN' }, projection: 38.4, projection_base: 30, matchup_factor: 1.0,
+    regression: { factor: 1.28, games: 3, typical: 15, prior: { per_game: 55, season: 2025 } },
+    player: { per_game: 30, unit: 'yds' },
+  });
+  assert.equal(own[1]!.label, 'Toward his 2025 55.0 and the typical 15.0 yds');
   const trimmed = projectionSteps({
     defense: { team: 'DEN' }, projection: 4.25, projection_base: 5, matchup_factor: 1.0,
     regression: { factor: 0.85, games: 8 }, player: { per_game: 5, unit: 'rec' },

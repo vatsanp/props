@@ -111,6 +111,9 @@ def build(
             )
 
             expected = _expected_points(state.season, cache_dir, record_source)
+            prior_expected = _expected_points(
+                state.season - 1, cache_dir, record_source, name="ffopportunity_prior"
+            )
             snaps = _snap_counts(state.season, cache_dir, record_source)
 
             dvp_payload = dvp_module.build(
@@ -119,6 +122,7 @@ def build(
             usage_payload = usage_module.build(
                 current_rows, injuries, season=state.season, week=state.week, rosters=rosters,
                 expected=expected, snaps=snaps,
+                prior_rows=prior_rows, prior_expected=prior_expected,
             )
             if "dvp" in wanted:
                 written["dvp.json"] = write_json(out / "dvp.json", _wrap(dvp_payload))
@@ -150,15 +154,15 @@ def build(
     return {"state": state, "written": written, "failures": failures}
 
 
-def _expected_points(season, cache_dir, record_source) -> dict:
+def _expected_points(season, cache_dir, record_source, name="ffopportunity") -> dict:
     """Expected touchdowns per player-game. Without them anytime-TD cards fall
     back to the touchdowns scored, so a failure costs accuracy, not the build."""
     try:
         expected = nflverse.fetch_expected_points(season, cache_dir=cache_dir)
-        record_source("ffopportunity", True, player_games=len(expected))
+        record_source(name, True, player_games=len(expected))
         return expected
     except Exception as exc:  # noqa: BLE001
-        record_source("ffopportunity", True, player_games=0, reachable=False,
+        record_source(name, True, player_games=0, reachable=False,
                       note=f"{type(exc).__name__}: {exc}")
         return {}
 

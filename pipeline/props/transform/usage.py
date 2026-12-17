@@ -45,6 +45,10 @@ from the ones before it) said it helps:
   this season, with fewer than MIN_QB_STARTS starts. The recommender trims
   the markets where that showed (props.py QB_CHANGE_FACTOR).
 
+- `prior` ({games, per_game, team}): his line over last season, any team. The
+  one place last season enters: as part of the recommender's regression
+  prior (props.py), never as a share or a role.
+
 - `snap_share` ({season, recent}): the share of his team's offensive snaps he
   was on the field for, over the season and weighted toward his latest games
   (half-life SNAP_HALF_LIFE). Snap share moves before targets and carries do,
@@ -141,9 +145,12 @@ def build(
     rosters: Optional[List[dict]] = None,
     expected: Optional[Dict[tuple, tuple]] = None,
     snaps: Optional[List[dict]] = None,
+    prior_rows: Optional[List[dict]] = None,
+    prior_expected: Optional[Dict[tuple, tuple]] = None,
 ) -> dict:
     """`expected`: (player_id, week) -> (rush_td_exp, rec_td_exp), from
-    nflverse.fetch_expected_points."""
+    nflverse.fetch_expected_points. `prior_rows` / `prior_expected`: the same
+    for last season, used only for each player's `prior` line."""
     needed = _metric_columns()
     expected = expected or {}
     players: Dict[str, dict] = {}
@@ -198,6 +205,10 @@ def build(
                 by_week = team_week_volume.setdefault(team, {}).setdefault(volume_key, {})
                 by_week[week_number] = by_week.get(week_number, 0.0) + amount
 
+    priors = _prior_lines(prior_rows or [], prior_expected or {}, needed)
+    if season is not None:
+        for line in priors.values():
+            line["season"] = season - 1
     status = _injury_index(injuries or [], week)
     roster = _Roster(rosters or [], week)
     snap_index = SnapIndex(snaps or [], rosters or [])
@@ -238,6 +249,9 @@ def build(
         share = snap_share(snap_index.series(player))
         if share:
             entry["snap_share"] = share
+        prior = priors.get(player["id"] or "")
+        if prior:
+            entry["prior"] = prior
         out.setdefault(player["team"], {}).setdefault(position, []).append(entry)
         weekly[id(entry)] = player["weeks"]
 
@@ -377,6 +391,39 @@ def snap_share(series: List[float], half_life: Optional[float] = None) -> Option
     }
 
 
+def _prior_lines(
+    rows: List[dict], expected: Dict[tuple, tuple], needed: Dict[str, set]
+) -> Dict[str, dict]:
+    """player_id -> {games, per_game, team} over last season's regular season,
+    whatever team he played for (`team` is his last). Only the recommender's
+    regression prior reads it; shares and roles never do."""
+    acc: Dict[str, dict] = {}
+    for row in sorted(rows, key=lambda r: nflverse.as_int(r.get("week")) or 0):
+        position = row.get("position") or ""
+        player_id = row.get("player_id")
+        if row.get("season_type") != "REG" or position not in POSITIONS or not player_id:
+            continue
+        values = {column: nflverse.num(row.get(column, "")) for column in needed[position]}
+        if position in EXPECTED_TD_POSITIONS:
+            week = nflverse.as_int(row.get("week"))
+            _expected_tds(values, expected.get((player_id, week)))
+        line = acc.setdefault(player_id, {"games": 0, "totals": {}, "team": None})
+        line["games"] += 1
+        team = _team(row.get("team"))
+        if team:
+            line["team"] = team
+        for column, value in values.items():
+            line["totals"][column] = line["totals"].get(column, 0.0) + value
+    return {
+        player_id: {
+            "games": line["games"],
+            "per_game": {c: round(t / line["games"], 2) for c, t in sorted(line["totals"].items())},
+            "team": line["team"],
+        }
+        for player_id, line in acc.items()
+    }
+
+
 def _expected_tds(values: Dict[str, float], ep: Optional[tuple]) -> None:
     """Fill the expected-TD columns: ffopportunity's numbers when it has this
     game, else the touchdowns he scored."""
@@ -413,7 +460,10 @@ def public(payload: dict) -> dict:
         **payload,
         "teams": {
             team: {
-                position: [{k: v for k, v in entry.items() if k != "log"} for entry in entries]
+                position: [
+                    {k: v for k, v in entry.items() if k not in ("log", "prior")}
+                    for entry in entries
+                ]
                 for position, entries in positions.items()
             }
             for team, positions in payload["teams"].items()

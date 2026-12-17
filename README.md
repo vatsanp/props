@@ -25,7 +25,8 @@ is judged as a bet:
   and air yards are usually worth (receiving yards), his recent carries
   (backs), or what his touches are worth given where on the field they
   happened (anytime TD). Big averages are pulled back toward the typical one
-  (a player picked for a good average tends to come back down). Then it is
+  and, in most markets, toward his own last season (a player picked for a
+  good average tends to come back down). Then it is
   stretched, at half strength, by the matchup, and for touchdowns and passing
   by Vegas's implied team total against the team's usual one. A back's
   carries and rushing yards follow his recent snap share, outdoor passing

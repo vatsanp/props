@@ -247,7 +247,10 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
         ):
             problems.append(f"props: {player['name']} qb_change {qb!r}")
         regression = card.get("regression")
-        if regression is not None and not 0.3 <= regression.get("factor", 0) <= 1.6:
+        if regression is not None and (
+            not 0.3 <= regression.get("factor", 0) <= 1.6
+            or (regression.get("prior") or {}).get("per_game", 0) < 0
+        ):
             problems.append(f"props: {player['name']} regression {regression!r}")
         snap = card.get("snap_factor")
         if snap is not None and not 0.75 <= snap <= 1.3:

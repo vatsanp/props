@@ -253,7 +253,15 @@ export const recommendationSchema = z.object({
   qb_change: z.object({ starter: z.string(), usual: z.string(), factor: z.number() }).optional(),
   // Pulled toward the market's typical base (pipeline REGRESSION).
   regression: z
-    .object({ factor: z.number(), games: z.number(), typical: z.number().optional() })
+    .object({
+      factor: z.number(),
+      games: z.number(),
+      typical: z.number().optional(),
+      // His own last season, where it is part of the prior.
+      prior: z
+        .object({ per_game: z.number(), games: z.number(), season: z.number().nullable() })
+        .optional(),
+    })
     .optional(),
   /** The kickoff forecast at an outdoor stadium, and its toll on this market. */
   weather: z.object({ wind_mph: z.number(), temp_f: nullableNumber, factor: z.number() }).optional(),

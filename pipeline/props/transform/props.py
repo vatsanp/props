@@ -40,11 +40,11 @@ before) showed it helps:
 player qualifies for a card on a good average, and his next game regresses:
 across 2025 the top quarter of averages came in 12-27% under, the bottom
 quarter slightly over. His base is blended with a fraction of the mean base
-of every qualifying player, as if that were a few extra games (REGRESSION),
-fitted on 2025 and kept where it also cut the 2026 error: passing yards and
-TDs, a quarterback's rushing yards, a back's carries, rushing yards and
-catches, a tight end's catches (-3% to -9%), and backs' and receivers'
-anytime TD. Receivers' catches get a flat trim instead (REGRESSION_SCALE).
+of every qualifying player, as if that were a few extra games, and in most
+markets with his own last season too (REGRESSION, PRIOR_GAMES): fitted on
+2025 and kept where it also cut the 2026 error. Last season enters only
+here, never as a share or a role. Receivers' catches also get a flat trim
+(REGRESSION_SCALE).
 Like snap_factor, never on a card whose role is rebuilt around an injured
 teammate (`basis`): the games since measure the new role.
 
@@ -247,35 +247,59 @@ WEATHER_NOTE_FACTOR = 0.97
 
 #: Regression to the mean: market -> (pseudo-games, prior fraction). His base
 #: is blended with `fraction` x the market's typical base (the mean over every
-#: player in the league who qualifies for the market this week), weighted as
-#: if the prior were `pseudo-games` extra games:
+#: player in the league who qualifies for the market this week) and, where
+#: PRIOR_GAMES has the market, his own last season:
 #:
-#:     base' = (n x base + g x fraction x typical) / (n + g)
+#:     base' = (n x base + p x last season + g x fraction x typical) / (n + p + g)
 #:
-#: Fitted on the 2025 season (weeks 5-18, each predicted from the weeks
-#: before) and kept only where it also cut the error on 2026 weeks 5-14.
-#: The fraction sits below 1 because a man who qualifies for a card was
-#: selected on a good average, and the next game regresses past the group's
-#: mean. Not applied to receivers' yards and catches, a back's receiving
-#: yards or a tight end's yards (opportunity already steadies those; the
-#: 2026 gain was under 1%) or a tight end's touchdowns (it hurt).
+#: Fitted jointly on the 2025 season (weeks 2-18, each predicted from the
+#: weeks before) and kept per market only where it also cut the 2026 error
+#: (weeks 2-14) without costing weeks 5+ more than 0.5%. The fraction sits
+#: below 1 because a man who qualifies for a card was selected on a good
+#: average, and the next game regresses past the group's mean. Tight ends'
+#: yards and touchdowns get none (a personal prior helped their first weeks
+#: but hurt the rest); backs' rushing yards and receivers' touchdowns keep the
+#: typical prior alone (his own last season did not help them).
 REGRESSION = {
-    "qb_passing_yards": (3, 0.80),
-    "qb_passing_tds": (12, 0.80),
-    "qb_rushing_yards": (8, 0.80),
-    "rb_carries": (2, 0.75),
+    "qb_passing_yards": (4, 0.85),
+    "qb_passing_tds": (12, 0.90),
+    "qb_rushing_yards": (12, 0.75),
+    "rb_carries": (1, 0.75),
     "rb_rushing_yards": (4, 0.75),
-    "rb_receptions": (3, 0.55),
-    "te_receptions": (3, 0.80),
-    "rb_anytime_td": (4, 0.60),
+    "rb_receptions": (2, 0.60),
+    "rb_receiving_yards": (1, 0.40),
+    "te_receptions": (2, 0.80),
+    "wr_receiving_yards": (1, 0.50),
+    "rb_anytime_td": (1, 0.50),
     "wr_anytime_td": (8, 0.60),
 }
 
 #: Markets whose projection is trimmed flat: a receiver's catches ran 13% under
 #: his average the next week across 2025 (8% in 2026), more than regressing
-#: toward the group's mean explained. With it, log loss on 2026 fell 3.5%
-#: (2.7% without).
+#: toward the group's mean explained.
 REGRESSION_SCALE = {"wr_receptions": 0.85}
+
+#: His own last season in the regression prior: market -> pseudo-games a full
+#: prior season is worth (fewer games count proportionally, up to
+#: PRIOR_FULL_GAMES). On 2026 it cut weeks 2-4 error 2-17% and the whole
+#: season's 1-5%: a quarterback who ran for 40 yards a game last year is not
+#: a typical quarterback. Markets absent use no personal prior.
+PRIOR_GAMES: Dict[str, float] = {
+    "qb_passing_yards": 6,
+    "qb_passing_tds": 6,
+    "qb_rushing_yards": 6,
+    "rb_carries": 1,
+    "rb_receptions": 1,
+    "rb_receiving_yards": 2,
+    "te_receptions": 3,
+    "wr_receiving_yards": 6,
+    "wr_receptions": 3,
+    "rb_anytime_td": 2,
+}
+PRIOR_FULL_GAMES = 8
+#: How much a prior season with another team counts (0.5 fitted best in both
+#: seasons, though barely).
+TEAM_CHANGE_WEIGHT = 0.5
 
 #: A regression factor at or below this gets a sentence on the card.
 REGRESSION_NOTE_FACTOR = 0.92
@@ -503,8 +527,11 @@ def _card(
     log = _game_log(player, market)
     # Not on a card rebuilt around an injured teammate: its few games since
     # measure a new role, not a lucky stretch, and the backtest never saw one.
+    prior = _prior(player, market, offense)
     regression = (
-        None if player.get("basis") else regression_factor(base, len(log), typical, market)
+        None
+        if player.get("basis")
+        else regression_factor(base, len(log), typical, market, prior)
     )
 
     share = player["shares"][share_column]
@@ -597,6 +624,15 @@ def _card(
                     if market.id in REGRESSION and typical is not None
                     else {}
                 ),
+                **(
+                    {"prior": {
+                        "per_game": round(prior["base"], 2),
+                        "games": prior["games"],
+                        "season": prior["season"],
+                    }}
+                    if prior and prior["weight"] > 0
+                    else {}
+                ),
             }}
             if regression is not None
             else {}
@@ -634,7 +670,7 @@ def _card(
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
         ) + _base_sentence(market, produced, base, how, signals)
-        + _regression_sentence(market, base, regression, typical)
+        + _regression_sentence(market, base, regression, typical, prior)
         + _snap_sentence(player.get("snap_share"))
         + _script_sentence(offense, script_field)
         + _weather_sentence(game, weather_field)
@@ -665,33 +701,91 @@ def typical_bases(usage_payload: dict) -> Dict[str, float]:
     return {m: total / n for m, (total, n) in sums.items() if n}
 
 
+def prior_base(player: dict, market: Market) -> Optional[float]:
+    """His per-game number in this market over last season, None without one.
+    Anytime TD leans toward his expected touchdowns as this season's base does."""
+    prior = player.get("prior")
+    if not prior:
+        return None
+    per_game = prior["per_game"]
+    produced = sum(per_game.get(column, 0.0) for column in market.columns)
+    if market.odds_market == "player_anytime_td":
+        columns = [c for c in EXPECTED_TD_COLUMNS.values() if c in per_game]
+        if columns:
+            w = TD_EXPECTED_WEIGHT_BY_MARKET.get(market.id, TD_EXPECTED_WEIGHT)
+            return (1 - w) * produced + w * sum(per_game[c] for c in columns)
+    return produced
+
+
+def _prior(player: dict, market: Market, team: str) -> Optional[dict]:
+    """{base, games, season, weight}: his last season and the pseudo-games it
+    is worth in this market's regression. None without one."""
+    value = prior_base(player, market)
+    if value is None:
+        return None
+    prior = player["prior"]
+    weight = PRIOR_GAMES.get(market.id, 0.0) * min(prior["games"], PRIOR_FULL_GAMES) / PRIOR_FULL_GAMES
+    if prior.get("team") and prior["team"] != team:
+        weight *= TEAM_CHANGE_WEIGHT
+    return {"base": value, "games": prior["games"], "season": prior.get("season"), "weight": weight}
+
+
 def regression_factor(
-    base: float, games: int, typical: Optional[float], market: Market
+    base: float,
+    games: int,
+    typical: Optional[float],
+    market: Market,
+    prior: Optional[dict] = None,
 ) -> Optional[float]:
-    """base' / base, where base' blends his base with the market's prior.
-    None where the market does not regress or there is nothing to go on."""
+    """base' / base, where base' blends his base with the market's typical one
+    and, where it is fitted, his own last season. None where nothing applies.
+
+        base' = (n x base + p x last season + g x fraction x typical) / (n + p + g)
+    """
     scale = REGRESSION_SCALE.get(market.id)
-    if base <= 0 or (scale is None and (market.id not in REGRESSION or typical is None)):
+    has_typical = market.id in REGRESSION and typical is not None
+    p = prior["weight"] if prior else 0.0
+    if base <= 0 or (scale is None and not has_typical and p <= 0):
         return None
     factor = scale if scale is not None else 1.0
-    if market.id in REGRESSION and typical is not None:
+    total, weight = games * base, float(games)
+    if has_typical:
         pseudo, fraction = REGRESSION[market.id]
-        factor *= (games * base + pseudo * fraction * typical) / (games + pseudo) / base
+        total += pseudo * fraction * typical
+        weight += pseudo
+    if p > 0:
+        total += p * prior["base"]
+        weight += p
+    if weight > games:
+        factor *= total / weight / base
     return factor
 
 
 def _regression_sentence(
-    market: Market, base: float, factor: Optional[float], typical: Optional[float]
+    market: Market,
+    base: float,
+    factor: Optional[float],
+    typical: Optional[float],
+    prior: Optional[dict] = None,
 ) -> str:
-    if (
-        factor is None or factor > REGRESSION_NOTE_FACTOR
-        or typical is None or market.id not in REGRESSION
-    ):
+    if factor is None or factor > REGRESSION_NOTE_FACTOR:
         return ""
-    prior = REGRESSION[market.id][1] * typical
+    has_typical = market.id in REGRESSION and typical is not None
+    own = prior if prior and prior["weight"] > 0 else None
+    if own and has_typical:
+        toward = (
+            f"his {own['season']} ({_fmt(own['base'])}) and the typical"
+            f" {_fmt(REGRESSION[market.id][1] * typical)} {market.noun} a game"
+        )
+    elif own:
+        toward = f"his {own['season']} {_fmt(own['base'])} {market.noun} a game"
+    elif has_typical:
+        toward = f"{_fmt(REGRESSION[market.id][1] * typical)} {market.noun} a game"
+    else:
+        return ""
     return (
         f" Big averages tend to come back down: projection pulled"
-        f" {round(100 * (1 - factor))}% toward {_fmt(prior)} {market.noun} a game."
+        f" {round(100 * (1 - factor))}% toward {toward}."
     )
 
 

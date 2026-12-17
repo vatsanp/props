@@ -1159,7 +1159,7 @@ def test_regression_blends_his_base_with_the_markets_typical_one():
 
 
 def test_regression_only_where_it_was_fitted():
-    assert recommender.regression_factor(60.0, 6, 50.0, MARKETS["wr_receiving_yards"]) is None
+    assert recommender.regression_factor(60.0, 6, 50.0, MARKETS["te_receiving_yards"]) is None
     assert recommender.regression_factor(0.0, 6, 16.0, MARKETS["rb_carries"]) is None
     assert recommender.regression_factor(20.0, 6, None, MARKETS["rb_carries"]) is None
     # Receivers' catches: a flat trim, typical or not.
@@ -1291,7 +1291,8 @@ def test_cards_trim_receivers_for_a_fresh_backup_and_say_so():
     assert yards["qb_change"] == {"starter": "Backup", "usual": "Starter", "factor": 0.89}
     assert "Backup Backup starts for Starter: projection trimmed 11%." in yards["rationale"]
     assert yards["projection"] == pytest.approx(
-        yards["projection_base"] * yards["matchup_factor"] * 0.89, abs=0.02
+        yards["projection_base"] * yards["regression"]["factor"] * yards["matchup_factor"] * 0.89,
+        abs=0.05,
     )
     tight_end = by_market["te_receiving_yards"]
     assert tight_end["qb_change"]["factor"] == 1.0
@@ -1304,3 +1305,63 @@ def test_no_regression_on_a_card_rebuilt_around_an_injured_teammate():
     rebuilt = [c for c in cards if c["player"].get("basis") and c["market"] == "rb_carries"]
     assert rebuilt, "the backup's carries card exists"
     assert all("regression" not in c for c in rebuilt)
+
+
+# -- last season in the regression prior ----------------------------------------
+
+
+def _prior_room():
+    rows = _room("QB", {"Runner": [(range(1, 4), {"attempts": 30, "passing_yards": 220,
+                                                   "carries": 8, "rushing_yards": 30})]})
+    prior = [
+        week_row(week=w, season="2025", team="IND", position="QB", position_group="QB",
+                 player_display_name="Runner", player_id="QB0", attempts=28,
+                 passing_yards=200, carries=10, rushing_yards=55)
+        for w in range(1, 11)
+    ]
+    return usage.build(rows, [], season=2026, week=3, prior_rows=prior)
+
+
+def test_last_season_is_joined_by_id_with_his_team_then():
+    payload = _prior_room()
+    runner = _by_name(payload, "QB")["Runner"]
+    assert runner["prior"]["games"] == 10
+    assert runner["prior"]["team"] == "IND"
+    assert runner["prior"]["season"] == 2025
+    assert runner["prior"]["per_game"]["rushing_yards"] == pytest.approx(55)
+    assert "prior" not in usage.public(payload)["teams"]["KC"]["QB"][0]
+    rookie = usage.build(_room("QB", {"Rookie": [(range(1, 4), {"attempts": 30})]}), [],
+                         season=2026, week=3, prior_rows=[])
+    assert "prior" not in _by_name(rookie, "QB")["Rookie"]
+
+
+def test_regression_with_his_own_last_season():
+    market = MARKETS["qb_rushing_yards"]
+    g, f = recommender.REGRESSION["qb_rushing_yards"]
+    p = recommender.PRIOR_GAMES["qb_rushing_yards"]
+    prior = {"base": 55.0, "games": 10, "season": 2025, "weight": p}
+    got = recommender.regression_factor(30.0, 3, 20.0, market, prior)
+    assert got == pytest.approx((3 * 30 + p * 55 + g * f * 20) / (3 + p + g) / 30)
+    without = recommender.regression_factor(30.0, 3, 20.0, market)
+    assert got > without, "a runner last season is pulled toward running, not the typical QB"
+
+
+def test_prior_weight_scales_with_his_games_and_a_team_change():
+    player = {"prior": {"games": 4, "per_game": {"rushing_yards": 55.0}, "team": "IND",
+                        "season": 2025}}
+    market = MARKETS["qb_rushing_yards"]
+    p = recommender.PRIOR_GAMES["qb_rushing_yards"]
+    same = recommender._prior(player, market, "IND")
+    assert same["weight"] == pytest.approx(p * 4 / recommender.PRIOR_FULL_GAMES)
+    moved = recommender._prior(player, market, "KC")
+    assert moved["weight"] == pytest.approx(same["weight"] * recommender.TEAM_CHANGE_WEIGHT)
+    assert recommender._prior(player, MARKETS["te_receiving_yards"], "IND")["weight"] == 0
+    assert recommender._prior({}, market, "IND") is None
+
+
+def test_cards_name_last_season_in_the_regression():
+    sentence = recommender._regression_sentence(
+        MARKETS["qb_rushing_yards"], 30.0, 0.8, 20.0,
+        {"base": 55.0, "games": 10, "season": 2025, "weight": 6},
+    )
+    assert "toward his 2025 (55) and the typical 15 rushing yards a game" in sentence

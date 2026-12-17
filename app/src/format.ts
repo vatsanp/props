@@ -113,7 +113,12 @@ export function projectionSteps(card: {
   game_script?: { implied: number; usual: number; factor: number };
   snap_factor?: number;
   weather?: { wind_mph: number; factor: number };
-  regression?: { factor: number; games: number; typical?: number };
+  regression?: {
+    factor: number;
+    games: number;
+    typical?: number;
+    prior?: { per_game: number; season: number | null };
+  };
   qb_change?: { starter: string; factor: number };
   defense: { team: string };
   player: {
@@ -150,15 +155,17 @@ export function projectionSteps(card: {
     steps.push({ label: 'Leaning toward that', value: `${fig(base)} ${unit}` });
   }
   if (card.regression) {
-    const { typical } = card.regression;
-    steps.push(
-      ...factorStep(
-        typical !== undefined
-          ? `Toward the typical ${fig(typical)} ${unit} (${card.regression.games} games of his)`
-          : 'Averages like his run high the next week',
-        card.regression.factor,
-      ),
-    );
+    const { typical, prior, games } = card.regression;
+    const his = prior ? `his ${prior.season ?? 'last season'} ${fig(prior.per_game)}` : null;
+    const label =
+      his && typical !== undefined
+        ? `Toward ${his} and the typical ${fig(typical)} ${unit}`
+        : his
+          ? `Toward ${his} ${unit}`
+          : typical !== undefined
+            ? `Toward the typical ${fig(typical)} ${unit} (${games} games of his)`
+            : 'Averages like his run high the next week';
+    steps.push(...factorStep(label, card.regression.factor));
   }
   if (card.matchup_factor !== undefined) {
     steps.push(...factorStep(`Matchup vs ${card.defense.team}`, card.matchup_factor));
