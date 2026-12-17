@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T20:14:48Z",
+ "generated_at": "2026-12-17T17:10:49Z",
  "season": 2026,
  "current_week": 15,
  "season_type": "REG",
@@ -23,8 +23,8 @@
    "changed": false
   },
   "props.json": {
-   "hash": "650c38a7ce44",
-   "bytes": 196166,
+   "hash": "bfa7003ba621",
+   "bytes": 233350,
    "changed": true
   },
   "records.json": {
@@ -33,13 +33,13 @@
    "changed": false
   },
   "results.json": {
-   "hash": "47f734c4ee61",
-   "bytes": 409985,
+   "hash": "6a7a112031df",
+   "bytes": 447232,
    "changed": true
   },
   "schedule.json": {
-   "hash": "c3be4b82c98e",
-   "bytes": 94768,
+   "hash": "299fc88608cb",
+   "bytes": 103391,
    "changed": true
   },
   "stats.json": {
@@ -48,40 +48,55 @@
    "changed": false
   },
   "usage.json": {
-   "hash": "1fa73b589adb",
-   "bytes": 416307,
+   "hash": "be4b2c358dc6",
+   "bytes": 466534,
    "changed": true
   }
  },
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-16T20:14:07Z",
+   "fetched_at": "2026-12-17T17:10:10Z",
    "games": 7548,
    "season": 2026
   },
+  "open_meteo": {
+   "ok": true,
+   "fetched_at": "2026-12-17T17:10:10Z",
+   "games": 10
+  },
   "teamrankings": {
    "ok": true,
-   "fetched_at": "2026-12-16T20:14:44Z",
+   "fetched_at": "2026-12-17T17:10:46Z",
    "stats": 20,
    "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-16T20:14:46Z",
-   "player_weeks": 14419,
-   "prior_player_weeks": 19422,
-   "injuries": 4567,
-   "rosters": 36597
+   "fetched_at": "2026-12-17T17:10:47Z",
+   "player_weeks": 14405,
+   "prior_player_weeks": 19400,
+   "injuries": 4789,
+   "rosters": 36623
   },
   "ffopportunity": {
    "ok": true,
-   "fetched_at": "2026-12-16T20:14:47Z",
+   "fetched_at": "2026-12-17T17:10:48Z",
    "player_games": 4096
+  },
+  "ffopportunity_prior": {
+   "ok": true,
+   "fetched_at": "2026-12-17T17:10:48Z",
+   "player_games": 5653
+  },
+  "nflverse_snaps": {
+   "ok": true,
+   "fetched_at": "2026-12-17T17:10:49Z",
+   "rows": 19416
   },
   "odds_snapshot": {
    "ok": true,
-   "fetched_at": "2026-12-16T20:14:48Z",
+   "fetched_at": "2026-12-17T17:10:49Z",
    "events": 16,
    "reachable": true
   }

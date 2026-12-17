@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-16T20:14:48Z",
+ "generated_at": "2026-12-17T17:10:49Z",
  "season": 2026,
  "weeks": {
   "14": {
@@ -8239,7 +8239,12 @@
        "share": 0.2015,
        "share_of": "attempts",
        "per_game": 1.0,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.677,
+        "recent": 0.776,
+        "games": 3
+       }
       },
       "defense": {
        "team": "WAS",
@@ -8252,13 +8257,28 @@
       },
       "projection_base": 1.0,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.279,
+       "games": 3,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 0.25,
+        "games": 4,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.118,
       "game_script": {
        "implied": 18.0,
        "usual": 21.38,
        "factor": 0.842
       },
-      "projection": 0.94,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.988
+      },
+      "projection": 1.19,
       "log": [
        0.0,
        1.0,
@@ -8274,7 +8294,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8302,7 +8322,12 @@
        "share": 0.7346,
        "share_of": "attempts",
        "per_game": 1.0,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.879,
+        "recent": 0.811,
+        "games": 11
+       }
       },
       "defense": {
        "team": "ATL",
@@ -8315,13 +8340,28 @@
       },
       "projection_base": 1.0,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.229,
+       "games": 11,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.14,
+        "games": 7,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.056,
       "game_script": {
        "implied": 23.5,
        "usual": 21.56,
        "factor": 1.09
       },
-      "projection": 1.15,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.988
+      },
+      "projection": 1.4,
       "log": [
        2.0,
        1.0,
@@ -8345,7 +8385,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8374,6 +8414,11 @@
        "share_of": "carries",
        "per_game": 0.67,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.463,
+        "recent": 0.489,
+        "games": 9
+       },
        "expected_tds": 0.37
       },
       "defense": {
@@ -8387,13 +8432,28 @@
       },
       "projection_base": 0.58,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.929,
+       "games": 9,
+       "typical": 0.35,
+       "prior": {
+        "per_game": 0.45,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.148,
       "game_script": {
        "implied": 23.5,
        "usual": 21.56,
        "factor": 1.09
       },
-      "projection": 0.73,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 1.0
+      },
+      "projection": 0.67,
       "log": [
        1.0,
        0.0,
@@ -8405,7 +8465,7 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.5181,
+      "td_prob": 0.4883,
       "score": 0.8738,
       "components": {
        "softness": 0.871,
@@ -8415,7 +8475,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8444,6 +8504,11 @@
        "share_of": "carries",
        "per_game": 13.67,
        "unit": "att",
+       "snap_share": {
+        "season": 0.463,
+        "recent": 0.489,
+        "games": 9
+       },
        "recent_carries": 13.81,
        "season_carries": 13.67
       },
@@ -8458,8 +8523,24 @@
       },
       "projection_base": 13.81,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.963,
+       "games": 9,
+       "typical": 11.71,
+       "prior": {
+        "per_game": 10.29,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.035,
-      "projection": 14.29,
+      "snap_factor": 1.056,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 1.0
+      },
+      "projection": 14.54,
       "log": [
        16.0,
        12.0,
@@ -8481,7 +8562,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8510,6 +8591,11 @@
        "share_of": "carries",
        "per_game": 53.56,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.463,
+        "recent": 0.489,
+        "games": 9
+       },
        "recent_carries": 13.81,
        "season_carries": 13.67
       },
@@ -8524,8 +8610,19 @@
       },
       "projection_base": 54.11,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.974,
+       "games": 9,
+       "typical": 49.48
+      },
       "matchup_factor": 1.149,
-      "projection": 62.18,
+      "snap_factor": 1.056,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 1.0
+      },
+      "projection": 63.94,
       "log": [
        63.0,
        43.0,
@@ -8547,7 +8644,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8576,6 +8673,11 @@
        "share_of": "targets",
        "per_game": 0.31,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.652,
+        "recent": 0.74,
+        "games": 13
+       },
        "expected_tds": 0.23
       },
       "defense": {
@@ -8594,6 +8696,11 @@
        "implied": 18.0,
        "usual": 21.38,
        "factor": 0.842
+      },
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 1.0
       },
       "projection": 0.21,
       "log": [
@@ -8621,7 +8728,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8650,6 +8757,11 @@
        "share_of": "targets",
        "per_game": 27.77,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.652,
+        "recent": 0.74,
+        "games": 13
+       },
        "expected_per_game": 33.48
       },
       "defense": {
@@ -8664,7 +8776,12 @@
       "projection_base": 30.62,
       "projection_basis": "opportunity",
       "matchup_factor": 1.14,
-      "projection": 34.91,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.993
+      },
+      "projection": 34.66,
       "log": [
        0.0,
        15.0,
@@ -8690,7 +8807,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8718,7 +8835,12 @@
        "share": 0.6818,
        "share_of": "targets",
        "per_game": 3.0,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.652,
+        "recent": 0.74,
+        "games": 13
+       }
       },
       "defense": {
        "team": "WAS",
@@ -8731,8 +8853,23 @@
       },
       "projection_base": 3.0,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.123,
+       "games": 13,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 5.18,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.081,
-      "projection": 3.24,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.994
+      },
+      "projection": 3.62,
       "log": [
        0.0,
        1.0,
@@ -8758,7 +8895,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8787,6 +8924,11 @@
        "share_of": "targets",
        "per_game": 86.38,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.898,
+        "recent": 0.908,
+        "games": 13
+       },
        "expected_per_game": 69.75
       },
       "defense": {
@@ -8800,8 +8942,23 @@
       },
       "projection_base": 78.06,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.964,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 76.58,
+        "games": 12,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.025,
-      "projection": 80.04,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.993
+      },
+      "projection": 76.59,
       "log": [
        29.0,
        51.0,
@@ -8827,7 +8984,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8856,6 +9013,11 @@
        "share_of": "targets",
        "per_game": 38.45,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.723,
+        "recent": 0.79,
+        "games": 11
+       },
        "expected_per_game": 35.28
       },
       "defense": {
@@ -8869,8 +9031,23 @@
       },
       "projection_base": 36.87,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.883,
+       "games": 11,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 17.47,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.025,
-      "projection": 37.8,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.993
+      },
+      "projection": 33.13,
       "log": [
        19.0,
        11.0,
@@ -8894,7 +9071,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -8922,7 +9099,12 @@
        "share": 0.5234,
        "share_of": "targets",
        "per_game": 5.54,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.898,
+        "recent": 0.908,
+        "games": 13
+       }
       },
       "defense": {
        "team": "WAS",
@@ -8935,8 +9117,22 @@
       },
       "projection_base": 5.54,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.854,
+       "games": 13,
+       "prior": {
+        "per_game": 5.67,
+        "games": 12,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.07,
-      "projection": 5.93,
+      "weather": {
+       "wind_mph": 8.5,
+       "temp_f": 48.1,
+       "factor": 0.996
+      },
+      "projection": 5.04,
       "log": [
        2.0,
        4.0,
@@ -8962,7 +9158,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9001,6 +9197,11 @@
         "games": 4,
         "season_per_game": 240.75,
         "season_share": 0.3643
+       },
+       "snap_share": {
+        "season": 0.965,
+        "recent": 0.969,
+        "games": 12
        }
       },
       "defense": {
@@ -9020,7 +9221,12 @@
        "usual": 23.06,
        "factor": 0.896
       },
-      "projection": 267.65,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.982
+      },
+      "projection": 262.83,
       "log": [
        340.0,
        276.0,
@@ -9037,7 +9243,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9075,6 +9281,11 @@
         "games": 3,
         "season_per_game": 110.17,
         "season_share": 0.1777
+       },
+       "snap_share": {
+        "season": 0.542,
+        "recent": 0.765,
+        "games": 6
        }
       },
       "defense": {
@@ -9094,7 +9305,12 @@
        "usual": 20.08,
        "factor": 1.023
       },
-      "projection": 233.27,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.982
+      },
+      "projection": 229.07,
       "log": [
        142.0,
        286.0,
@@ -9110,7 +9326,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9139,6 +9355,11 @@
        "share_of": "targets",
        "per_game": 16.23,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.451,
+        "recent": 0.456,
+        "games": 13
+       },
        "expected_per_game": 19.3
       },
       "defense": {
@@ -9152,8 +9373,23 @@
       },
       "projection_base": 17.77,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.965,
+       "games": 13,
+       "typical": 9.57,
+       "prior": {
+        "per_game": 16.9,
+        "games": 10,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.108,
-      "projection": 19.68,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 1.0
+      },
+      "projection": 18.99,
       "log": [
        10.0,
        12.0,
@@ -9170,16 +9406,16 @@
        15.0
       ],
       "td_prob": null,
-      "score": 0.9536,
+      "score": 0.9514,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9091,
+       "usage": 0.9026,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9207,7 +9443,12 @@
        "share": 0.6216,
        "share_of": "targets",
        "per_game": 2.62,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.451,
+        "recent": 0.456,
+        "games": 13
+       }
       },
       "defense": {
        "team": "PIT",
@@ -9220,8 +9461,23 @@
       },
       "projection_base": 2.62,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.951,
+       "games": 13,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 2.1,
+        "games": 10,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.118,
-      "projection": 2.93,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 1.0
+      },
+      "projection": 2.79,
       "log": [
        1.0,
        2.0,
@@ -9238,16 +9494,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.9536,
+      "score": 0.9514,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9091,
+       "usage": 0.9026,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9276,6 +9532,11 @@
        "share_of": "targets",
        "per_game": 0.54,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.662,
+        "recent": 0.705,
+        "games": 13
+       },
        "expected_tds": 0.31
       },
       "defense": {
@@ -9294,6 +9555,11 @@
        "implied": 21.0,
        "usual": 20.08,
        "factor": 1.046
+      },
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 1.0
       },
       "projection": 0.4,
       "log": [
@@ -9321,7 +9587,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9350,6 +9616,11 @@
        "share_of": "targets",
        "per_game": 0.25,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.62,
+        "recent": 0.589,
+        "games": 12
+       },
        "expected_tds": 0.26
       },
       "defense": {
@@ -9368,6 +9639,11 @@
        "implied": 21.0,
        "usual": 20.08,
        "factor": 1.046
+      },
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 1.0
       },
       "projection": 0.27,
       "log": [
@@ -9394,7 +9670,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9423,6 +9699,11 @@
        "share_of": "targets",
        "per_game": 47.69,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.897,
+        "recent": 0.873,
+        "games": 13
+       },
        "expected_per_game": 61.7
       },
       "defense": {
@@ -9436,8 +9717,23 @@
       },
       "projection_base": 54.7,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.988,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 56.67,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.072,
-      "projection": 58.62,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.979
+      },
+      "projection": 56.73,
       "log": [
        40.0,
        27.0,
@@ -9463,7 +9759,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9491,7 +9787,12 @@
        "share": 0.4027,
        "share_of": "targets",
        "per_game": 3.54,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.897,
+        "recent": 0.873,
+        "games": 13
+       }
       },
       "defense": {
        "team": "BAL",
@@ -9504,8 +9805,22 @@
       },
       "projection_base": 3.54,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.868,
+       "games": 13,
+       "prior": {
+        "per_game": 3.93,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.054,
-      "projection": 3.73,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.987
+      },
+      "projection": 3.19,
       "log": [
        4.0,
        4.0,
@@ -9531,7 +9846,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9559,7 +9874,12 @@
        "share": 0.4925,
        "share_of": "targets",
        "per_game": 5.5,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.729,
+        "recent": 0.806,
+        "games": 12
+       }
       },
       "defense": {
        "team": "PIT",
@@ -9572,8 +9892,22 @@
       },
       "projection_base": 5.5,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.836,
+       "games": 12,
+       "prior": {
+        "per_game": 5.06,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.067,
-      "projection": 5.87,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.987
+      },
+      "projection": 4.84,
       "log": [
        5.0,
        5.0,
@@ -9598,7 +9932,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9626,7 +9960,12 @@
        "share": 0.2788,
        "share_of": "targets",
        "per_game": 3.58,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.779,
+        "recent": 0.834,
+        "games": 12
+       }
       },
       "defense": {
        "team": "BAL",
@@ -9639,8 +9978,17 @@
       },
       "projection_base": 3.58,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.85,
+       "games": 12
+      },
       "matchup_factor": 1.054,
-      "projection": 3.77,
+      "weather": {
+       "wind_mph": 9.5,
+       "temp_f": 43.7,
+       "factor": 0.987
+      },
+      "projection": 3.16,
       "log": [
        4.0,
        1.0,
@@ -9665,7 +10013,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9693,7 +10041,12 @@
        "share": 1.0,
        "share_of": "attempts",
        "per_game": 34.77,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.988,
+        "recent": 0.991,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CHI",
@@ -9706,8 +10059,23 @@
       },
       "projection_base": 34.77,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.846,
+       "games": 13,
+       "typical": 20.2,
+       "prior": {
+        "per_game": 36.19,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.064,
-      "projection": 36.99,
+      "weather": {
+       "wind_mph": 12.4,
+       "temp_f": 30.3,
+       "factor": 1.0
+      },
+      "projection": 31.28,
       "log": [
        23.0,
        69.0,
@@ -9733,7 +10101,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9762,6 +10130,11 @@
        "share_of": "targets",
        "per_game": 26.55,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.255,
+        "recent": 0.281,
+        "games": 11
+       },
        "expected_per_game": 17.03
       },
       "defense": {
@@ -9775,8 +10148,23 @@
       },
       "projection_base": 21.79,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.918,
+       "games": 11,
+       "typical": 9.57,
+       "prior": {
+        "per_game": 15.47,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.043,
-      "projection": 22.73,
+      "weather": {
+       "wind_mph": 12.4,
+       "temp_f": 30.3,
+       "factor": 1.0
+      },
+      "projection": 20.88,
       "log": [
        50.0,
        9.0,
@@ -9791,16 +10179,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.8652,
+      "score": 0.8629,
       "components": {
        "softness": 0.8065,
-       "usage": 0.8636,
+       "usage": 0.8571,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9828,7 +10216,12 @@
        "share": 0.6154,
        "share_of": "targets",
        "per_game": 2.75,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.602,
+        "recent": 0.552,
+        "games": 12
+       }
       },
       "defense": {
        "team": "BUF",
@@ -9841,8 +10234,23 @@
       },
       "projection_base": 2.75,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.941,
+       "games": 12,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 2.12,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.053,
-      "projection": 2.9,
+      "weather": {
+       "wind_mph": 12.4,
+       "temp_f": 30.3,
+       "factor": 1.0
+      },
+      "projection": 2.72,
       "log": [
        1.0,
        5.0,
@@ -9858,16 +10266,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.8788,
+      "score": 0.8766,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9026,
+       "usage": 0.8961,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9896,6 +10304,11 @@
        "share_of": "targets",
        "per_game": 55.82,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.616,
+        "recent": 0.68,
+        "games": 11
+       },
        "expected_per_game": 52.91
       },
       "defense": {
@@ -9909,8 +10322,23 @@
       },
       "projection_base": 54.36,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.918,
+       "games": 11,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 40.12,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.037,
-      "projection": 56.37,
+      "weather": {
+       "wind_mph": 12.4,
+       "temp_f": 30.3,
+       "factor": 0.938
+      },
+      "projection": 48.56,
       "log": [
        100.0,
        0.0,
@@ -9934,7 +10362,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -9963,6 +10391,11 @@
        "share_of": "targets",
        "per_game": 56.15,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.659,
+        "recent": 0.713,
+        "games": 13
+       },
        "expected_per_game": 39.94
       },
       "defense": {
@@ -9976,8 +10409,23 @@
       },
       "projection_base": 48.05,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.962,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 44.94,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.037,
-      "projection": 49.82,
+      "weather": {
+       "wind_mph": 12.4,
+       "temp_f": 30.3,
+       "factor": 0.938
+      },
+      "projection": 44.98,
       "log": [
        50.0,
        38.0,
@@ -10003,7 +10451,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10031,7 +10479,12 @@
        "share": 0.9979,
        "share_of": "attempts",
        "per_game": 289.15,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.985,
+        "recent": 0.978,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CAR",
@@ -10044,13 +10497,28 @@
       },
       "projection_base": 289.15,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.89,
+       "games": 13,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 226.12,
+        "games": 8,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.024,
       "game_script": {
        "implied": 29.5,
        "usual": 26.04,
        "factor": 1.064
       },
-      "projection": 315.07,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 280.43,
       "log": [
        254.0,
        207.0,
@@ -10076,7 +10544,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10104,7 +10572,12 @@
        "share": 0.9894,
        "share_of": "attempts",
        "per_game": 270.92,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.97,
+        "recent": 0.993,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CIN",
@@ -10117,13 +10590,28 @@
       },
       "projection_base": 270.92,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.875,
+       "games": 13,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 188.19,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.019,
       "game_script": {
        "implied": 26.0,
        "usual": 22.37,
        "factor": 1.078
       },
-      "projection": 297.72,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 260.62,
       "log": [
        361.0,
        287.0,
@@ -10149,7 +10637,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10177,7 +10665,12 @@
        "share": 0.7778,
        "share_of": "targets",
        "per_game": 3.15,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.812,
+        "recent": 0.823,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CIN",
@@ -10190,8 +10683,23 @@
       },
       "projection_base": 3.15,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.925,
+       "games": 13,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 2.0,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.033,
-      "projection": 3.25,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 3.01,
       "log": [
        3.0,
        2.0,
@@ -10208,16 +10716,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.8534,
+      "score": 0.8512,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9545,
+       "usage": 0.9481,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10245,7 +10753,12 @@
        "share": 0.7872,
        "share_of": "targets",
        "per_game": 4.69,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.688,
+        "recent": 0.694,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CAR",
@@ -10258,8 +10771,23 @@
       },
       "projection_base": 4.69,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.916,
+       "games": 13,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 4.06,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.073,
-      "projection": 5.03,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 4.61,
       "log": [
        5.0,
        3.0,
@@ -10276,16 +10804,16 @@
        4.0
       ],
       "td_prob": null,
-      "score": 0.9573,
+      "score": 0.955,
       "components": {
        "softness": 0.9355,
-       "usage": 0.961,
+       "usage": 0.9545,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10314,6 +10842,11 @@
        "share_of": "carries",
        "per_game": 44.62,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.688,
+        "recent": 0.694,
+        "games": 13
+       },
        "recent_carries": 10.87,
        "season_carries": 11.69
       },
@@ -10328,8 +10861,19 @@
       },
       "projection_base": 41.49,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 1.045,
+       "games": 13,
+       "typical": 49.48
+      },
       "matchup_factor": 1.119,
-      "projection": 46.41,
+      "snap_factor": 1.009,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 48.94,
       "log": [
        56.0,
        80.0,
@@ -10355,7 +10899,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10384,6 +10928,11 @@
        "share_of": "targets",
        "per_game": 34.17,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.506,
+        "recent": 0.542,
+        "games": 12
+       },
        "expected_per_game": 34.0
       },
       "defense": {
@@ -10398,6 +10947,11 @@
       "projection_base": 34.09,
       "projection_basis": "opportunity",
       "matchup_factor": 1.198,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
       "projection": 40.82,
       "log": [
        28.0,
@@ -10423,7 +10977,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10452,6 +11006,11 @@
        "share_of": "targets",
        "per_game": 29.0,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.658,
+        "recent": 0.789,
+        "games": 13
+       },
        "expected_per_game": 25.01
       },
       "defense": {
@@ -10466,6 +11025,11 @@
       "projection_base": 27.01,
       "projection_basis": "opportunity",
       "matchup_factor": 1.198,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
       "projection": 32.34,
       "log": [
        25.0,
@@ -10492,7 +11056,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10520,7 +11084,12 @@
        "share": 0.381,
        "share_of": "targets",
        "per_game": 2.67,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.506,
+        "recent": 0.542,
+        "games": 12
+       }
       },
       "defense": {
        "team": "CIN",
@@ -10533,8 +11102,23 @@
       },
       "projection_base": 2.67,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.019,
+       "games": 12,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 2.67,
+        "games": 9,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.076,
-      "projection": 2.87,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 2.93,
       "log": [
        2.0,
        3.0,
@@ -10559,7 +11143,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10587,7 +11171,12 @@
        "share": 0.3968,
        "share_of": "targets",
        "per_game": 2.77,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.658,
+        "recent": 0.789,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CIN",
@@ -10600,8 +11189,23 @@
       },
       "projection_base": 2.77,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.953,
+       "games": 13,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 1.8,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.076,
-      "projection": 2.98,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 2.84,
       "log": [
        3.0,
        1.0,
@@ -10627,7 +11231,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10656,6 +11260,11 @@
        "share_of": "targets",
        "per_game": 83.0,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.794,
+        "recent": 0.798,
+        "games": 11
+       },
        "expected_per_game": 64.13
       },
       "defense": {
@@ -10669,8 +11278,23 @@
       },
       "projection_base": 73.56,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.89,
+       "games": 11,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 56.4,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.031,
-      "projection": 75.82,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 67.44,
       "log": [
        59.0,
        95.0,
@@ -10694,7 +11318,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10723,6 +11347,11 @@
        "share_of": "targets",
        "per_game": 90.46,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.848,
+        "recent": 0.876,
+        "games": 13
+       },
        "expected_per_game": 82.31
       },
       "defense": {
@@ -10736,8 +11365,23 @@
       },
       "projection_base": 86.38,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.974,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 88.25,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.031,
-      "projection": 89.03,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 86.72,
       "log": [
        12.0,
        75.0,
@@ -10763,7 +11407,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10791,7 +11435,12 @@
        "share": 0.2929,
        "share_of": "targets",
        "per_game": 5.27,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.794,
+        "recent": 0.798,
+        "games": 11
+       }
       },
       "defense": {
        "team": "CAR",
@@ -10804,8 +11453,22 @@
       },
       "projection_base": 5.27,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.804,
+       "games": 11,
+       "prior": {
+        "per_game": 3.93,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.063,
-      "projection": 5.6,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 4.5,
       "log": [
        3.0,
        5.0,
@@ -10829,7 +11492,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10857,7 +11520,12 @@
        "share": 0.4714,
        "share_of": "targets",
        "per_game": 6.85,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.848,
+        "recent": 0.876,
+        "games": 13
+       }
       },
       "defense": {
        "team": "CAR",
@@ -10870,8 +11538,22 @@
       },
       "projection_base": 6.85,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.872,
+       "games": 13,
+       "prior": {
+        "per_game": 7.81,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.063,
-      "projection": 7.28,
+      "weather": {
+       "wind_mph": 5.7,
+       "temp_f": 52.2,
+       "factor": 1.0
+      },
+      "projection": 6.35,
       "log": [
        2.0,
        7.0,
@@ -10897,7 +11579,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -10935,6 +11617,11 @@
         "games": 2,
         "season_per_game": 0.83,
         "season_share": 0.2145
+       },
+       "snap_share": {
+        "season": 0.513,
+        "recent": 0.697,
+        "games": 6
        }
       },
       "defense": {
@@ -10954,7 +11641,12 @@
        "usual": 18.38,
        "factor": 1.047
       },
-      "projection": 1.78,
+      "weather": {
+       "wind_mph": 10.3,
+       "temp_f": 45.7,
+       "factor": 0.945
+      },
+      "projection": 1.68,
       "log": [
        2.0,
        1.0
@@ -10969,7 +11661,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11007,6 +11699,11 @@
         "games": 2,
         "season_per_game": 21.0,
         "season_share": 0.2145
+       },
+       "snap_share": {
+        "season": 0.513,
+        "recent": 0.697,
+        "games": 6
        }
       },
       "defense": {
@@ -11021,6 +11718,11 @@
       "projection_base": 49.0,
       "projection_basis": "average",
       "matchup_factor": 1.248,
+      "weather": {
+       "wind_mph": 10.3,
+       "temp_f": 45.7,
+       "factor": 1.0
+      },
       "projection": 61.13,
       "log": [
        75.0,
@@ -11036,7 +11738,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11065,6 +11767,11 @@
        "share_of": "targets",
        "per_game": 0.69,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.772,
+        "recent": 0.803,
+        "games": 13
+       },
        "expected_tds": 0.44
       },
       "defense": {
@@ -11083,6 +11790,11 @@
        "implied": 22.25,
        "usual": 20.1,
        "factor": 1.107
+      },
+      "weather": {
+       "wind_mph": 10.3,
+       "temp_f": 45.7,
+       "factor": 1.0
       },
       "projection": 0.57,
       "log": [
@@ -11110,7 +11822,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T05:00:01Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11139,6 +11851,11 @@
        "share_of": "targets",
        "per_game": 0.25,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.807,
+        "recent": 0.599,
+        "games": 12
+       },
        "expected_tds": 0.36
       },
       "defense": {
@@ -11152,13 +11869,23 @@
       },
       "projection_base": 0.33,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.926,
+       "games": 12,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
        "implied": 19.25,
        "usual": 18.38,
        "factor": 1.047
       },
-      "projection": 0.34,
+      "weather": {
+       "wind_mph": 10.3,
+       "temp_f": 45.7,
+       "factor": 1.0
+      },
+      "projection": 0.32,
       "log": [
        1.0,
        1.0,
@@ -11173,7 +11900,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.2882,
+      "td_prob": 0.2739,
       "score": 0.9342,
       "components": {
        "softness": 0.9677,
@@ -11183,7 +11910,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T05:00:01Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11211,7 +11938,12 @@
        "share": 0.9934,
        "share_of": "attempts",
        "per_game": 1.54,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.988,
+        "recent": 0.999,
+        "games": 13
+       }
       },
       "defense": {
        "team": "DAL",
@@ -11224,13 +11956,23 @@
       },
       "projection_base": 1.54,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.131,
+       "games": 13,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 2.71,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.127,
       "game_script": {
        "implied": 27.5,
        "usual": 25.25,
        "factor": 1.089
       },
-      "projection": 1.89,
+      "projection": 2.14,
       "log": [
        0.0,
        4.0,
@@ -11256,7 +11998,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11284,7 +12026,12 @@
        "share": 0.9934,
        "share_of": "attempts",
        "per_game": 240.38,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.988,
+        "recent": 0.999,
+        "games": 13
+       }
       },
       "defense": {
        "team": "DAL",
@@ -11297,13 +12044,23 @@
       },
       "projection_base": 240.38,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.011,
+       "games": 13,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 276.88,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.045,
       "game_script": {
        "implied": 27.5,
        "usual": 25.25,
        "factor": 1.044
       },
-      "projection": 262.12,
+      "projection": 265.02,
       "log": [
        155.0,
        327.0,
@@ -11329,7 +12086,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11358,6 +12115,11 @@
        "share_of": "carries",
        "per_game": 0.62,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.638,
+        "recent": 0.614,
+        "games": 13
+       },
        "expected_tds": 0.57
       },
       "defense": {
@@ -11371,6 +12133,16 @@
       },
       "projection_base": 0.6,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 1.005,
+       "games": 13,
+       "typical": 0.35,
+       "prior": {
+        "per_game": 0.75,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.21,
       "game_script": {
        "implied": 27.5,
@@ -11403,7 +12175,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11432,6 +12204,11 @@
        "share_of": "carries",
        "per_game": 0.54,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.398,
+        "recent": 0.512,
+        "games": 13
+       },
        "expected_tds": 0.4
       },
       "defense": {
@@ -11445,13 +12222,23 @@
       },
       "projection_base": 0.5,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.949,
+       "games": 13,
+       "typical": 0.35,
+       "prior": {
+        "per_game": 0.37,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.21,
       "game_script": {
        "implied": 27.5,
        "usual": 25.25,
        "factor": 1.089
       },
-      "projection": 0.66,
+      "projection": 0.62,
       "log": [
        0.0,
        0.0,
@@ -11467,7 +12254,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4831,
+      "td_prob": 0.4621,
       "score": 0.9218,
       "components": {
        "softness": 0.9677,
@@ -11477,7 +12264,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11506,6 +12293,11 @@
        "share_of": "targets",
        "per_game": 22.08,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.638,
+        "recent": 0.614,
+        "games": 13
+       },
        "expected_per_game": 28.42
       },
       "defense": {
@@ -11519,8 +12311,18 @@
       },
       "projection_base": 25.25,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.918,
+       "games": 13,
+       "typical": 9.57,
+       "prior": {
+        "per_game": 16.53,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.082,
-      "projection": 27.31,
+      "projection": 25.07,
       "log": [
        24.0,
        12.0,
@@ -11537,16 +12339,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.9147,
+      "score": 0.9124,
       "components": {
        "softness": 0.871,
-       "usage": 0.9221,
+       "usage": 0.9156,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11574,7 +12376,12 @@
        "share": 0.7091,
        "share_of": "targets",
        "per_game": 2.62,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.732,
+        "recent": 0.704,
+        "games": 13
+       }
       },
       "defense": {
        "team": "LAR",
@@ -11587,8 +12394,18 @@
       },
       "projection_base": 2.62,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.953,
+       "games": 13,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 2.19,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.058,
-      "projection": 2.77,
+      "projection": 2.64,
       "log": [
        5.0,
        3.0,
@@ -11605,16 +12422,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.9192,
+      "score": 0.917,
       "components": {
        "softness": 0.871,
-       "usage": 0.9351,
+       "usage": 0.9286,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11643,6 +12460,11 @@
        "share_of": "carries",
        "per_game": 54.69,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.638,
+        "recent": 0.614,
+        "games": 13
+       },
        "recent_carries": 10.85,
        "season_carries": 12.38
       },
@@ -11657,8 +12479,14 @@
       },
       "projection_base": 47.93,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 1.008,
+       "games": 13,
+       "typical": 49.48
+      },
       "matchup_factor": 1.181,
-      "projection": 56.61,
+      "snap_factor": 0.962,
+      "projection": 54.89,
       "log": [
        41.0,
        85.0,
@@ -11684,7 +12512,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11713,6 +12541,11 @@
        "share_of": "carries",
        "per_game": 71.62,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.398,
+        "recent": 0.512,
+        "games": 13
+       },
        "recent_carries": 15.1,
        "season_carries": 12.69
       },
@@ -11727,8 +12560,14 @@
       },
       "projection_base": 85.22,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.901,
+       "games": 13,
+       "typical": 49.48
+      },
       "matchup_factor": 1.181,
-      "projection": 100.65,
+      "snap_factor": 1.25,
+      "projection": 113.4,
       "log": [
        54.0,
        79.0,
@@ -11754,7 +12593,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11794,6 +12633,11 @@
         "season_per_game": 32.67,
         "season_share": 0.192
        },
+       "snap_share": {
+        "season": 0.601,
+        "recent": 0.792,
+        "games": 12
+       },
        "expected_per_game": 43.38
       },
       "defense": {
@@ -11825,7 +12669,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11864,6 +12708,11 @@
         "games": 4,
         "season_per_game": 2.17,
         "season_share": 0.192
+       },
+       "snap_share": {
+        "season": 0.601,
+        "recent": 0.792,
+        "games": 12
        }
       },
       "defense": {
@@ -11895,7 +12744,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11923,7 +12772,12 @@
        "share": 0.9953,
        "share_of": "attempts",
        "per_game": 1.23,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.986,
+        "recent": 0.966,
+        "games": 13
+       }
       },
       "defense": {
        "team": "LV",
@@ -11936,13 +12790,23 @@
       },
       "projection_base": 1.23,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.116,
+       "games": 13,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.47,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.13,
       "game_script": {
        "implied": 26.25,
        "usual": 22.94,
        "factor": 1.144
       },
-      "projection": 1.59,
+      "projection": 1.77,
       "log": [
        1.0,
        1.0,
@@ -11968,7 +12832,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -11996,7 +12860,12 @@
        "share": 0.9953,
        "share_of": "attempts",
        "per_game": 207.38,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.986,
+        "recent": 0.966,
+        "games": 13
+       }
       },
       "defense": {
        "team": "LV",
@@ -12009,13 +12878,23 @@
       },
       "projection_base": 207.38,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.025,
+       "games": 13,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 231.24,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.02,
       "game_script": {
        "implied": 26.25,
        "usual": 22.94,
        "factor": 1.07
       },
-      "projection": 226.35,
+      "projection": 231.91,
       "log": [
        131.0,
        288.0,
@@ -12041,7 +12920,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12070,6 +12949,11 @@
        "share_of": "carries",
        "per_game": 0.89,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.544,
+        "recent": 0.579,
+        "games": 9
+       },
        "expected_tds": 0.53
       },
       "defense": {
@@ -12083,13 +12967,18 @@
       },
       "projection_base": 0.78,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.945,
+       "games": 9,
+       "typical": 0.35
+      },
       "matchup_factor": 1.119,
       "game_script": {
        "implied": 26.25,
        "usual": 22.94,
        "factor": 1.144
       },
-      "projection": 1.0,
+      "projection": 0.95,
       "log": [
        0.0,
        1.0,
@@ -12101,7 +12990,7 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.6321,
+      "td_prob": 0.6133,
       "score": 0.8279,
       "components": {
        "softness": 0.7742,
@@ -12111,7 +13000,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12140,6 +13029,11 @@
        "share_of": "carries",
        "per_game": 13.11,
        "unit": "att",
+       "snap_share": {
+        "season": 0.544,
+        "recent": 0.579,
+        "games": 9
+       },
        "recent_carries": 14.77,
        "season_carries": 13.11
       },
@@ -12154,8 +13048,14 @@
       },
       "projection_base": 14.77,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.979,
+       "games": 9,
+       "typical": 11.71
+      },
       "matchup_factor": 1.042,
-      "projection": 15.39,
+      "snap_factor": 1.064,
+      "projection": 16.04,
       "log": [
        0.0,
        10.0,
@@ -12177,7 +13077,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12206,6 +13106,11 @@
        "share_of": "targets",
        "per_game": 46.31,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.672,
+        "recent": 0.659,
+        "games": 13
+       },
        "expected_per_game": 37.82
       },
       "defense": {
@@ -12219,8 +13124,18 @@
       },
       "projection_base": 42.06,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.887,
+       "games": 13,
+       "typical": 9.57,
+       "prior": {
+        "per_game": 20.35,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.043,
-      "projection": 43.86,
+      "projection": 38.91,
       "log": [
        45.0,
        15.0,
@@ -12246,7 +13161,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12275,6 +13190,11 @@
        "share_of": "carries",
        "per_game": 50.78,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.544,
+        "recent": 0.579,
+        "games": 9
+       },
        "recent_carries": 14.77,
        "season_carries": 13.11
       },
@@ -12289,8 +13209,14 @@
       },
       "projection_base": 57.21,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.958,
+       "games": 9,
+       "typical": 49.48
+      },
       "matchup_factor": 1.209,
-      "projection": 69.15,
+      "snap_factor": 1.064,
+      "projection": 70.54,
       "log": [
        0.0,
        39.0,
@@ -12312,7 +13238,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12341,6 +13267,11 @@
        "share_of": "targets",
        "per_game": 0.67,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.744,
+        "recent": 0.629,
+        "games": 9
+       },
        "expected_tds": 0.54
       },
       "defense": {
@@ -12382,7 +13313,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12411,6 +13342,11 @@
        "share_of": "targets",
        "per_game": 39.08,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.786,
+        "recent": 0.757,
+        "games": 13
+       },
        "expected_per_game": 34.77
       },
       "defense": {
@@ -12451,7 +13387,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12480,6 +13416,11 @@
        "share_of": "targets",
        "per_game": 81.22,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.744,
+        "recent": 0.629,
+        "games": 9
+       },
        "expected_per_game": 72.02
       },
       "defense": {
@@ -12516,7 +13457,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12544,7 +13485,12 @@
        "share": 0.4211,
        "share_of": "targets",
        "per_game": 3.85,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.786,
+        "recent": 0.757,
+        "games": 13
+       }
       },
       "defense": {
        "team": "DEN",
@@ -12557,8 +13503,18 @@
       },
       "projection_base": 3.85,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.927,
+       "games": 13,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 2.69,
+        "games": 13,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.06,
-      "projection": 4.08,
+      "projection": 3.78,
       "log": [
        6.0,
        3.0,
@@ -12584,7 +13540,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12612,7 +13568,12 @@
        "share": 0.5132,
        "share_of": "targets",
        "per_game": 5.89,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.744,
+        "recent": 0.629,
+        "games": 9
+       }
       },
       "defense": {
        "team": "DEN",
@@ -12625,8 +13586,18 @@
       },
       "projection_base": 5.89,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.911,
+       "games": 9,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 5.33,
+        "games": 12,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.06,
-      "projection": 6.24,
+      "projection": 5.69,
       "log": [
        10.0,
        6.0,
@@ -12648,7 +13619,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12677,6 +13648,11 @@
        "share_of": "targets",
        "per_game": 42.46,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.582,
+        "recent": 0.555,
+        "games": 13
+       },
        "expected_per_game": 46.17
       },
       "defense": {
@@ -12690,8 +13666,18 @@
       },
       "projection_base": 44.31,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 1.031,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 56.88,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.054,
-      "projection": 46.69,
+      "projection": 48.15,
       "log": [
        2.0,
        138.0,
@@ -12717,7 +13703,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12745,7 +13731,12 @@
        "share": 0.4363,
        "share_of": "attempts",
        "per_game": 1.79,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.981,
+        "recent": 0.987,
+        "games": 14
+       }
       },
       "defense": {
        "team": "DET",
@@ -12758,13 +13749,23 @@
       },
       "projection_base": 1.79,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.882,
+       "games": 14,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.0,
+        "games": 10,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.138,
       "game_script": {
        "implied": 24.5,
        "usual": 22.44,
        "factor": 1.092
       },
-      "projection": 2.22,
+      "projection": 1.96,
       "log": [
        3.0,
        3.0,
@@ -12791,7 +13792,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12819,7 +13820,12 @@
        "share": 0.4363,
        "share_of": "attempts",
        "per_game": 258.29,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.981,
+        "recent": 0.987,
+        "games": 14
+       }
       },
       "defense": {
        "team": "DET",
@@ -12832,13 +13838,23 @@
       },
       "projection_base": 258.29,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.91,
+       "games": 14,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 172.1,
+        "games": 10,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.047,
       "game_script": {
        "implied": 24.5,
        "usual": 22.44,
        "factor": 1.045
       },
-      "projection": 282.63,
+      "projection": 257.2,
       "log": [
        160.0,
        253.0,
@@ -12865,7 +13881,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12893,7 +13909,12 @@
        "share": 0.3775,
        "share_of": "attempts",
        "per_game": 27.83,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.862,
+        "recent": 0.951,
+        "games": 6
+       }
       },
       "defense": {
        "team": "DET",
@@ -12906,8 +13927,18 @@
       },
       "projection_base": 27.83,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.857,
+       "games": 6,
+       "typical": 20.2,
+       "prior": {
+        "per_game": 34.6,
+        "games": 5,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.091,
-      "projection": 30.37,
+      "projection": 26.04,
       "log": [
        9.0,
        17.0,
@@ -12926,7 +13957,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -12955,6 +13986,11 @@
        "share_of": "carries",
        "per_game": 21.67,
        "unit": "att",
+       "snap_share": {
+        "season": 0.745,
+        "recent": 0.696,
+        "games": 12
+       },
        "recent_carries": 21.18,
        "season_carries": 21.67
       },
@@ -12969,8 +14005,19 @@
       },
       "projection_base": 21.18,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.945,
+       "games": 12,
+       "typical": 11.71,
+       "prior": {
+        "per_game": 14.29,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.027,
-      "projection": 21.76,
+      "snap_factor": 0.934,
+      "projection": 19.21,
       "log": [
        29.0,
        16.0,
@@ -12986,16 +14033,16 @@
        17.0
       ],
       "td_prob": null,
-      "score": 0.8512,
+      "score": 0.8489,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9481,
+       "usage": 0.9416,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13023,7 +14070,12 @@
        "share": 0.5965,
        "share_of": "targets",
        "per_game": 2.0,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.525,
+        "recent": 0.453,
+        "games": 13
+       }
       },
       "defense": {
        "team": "DET",
@@ -13036,6 +14088,16 @@
       },
       "projection_base": 2.0,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.001,
+       "games": 13,
+       "typical": 1.84,
+       "prior": {
+        "per_game": 2.33,
+        "games": 12,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.043,
       "projection": 2.09,
       "log": [
@@ -13054,16 +14116,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8475,
+      "score": 0.8452,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8961,
+       "usage": 0.8896,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13088,11 +14150,26 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.697,
+       "share": 0.8415,
        "share_of": "targets",
-       "per_game": 0.33,
+       "per_game": 0.4,
        "unit": "TD",
-       "expected_tds": 0.34
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Gavin Bartholomew"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 0.33,
+        "season_share": 0.697
+       },
+       "snap_share": {
+        "season": 0.678,
+        "recent": 0.712,
+        "games": 12
+       },
+       "expected_tds": 0.41
       },
       "defense": {
        "team": "DET",
@@ -13103,7 +14180,7 @@
        "current": 0.85,
        "prior": 0.47
       },
-      "projection_base": 0.34,
+      "projection_base": 0.41,
       "projection_basis": "expected_tds",
       "matchup_factor": 1.0,
       "game_script": {
@@ -13111,32 +14188,32 @@
        "usual": 22.44,
        "factor": 1.092
       },
-      "projection": 0.37,
+      "projection": 0.44,
       "log": [
-       1.0,
+       1.2,
        0.0,
        0.0,
        0.0,
        0.0,
-       1.0,
-       1.0,
+       1.2,
+       1.2,
        0.0,
        0.0,
-       1.0,
+       1.2,
        0.0,
        0.0
       ],
-      "td_prob": 0.3093,
-      "score": 0.9418,
+      "td_prob": 0.356,
+      "score": 0.913,
       "components": {
        "softness": 0.9355,
-       "usage": 0.9167,
-       "confidence": 1.0
+       "usage": 0.9773,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13161,11 +14238,26 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.697,
+       "share": 0.8415,
        "share_of": "targets",
-       "per_game": 47.67,
+       "per_game": 57.55,
        "unit": "yds",
-       "expected_per_game": 43.19
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Gavin Bartholomew"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 47.67,
+        "season_share": 0.697
+       },
+       "snap_share": {
+        "season": 0.678,
+        "recent": 0.712,
+        "games": 12
+       },
+       "expected_per_game": 52.14
       },
       "defense": {
        "team": "DET",
@@ -13176,35 +14268,35 @@
        "current": 70.92,
        "prior": 54.82
       },
-      "projection_base": 45.43,
+      "projection_base": 54.84,
       "projection_basis": "opportunity",
       "matchup_factor": 1.124,
-      "projection": 51.08,
+      "projection": 61.67,
       "log": [
-       36.0,
-       29.0,
-       11.0,
-       119.0,
-       7.0,
+       43.5,
        35.0,
-       58.0,
-       33.0,
-       55.0,
-       73.0,
-       68.0,
-       48.0
+       13.3,
+       143.7,
+       8.5,
+       42.3,
+       70.0,
+       39.8,
+       66.4,
+       88.1,
+       82.1,
+       58.0
       ],
       "td_prob": null,
-      "score": 0.9418,
+      "score": 0.913,
       "components": {
        "softness": 0.9355,
-       "usage": 0.9167,
-       "confidence": 1.0
+       "usage": 0.9773,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13229,10 +14321,25 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.697,
+       "share": 0.8415,
        "share_of": "targets",
-       "per_game": 4.58,
-       "unit": "rec"
+       "per_game": 5.53,
+       "unit": "rec",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Gavin Bartholomew"
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 4.58,
+        "season_share": 0.697
+       },
+       "snap_share": {
+        "season": 0.678,
+        "recent": 0.712,
+        "games": 12
+       }
       },
       "defense": {
        "team": "DET",
@@ -13243,35 +14350,35 @@
        "current": 6.85,
        "prior": 5.18
       },
-      "projection_base": 4.58,
+      "projection_base": 5.53,
       "projection_basis": "average",
       "matchup_factor": 1.114,
-      "projection": 5.1,
+      "projection": 6.16,
       "log": [
-       4.0,
-       3.0,
-       2.0,
-       13.0,
-       1.0,
-       4.0,
-       4.0,
-       4.0,
+       4.8,
+       3.6,
+       2.4,
+       15.7,
+       1.2,
+       4.8,
+       4.8,
+       4.8,
+       7.2,
        6.0,
-       5.0,
-       4.0,
-       5.0
+       4.8,
+       6.0
       ],
       "td_prob": null,
-      "score": 0.9708,
+      "score": 0.9421,
       "components": {
        "softness": 1.0,
-       "usage": 0.9167,
-       "confidence": 1.0
+       "usage": 0.9773,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13300,6 +14407,11 @@
        "share_of": "targets",
        "per_game": 0.42,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.852,
+        "recent": 0.89,
+        "games": 12
+       },
        "expected_tds": 0.55
       },
       "defense": {
@@ -13313,13 +14425,18 @@
       },
       "projection_base": 0.51,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.809,
+       "games": 12,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
        "implied": 24.5,
        "usual": 22.44,
        "factor": 1.092
       },
-      "projection": 0.56,
+      "projection": 0.45,
       "log": [
        2.0,
        0.0,
@@ -13334,7 +14451,7 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.4288,
+      "td_prob": 0.3624,
       "score": 0.865,
       "components": {
        "softness": 0.7097,
@@ -13344,7 +14461,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13372,7 +14489,12 @@
        "share": 0.5129,
        "share_of": "targets",
        "per_game": 6.25,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.852,
+        "recent": 0.89,
+        "games": 12
+       }
       },
       "defense": {
        "team": "DET",
@@ -13385,8 +14507,17 @@
       },
       "projection_base": 6.25,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.814,
+       "games": 12,
+       "prior": {
+        "per_game": 4.94,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.053,
-      "projection": 6.58,
+      "projection": 5.36,
       "log": [
        8.0,
        3.0,
@@ -13411,7 +14542,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13449,6 +14580,11 @@
         "games": 2,
         "season_per_game": 104.0,
         "season_share": 0.146
+       },
+       "snap_share": {
+        "season": 0.568,
+        "recent": 0.707,
+        "games": 4
        }
       },
       "defense": {
@@ -13468,6 +14604,11 @@
        "usual": 20.48,
        "factor": 1.105
       },
+      "weather": {
+       "wind_mph": 7.8,
+       "temp_f": 54.6,
+       "factor": 1.0
+      },
       "projection": 244.48,
       "log": [
        198.0,
@@ -13483,7 +14624,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13521,6 +14662,11 @@
         "games": 2,
         "season_per_game": 30.0,
         "season_share": 0.146
+       },
+       "snap_share": {
+        "season": 0.568,
+        "recent": 0.707,
+        "games": 4
        }
       },
       "defense": {
@@ -13535,6 +14681,11 @@
       "projection_base": 57.0,
       "projection_basis": "average",
       "matchup_factor": 1.071,
+      "weather": {
+       "wind_mph": 7.8,
+       "temp_f": 54.6,
+       "factor": 1.0
+      },
       "projection": 61.06,
       "log": [
        53.0,
@@ -13550,7 +14701,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13579,6 +14730,11 @@
        "share_of": "carries",
        "per_game": 0.85,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.77,
+        "recent": 0.789,
+        "games": 13
+       },
        "expected_tds": 0.7
       },
       "defense": {
@@ -13592,13 +14748,28 @@
       },
       "projection_base": 0.8,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 1.01,
+       "games": 13,
+       "typical": 0.35,
+       "prior": {
+        "per_game": 1.1,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.078,
       "game_script": {
        "implied": 25.0,
        "usual": 20.48,
        "factor": 1.221
       },
-      "projection": 1.06,
+      "weather": {
+       "wind_mph": 7.8,
+       "temp_f": 54.6,
+       "factor": 1.0
+      },
+      "projection": 1.07,
       "log": [
        2.0,
        2.0,
@@ -13614,17 +14785,17 @@
        2.0,
        1.0
       ],
-      "td_prob": 0.6535,
-      "score": 0.8534,
+      "td_prob": 0.657,
+      "score": 0.8512,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9545,
+       "usage": 0.9481,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13653,6 +14824,11 @@
        "share_of": "targets",
        "per_game": 0.27,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.865,
+        "recent": 0.865,
+        "games": 11
+       },
        "expected_tds": 0.27
       },
       "defense": {
@@ -13672,6 +14848,11 @@
        "usual": 20.48,
        "factor": 1.221
       },
+      "weather": {
+       "wind_mph": 7.8,
+       "temp_f": 54.6,
+       "factor": 1.0
+      },
       "projection": 0.33,
       "log": [
        1.0,
@@ -13687,16 +14868,16 @@
        0.0
       ],
       "td_prob": 0.2811,
-      "score": 0.8428,
+      "score": 0.8402,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9242,
+       "usage": 0.9167,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13734,6 +14915,11 @@
         "games": 12,
         "season_per_game": 2.08,
         "season_share": 0.5441
+       },
+       "snap_share": {
+        "season": 0.575,
+        "recent": 0.541,
+        "games": 12
        }
       },
       "defense": {
@@ -13764,16 +14950,16 @@
        4.2
       ],
       "td_prob": null,
-      "score": 0.8883,
+      "score": 0.886,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9481,
+       "usage": 0.9416,
        "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13802,6 +14988,11 @@
        "share_of": "targets",
        "per_game": 66.91,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.785,
+        "recent": 0.852,
+        "games": 11
+       },
        "expected_per_game": 65.17
       },
       "defense": {
@@ -13815,8 +15006,18 @@
       },
       "projection_base": 66.04,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 1.012,
+       "games": 11,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 74.47,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.049,
-      "projection": 69.3,
+      "projection": 70.16,
       "log": [
        75.0,
        118.0,
@@ -13840,7 +15041,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13869,6 +15070,11 @@
        "share_of": "targets",
        "per_game": 38.38,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.641,
+        "recent": 0.712,
+        "games": 13
+       },
        "expected_per_game": 48.39
       },
       "defense": {
@@ -13882,8 +15088,18 @@
       },
       "projection_base": 43.39,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.87,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 26.75,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.049,
-      "projection": 45.53,
+      "projection": 39.6,
       "log": [
        32.0,
        37.0,
@@ -13909,7 +15125,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -13937,7 +15153,12 @@
        "share": 0.2887,
        "share_of": "targets",
        "per_game": 5.09,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.785,
+        "recent": 0.852,
+        "games": 11
+       }
       },
       "defense": {
        "team": "JAX",
@@ -13950,8 +15171,17 @@
       },
       "projection_base": 5.09,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.837,
+       "games": 11,
+       "prior": {
+        "per_game": 4.73,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.06,
-      "projection": 5.4,
+      "projection": 4.52,
       "log": [
        7.0,
        7.0,
@@ -13975,7 +15205,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14003,7 +15233,12 @@
        "share": 0.2646,
        "share_of": "targets",
        "per_game": 3.15,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.641,
+        "recent": 0.712,
+        "games": 13
+       }
       },
       "defense": {
        "team": "JAX",
@@ -14016,8 +15251,17 @@
       },
       "projection_base": 3.15,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.801,
+       "games": 13,
+       "prior": {
+        "per_game": 2.19,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.06,
-      "projection": 3.34,
+      "projection": 2.68,
       "log": [
        3.0,
        3.0,
@@ -14043,7 +15287,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14071,7 +15315,12 @@
        "share": 0.9957,
        "share_of": "attempts",
        "per_game": 2.08,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.985,
+        "recent": 0.985,
+        "games": 13
+       }
       },
       "defense": {
        "team": "MIA",
@@ -14084,13 +15333,28 @@
       },
       "projection_base": 2.08,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.837,
+       "games": 13,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.53,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.1,
       "game_script": {
        "implied": 28.0,
        "usual": 23.46,
        "factor": 1.193
       },
-      "projection": 2.73,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 0.906
+      },
+      "projection": 2.07,
       "log": [
        2.0,
        2.0,
@@ -14116,7 +15380,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14155,6 +15419,11 @@
         "season_per_game": 0.36,
         "season_share": 0.6169
        },
+       "snap_share": {
+        "season": 0.656,
+        "recent": 0.632,
+        "games": 11
+       },
        "expected_tds": 0.55
       },
       "defense": {
@@ -14174,6 +15443,11 @@
        "usual": 16.29,
        "factor": 0.89
       },
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 0.41,
       "log": [
        1.0,
@@ -14187,16 +15461,16 @@
        0.0
       ],
       "td_prob": 0.3363,
-      "score": 0.9314,
+      "score": 0.9292,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9286,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14235,6 +15509,11 @@
         "season_per_game": 14.6,
         "season_share": 0.2967
        },
+       "snap_share": {
+        "season": 0.52,
+        "recent": 0.529,
+        "games": 5
+       },
        "recent_carries": 18.54,
        "season_carries": 18.5
       },
@@ -14250,6 +15529,11 @@
       "projection_base": 18.54,
       "projection_basis": "recent",
       "matchup_factor": 1.046,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 19.39,
       "log": [
        18.0,
@@ -14265,7 +15549,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14304,6 +15588,11 @@
         "season_per_game": 14.64,
         "season_share": 0.6169
        },
+       "snap_share": {
+        "season": 0.656,
+        "recent": 0.632,
+        "games": 11
+       },
        "recent_carries": 14.62,
        "season_carries": 15.67
       },
@@ -14319,6 +15608,11 @@
       "projection_base": 14.62,
       "projection_basis": "recent",
       "matchup_factor": 1.059,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 15.48,
       "log": [
        9.0,
@@ -14332,16 +15626,16 @@
        7.0
       ],
       "td_prob": null,
-      "score": 0.9314,
+      "score": 0.9292,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9286,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14380,6 +15674,11 @@
         "season_per_game": 45.0,
         "season_share": 0.2967
        },
+       "snap_share": {
+        "season": 0.52,
+        "recent": 0.529,
+        "games": 5
+       },
        "recent_carries": 18.54,
        "season_carries": 18.5
       },
@@ -14395,6 +15694,11 @@
       "projection_base": 72.66,
       "projection_basis": "recent",
       "matchup_factor": 1.141,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 82.89,
       "log": [
        69.0,
@@ -14410,7 +15714,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14449,6 +15753,11 @@
         "season_per_game": 64.09,
         "season_share": 0.6169
        },
+       "snap_share": {
+        "season": 0.656,
+        "recent": 0.632,
+        "games": 11
+       },
        "recent_carries": 14.62,
        "season_carries": 15.67
       },
@@ -14464,6 +15773,11 @@
       "projection_base": 68.11,
       "projection_basis": "recent",
       "matchup_factor": 1.194,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 81.3,
       "log": [
        100.0,
@@ -14477,90 +15791,16 @@
        32.0
       ],
       "td_prob": null,
-      "score": 0.9605,
+      "score": 0.9582,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9286,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_15_MIA_GB~te_anytime_td~00-0038996": {
-     "card": {
-      "id": "2026_15_MIA_GB~te_anytime_td~00-0038996",
-      "game_id": "2026_15_MIA_GB",
-      "week": 15,
-      "kickoff": "2026-12-20T18:00:00Z",
-      "market": "te_anytime_td",
-      "market_label": "Anytime TD",
-      "metric": "rushing_tds_receiving_tds",
-      "position": "TE",
-      "player": {
-       "id": "00-0038996",
-       "name": "Tucker Kraft",
-       "team": "GB",
-       "position": "TE",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 13,
-       "share": 0.8272,
-       "share_of": "targets",
-       "per_game": 0.23,
-       "unit": "TD",
-       "expected_tds": 0.31
-      },
-      "defense": {
-       "team": "MIA",
-       "allowed_per_game": 0.54,
-       "softness_rank": 10,
-       "games": 13,
-       "blend_weight": 0.765,
-       "current": 0.54,
-       "prior": 0.53
-      },
-      "projection_base": 0.29,
-      "projection_basis": "expected_tds",
-      "matchup_factor": 1.0,
-      "game_script": {
-       "implied": 28.0,
-       "usual": 23.46,
-       "factor": 1.193
-      },
-      "projection": 0.34,
-      "log": [
-       0.0,
-       0.0,
-       0.0,
-       1.0,
-       0.0,
-       0.0,
-       1.0,
-       1.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0,
-       0.0
-      ],
-      "td_prob": 0.2882,
-      "score": 0.8588,
-      "components": {
-       "softness": 0.7097,
-       "usage": 0.9697,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14599,6 +15839,11 @@
         "season_per_game": 0.3,
         "season_share": 0.2783
        },
+       "snap_share": {
+        "season": 0.773,
+        "recent": 0.702,
+        "games": 10
+       },
        "expected_tds": 0.22
       },
       "defense": {
@@ -14618,6 +15863,11 @@
        "usual": 16.29,
        "factor": 0.89
       },
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 0.27,
       "log": [
        0.0,
@@ -14633,7 +15883,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14672,6 +15922,11 @@
         "season_per_game": 0.08,
         "season_share": 0.1957
        },
+       "snap_share": {
+        "season": 0.658,
+        "recent": 0.732,
+        "games": 12
+       },
        "expected_tds": 0.19
       },
       "defense": {
@@ -14691,6 +15946,11 @@
        "usual": 16.29,
        "factor": 0.89
       },
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 1.0
+      },
       "projection": 0.25,
       "log": [
        1.0,
@@ -14706,7 +15966,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14744,6 +16004,11 @@
         "games": 2,
         "season_per_game": 3.4,
         "season_share": 0.2783
+       },
+       "snap_share": {
+        "season": 0.773,
+        "recent": 0.702,
+        "games": 10
        }
       },
       "defense": {
@@ -14758,7 +16023,12 @@
       "projection_base": 3.5,
       "projection_basis": "average",
       "matchup_factor": 1.059,
-      "projection": 3.71,
+      "weather": {
+       "wind_mph": 11.9,
+       "temp_f": 39.9,
+       "factor": 0.965
+      },
+      "projection": 3.58,
       "log": [
        4.0,
        3.0
@@ -14773,7 +16043,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14801,7 +16071,12 @@
        "share": 0.7113,
        "share_of": "attempts",
        "per_game": 23.0,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.879,
+        "recent": 0.703,
+        "games": 10
+       }
       },
       "defense": {
        "team": "KC",
@@ -14814,8 +16089,23 @@
       },
       "projection_base": 23.0,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.98,
+       "games": 10,
+       "typical": 20.2,
+       "prior": {
+        "per_game": 26.47,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.055,
-      "projection": 24.27,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 1.0
+      },
+      "projection": 23.79,
       "log": [
        47.0,
        17.0,
@@ -14838,7 +16128,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14867,6 +16157,11 @@
        "share_of": "targets",
        "per_game": 22.8,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.735,
+        "recent": 0.73,
+        "games": 10
+       },
        "expected_per_game": 24.68
       },
       "defense": {
@@ -14880,8 +16175,23 @@
       },
       "projection_base": 23.74,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.925,
+       "games": 10,
+       "typical": 9.57,
+       "prior": {
+        "per_game": 16.59,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.055,
-      "projection": 25.04,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 1.0
+      },
+      "projection": 23.16,
       "log": [
        18.0,
        61.0,
@@ -14895,16 +16205,16 @@
        16.0
       ],
       "td_prob": null,
-      "score": 0.8842,
+      "score": 0.882,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8766,
+       "usage": 0.8701,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -14933,6 +16243,11 @@
        "share_of": "targets",
        "per_game": 30.85,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.415,
+        "recent": 0.481,
+        "games": 13
+       },
        "expected_per_game": 14.03
       },
       "defense": {
@@ -14946,8 +16261,18 @@
       },
       "projection_base": 22.44,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.959,
+       "games": 13,
+       "typical": 9.57
+      },
       "matchup_factor": 1.055,
-      "projection": 23.67,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 1.0
+      },
+      "projection": 22.7,
       "log": [
        44.0,
        20.0,
@@ -14964,16 +16289,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.8615,
+      "score": 0.8592,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8117,
+       "usage": 0.8052,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15002,6 +16327,11 @@
        "share_of": "targets",
        "per_game": 38.23,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.646,
+        "recent": 0.643,
+        "games": 13
+       },
        "expected_per_game": 29.44
       },
       "defense": {
@@ -15016,7 +16346,12 @@
       "projection_base": 33.84,
       "projection_basis": "opportunity",
       "matchup_factor": 1.042,
-      "projection": 35.26,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 0.791
+      },
+      "projection": 27.91,
       "log": [
        26.0,
        40.0,
@@ -15042,7 +16377,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15071,6 +16406,11 @@
        "share_of": "targets",
        "per_game": 32.82,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.576,
+        "recent": 0.619,
+        "games": 11
+       },
        "expected_per_game": 23.06
       },
       "defense": {
@@ -15085,7 +16425,12 @@
       "projection_base": 27.94,
       "projection_basis": "opportunity",
       "matchup_factor": 1.042,
-      "projection": 29.12,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 0.791
+      },
+      "projection": 23.05,
       "log": [
        2.0,
        30.0,
@@ -15109,7 +16454,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15137,7 +16482,12 @@
        "share": 0.6163,
        "share_of": "targets",
        "per_game": 3.38,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.646,
+        "recent": 0.643,
+        "games": 13
+       }
       },
       "defense": {
        "team": "KC",
@@ -15150,8 +16500,23 @@
       },
       "projection_base": 3.38,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.997,
+       "games": 13,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 3.53,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.071,
-      "projection": 3.62,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 0.821
+      },
+      "projection": 2.96,
       "log": [
        3.0,
        3.0,
@@ -15177,7 +16542,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15206,6 +16571,11 @@
        "share_of": "targets",
        "per_game": 52.3,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.655,
+        "recent": 0.645,
+        "games": 10
+       },
        "expected_per_game": 41.52
       },
       "defense": {
@@ -15219,8 +16589,23 @@
       },
       "projection_base": 46.91,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 1.163,
+       "games": 10,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 71.38,
+        "games": 8,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.029,
-      "projection": 48.29,
+      "weather": {
+       "wind_mph": 22.9,
+       "temp_f": 60.2,
+       "factor": 0.791
+      },
+      "projection": 44.45,
       "log": [
        19.0,
        83.0,
@@ -15243,7 +16628,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15271,7 +16656,12 @@
        "share": 0.7506,
        "share_of": "attempts",
        "per_game": 1.1,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.984,
+        "recent": 0.995,
+        "games": 10
+       }
       },
       "defense": {
        "team": "NO",
@@ -15284,13 +16674,28 @@
       },
       "projection_base": 1.1,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.231,
+       "games": 10,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.53,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.066,
       "game_script": {
        "implied": 24.5,
        "usual": 21.44,
        "factor": 1.143
       },
-      "projection": 1.34,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
+      "projection": 1.65,
       "log": [
        0.0,
        1.0,
@@ -15313,7 +16718,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15341,7 +16746,12 @@
        "share": 0.8758,
        "share_of": "attempts",
        "per_game": 239.36,
-       "unit": "yds"
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.988,
+        "recent": 0.968,
+        "games": 11
+       }
       },
       "defense": {
        "team": "TB",
@@ -15354,13 +16764,28 @@
       },
       "projection_base": 239.36,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.942,
+       "games": 11,
+       "typical": 200.9,
+       "prior": {
+        "per_game": 216.73,
+        "games": 11,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.024,
       "game_script": {
        "implied": 18.0,
        "usual": 21.25,
        "factor": 0.92
       },
-      "projection": 225.65,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
+      "projection": 212.65,
       "log": [
        410.0,
        252.0,
@@ -15384,7 +16809,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15423,6 +16848,11 @@
         "season_per_game": 0.92,
         "season_share": 0.7417
        },
+       "snap_share": {
+        "season": 0.662,
+        "recent": 0.716,
+        "games": 13
+       },
        "expected_tds": 1.1
       },
       "defense": {
@@ -15442,6 +16872,11 @@
        "usual": 21.44,
        "factor": 1.143
       },
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 0.94,
       "log": [
        1.0,
@@ -15457,7 +16892,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15496,6 +16931,11 @@
         "season_per_game": 19.0,
         "season_share": 0.7417
        },
+       "snap_share": {
+        "season": 0.662,
+        "recent": 0.716,
+        "games": 13
+       },
        "recent_carries": 22.94,
        "season_carries": 23.5
       },
@@ -15511,6 +16951,11 @@
       "projection_base": 22.94,
       "projection_basis": "recent",
       "matchup_factor": 1.084,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 24.86,
       "log": [
        30.0,
@@ -15526,7 +16971,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15565,6 +17010,11 @@
         "season_per_game": 14.92,
         "season_share": 0.5467
        },
+       "snap_share": {
+        "season": 0.662,
+        "recent": 0.716,
+        "games": 13
+       },
        "expected_per_game": 19.55
       },
       "defense": {
@@ -15579,22 +17029,27 @@
       "projection_base": 20.52,
       "projection_basis": "opportunity",
       "matchup_factor": 1.034,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 21.22,
       "log": [
        33.0,
        10.0
       ],
       "td_prob": null,
-      "score": 0.711,
+      "score": 0.7088,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9286,
+       "usage": 0.9221,
        "confidence": 0.3333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15633,6 +17088,11 @@
         "season_per_game": 15.67,
         "season_share": 0.04
        },
+       "snap_share": {
+        "season": 0.163,
+        "recent": 0.185,
+        "games": 3
+       },
        "expected_per_game": 8.62
       },
       "defense": {
@@ -15647,6 +17107,11 @@
       "projection_base": 16.06,
       "projection_basis": "opportunity",
       "matchup_factor": 1.034,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 16.61,
       "log": [
        0.0,
@@ -15662,7 +17127,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15701,6 +17166,11 @@
         "season_per_game": 90.0,
         "season_share": 0.7417
        },
+       "snap_share": {
+        "season": 0.662,
+        "recent": 0.716,
+        "games": 13
+       },
        "recent_carries": 22.94,
        "season_carries": 23.5
       },
@@ -15716,6 +17186,11 @@
       "projection_base": 64.92,
       "projection_basis": "recent",
       "matchup_factor": 1.194,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 77.48,
       "log": [
        85.0,
@@ -15731,7 +17206,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15760,6 +17235,11 @@
        "share_of": "targets",
        "per_game": 0.33,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.535,
+        "recent": 0.532,
+        "games": 12
+       },
        "expected_tds": 0.25
       },
       "defense": {
@@ -15778,6 +17258,11 @@
        "implied": 18.0,
        "usual": 21.25,
        "factor": 0.847
+      },
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
       },
       "projection": 0.23,
       "log": [
@@ -15804,7 +17289,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15833,6 +17318,11 @@
        "share_of": "targets",
        "per_game": 0.33,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.591,
+        "recent": 0.522,
+        "games": 12
+       },
        "expected_tds": 0.25
       },
       "defense": {
@@ -15851,6 +17341,11 @@
        "implied": 18.0,
        "usual": 21.25,
        "factor": 0.847
+      },
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
       },
       "projection": 0.23,
       "log": [
@@ -15877,7 +17372,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15906,6 +17401,11 @@
        "share_of": "targets",
        "per_game": 32.5,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.591,
+        "recent": 0.522,
+        "games": 12
+       },
        "expected_per_game": 30.91
       },
       "defense": {
@@ -15920,6 +17420,11 @@
       "projection_base": 31.7,
       "projection_basis": "opportunity",
       "matchup_factor": 1.078,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 34.18,
       "log": [
        54.0,
@@ -15945,7 +17450,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -15974,6 +17479,11 @@
        "share_of": "targets",
        "per_game": 33.5,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.932,
+        "recent": 0.912,
+        "games": 12
+       },
        "expected_per_game": 38.52
       },
       "defense": {
@@ -15988,6 +17498,11 @@
       "projection_base": 36.01,
       "projection_basis": "opportunity",
       "matchup_factor": 1.061,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
       "projection": 38.21,
       "log": [
        26.0,
@@ -16004,16 +17519,16 @@
        65.0
       ],
       "td_prob": null,
-      "score": 0.8997,
+      "score": 0.897,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9621,
+       "usage": 0.9545,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16041,7 +17556,12 @@
        "share": 0.5699,
        "share_of": "targets",
        "per_game": 3.08,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.591,
+        "recent": 0.522,
+        "games": 12
+       }
       },
       "defense": {
        "team": "TB",
@@ -16054,8 +17574,23 @@
       },
       "projection_base": 3.08,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.082,
+       "games": 12,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 4.53,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.051,
-      "projection": 3.24,
+      "weather": {
+       "wind_mph": 6.3,
+       "temp_f": 63.7,
+       "factor": 1.0
+      },
+      "projection": 3.5,
       "log": [
        3.0,
        4.0,
@@ -16080,7 +17615,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16108,7 +17643,12 @@
        "share": 0.9492,
        "share_of": "attempts",
        "per_game": 1.31,
-       "unit": "TD"
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.96,
+        "recent": 0.946,
+        "games": 13
+       }
       },
       "defense": {
        "team": "ARI",
@@ -16121,13 +17661,23 @@
       },
       "projection_base": 1.31,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.051,
+       "games": 13,
+       "typical": 1.48,
+       "prior": {
+        "per_game": 1.27,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.162,
       "game_script": {
-       "implied": 24.0,
+       "implied": 24.5,
        "usual": 20.63,
-       "factor": 1.163
+       "factor": 1.187
       },
-      "projection": 1.77,
+      "projection": 1.9,
       "log": [
        0.0,
        1.0,
@@ -16153,7 +17703,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16192,6 +17742,11 @@
         "season_per_game": 0.38,
         "season_share": 0.5317
        },
+       "snap_share": {
+        "season": 0.593,
+        "recent": 0.681,
+        "games": 13
+       },
        "expected_tds": 0.21
       },
       "defense": {
@@ -16207,11 +17762,11 @@
       "projection_basis": "expected_tds",
       "matchup_factor": 1.134,
       "game_script": {
-       "implied": 19.5,
+       "implied": 19.0,
        "usual": 19.06,
-       "factor": 1.023
+       "factor": 0.997
       },
-      "projection": 0.4,
+      "projection": 0.39,
       "log": [
        0.0,
        0.0,
@@ -16219,17 +17774,17 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.3297,
-      "score": 0.8569,
+      "td_prob": 0.3229,
+      "score": 0.8546,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9351,
+       "usage": 0.9286,
        "confidence": 0.8333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16268,6 +17823,11 @@
         "season_per_game": 11.62,
         "season_share": 0.5317
        },
+       "snap_share": {
+        "season": 0.593,
+        "recent": 0.681,
+        "games": 13
+       },
        "recent_carries": 17.32,
        "season_carries": 15.8
       },
@@ -16292,16 +17852,16 @@
        29.0
       ],
       "td_prob": null,
-      "score": 0.8714,
+      "score": 0.8691,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9351,
+       "usage": 0.9286,
        "confidence": 0.8333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16330,6 +17890,11 @@
        "share_of": "carries",
        "per_game": 14.88,
        "unit": "att",
+       "snap_share": {
+        "season": 0.519,
+        "recent": 0.482,
+        "games": 8
+       },
        "recent_carries": 14.02,
        "season_carries": 14.88
       },
@@ -16344,8 +17909,19 @@
       },
       "projection_base": 14.02,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.992,
+       "games": 8,
+       "typical": 11.71,
+       "prior": {
+        "per_game": 15.19,
+        "games": 16,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.071,
-      "projection": 15.02,
+      "snap_factor": 0.929,
+      "projection": 13.84,
       "log": [
        22.0,
        16.0,
@@ -16366,7 +17942,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16395,6 +17971,11 @@
        "share_of": "carries",
        "per_game": 13.31,
        "unit": "att",
+       "snap_share": {
+        "season": 0.624,
+        "recent": 0.571,
+        "games": 13
+       },
        "recent_carries": 13.96,
        "season_carries": 13.31
       },
@@ -16409,8 +17990,19 @@
       },
       "projection_base": 13.96,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.965,
+       "games": 13,
+       "typical": 11.71,
+       "prior": {
+        "per_game": 4.5,
+        "games": 4,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.071,
-      "projection": 14.96,
+      "snap_factor": 0.915,
+      "projection": 13.21,
       "log": [
        10.0,
        5.0,
@@ -16436,7 +18028,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16475,6 +18067,11 @@
         "season_per_game": 34.5,
         "season_share": 0.169
        },
+       "snap_share": {
+        "season": 0.315,
+        "recent": 0.34,
+        "games": 8
+       },
        "recent_carries": 6.84,
        "season_carries": 6.67
       },
@@ -16506,7 +18103,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16545,6 +18142,11 @@
         "season_per_game": 48.46,
         "season_share": 0.5317
        },
+       "snap_share": {
+        "season": 0.593,
+        "recent": 0.681,
+        "games": 13
+       },
        "recent_carries": 17.32,
        "season_carries": 15.8
       },
@@ -16569,16 +18171,16 @@
        141.0
       ],
       "td_prob": null,
-      "score": 0.8714,
+      "score": 0.8691,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9351,
+       "usage": 0.9286,
        "confidence": 0.8333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16607,6 +18209,11 @@
        "share_of": "carries",
        "per_game": 51.88,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.519,
+        "recent": 0.482,
+        "games": 8
+       },
        "recent_carries": 14.02,
        "season_carries": 14.88
       },
@@ -16621,8 +18228,14 @@
       },
       "projection_base": 48.88,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 1.004,
+       "games": 8,
+       "typical": 49.48
+      },
       "matchup_factor": 1.168,
-      "projection": 57.1,
+      "snap_factor": 0.929,
+      "projection": 53.25,
       "log": [
        102.0,
        29.0,
@@ -16643,7 +18256,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16672,6 +18285,11 @@
        "share_of": "carries",
        "per_game": 63.77,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.624,
+        "recent": 0.571,
+        "games": 13
+       },
        "recent_carries": 13.96,
        "season_carries": 13.31
       },
@@ -16686,8 +18304,14 @@
       },
       "projection_base": 66.88,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 0.939,
+       "games": 13,
+       "typical": 49.48
+      },
       "matchup_factor": 1.168,
-      "projection": 78.13,
+      "snap_factor": 0.915,
+      "projection": 67.12,
       "log": [
        40.0,
        7.0,
@@ -16713,7 +18337,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16742,6 +18366,11 @@
        "share_of": "targets",
        "per_game": 63.08,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.891,
+        "recent": 0.878,
+        "games": 13
+       },
        "expected_per_game": 70.49
       },
       "defense": {
@@ -16773,16 +18402,16 @@
        64.0
       ],
       "td_prob": null,
-      "score": 0.8798,
+      "score": 0.8772,
       "components": {
        "softness": 0.7742,
-       "usage": 0.947,
+       "usage": 0.9394,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16810,7 +18439,12 @@
        "share": 0.4149,
        "share_of": "targets",
        "per_game": 3.1,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.668,
+        "recent": 0.708,
+        "games": 10
+       }
       },
       "defense": {
        "team": "ARI",
@@ -16823,8 +18457,18 @@
       },
       "projection_base": 3.1,
       "projection_basis": "average",
+      "regression": {
+       "factor": 1.016,
+       "games": 10,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 3.38,
+        "games": 13,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.027,
-      "projection": 3.18,
+      "projection": 3.24,
       "log": [
        2.0,
        3.0,
@@ -16847,7 +18491,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16876,6 +18520,11 @@
        "share_of": "targets",
        "per_game": 0.25,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.889,
+        "recent": 0.879,
+        "games": 12
+       },
        "expected_tds": 0.42
       },
       "defense": {
@@ -16889,13 +18538,18 @@
       },
       "projection_base": 0.37,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.889,
+       "games": 12,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 24.0,
+       "implied": 24.5,
        "usual": 20.63,
-       "factor": 1.163
+       "factor": 1.187
       },
-      "projection": 0.43,
+      "projection": 0.39,
       "log": [
        0.0,
        1.0,
@@ -16910,7 +18564,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.3495,
+      "td_prob": 0.3229,
       "score": 0.9113,
       "components": {
        "softness": 0.8387,
@@ -16920,7 +18574,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -16949,6 +18603,11 @@
        "share_of": "targets",
        "per_game": 0.33,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.714,
+        "recent": 0.741,
+        "games": 9
+       },
        "expected_tds": 0.41
       },
       "defense": {
@@ -16962,13 +18621,18 @@
       },
       "projection_base": 0.39,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.855,
+       "games": 9,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 24.0,
+       "implied": 24.5,
        "usual": 20.63,
-       "factor": 1.163
+       "factor": 1.187
       },
-      "projection": 0.45,
+      "projection": 0.39,
       "log": [
        0.0,
        0.0,
@@ -16980,7 +18644,7 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.3624,
+      "td_prob": 0.3229,
       "score": 0.8498,
       "components": {
        "softness": 0.8387,
@@ -16990,7 +18654,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17030,6 +18694,11 @@
         "season_per_game": 15.0,
         "season_share": 0.3913
        },
+       "snap_share": {
+        "season": 0.379,
+        "recent": 0.364,
+        "games": 9
+       },
        "recent_carries": 11.83,
        "season_carries": 12.0
       },
@@ -17045,6 +18714,11 @@
       "projection_base": 11.83,
       "projection_basis": "recent",
       "matchup_factor": 1.091,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
       "projection": 12.9,
       "log": [
        14.0,
@@ -17060,7 +18734,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17100,6 +18774,11 @@
         "season_per_game": 16.33,
         "season_share": 0.2841
        },
+       "snap_share": {
+        "season": 0.592,
+        "recent": 0.626,
+        "games": 6
+       },
        "recent_carries": 20.28,
        "season_carries": 20.5
       },
@@ -17115,6 +18794,11 @@
       "projection_base": 20.28,
       "projection_basis": "recent",
       "matchup_factor": 1.091,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
       "projection": 22.12,
       "log": [
        23.0,
@@ -17130,7 +18814,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17170,6 +18854,11 @@
         "season_per_game": 62.44,
         "season_share": 0.3913
        },
+       "snap_share": {
+        "season": 0.379,
+        "recent": 0.364,
+        "games": 9
+       },
        "recent_carries": 11.83,
        "season_carries": 12.0
       },
@@ -17185,6 +18874,11 @@
       "projection_base": 78.37,
       "projection_basis": "recent",
       "matchup_factor": 1.133,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
       "projection": 88.76,
       "log": [
        87.0,
@@ -17200,7 +18894,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17240,6 +18934,11 @@
         "season_per_game": 71.33,
         "season_share": 0.2841
        },
+       "snap_share": {
+        "season": 0.592,
+        "recent": 0.626,
+        "games": 6
+       },
        "recent_carries": 20.28,
        "season_carries": 20.5
       },
@@ -17255,6 +18954,11 @@
       "projection_base": 87.06,
       "projection_basis": "recent",
       "matchup_factor": 1.133,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
       "projection": 98.6,
       "log": [
        111.0,
@@ -17270,7 +18974,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17298,7 +19002,12 @@
        "share": 0.557,
        "share_of": "targets",
        "per_game": 3.67,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.676,
+        "recent": 0.601,
+        "games": 9
+       }
       },
       "defense": {
        "team": "SEA",
@@ -17311,8 +19020,23 @@
       },
       "projection_base": 3.67,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.995,
+       "games": 9,
+       "typical": 3.06,
+       "prior": {
+        "per_game": 4.0,
+        "games": 15,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.023,
-      "projection": 3.76,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
+      "projection": 3.74,
       "log": [
        4.0,
        1.0,
@@ -17334,7 +19058,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17363,6 +19087,11 @@
        "share_of": "targets",
        "per_game": 0.38,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.667,
+        "recent": 0.584,
+        "games": 13
+       },
        "expected_tds": 0.24
       },
       "defense": {
@@ -17376,13 +19105,23 @@
       },
       "projection_base": 0.28,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.98,
+       "games": 13,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 25.0,
        "usual": 23.87,
-       "factor": 1.068
+       "factor": 1.048
       },
-      "projection": 0.3,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
+      "projection": 0.29,
       "log": [
        0.0,
        0.0,
@@ -17398,7 +19137,7 @@
        0.0,
        1.0
       ],
-      "td_prob": 0.2592,
+      "td_prob": 0.2517,
       "score": 0.8191,
       "components": {
        "softness": 0.8387,
@@ -17408,7 +19147,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17437,6 +19176,11 @@
        "share_of": "targets",
        "per_game": 1.08,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.821,
+        "recent": 0.774,
+        "games": 13
+       },
        "expected_tds": 0.46
       },
       "defense": {
@@ -17450,13 +19194,23 @@
       },
       "projection_base": 0.65,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.776,
+       "games": 13,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 25.0,
        "usual": 23.87,
-       "factor": 1.068
+       "factor": 1.048
       },
-      "projection": 0.69,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
+      "projection": 0.53,
       "log": [
        1.0,
        3.0,
@@ -17472,7 +19226,7 @@
        0.0,
        3.0
       ],
-      "td_prob": 0.4984,
+      "td_prob": 0.4114,
       "score": 0.9274,
       "components": {
        "softness": 0.8387,
@@ -17482,7 +19236,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17511,6 +19265,11 @@
        "share_of": "targets",
        "per_game": 119.08,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.821,
+        "recent": 0.774,
+        "games": 13
+       },
        "expected_per_game": 80.98
       },
       "defense": {
@@ -17524,8 +19283,23 @@
       },
       "projection_base": 100.03,
       "projection_basis": "opportunity",
+      "regression": {
+       "factor": 0.981,
+       "games": 13,
+       "typical": 30.24,
+       "prior": {
+        "per_game": 105.47,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.083,
-      "projection": 108.36,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
+      "projection": 106.35,
       "log": [
        122.0,
        155.0,
@@ -17551,7 +19325,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17579,7 +19353,12 @@
        "share": 0.5658,
        "share_of": "targets",
        "per_game": 7.31,
-       "unit": "rec"
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.821,
+        "recent": 0.774,
+        "games": 13
+       }
       },
       "defense": {
        "team": "PHI",
@@ -17592,8 +19371,22 @@
       },
       "projection_base": 7.31,
       "projection_basis": "average",
+      "regression": {
+       "factor": 0.843,
+       "games": 13,
+       "prior": {
+        "per_game": 7.0,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.049,
-      "projection": 7.67,
+      "weather": {
+       "wind_mph": 4.2,
+       "temp_f": 39.3,
+       "factor": 1.0
+      },
+      "projection": 6.47,
       "log": [
        8.0,
        9.0,
@@ -17619,7 +19412,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17648,6 +19441,11 @@
        "share_of": "carries",
        "per_game": 1.23,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.704,
+        "recent": 0.741,
+        "games": 13
+       },
        "expected_tds": 0.91
       },
       "defense": {
@@ -17661,13 +19459,23 @@
       },
       "projection_base": 1.13,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.949,
+       "games": 13,
+       "typical": 0.35,
+       "prior": {
+        "per_game": 1.07,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.144,
       "game_script": {
        "implied": 30.5,
        "usual": 25.98,
        "factor": 1.174
       },
-      "projection": 1.52,
+      "projection": 1.45,
       "log": [
        0.0,
        2.0,
@@ -17683,7 +19491,7 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.7813,
+      "td_prob": 0.7654,
       "score": 0.8842,
       "components": {
        "softness": 0.8387,
@@ -17693,7 +19501,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17722,6 +19530,11 @@
        "share_of": "carries",
        "per_game": 13.15,
        "unit": "att",
+       "snap_share": {
+        "season": 0.704,
+        "recent": 0.741,
+        "games": 13
+       },
        "recent_carries": 13.78,
        "season_carries": 13.15
       },
@@ -17736,8 +19549,19 @@
       },
       "projection_base": 13.78,
       "projection_basis": "recent",
+      "regression": {
+       "factor": 1.012,
+       "games": 13,
+       "typical": 11.71,
+       "prior": {
+        "per_game": 18.29,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.039,
-      "projection": 14.32,
+      "snap_factor": 1.053,
+      "projection": 15.25,
       "log": [
        10.0,
        10.0,
@@ -17763,7 +19587,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T18:20:50Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17792,6 +19616,11 @@
        "share_of": "targets",
        "per_game": 55.69,
        "unit": "yds",
+       "snap_share": {
+        "season": 0.812,
+        "recent": 0.865,
+        "games": 13
+       },
        "expected_per_game": 48.98
       },
       "defense": {
@@ -17832,7 +19661,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-15T08:31:23Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17855,12 +19684,17 @@
        "position": "WR",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 10,
        "share": 0.3424,
        "share_of": "targets",
        "per_game": 0.4,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.568,
+        "recent": 0.609,
+        "games": 10
+       },
        "expected_tds": 0.46
       },
       "defense": {
@@ -17874,13 +19708,18 @@
       },
       "projection_base": 0.44,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.824,
+       "games": 10,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
        "implied": 30.5,
        "usual": 25.98,
        "factor": 1.174
       },
-      "projection": 0.52,
+      "projection": 0.43,
       "log": [
        1.0,
        0.0,
@@ -17893,7 +19732,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4055,
+      "td_prob": 0.3495,
       "score": 0.8908,
       "components": {
        "softness": 0.8387,
@@ -17903,7 +19742,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17926,12 +19765,17 @@
        "position": "WR",
        "role": "secondary",
        "depth": 2,
-       "status": "active",
+       "status": "Questionable",
        "games": 9,
        "share": 0.2337,
        "share_of": "targets",
        "per_game": 0.55,
        "unit": "TD",
+       "snap_share": {
+        "season": 0.577,
+        "recent": 0.557,
+        "games": 9
+       },
        "expected_tds": 0.31
       },
       "defense": {
@@ -17945,13 +19789,18 @@
       },
       "projection_base": 0.38,
       "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.858,
+       "games": 9,
+       "typical": 0.27
+      },
       "matchup_factor": 1.0,
       "game_script": {
        "implied": 30.5,
        "usual": 25.98,
        "factor": 1.174
       },
-      "projection": 0.45,
+      "projection": 0.38,
       "log": [
        1.0,
        0.0,
@@ -17963,7 +19812,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.3624,
+      "td_prob": 0.3161,
       "score": 0.8425,
       "components": {
        "softness": 0.8387,
@@ -17973,7 +19822,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-16T20:14:48Z",
+     "snapshot_at": "2026-12-17T17:10:49Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -17990,10 +19839,26 @@
     "ev_scale": 0.1,
     "fair_ceiling": 0.8,
     "model_weight": 0.5,
-    "hit_prior_games": 4,
+    "hit_prior_games": 32,
+    "spread_prior_games": 16,
     "yards_cv": {
-     "passing_yards": 0.3,
+     "qb_passing_yards": 0.35,
+     "qb_rushing_yards": 0.7,
+     "rb_rushing_yards": 0.6,
+     "rb_receiving_yards": 1.2,
+     "wr_receiving_yards": 1.1,
+     "te_receiving_yards": 0.7,
+     "passing_yards": 0.35,
+     "rushing_yards": 0.6,
+     "receiving_yards": 1.1,
      "default": 0.6
+    },
+    "count_dispersion": {
+     "wr_receptions": 1.25,
+     "te_receptions": 1.25,
+     "rb_receptions": 2.0,
+     "rb_carries": 2.0,
+     "qb_passing_tds": 0.8
     }
    }
   }
