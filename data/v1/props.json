@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-18T03:27:24Z",
+ "generated_at": "2026-12-18T09:56:31Z",
  "week": 15,
  "max_softness_rank": 10,
  "weights": {
@@ -65,7 +65,7 @@
      "recent": 0.774,
      "games": 13
     },
-    "expected_per_game": 80.98
+    "expected_per_game": 81.04
    },
    "defense": {
     "team": "PHI",
@@ -76,12 +76,12 @@
     "current": 182.46,
     "prior": 137.06
    },
-   "projection_base": 100.03,
+   "projection_base": 100.06,
    "projection_basis": "opportunity",
    "regression": {
-    "factor": 0.981,
+    "factor": 0.982,
     "games": 13,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 105.47,
      "games": 17,
@@ -90,11 +90,11 @@
    },
    "matchup_factor": 1.083,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
-   "projection": 106.35,
+   "projection": 106.37,
    "log": [
     122.0,
     155.0,
@@ -170,7 +170,7 @@
    "matchup_factor": 1.07,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.989
    },
    "projection": 5.01,
@@ -197,6 +197,86 @@
     "confidence": 1.0
    },
    "rationale": "Washington allows 12.79 receptions per game to WRs (31st of 32). Drake London: 5.54 rec per game, 52% target share. Big averages tend to come back down: projection pulled 15% toward his 2025 5.7 receptions a game."
+  },
+  {
+   "id": "2026_15_BAL_PIT~rb_receptions~00-0034975",
+   "game_id": "2026_15_BAL_PIT",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "RB",
+   "player": {
+    "id": "00-0034975",
+    "name": "Justice Hill",
+    "team": "BAL",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.6216,
+    "share_of": "targets",
+    "per_game": 2.62,
+    "unit": "rec",
+    "snap_share": {
+     "season": 0.451,
+     "recent": 0.456,
+     "games": 13
+    }
+   },
+   "defense": {
+    "team": "PIT",
+    "allowed_per_game": 5.35,
+    "softness_rank": 1,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 5.62,
+    "prior": 4.47
+   },
+   "projection_base": 2.62,
+   "projection_basis": "average",
+   "regression": {
+    "factor": 0.951,
+    "games": 13,
+    "typical": 1.85,
+    "prior": {
+     "per_game": 2.1,
+     "games": 10,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.118,
+   "weather": {
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 1.0
+   },
+   "projection": 2.78,
+   "log": [
+    1.0,
+    2.0,
+    0.0,
+    2.0,
+    2.0,
+    3.0,
+    3.0,
+    4.0,
+    3.0,
+    5.0,
+    4.0,
+    2.0,
+    3.0
+   ],
+   "td_prob": null,
+   "score": 0.9682,
+   "components": {
+    "softness": 1.0,
+    "usage": 0.9091,
+    "confidence": 1.0
+   },
+   "rationale": "Pittsburgh allows 5.35 receptions per game to RBs (32nd of 32). Justice Hill: 2.62 rec per game, 62% target share."
   },
   {
    "id": "2026_15_BAL_PIT~wr_receptions~00-0039064",
@@ -248,11 +328,11 @@
    },
    "matchup_factor": 1.067,
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.989
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.992
    },
-   "projection": 4.85,
+   "projection": 4.87,
    "log": [
     5.0,
     5.0,
@@ -327,13 +407,13 @@
    },
    "projection_base": 68.11,
    "projection_basis": "recent",
-   "matchup_factor": 1.194,
+   "matchup_factor": 1.195,
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
-   "projection": 81.3,
+   "projection": 81.36,
    "log": [
     100.0,
     88.0,
@@ -396,20 +476,20 @@
    "regression": {
     "factor": 0.916,
     "games": 13,
-    "typical": 1.84,
+    "typical": 1.85,
     "prior": {
      "per_game": 4.06,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.073,
+   "matchup_factor": 1.072,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 4.61,
+   "projection": 4.6,
    "log": [
     5.0,
     3.0,
@@ -426,13 +506,94 @@
     4.0
    ],
    "td_prob": null,
-   "score": 0.955,
+   "score": 0.9573,
    "components": {
     "softness": 0.9355,
-    "usage": 0.9545,
+    "usage": 0.961,
     "confidence": 1.0
    },
    "rationale": "Carolina allows 4.92 receptions per game to RBs (30th of 32). Chase Brown: 4.69 rec per game, 79% target share. Big averages tend to come back down: projection pulled 8% toward his 2025 (4.1) and the typical 1.8 receptions a game."
+  },
+  {
+   "id": "2026_15_BAL_PIT~rb_receiving_yards~00-0034975",
+   "game_id": "2026_15_BAL_PIT",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "RB",
+   "player": {
+    "id": "00-0034975",
+    "name": "Justice Hill",
+    "team": "BAL",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.6216,
+    "share_of": "targets",
+    "per_game": 16.23,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.451,
+     "recent": 0.456,
+     "games": 13
+    },
+    "expected_per_game": 19.37
+   },
+   "defense": {
+    "team": "PIT",
+    "allowed_per_game": 39.04,
+    "softness_rank": 2,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 41.46,
+    "prior": 31.18
+   },
+   "projection_base": 17.8,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 0.965,
+    "games": 13,
+    "typical": 9.64,
+    "prior": {
+     "per_game": 16.9,
+     "games": 10,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.105,
+   "weather": {
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 1.0
+   },
+   "projection": 18.99,
+   "log": [
+    10.0,
+    12.0,
+    0.0,
+    22.0,
+    5.0,
+    9.0,
+    26.0,
+    20.0,
+    7.0,
+    34.0,
+    27.0,
+    24.0,
+    15.0
+   ],
+   "td_prob": null,
+   "score": 0.9536,
+   "components": {
+    "softness": 0.9677,
+    "usage": 0.9091,
+    "confidence": 1.0
+   },
+   "rationale": "Pittsburgh allows 39.04 receiving yards per game to RBs (31st of 32). Justice Hill: 16.23 yds per game, 62% target share. His targets and air yards are worth 19.4 yds a game; the projection leans toward that."
   },
   {
    "id": "2026_15_ATL_WAS~te_anytime_td~00-0036970",
@@ -482,7 +643,7 @@
    },
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 1.0
    },
    "projection": 0.21,
@@ -537,7 +698,7 @@
      "recent": 0.74,
      "games": 13
     },
-    "expected_per_game": 33.48
+    "expected_per_game": 33.47
    },
    "defense": {
     "team": "WAS",
@@ -550,13 +711,13 @@
    },
    "projection_base": 30.62,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.14,
+   "matchup_factor": 1.139,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.983
    },
-   "projection": 34.32,
+   "projection": 34.3,
    "log": [
     0.0,
     15.0,
@@ -580,167 +741,6 @@
     "confidence": 1.0
    },
    "rationale": "Washington allows 68.98 receiving yards per game to TEs (31st of 32). Kyle Pitts: 27.77 yds per game, 68% target share. His targets and air yards are worth 33.5 yds a game; the projection leans toward that. On the field for 74% of snaps lately (season 65%)."
-  },
-  {
-   "id": "2026_15_BAL_PIT~rb_receiving_yards~00-0034975",
-   "game_id": "2026_15_BAL_PIT",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "RB",
-   "player": {
-    "id": "00-0034975",
-    "name": "Justice Hill",
-    "team": "BAL",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.6216,
-    "share_of": "targets",
-    "per_game": 16.23,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.451,
-     "recent": 0.456,
-     "games": 13
-    },
-    "expected_per_game": 19.3
-   },
-   "defense": {
-    "team": "PIT",
-    "allowed_per_game": 39.04,
-    "softness_rank": 2,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 41.46,
-    "prior": 31.18
-   },
-   "projection_base": 17.77,
-   "projection_basis": "opportunity",
-   "regression": {
-    "factor": 0.965,
-    "games": 13,
-    "typical": 9.57,
-    "prior": {
-     "per_game": 16.9,
-     "games": 10,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.108,
-   "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 1.0
-   },
-   "projection": 18.99,
-   "log": [
-    10.0,
-    12.0,
-    0.0,
-    22.0,
-    5.0,
-    9.0,
-    26.0,
-    20.0,
-    7.0,
-    34.0,
-    27.0,
-    24.0,
-    15.0
-   ],
-   "td_prob": null,
-   "score": 0.9514,
-   "components": {
-    "softness": 0.9677,
-    "usage": 0.9026,
-    "confidence": 1.0
-   },
-   "rationale": "Pittsburgh allows 39.04 receiving yards per game to RBs (31st of 32). Justice Hill: 16.23 yds per game, 62% target share. His targets and air yards are worth 19.3 yds a game; the projection leans toward that."
-  },
-  {
-   "id": "2026_15_BAL_PIT~rb_receptions~00-0034975",
-   "game_id": "2026_15_BAL_PIT",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "RB",
-   "player": {
-    "id": "00-0034975",
-    "name": "Justice Hill",
-    "team": "BAL",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.6216,
-    "share_of": "targets",
-    "per_game": 2.62,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.451,
-     "recent": 0.456,
-     "games": 13
-    }
-   },
-   "defense": {
-    "team": "PIT",
-    "allowed_per_game": 5.35,
-    "softness_rank": 2,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 5.62,
-    "prior": 4.47
-   },
-   "projection_base": 2.62,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.951,
-    "games": 13,
-    "typical": 1.84,
-    "prior": {
-     "per_game": 2.1,
-     "games": 10,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.118,
-   "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 1.0
-   },
-   "projection": 2.79,
-   "log": [
-    1.0,
-    2.0,
-    0.0,
-    2.0,
-    2.0,
-    3.0,
-    3.0,
-    4.0,
-    3.0,
-    5.0,
-    4.0,
-    2.0,
-    3.0
-   ],
-   "td_prob": null,
-   "score": 0.9514,
-   "components": {
-    "softness": 0.9677,
-    "usage": 0.9026,
-    "confidence": 1.0
-   },
-   "rationale": "Pittsburgh allows 5.35 receptions per game to RBs (31st of 32). Justice Hill: 2.62 rec per game, 62% target share."
   },
   {
    "id": "2026_15_CIN_CAR~wr_receptions~00-0036900",
@@ -792,8 +792,8 @@
    },
    "matchup_factor": 1.063,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
    "projection": 6.35,
@@ -935,19 +935,19 @@
    "projection_base": 3.0,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.123,
+    "factor": 1.125,
     "games": 13,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 5.18,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.081,
+   "matchup_factor": 1.08,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.986
    },
    "projection": 3.59,
@@ -974,6 +974,87 @@
     "confidence": 1.0
    },
    "rationale": "Washington allows 6.07 receptions per game to TEs (30th of 32). Kyle Pitts: 3 rec per game, 68% target share. On the field for 74% of snaps lately (season 65%)."
+  },
+  {
+   "id": "2026_15_BAL_PIT~wr_receiving_yards~00-0035640",
+   "game_id": "2026_15_BAL_PIT",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "wr_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "WR",
+   "player": {
+    "id": "00-0035640",
+    "name": "DK Metcalf",
+    "team": "PIT",
+    "position": "WR",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.4027,
+    "share_of": "targets",
+    "per_game": 47.69,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.897,
+     "recent": 0.873,
+     "games": 13
+    },
+    "expected_per_game": 61.75
+   },
+   "defense": {
+    "team": "BAL",
+    "allowed_per_game": 168.14,
+    "softness_rank": 4,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 167.69,
+    "prior": 169.59
+   },
+   "projection_base": 54.72,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 0.989,
+    "games": 13,
+    "typical": 30.71,
+    "prior": {
+     "per_game": 56.67,
+     "games": 15,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.072,
+   "weather": {
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.987
+   },
+   "projection": 57.24,
+   "log": [
+    40.0,
+    27.0,
+    31.0,
+    115.0,
+    12.0,
+    93.0,
+    56.0,
+    4.0,
+    54.0,
+    2.0,
+    36.0,
+    59.0,
+    91.0
+   ],
+   "td_prob": null,
+   "score": 0.9316,
+   "components": {
+    "softness": 0.9032,
+    "usage": 0.9289,
+    "confidence": 1.0
+   },
+   "rationale": "Baltimore allows 168.14 receiving yards per game to WRs (29th of 32). DK Metcalf: 47.69 yds per game, 40% target share. His targets and air yards are worth 61.8 yds a game; the projection leans toward that."
   },
   {
    "id": "2026_15_CLE_NYG~wr_anytime_td~00-0041037",
@@ -1016,9 +1097,9 @@
    "projection_base": 0.33,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.926,
+    "factor": 0.923,
     "games": 12,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -1027,8 +1108,8 @@
     "factor": 1.047
    },
    "weather": {
-    "wind_mph": 11.1,
-    "temp_f": 44.9,
+    "wind_mph": 11.5,
+    "temp_f": 45.0,
     "factor": 1.0
    },
    "projection": 0.32,
@@ -1047,94 +1128,13 @@
     0.0
    ],
    "td_prob": 0.2739,
-   "score": 0.9342,
+   "score": 0.9298,
    "components": {
     "softness": 0.9677,
-    "usage": 0.8536,
+    "usage": 0.841,
     "confidence": 1.0
    },
    "rationale": "New York allows 1.24 touchdowns per game to WRs (31st of 32). Denzel Boston: 0.25 TD per game, 29% target share. Where his carries and targets happen is worth 0.36 TDs a game (he has scored 0.25); the projection leans toward that. On the field for 60% of snaps lately (season 81%)."
-  },
-  {
-   "id": "2026_15_BAL_PIT~wr_receiving_yards~00-0035640",
-   "game_id": "2026_15_BAL_PIT",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "WR",
-   "player": {
-    "id": "00-0035640",
-    "name": "DK Metcalf",
-    "team": "PIT",
-    "position": "WR",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.4027,
-    "share_of": "targets",
-    "per_game": 47.69,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.897,
-     "recent": 0.873,
-     "games": 13
-    },
-    "expected_per_game": 61.7
-   },
-   "defense": {
-    "team": "BAL",
-    "allowed_per_game": 168.14,
-    "softness_rank": 4,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 167.69,
-    "prior": 169.59
-   },
-   "projection_base": 54.7,
-   "projection_basis": "opportunity",
-   "regression": {
-    "factor": 0.988,
-    "games": 13,
-    "typical": 30.24,
-    "prior": {
-     "per_game": 56.67,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.072,
-   "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.983
-   },
-   "projection": 56.97,
-   "log": [
-    40.0,
-    27.0,
-    31.0,
-    115.0,
-    12.0,
-    93.0,
-    56.0,
-    4.0,
-    54.0,
-    2.0,
-    36.0,
-    59.0,
-    91.0
-   ],
-   "td_prob": null,
-   "score": 0.933,
-   "components": {
-    "softness": 0.9032,
-    "usage": 0.9331,
-    "confidence": 1.0
-   },
-   "rationale": "Baltimore allows 168.14 receiving yards per game to WRs (29th of 32). DK Metcalf: 47.69 yds per game, 40% target share. His targets and air yards are worth 61.7 yds a game; the projection leans toward that."
   },
   {
    "id": "2026_15_DEN_LV~rb_rushing_yards~00-0041496",
@@ -1180,11 +1180,11 @@
    "regression": {
     "factor": 0.958,
     "games": 9,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.209,
+   "matchup_factor": 1.21,
    "snap_factor": 1.064,
-   "projection": 70.54,
+   "projection": 70.56,
    "log": [
     0.0,
     39.0,
@@ -1262,8 +1262,8 @@
     "factor": 0.89
    },
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
    "projection": 0.41,
@@ -1340,11 +1340,11 @@
    "projection_basis": "recent",
    "matchup_factor": 1.059,
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
-   "projection": 15.48,
+   "projection": 15.49,
    "log": [
     9.0,
     18.0,
@@ -1406,9 +1406,9 @@
    "projection_base": 0.65,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.776,
+    "factor": 0.775,
     "games": 13,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -1417,11 +1417,11 @@
     "factor": 1.048
    },
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
-   "projection": 0.53,
+   "projection": 0.52,
    "log": [
     1.0,
     3.0,
@@ -1437,80 +1437,14 @@
     0.0,
     3.0
    ],
-   "td_prob": 0.4114,
+   "td_prob": 0.4055,
    "score": 0.9274,
    "components": {
     "softness": 0.8387,
     "usage": 1.0,
     "confidence": 1.0
    },
-   "rationale": "Philadelphia allows 1.08 touchdowns per game to WRs (27th of 32). Jaxon Smith-Njigba: 1.08 TD per game, 57% target share. Where his carries and targets happen is worth 0.46 TDs a game (he has scored 1.08); the projection leans toward that. Big averages tend to come back down: projection pulled 22% toward 0.27 touchdowns a game."
-  },
-  {
-   "id": "2026_15_SF_LAC~te_receiving_yards~00-0033288",
-   "game_id": "2026_15_SF_LAC",
-   "week": 15,
-   "kickoff": "2026-12-18T01:15:00Z",
-   "market": "te_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "TE",
-   "player": {
-    "id": "00-0033288",
-    "name": "George Kittle",
-    "team": "SF",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.8817,
-    "share_of": "targets",
-    "per_game": 55.69,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.812,
-     "recent": 0.865,
-     "games": 13
-    },
-    "expected_per_game": 48.98
-   },
-   "defense": {
-    "team": "LAC",
-    "allowed_per_game": 60.39,
-    "softness_rank": 6,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 66.0,
-    "prior": 42.18
-   },
-   "projection_base": 52.33,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.067,
-   "projection": 55.82,
-   "log": [
-    12.0,
-    80.0,
-    82.0,
-    70.0,
-    24.0,
-    69.0,
-    88.0,
-    58.0,
-    74.0,
-    34.0,
-    55.0,
-    58.0,
-    20.0
-   ],
-   "td_prob": null,
-   "score": 0.9248,
-   "components": {
-    "softness": 0.8387,
-    "usage": 0.9924,
-    "confidence": 1.0
-   },
-   "rationale": "Los Angeles allows 60.39 receiving yards per game to TEs (27th of 32). George Kittle: 55.69 yds per game, 88% target share."
+   "rationale": "Philadelphia allows 1.08 touchdowns per game to WRs (27th of 32). Jaxon Smith-Njigba: 1.08 TD per game, 57% target share. Where his carries and targets happen is worth 0.46 TDs a game (he has scored 1.08); the projection leans toward that. Big averages tend to come back down: projection pulled 23% toward 0.26 touchdowns a game."
   },
   {
    "id": "2026_15_NYJ_ARI~qb_passing_tds~00-0030565",
@@ -1552,22 +1486,22 @@
    "projection_base": 1.31,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.051,
+    "factor": 1.045,
     "games": 13,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.27,
      "games": 15,
      "season": 2025
     }
    },
-   "matchup_factor": 1.162,
+   "matchup_factor": 1.16,
    "game_script": {
     "implied": 24.5,
     "usual": 20.63,
     "factor": 1.187
    },
-   "projection": 1.9,
+   "projection": 1.89,
    "log": [
     0.0,
     1.0,
@@ -1796,7 +1730,7 @@
    "regression": {
     "factor": 0.953,
     "games": 13,
-    "typical": 1.84,
+    "typical": 1.85,
     "prior": {
      "per_game": 2.19,
      "games": 16,
@@ -1821,10 +1755,10 @@
     3.0
    ],
    "td_prob": null,
-   "score": 0.917,
+   "score": 0.9192,
    "components": {
     "softness": 0.871,
-    "usage": 0.9286,
+    "usage": 0.9351,
     "confidence": 1.0
    },
    "rationale": "Los Angeles allows 4.79 receptions per game to RBs (28th of 32). Javonte Williams: 2.62 rec per game, 71% target share."
@@ -1873,7 +1807,7 @@
    "regression": {
     "factor": 0.965,
     "games": 13,
-    "typical": 11.71,
+    "typical": 11.68,
     "prior": {
      "per_game": 4.5,
      "games": 4,
@@ -1906,6 +1840,82 @@
     "confidence": 1.0
    },
    "rationale": "Arizona allows 25.55 carries per game to RBs (30th of 32). Braelon Allen: 13.31 att per game, 56% carry share."
+  },
+  {
+   "id": "2026_15_DAL_LA~rb_receiving_yards~00-0037840",
+   "game_id": "2026_15_DAL_LA",
+   "week": 15,
+   "kickoff": "2026-12-20T21:25:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "RB",
+   "player": {
+    "id": "00-0037840",
+    "name": "Kyren Williams",
+    "team": "LAR",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.6744,
+    "share_of": "targets",
+    "per_game": 22.08,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.638,
+     "recent": 0.614,
+     "games": 13
+    },
+    "expected_per_game": 28.7
+   },
+   "defense": {
+    "team": "DAL",
+    "allowed_per_game": 37.22,
+    "softness_rank": 5,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 35.38,
+    "prior": 43.18
+   },
+   "projection_base": 25.39,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 0.918,
+    "games": 13,
+    "typical": 9.64,
+    "prior": {
+     "per_game": 16.53,
+     "games": 17,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.079,
+   "projection": 25.15,
+   "log": [
+    24.0,
+    12.0,
+    70.0,
+    67.0,
+    27.0,
+    17.0,
+    22.0,
+    3.0,
+    16.0,
+    9.0,
+    19.0,
+    1.0,
+    0.0
+   ],
+   "td_prob": null,
+   "score": 0.9147,
+   "components": {
+    "softness": 0.871,
+    "usage": 0.9221,
+    "confidence": 1.0
+   },
+   "rationale": "Dallas allows 37.22 receiving yards per game to RBs (28th of 32). Kyren Williams: 22.08 yds per game, 67% target share. His targets and air yards are worth 28.7 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 8% toward his 2025 (17) and the typical 9.6 receiving yards a game."
   },
   {
    "id": "2026_15_DET_MIN~te_anytime_td~00-0035229",
@@ -2024,7 +2034,7 @@
      "recent": 0.712,
      "games": 12
     },
-    "expected_per_game": 52.14
+    "expected_per_game": 52.1
    },
    "defense": {
     "team": "DET",
@@ -2035,10 +2045,10 @@
     "current": 70.92,
     "prior": 54.82
    },
-   "projection_base": 54.84,
+   "projection_base": 54.83,
    "projection_basis": "opportunity",
    "matchup_factor": 1.124,
-   "projection": 61.67,
+   "projection": 61.62,
    "log": [
     43.5,
     35.0,
@@ -2063,80 +2073,74 @@
    "rationale": "Detroit allows 67.13 receiving yards per game to TEs (30th of 32). T.J. Hockenson: 57.55 yds per game, 84% target share. With Gavin Bartholomew out, his target share is estimated up from 70% to 84% (season 47.67 yds per game)."
   },
   {
-   "id": "2026_15_DAL_LA~rb_receiving_yards~00-0037840",
-   "game_id": "2026_15_DAL_LA",
+   "id": "2026_15_NO_TB~te_receiving_yards~00-0038129",
+   "game_id": "2026_15_NO_TB",
    "week": 15,
-   "kickoff": "2026-12-20T21:25:00Z",
-   "market": "rb_receiving_yards",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "te_receiving_yards",
    "market_label": "Receiving Yards",
    "metric": "receiving_yards",
-   "position": "RB",
+   "position": "TE",
    "player": {
-    "id": "00-0037840",
-    "name": "Kyren Williams",
-    "team": "LAR",
-    "position": "RB",
+    "id": "00-0038129",
+    "name": "Cade Otton",
+    "team": "TB",
+    "position": "TE",
     "role": "primary",
     "depth": 1,
     "status": "active",
-    "games": 13,
-    "share": 0.6744,
+    "games": 12,
+    "share": 0.8267,
     "share_of": "targets",
-    "per_game": 22.08,
+    "per_game": 33.5,
     "unit": "yds",
     "snap_share": {
-     "season": 0.638,
-     "recent": 0.614,
-     "games": 13
+     "season": 0.932,
+     "recent": 0.912,
+     "games": 12
     },
-    "expected_per_game": 28.42
+    "expected_per_game": 38.5
    },
    "defense": {
-    "team": "DAL",
-    "allowed_per_game": 37.22,
-    "softness_rank": 5,
+    "team": "NO",
+    "allowed_per_game": 59.79,
+    "softness_rank": 6,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 35.38,
-    "prior": 43.18
+    "current": 62.46,
+    "prior": 51.12
    },
-   "projection_base": 25.25,
+   "projection_base": 36.0,
    "projection_basis": "opportunity",
-   "regression": {
-    "factor": 0.918,
-    "games": 13,
-    "typical": 9.57,
-    "prior": {
-     "per_game": 16.53,
-     "games": 17,
-     "season": 2025
-    }
+   "matchup_factor": 1.061,
+   "weather": {
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
+    "factor": 1.0
    },
-   "matchup_factor": 1.082,
-   "projection": 25.07,
+   "projection": 38.19,
    "log": [
-    24.0,
-    12.0,
-    70.0,
-    67.0,
-    27.0,
-    17.0,
-    22.0,
-    3.0,
-    16.0,
-    9.0,
-    19.0,
-    1.0,
-    0.0
+    26.0,
+    38.0,
+    56.0,
+    37.0,
+    25.0,
+    4.0,
+    0.0,
+    25.0,
+    8.0,
+    60.0,
+    58.0,
+    65.0
    ],
    "td_prob": null,
-   "score": 0.9124,
+   "score": 0.9115,
    "components": {
-    "softness": 0.871,
-    "usage": 0.9156,
+    "softness": 0.8387,
+    "usage": 0.9545,
     "confidence": 1.0
    },
-   "rationale": "Dallas allows 37.22 receiving yards per game to RBs (28th of 32). Kyren Williams: 22.08 yds per game, 67% target share. His targets and air yards are worth 28.4 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 8% toward his 2025 (17) and the typical 9.6 receiving yards a game."
+   "rationale": "New Orleans allows 59.79 receiving yards per game to TEs (27th of 32). Cade Otton: 33.5 yds per game, 83% target share."
   },
   {
    "id": "2026_15_NYJ_ARI~wr_anytime_td~00-0037740",
@@ -2179,9 +2183,9 @@
    "projection_base": 0.37,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.889,
+    "factor": 0.887,
     "games": 12,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -2205,84 +2209,13 @@
     0.0
    ],
    "td_prob": 0.3229,
-   "score": 0.9113,
+   "score": 0.9098,
    "components": {
     "softness": 0.8387,
-    "usage": 0.954,
+    "usage": 0.9498,
     "confidence": 1.0
    },
-   "rationale": "Arizona allows 1.08 touchdowns per game to WRs (27th of 32). Garrett Wilson: 0.25 TD per game, 44% target share. Where his carries and targets happen is worth 0.42 TDs a game (he has scored 0.25); the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward 0.27 touchdowns a game. Vegas expects New York to score 24.5, above their usual 20.6."
-  },
-  {
-   "id": "2026_15_CIN_CAR~te_receiving_yards~00-0037005",
-   "game_id": "2026_15_CIN_CAR",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "te_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "TE",
-   "player": {
-    "id": "00-0037005",
-    "name": "Tommy Tremble",
-    "team": "CAR",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.3968,
-    "share_of": "targets",
-    "per_game": 29.0,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.658,
-     "recent": 0.789,
-     "games": 13
-    },
-    "expected_per_game": 25.01
-   },
-   "defense": {
-    "team": "CIN",
-    "allowed_per_game": 76.16,
-    "softness_rank": 1,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 73.46,
-    "prior": 84.94
-   },
-   "projection_base": 27.01,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.198,
-   "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
-    "factor": 1.0
-   },
-   "projection": 32.34,
-   "log": [
-    25.0,
-    4.0,
-    41.0,
-    12.0,
-    46.0,
-    8.0,
-    19.0,
-    24.0,
-    48.0,
-    18.0,
-    5.0,
-    40.0,
-    87.0
-   ],
-   "td_prob": null,
-   "score": 0.9072,
-   "components": {
-    "softness": 1.0,
-    "usage": 0.7348,
-    "confidence": 1.0
-   },
-   "rationale": "Cincinnati allows 76.16 receiving yards per game to TEs (32nd of 32). Tommy Tremble: 29 yds per game, 40% target share. On the field for 79% of snaps lately (season 66%)."
+   "rationale": "Arizona allows 1.08 touchdowns per game to WRs (27th of 32). Garrett Wilson: 0.25 TD per game, 44% target share. Where his carries and targets happen is worth 0.42 TDs a game (he has scored 0.25); the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward 0.26 touchdowns a game. Vegas expects New York to score 24.5, above their usual 20.6."
   },
   {
    "id": "2026_15_DEN_LV~qb_passing_tds~00-0039732",
@@ -2324,22 +2257,22 @@
    "projection_base": 1.23,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.116,
+    "factor": 1.11,
     "games": 13,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.47,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.13,
+   "matchup_factor": 1.128,
    "game_script": {
     "implied": 26.25,
     "usual": 22.94,
     "factor": 1.144
    },
-   "projection": 1.77,
+   "projection": 1.76,
    "log": [
     1.0,
     1.0,
@@ -2365,157 +2298,75 @@
    "rationale": "Las Vegas allows 1.91 passing touchdowns per game to QBs (29th of 32). Bo Nix: 1.23 TD per game, 100% of the team's pass attempts. Vegas expects Denver to score 26.2, above their usual 22.9."
   },
   {
-   "id": "2026_15_DEN_LV~wr_receiving_yards~00-0036613",
-   "game_id": "2026_15_DEN_LV",
+   "id": "2026_15_CIN_CAR~te_receiving_yards~00-0037005",
+   "game_id": "2026_15_CIN_CAR",
    "week": 15,
-   "kickoff": "2026-12-20T21:25:00Z",
-   "market": "wr_receiving_yards",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "te_receiving_yards",
    "market_label": "Receiving Yards",
    "metric": "receiving_yards",
-   "position": "WR",
+   "position": "TE",
    "player": {
-    "id": "00-0036613",
-    "name": "Jaylen Waddle",
-    "team": "DEN",
-    "position": "WR",
+    "id": "00-0037005",
+    "name": "Tommy Tremble",
+    "team": "CAR",
+    "position": "TE",
     "role": "primary",
     "depth": 1,
     "status": "active",
     "games": 13,
-    "share": 0.3304,
+    "share": 0.3968,
     "share_of": "targets",
-    "per_game": 42.46,
+    "per_game": 29.0,
     "unit": "yds",
     "snap_share": {
-     "season": 0.582,
-     "recent": 0.555,
+     "season": 0.658,
+     "recent": 0.789,
      "games": 13
     },
-    "expected_per_game": 46.17
+    "expected_per_game": 25.01
    },
    "defense": {
-    "team": "LV",
-    "allowed_per_game": 162.47,
-    "softness_rank": 5,
+    "team": "CIN",
+    "allowed_per_game": 76.16,
+    "softness_rank": 1,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 167.15,
-    "prior": 147.24
+    "current": 73.46,
+    "prior": 84.94
    },
-   "projection_base": 44.31,
+   "projection_base": 27.01,
    "projection_basis": "opportunity",
-   "regression": {
-    "factor": 1.031,
-    "games": 13,
-    "typical": 30.24,
-    "prior": {
-     "per_game": 56.88,
-     "games": 16,
-     "season": 2025
-    }
+   "matchup_factor": 1.197,
+   "weather": {
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
+    "factor": 1.0
    },
-   "matchup_factor": 1.054,
-   "projection": 48.15,
+   "projection": 32.33,
    "log": [
-    2.0,
-    138.0,
-    10.0,
-    35.0,
+    25.0,
+    4.0,
+    41.0,
+    12.0,
+    46.0,
+    8.0,
     19.0,
     24.0,
     48.0,
-    39.0,
-    22.0,
-    61.0,
-    53.0,
-    44.0,
-    57.0
+    18.0,
+    5.0,
+    40.0,
+    87.0
    ],
    "td_prob": null,
-   "score": 0.9024,
+   "score": 0.9046,
    "components": {
-    "softness": 0.871,
-    "usage": 0.887,
+    "softness": 1.0,
+    "usage": 0.7273,
     "confidence": 1.0
    },
-   "rationale": "Las Vegas allows 162.47 receiving yards per game to WRs (28th of 32). Jaylen Waddle: 42.46 yds per game, 33% target share."
-  },
-  {
-   "id": "2026_15_CIN_CAR~wr_receptions~00-0036410",
-   "game_id": "2026_15_CIN_CAR",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "WR",
-   "player": {
-    "id": "00-0036410",
-    "name": "Tee Higgins",
-    "team": "CIN",
-    "position": "WR",
-    "role": "secondary",
-    "depth": 2,
-    "status": "active",
-    "games": 11,
-    "share": 0.2929,
-    "share_of": "targets",
-    "per_game": 5.27,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.794,
-     "recent": 0.798,
-     "games": 11
-    }
-   },
-   "defense": {
-    "team": "CAR",
-    "allowed_per_game": 12.62,
-    "softness_rank": 4,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 13.46,
-    "prior": 9.88
-   },
-   "projection_base": 5.27,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.804,
-    "games": 11,
-    "prior": {
-     "per_game": 3.93,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.063,
-   "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
-    "factor": 1.0
-   },
-   "projection": 4.5,
-   "log": [
-    3.0,
-    5.0,
-    6.0,
-    11.0,
-    2.0,
-    6.0,
-    10.0,
-    5.0,
-    5.0,
-    2.0,
-    3.0
-   ],
-   "td_prob": null,
-   "score": 0.9023,
-   "components": {
-    "softness": 0.9032,
-    "usage": 0.8452,
-    "confidence": 1.0
-   },
-   "rationale": "Carolina allows 12.62 receptions per game to WRs (29th of 32). Tee Higgins: 5.27 rec per game, 29% target share. Big averages tend to come back down: projection pulled 20% toward his 2025 3.9 receptions a game."
+   "rationale": "Cincinnati allows 76.16 receiving yards per game to TEs (32nd of 32). Tommy Tremble: 29 yds per game, 40% target share. On the field for 79% of snaps lately (season 66%)."
   },
   {
    "id": "2026_15_CIN_CAR~te_receiving_yards~00-0031610",
@@ -2544,7 +2395,7 @@
      "recent": 0.542,
      "games": 12
     },
-    "expected_per_game": 34.0
+    "expected_per_game": 33.97
    },
    "defense": {
     "team": "CIN",
@@ -2555,15 +2406,15 @@
     "current": 73.46,
     "prior": 84.94
    },
-   "projection_base": 34.09,
+   "projection_base": 34.07,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.198,
+   "matchup_factor": 1.197,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 40.82,
+   "projection": 40.79,
    "log": [
     28.0,
     33.0,
@@ -2579,10 +2430,10 @@
     31.0
    ],
    "td_prob": null,
-   "score": 0.9019,
+   "score": 0.8992,
    "components": {
     "softness": 1.0,
-    "usage": 0.7197,
+    "usage": 0.7121,
     "confidence": 1.0
    },
    "rationale": "Cincinnati allows 76.16 receiving yards per game to TEs (32nd of 32). Darren Waller: 34.17 yds per game, 38% target share."
@@ -2631,7 +2482,7 @@
    "regression": {
     "factor": 0.992,
     "games": 8,
-    "typical": 11.71,
+    "typical": 11.68,
     "prior": {
      "per_game": 15.19,
      "games": 16,
@@ -2640,7 +2491,7 @@
    },
    "matchup_factor": 1.071,
    "snap_factor": 0.929,
-   "projection": 13.84,
+   "projection": 13.83,
    "log": [
     22.0,
     16.0,
@@ -2687,7 +2538,7 @@
      "recent": 0.522,
      "games": 12
     },
-    "expected_per_game": 30.91
+    "expected_per_game": 30.89
    },
    "defense": {
     "team": "TB",
@@ -2702,11 +2553,11 @@
    "projection_basis": "opportunity",
    "matchup_factor": 1.078,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 34.18,
+   "projection": 34.15,
    "log": [
     54.0,
     66.0,
@@ -2772,20 +2623,20 @@
    "regression": {
     "factor": 1.011,
     "games": 13,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 276.88,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.045,
+   "matchup_factor": 1.044,
    "game_script": {
     "implied": 27.5,
     "usual": 25.25,
     "factor": 1.044
    },
-   "projection": 265.02,
+   "projection": 264.93,
    "log": [
     155.0,
     327.0,
@@ -2811,74 +2662,157 @@
    "rationale": "Dallas allows 253.05 passing yards per game to QBs (29th of 32). Matthew Stafford: 240.38 yds per game, 99% of the team's pass attempts."
   },
   {
-   "id": "2026_15_NO_TB~te_receiving_yards~00-0038129",
-   "game_id": "2026_15_NO_TB",
+   "id": "2026_15_DEN_LV~wr_receiving_yards~00-0036613",
+   "game_id": "2026_15_DEN_LV",
    "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "te_receiving_yards",
+   "kickoff": "2026-12-20T21:25:00Z",
+   "market": "wr_receiving_yards",
    "market_label": "Receiving Yards",
    "metric": "receiving_yards",
-   "position": "TE",
+   "position": "WR",
    "player": {
-    "id": "00-0038129",
-    "name": "Cade Otton",
-    "team": "TB",
-    "position": "TE",
+    "id": "00-0036613",
+    "name": "Jaylen Waddle",
+    "team": "DEN",
+    "position": "WR",
     "role": "primary",
     "depth": 1,
     "status": "active",
-    "games": 12,
-    "share": 0.8267,
+    "games": 13,
+    "share": 0.3304,
     "share_of": "targets",
-    "per_game": 33.5,
+    "per_game": 42.46,
     "unit": "yds",
     "snap_share": {
-     "season": 0.932,
-     "recent": 0.912,
-     "games": 12
+     "season": 0.582,
+     "recent": 0.555,
+     "games": 13
     },
-    "expected_per_game": 38.52
+    "expected_per_game": 46.2
    },
    "defense": {
-    "team": "NO",
-    "allowed_per_game": 59.79,
-    "softness_rank": 7,
+    "team": "LV",
+    "allowed_per_game": 162.47,
+    "softness_rank": 5,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 62.46,
-    "prior": 51.12
+    "current": 167.15,
+    "prior": 147.24
    },
-   "projection_base": 36.01,
+   "projection_base": 44.33,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.061,
-   "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
-    "factor": 1.0
+   "regression": {
+    "factor": 1.032,
+    "games": 13,
+    "typical": 30.71,
+    "prior": {
+     "per_game": 56.88,
+     "games": 16,
+     "season": 2025
+    }
    },
-   "projection": 38.21,
+   "matchup_factor": 1.053,
+   "projection": 48.18,
    "log": [
-    26.0,
-    38.0,
-    56.0,
-    37.0,
-    25.0,
-    4.0,
-    0.0,
-    25.0,
-    8.0,
-    60.0,
-    58.0,
-    65.0
+    2.0,
+    138.0,
+    10.0,
+    35.0,
+    19.0,
+    24.0,
+    48.0,
+    39.0,
+    22.0,
+    61.0,
+    53.0,
+    44.0,
+    57.0
    ],
    "td_prob": null,
-   "score": 0.897,
+   "score": 0.898,
    "components": {
-    "softness": 0.8065,
-    "usage": 0.9545,
+    "softness": 0.871,
+    "usage": 0.8745,
     "confidence": 1.0
    },
-   "rationale": "New Orleans allows 59.79 receiving yards per game to TEs (26th of 32). Cade Otton: 33.5 yds per game, 83% target share."
+   "rationale": "Las Vegas allows 162.47 receiving yards per game to WRs (28th of 32). Jaylen Waddle: 42.46 yds per game, 33% target share."
+  },
+  {
+   "id": "2026_15_CIN_CAR~wr_receptions~00-0036410",
+   "game_id": "2026_15_CIN_CAR",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "wr_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "WR",
+   "player": {
+    "id": "00-0036410",
+    "name": "Tee Higgins",
+    "team": "CIN",
+    "position": "WR",
+    "role": "secondary",
+    "depth": 2,
+    "status": "active",
+    "games": 11,
+    "share": 0.2929,
+    "share_of": "targets",
+    "per_game": 5.27,
+    "unit": "rec",
+    "snap_share": {
+     "season": 0.794,
+     "recent": 0.798,
+     "games": 11
+    }
+   },
+   "defense": {
+    "team": "CAR",
+    "allowed_per_game": 12.62,
+    "softness_rank": 4,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 13.46,
+    "prior": 9.88
+   },
+   "projection_base": 5.27,
+   "projection_basis": "average",
+   "regression": {
+    "factor": 0.804,
+    "games": 11,
+    "prior": {
+     "per_game": 3.93,
+     "games": 15,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.063,
+   "weather": {
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
+    "factor": 1.0
+   },
+   "projection": 4.5,
+   "log": [
+    3.0,
+    5.0,
+    6.0,
+    11.0,
+    2.0,
+    6.0,
+    10.0,
+    5.0,
+    5.0,
+    2.0,
+    3.0
+   ],
+   "td_prob": null,
+   "score": 0.8979,
+   "components": {
+    "softness": 0.9032,
+    "usage": 0.8326,
+    "confidence": 1.0
+   },
+   "rationale": "Carolina allows 12.62 receptions per game to WRs (29th of 32). Tee Higgins: 5.27 rec per game, 29% target share. Big averages tend to come back down: projection pulled 20% toward his 2025 3.9 receptions a game."
   },
   {
    "id": "2026_15_NE_KC~te_receptions~00-0033090",
@@ -2920,9 +2854,9 @@
    "projection_base": 3.38,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.997,
+    "factor": 0.998,
     "games": 13,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 3.53,
      "games": 17,
@@ -2931,11 +2865,11 @@
    },
    "matchup_factor": 1.071,
    "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
-    "factor": 0.824
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
+    "factor": 0.84
    },
-   "projection": 2.97,
+   "projection": 3.04,
    "log": [
     3.0,
     3.0,
@@ -2958,7 +2892,89 @@
     "usage": 0.8712,
     "confidence": 1.0
    },
-   "rationale": "Kansas City allows 5.96 receptions per game to TEs (28th of 32). Hunter Henry: 3.38 rec per game, 62% target share. Forecast 23 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 18%."
+   "rationale": "Kansas City allows 5.96 receptions per game to TEs (28th of 32). Hunter Henry: 3.38 rec per game, 62% target share. Forecast 21 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 16%."
+  },
+  {
+   "id": "2026_15_SF_LAC~rb_anytime_td~00-0033280",
+   "game_id": "2026_15_SF_LAC",
+   "week": 15,
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "rb_anytime_td",
+   "market_label": "Anytime TD",
+   "metric": "rushing_tds_receiving_tds",
+   "position": "RB",
+   "player": {
+    "id": "00-0033280",
+    "name": "Christian McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 14,
+    "share": 0.6,
+    "share_of": "carries",
+    "per_game": 1.22,
+    "unit": "TD",
+    "snap_share": {
+     "season": 0.704,
+     "recent": 0.741,
+     "games": 13
+    },
+    "expected_tds": 0.92
+   },
+   "defense": {
+    "team": "LAC",
+    "allowed_per_game": 1.21,
+    "softness_rank": 5,
+    "games": 14,
+    "blend_weight": 0.778,
+    "current": 1.36,
+    "prior": 0.71
+   },
+   "projection_base": 1.13,
+   "projection_basis": "expected_tds",
+   "regression": {
+    "factor": 0.953,
+    "games": 14,
+    "typical": 0.35,
+    "prior": {
+     "per_game": 1.07,
+     "games": 17,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.163,
+   "game_script": {
+    "implied": 30.0,
+    "usual": 25.98,
+    "factor": 1.155
+   },
+   "projection": 1.45,
+   "log": [
+    0.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    1.0,
+    2.0,
+    3.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "td_prob": 0.7654,
+   "score": 0.8965,
+   "components": {
+    "softness": 0.871,
+    "usage": 0.8701,
+    "confidence": 1.0
+   },
+   "rationale": "Los Angeles allows 1.21 touchdowns per game to RBs (28th of 32). Christian McCaffrey: 1.22 TD per game, 60% carry share. Where his carries and targets happen is worth 0.92 TDs a game (he has scored 1.22); the projection leans toward that. Vegas expects San Francisco to score 30.0, above their usual 26.0."
   },
   {
    "id": "2026_15_DEN_LV~rb_receiving_yards~00-0040122",
@@ -2987,7 +3003,7 @@
      "recent": 0.659,
      "games": 13
     },
-    "expected_per_game": 37.82
+    "expected_per_game": 38.15
    },
    "defense": {
     "team": "DEN",
@@ -2998,20 +3014,20 @@
     "current": 38.69,
     "prior": 21.24
    },
-   "projection_base": 42.06,
+   "projection_base": 42.23,
    "projection_basis": "opportunity",
    "regression": {
     "factor": 0.887,
     "games": 13,
-    "typical": 9.57,
+    "typical": 9.64,
     "prior": {
      "per_game": 20.35,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.043,
-   "projection": 38.91,
+   "matchup_factor": 1.04,
+   "projection": 38.97,
    "log": [
     45.0,
     15.0,
@@ -3034,7 +3050,74 @@
     "usage": 0.9935,
     "confidence": 1.0
    },
-   "rationale": "Denver allows 34.58 receiving yards per game to RBs (25th of 32). Ashton Jeanty: 46.31 yds per game, 86% target share. His targets and air yards are worth 37.8 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward his 2025 (20) and the typical 9.6 receiving yards a game."
+   "rationale": "Denver allows 34.58 receiving yards per game to RBs (25th of 32). Ashton Jeanty: 46.31 yds per game, 86% target share. His targets and air yards are worth 38.1 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward his 2025 (20) and the typical 9.6 receiving yards a game."
+  },
+  {
+   "id": "2026_15_SF_LAC~te_receiving_yards~00-0033288",
+   "game_id": "2026_15_SF_LAC",
+   "week": 15,
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "te_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "TE",
+   "player": {
+    "id": "00-0033288",
+    "name": "George Kittle",
+    "team": "SF",
+    "position": "TE",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 14,
+    "share": 0.8889,
+    "share_of": "targets",
+    "per_game": 54.43,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.812,
+     "recent": 0.865,
+     "games": 13
+    },
+    "expected_per_game": 49.17
+   },
+   "defense": {
+    "team": "LAC",
+    "allowed_per_game": 59.15,
+    "softness_rank": 8,
+    "games": 14,
+    "blend_weight": 0.778,
+    "current": 64.0,
+    "prior": 42.18
+   },
+   "projection_base": 51.8,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.055,
+   "projection": 54.65,
+   "log": [
+    12.0,
+    80.0,
+    82.0,
+    70.0,
+    24.0,
+    69.0,
+    88.0,
+    58.0,
+    74.0,
+    34.0,
+    55.0,
+    58.0,
+    20.0,
+    38.0
+   ],
+   "td_prob": null,
+   "score": 0.8957,
+   "components": {
+    "softness": 0.7742,
+    "usage": 0.9924,
+    "confidence": 1.0
+   },
+   "rationale": "Los Angeles allows 59.15 receiving yards per game to TEs (25th of 32). George Kittle: 54.43 yds per game, 89% target share."
   },
   {
    "id": "2026_15_DAL_LA~wr_receiving_yards~00-0040590",
@@ -3074,7 +3157,7 @@
      "recent": 0.792,
      "games": 12
     },
-    "expected_per_game": 43.38
+    "expected_per_game": 43.41
    },
    "defense": {
     "team": "DAL",
@@ -3085,9 +3168,9 @@
     "current": 168.46,
     "prior": 171.0
    },
-   "projection_base": 50.44,
+   "projection_base": 50.45,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.075,
+   "matchup_factor": 1.074,
    "projection": 54.21,
    "log": [
     81.0,
@@ -3221,11 +3304,11 @@
    "regression": {
     "factor": 0.901,
     "games": 13,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.181,
+   "matchup_factor": 1.182,
    "snap_factor": 1.25,
-   "projection": 113.4,
+   "projection": 113.45,
    "log": [
     54.0,
     79.0,
@@ -3251,77 +3334,70 @@
    "rationale": "Dallas allows 110.63 rushing yards per game to RBs (29th of 32). Blake Corum: 71.62 yds per game, 48% carry share. Recent carries: 15.1 a game (season 12.7), so the projection uses those. Big averages tend to come back down: projection pulled 10% toward 49 rushing yards a game. On the field for 51% of snaps lately (season 40%)."
   },
   {
-   "id": "2026_15_SF_LAC~wr_anytime_td~00-0031408",
-   "game_id": "2026_15_SF_LAC",
+   "id": "2026_15_NYJ_ARI~te_receiving_yards~00-0037744",
+   "game_id": "2026_15_NYJ_ARI",
    "week": 15,
-   "kickoff": "2026-12-18T01:15:00Z",
-   "market": "wr_anytime_td",
-   "market_label": "Anytime TD",
-   "metric": "rushing_tds_receiving_tds",
-   "position": "WR",
+   "kickoff": "2026-12-20T21:05:00Z",
+   "market": "te_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "TE",
    "player": {
-    "id": "00-0031408",
-    "name": "Mike Evans",
-    "team": "SF",
-    "position": "WR",
+    "id": "00-0037744",
+    "name": "Trey McBride",
+    "team": "ARI",
+    "position": "TE",
     "role": "primary",
     "depth": 1,
-    "status": "Questionable",
-    "games": 10,
-    "share": 0.3424,
+    "status": "active",
+    "games": 13,
+    "share": 0.7925,
     "share_of": "targets",
-    "per_game": 0.4,
-    "unit": "TD",
+    "per_game": 63.08,
+    "unit": "yds",
     "snap_share": {
-     "season": 0.568,
-     "recent": 0.609,
-     "games": 10
+     "season": 0.891,
+     "recent": 0.878,
+     "games": 13
     },
-    "expected_tds": 0.46
+    "expected_per_game": 70.45
    },
    "defense": {
-    "team": "LAC",
-    "allowed_per_game": 1.08,
-    "softness_rank": 6,
+    "team": "NYJ",
+    "allowed_per_game": 59.37,
+    "softness_rank": 7,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 1.23,
-    "prior": 0.59
+    "current": 60.46,
+    "prior": 55.82
    },
-   "projection_base": 0.44,
-   "projection_basis": "expected_tds",
-   "regression": {
-    "factor": 0.824,
-    "games": 10,
-    "typical": 0.27
-   },
-   "matchup_factor": 1.0,
-   "game_script": {
-    "implied": 30.0,
-    "usual": 25.98,
-    "factor": 1.155
-   },
-   "projection": 0.42,
+   "projection_base": 66.77,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.057,
+   "projection": 70.57,
    "log": [
-    1.0,
-    0.0,
-    1.0,
-    0.0,
-    1.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0
+    95.0,
+    41.0,
+    75.0,
+    31.0,
+    66.0,
+    53.0,
+    111.0,
+    72.0,
+    54.0,
+    37.0,
+    54.0,
+    67.0,
+    64.0
    ],
-   "td_prob": 0.343,
-   "score": 0.8908,
+   "td_prob": null,
+   "score": 0.8917,
    "components": {
-    "softness": 0.8387,
-    "usage": 0.8954,
+    "softness": 0.8065,
+    "usage": 0.9394,
     "confidence": 1.0
    },
-   "rationale": "Los Angeles allows 1.08 touchdowns per game to WRs (27th of 32). Mike Evans: 0.4 TD per game, 34% target share. Listed questionable. Where his carries and targets happen is worth 0.46 TDs a game (he has scored 0.40); the projection leans toward that. Big averages tend to come back down: projection pulled 18% toward 0.27 touchdowns a game. Vegas expects San Francisco to score 30.0, above their usual 26.0."
+   "rationale": "New York allows 59.37 receiving yards per game to TEs (26th of 32). Trey McBride: 63.08 yds per game, 79% target share."
   },
   {
    "id": "2026_15_DAL_LA~rb_rushing_yards~00-0037840",
@@ -3365,13 +3441,13 @@
    "projection_base": 47.93,
    "projection_basis": "recent",
    "regression": {
-    "factor": 1.008,
+    "factor": 1.007,
     "games": 13,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.181,
+   "matchup_factor": 1.182,
    "snap_factor": 0.962,
-   "projection": 54.89,
+   "projection": 54.91,
    "log": [
     41.0,
     85.0,
@@ -3395,6 +3471,80 @@
     "confidence": 1.0
    },
    "rationale": "Dallas allows 110.63 rushing yards per game to RBs (29th of 32). Kyren Williams: 54.69 yds per game, 47% carry share. Recent carries: 10.8 a game (season 12.4), so the projection uses those."
+  },
+  {
+   "id": "2026_15_JAX_HOU~rb_receptions~00-0040583",
+   "game_id": "2026_15_JAX_HOU",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "RB",
+   "player": {
+    "id": "00-0040583",
+    "name": "Woody Marks",
+    "team": "HOU",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 12,
+    "share": 0.7551,
+    "share_of": "targets",
+    "per_game": 2.89,
+    "unit": "rec",
+    "basis": {
+     "kind": "estimated",
+     "without": [
+      "David Montgomery"
+     ],
+     "since_week": null,
+     "games": 12,
+     "season_per_game": 2.08,
+     "season_share": 0.5441
+    },
+    "snap_share": {
+     "season": 0.575,
+     "recent": 0.541,
+     "games": 12
+    }
+   },
+   "defense": {
+    "team": "JAX",
+    "allowed_per_game": 4.86,
+    "softness_rank": 4,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 4.92,
+    "prior": 4.65
+   },
+   "projection_base": 2.89,
+   "projection_basis": "average",
+   "matchup_factor": 1.065,
+   "projection": 3.08,
+   "log": [
+    1.4,
+    6.9,
+    1.4,
+    0.0,
+    5.6,
+    2.8,
+    1.4,
+    1.4,
+    1.4,
+    5.6,
+    2.8,
+    4.2
+   ],
+   "td_prob": null,
+   "score": 0.8883,
+   "components": {
+    "softness": 0.9032,
+    "usage": 0.9481,
+    "confidence": 0.75
+   },
+   "rationale": "Jacksonville allows 4.86 receptions per game to RBs (29th of 32). Woody Marks: 2.89 rec per game, 76% target share. With David Montgomery out, his target share is estimated up from 54% to 76% (season 2.08 rec per game)."
   },
   {
    "id": "2026_15_BAL_PIT~wr_receptions~00-0035640",
@@ -3446,11 +3596,11 @@
    },
    "matchup_factor": 1.054,
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.989
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.992
    },
-   "projection": 3.2,
+   "projection": 3.21,
    "log": [
     4.0,
     4.0,
@@ -3467,10 +3617,10 @@
     3.0
    ],
    "td_prob": null,
-   "score": 0.8895,
+   "score": 0.888,
    "components": {
     "softness": 0.8065,
-    "usage": 0.9331,
+    "usage": 0.9289,
     "confidence": 1.0
    },
    "rationale": "Baltimore allows 12.41 receptions per game to WRs (26th of 32). DK Metcalf: 3.54 rec per game, 40% target share. Big averages tend to come back down: projection pulled 13% toward his 2025 3.9 receptions a game."
@@ -3517,13 +3667,13 @@
    "projection_base": 66.88,
    "projection_basis": "recent",
    "regression": {
-    "factor": 0.939,
+    "factor": 0.938,
     "games": 13,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.168,
+   "matchup_factor": 1.169,
    "snap_factor": 0.915,
-   "projection": 67.12,
+   "projection": 67.14,
    "log": [
     40.0,
     7.0,
@@ -3575,7 +3725,7 @@
      "recent": 0.876,
      "games": 13
     },
-    "expected_per_game": 82.31
+    "expected_per_game": 82.37
    },
    "defense": {
     "team": "CAR",
@@ -3586,25 +3736,25 @@
     "current": 165.0,
     "prior": 124.59
    },
-   "projection_base": 86.38,
+   "projection_base": 86.41,
    "projection_basis": "opportunity",
    "regression": {
     "factor": 0.974,
     "games": 13,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 88.25,
      "games": 16,
      "season": 2025
     }
    },
-   "matchup_factor": 1.031,
+   "matchup_factor": 1.03,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 86.72,
+   "projection": 86.74,
    "log": [
     12.0,
     75.0,
@@ -3671,25 +3821,25 @@
    "regression": {
     "factor": 0.89,
     "games": 13,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 226.12,
      "games": 8,
      "season": 2025
     }
    },
-   "matchup_factor": 1.024,
+   "matchup_factor": 1.023,
    "game_script": {
     "implied": 29.5,
     "usual": 26.04,
     "factor": 1.064
    },
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 280.43,
+   "projection": 280.34,
    "log": [
     254.0,
     207.0,
@@ -3715,159 +3865,82 @@
    "rationale": "Carolina allows 242.91 passing yards per game to QBs (26th of 32). Joe Burrow: 289.15 yds per game, 100% of the team's pass attempts. Big averages tend to come back down: projection pulled 11% toward his 2025 (226) and the typical 201 passing yards a game. Vegas expects Cincinnati to score 29.5, above their usual 26.0."
   },
   {
-   "id": "2026_15_JAX_HOU~rb_receptions~00-0040583",
-   "game_id": "2026_15_JAX_HOU",
+   "id": "2026_15_NE_KC~rb_receiving_yards~00-0038134",
+   "game_id": "2026_15_NE_KC",
    "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
+   "kickoff": "2026-12-22T01:15:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
    "position": "RB",
    "player": {
-    "id": "00-0040583",
-    "name": "Woody Marks",
-    "team": "HOU",
+    "id": "00-0038134",
+    "name": "Kenneth Walker III",
+    "team": "KC",
     "position": "RB",
     "role": "primary",
     "depth": 1,
     "status": "active",
-    "games": 12,
-    "share": 0.7551,
+    "games": 10,
+    "share": 0.5513,
     "share_of": "targets",
-    "per_game": 2.89,
-    "unit": "rec",
-    "basis": {
-     "kind": "estimated",
-     "without": [
-      "David Montgomery"
-     ],
-     "since_week": null,
-     "games": 12,
-     "season_per_game": 2.08,
-     "season_share": 0.5441
-    },
+    "per_game": 22.8,
+    "unit": "yds",
     "snap_share": {
-     "season": 0.575,
-     "recent": 0.541,
-     "games": 12
-    }
+     "season": 0.735,
+     "recent": 0.73,
+     "games": 10
+    },
+    "expected_per_game": 24.82
    },
    "defense": {
-    "team": "JAX",
-    "allowed_per_game": 4.86,
-    "softness_rank": 4,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 4.92,
-    "prior": 4.65
-   },
-   "projection_base": 2.89,
-   "projection_basis": "average",
-   "matchup_factor": 1.066,
-   "projection": 3.08,
-   "log": [
-    1.4,
-    6.9,
-    1.4,
-    0.0,
-    5.6,
-    2.8,
-    1.4,
-    1.4,
-    1.4,
-    5.6,
-    2.8,
-    4.2
-   ],
-   "td_prob": null,
-   "score": 0.886,
-   "components": {
-    "softness": 0.9032,
-    "usage": 0.9416,
-    "confidence": 0.75
-   },
-   "rationale": "Jacksonville allows 4.86 receptions per game to RBs (29th of 32). Woody Marks: 2.89 rec per game, 76% target share. With David Montgomery out, his target share is estimated up from 54% to 76% (season 2.08 rec per game)."
-  },
-  {
-   "id": "2026_15_SF_LAC~rb_anytime_td~00-0033280",
-   "game_id": "2026_15_SF_LAC",
-   "week": 15,
-   "kickoff": "2026-12-18T01:15:00Z",
-   "market": "rb_anytime_td",
-   "market_label": "Anytime TD",
-   "metric": "rushing_tds_receiving_tds",
-   "position": "RB",
-   "player": {
-    "id": "00-0033280",
-    "name": "Christian McCaffrey",
-    "team": "SF",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.6085,
-    "share_of": "carries",
-    "per_game": 1.23,
-    "unit": "TD",
-    "snap_share": {
-     "season": 0.704,
-     "recent": 0.741,
-     "games": 13
-    },
-    "expected_tds": 0.91
-   },
-   "defense": {
-    "team": "LAC",
-    "allowed_per_game": 1.17,
+    "team": "NE",
+    "allowed_per_game": 35.38,
     "softness_rank": 6,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 1.31,
-    "prior": 0.71
+    "current": 37.08,
+    "prior": 29.88
    },
-   "projection_base": 1.13,
-   "projection_basis": "expected_tds",
+   "projection_base": 23.81,
+   "projection_basis": "opportunity",
    "regression": {
-    "factor": 0.949,
-    "games": 13,
-    "typical": 0.35,
+    "factor": 0.925,
+    "games": 10,
+    "typical": 9.64,
     "prior": {
-     "per_game": 1.07,
+     "per_game": 16.59,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.144,
-   "game_script": {
-    "implied": 30.0,
-    "usual": 25.98,
-    "factor": 1.155
+   "matchup_factor": 1.052,
+   "weather": {
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
+    "factor": 1.0
    },
-   "projection": 1.42,
+   "projection": 23.18,
    "log": [
-    0.0,
-    2.0,
-    1.0,
-    1.0,
-    1.0,
-    2.0,
-    1.0,
-    2.0,
+    18.0,
+    61.0,
     3.0,
-    1.0,
-    1.0,
-    1.0,
-    0.0
+    2.0,
+    11.0,
+    21.0,
+    15.0,
+    41.0,
+    40.0,
+    16.0
    ],
-   "td_prob": 0.7583,
+   "td_prob": null,
    "score": 0.8842,
    "components": {
     "softness": 0.8387,
     "usage": 0.8766,
     "confidence": 1.0
    },
-   "rationale": "Los Angeles allows 1.17 touchdowns per game to RBs (27th of 32). Christian McCaffrey: 1.23 TD per game, 61% carry share. Where his carries and targets happen is worth 0.91 TDs a game (he has scored 1.23); the projection leans toward that. Vegas expects San Francisco to score 30.0, above their usual 26.0."
+   "rationale": "New England allows 35.38 receiving yards per game to RBs (27th of 32). Kenneth Walker III: 22.8 yds per game, 55% target share."
   },
   {
    "id": "2026_15_SEA_PHI~wr_receptions~00-0038543",
@@ -3919,8 +3992,8 @@
    },
    "matchup_factor": 1.049,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
    "projection": 6.47,
@@ -3995,8 +4068,8 @@
     "factor": 0.847
    },
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
    "projection": 0.23,
@@ -4063,22 +4136,22 @@
    "projection_base": 1.54,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.131,
+    "factor": 1.126,
     "games": 13,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 2.71,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.127,
+   "matchup_factor": 1.125,
    "game_script": {
     "implied": 27.5,
     "usual": 25.25,
     "factor": 1.089
    },
-   "projection": 2.14,
+   "projection": 2.13,
    "log": [
     0.0,
     4.0,
@@ -4130,7 +4203,7 @@
      "recent": 0.713,
      "games": 13
     },
-    "expected_per_game": 39.94
+    "expected_per_game": 39.95
    },
    "defense": {
     "team": "CHI",
@@ -4144,9 +4217,9 @@
    "projection_base": 48.05,
    "projection_basis": "opportunity",
    "regression": {
-    "factor": 0.962,
+    "factor": 0.963,
     "games": 13,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 44.94,
      "games": 16,
@@ -4155,11 +4228,11 @@
    },
    "matchup_factor": 1.037,
    "weather": {
-    "wind_mph": 11.8,
-    "temp_f": 30.2,
-    "factor": 0.947
+    "wind_mph": 10.7,
+    "temp_f": 30.9,
+    "factor": 0.962
    },
-   "projection": 45.38,
+   "projection": 46.13,
    "log": [
     50.0,
     38.0,
@@ -4176,91 +4249,92 @@
     68.0
    ],
    "td_prob": null,
-   "score": 0.8822,
+   "score": 0.8793,
    "components": {
     "softness": 0.8065,
-    "usage": 0.9121,
+    "usage": 0.9038,
     "confidence": 1.0
    },
-   "rationale": "Chicago allows 157.37 receiving yards per game to WRs (26th of 32). Khalil Shakir: 56.15 yds per game, 36% target share. His targets and air yards are worth 39.9 yds a game; the projection leans toward that. Forecast 12 mph wind at Highmark Stadium: projection trimmed 5%."
+   "rationale": "Chicago allows 157.37 receiving yards per game to WRs (26th of 32). Khalil Shakir: 56.15 yds per game, 36% target share. His targets and air yards are worth 40.0 yds a game; the projection leans toward that. Forecast 11 mph wind at Highmark Stadium: projection trimmed 4%."
   },
   {
-   "id": "2026_15_NE_KC~rb_receiving_yards~00-0038134",
-   "game_id": "2026_15_NE_KC",
+   "id": "2026_15_CHI_BUF~rb_receptions~00-0036275",
+   "game_id": "2026_15_CHI_BUF",
    "week": 15,
-   "kickoff": "2026-12-22T01:15:00Z",
-   "market": "rb_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
+   "kickoff": "2026-12-20T01:20:00Z",
+   "market": "rb_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
    "position": "RB",
    "player": {
-    "id": "00-0038134",
-    "name": "Kenneth Walker III",
-    "team": "KC",
+    "id": "00-0036275",
+    "name": "D'Andre Swift",
+    "team": "CHI",
     "position": "RB",
     "role": "primary",
     "depth": 1,
     "status": "active",
-    "games": 10,
-    "share": 0.5513,
+    "games": 12,
+    "share": 0.6154,
     "share_of": "targets",
-    "per_game": 22.8,
-    "unit": "yds",
+    "per_game": 2.75,
+    "unit": "rec",
     "snap_share": {
-     "season": 0.735,
-     "recent": 0.73,
-     "games": 10
-    },
-    "expected_per_game": 24.68
+     "season": 0.602,
+     "recent": 0.552,
+     "games": 12
+    }
    },
    "defense": {
-    "team": "NE",
-    "allowed_per_game": 35.38,
-    "softness_rank": 6,
+    "team": "BUF",
+    "allowed_per_game": 4.74,
+    "softness_rank": 7,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 37.08,
-    "prior": 29.88
+    "current": 5.0,
+    "prior": 3.88
    },
-   "projection_base": 23.74,
-   "projection_basis": "opportunity",
+   "projection_base": 2.75,
+   "projection_basis": "average",
    "regression": {
-    "factor": 0.925,
-    "games": 10,
-    "typical": 9.57,
+    "factor": 0.941,
+    "games": 12,
+    "typical": 1.85,
     "prior": {
-     "per_game": 16.59,
-     "games": 17,
+     "per_game": 2.12,
+     "games": 16,
      "season": 2025
     }
    },
-   "matchup_factor": 1.055,
+   "matchup_factor": 1.052,
    "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
+    "wind_mph": 10.7,
+    "temp_f": 30.9,
     "factor": 1.0
    },
-   "projection": 23.16,
+   "projection": 2.72,
    "log": [
-    18.0,
-    61.0,
-    3.0,
+    1.0,
+    5.0,
     2.0,
-    11.0,
-    21.0,
-    15.0,
-    41.0,
-    40.0,
-    16.0
+    2.0,
+    4.0,
+    4.0,
+    4.0,
+    2.0,
+    0.0,
+    2.0,
+    7.0,
+    0.0
    ],
    "td_prob": null,
-   "score": 0.882,
+   "score": 0.8788,
    "components": {
-    "softness": 0.8387,
-    "usage": 0.8701,
+    "softness": 0.8065,
+    "usage": 0.9026,
     "confidence": 1.0
    },
-   "rationale": "New England allows 35.38 receiving yards per game to RBs (27th of 32). Kenneth Walker III: 22.8 yds per game, 55% target share."
+   "rationale": "Buffalo allows 4.74 receptions per game to RBs (26th of 32). D'Andre Swift: 2.75 rec per game, 62% target share."
   },
   {
    "id": "2026_15_JAX_HOU~wr_receptions~00-0036554",
@@ -4326,158 +4400,13 @@
     7.0
    ],
    "td_prob": null,
-   "score": 0.8819,
+   "score": 0.8775,
    "components": {
     "softness": 0.871,
-    "usage": 0.8285,
+    "usage": 0.8159,
     "confidence": 1.0
    },
    "rationale": "Jacksonville allows 12.55 receptions per game to WRs (28th of 32). Nico Collins: 5.09 rec per game, 29% target share. Big averages tend to come back down: projection pulled 16% toward his 2025 4.7 receptions a game."
-  },
-  {
-   "id": "2026_15_NYJ_ARI~te_receiving_yards~00-0037744",
-   "game_id": "2026_15_NYJ_ARI",
-   "week": 15,
-   "kickoff": "2026-12-20T21:05:00Z",
-   "market": "te_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "TE",
-   "player": {
-    "id": "00-0037744",
-    "name": "Trey McBride",
-    "team": "ARI",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.7925,
-    "share_of": "targets",
-    "per_game": 63.08,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.891,
-     "recent": 0.878,
-     "games": 13
-    },
-    "expected_per_game": 70.49
-   },
-   "defense": {
-    "team": "NYJ",
-    "allowed_per_game": 59.37,
-    "softness_rank": 8,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 60.46,
-    "prior": 55.82
-   },
-   "projection_base": 66.78,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.057,
-   "projection": 70.62,
-   "log": [
-    95.0,
-    41.0,
-    75.0,
-    31.0,
-    66.0,
-    53.0,
-    111.0,
-    72.0,
-    54.0,
-    37.0,
-    54.0,
-    67.0,
-    64.0
-   ],
-   "td_prob": null,
-   "score": 0.8772,
-   "components": {
-    "softness": 0.7742,
-    "usage": 0.9394,
-    "confidence": 1.0
-   },
-   "rationale": "New York allows 59.37 receiving yards per game to TEs (25th of 32). Trey McBride: 63.08 yds per game, 79% target share."
-  },
-  {
-   "id": "2026_15_CHI_BUF~rb_receptions~00-0036275",
-   "game_id": "2026_15_CHI_BUF",
-   "week": 15,
-   "kickoff": "2026-12-20T01:20:00Z",
-   "market": "rb_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "RB",
-   "player": {
-    "id": "00-0036275",
-    "name": "D'Andre Swift",
-    "team": "CHI",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 12,
-    "share": 0.6154,
-    "share_of": "targets",
-    "per_game": 2.75,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.602,
-     "recent": 0.552,
-     "games": 12
-    }
-   },
-   "defense": {
-    "team": "BUF",
-    "allowed_per_game": 4.74,
-    "softness_rank": 7,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 5.0,
-    "prior": 3.88
-   },
-   "projection_base": 2.75,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.941,
-    "games": 12,
-    "typical": 1.84,
-    "prior": {
-     "per_game": 2.12,
-     "games": 16,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.053,
-   "weather": {
-    "wind_mph": 11.8,
-    "temp_f": 30.2,
-    "factor": 1.0
-   },
-   "projection": 2.72,
-   "log": [
-    1.0,
-    5.0,
-    2.0,
-    2.0,
-    4.0,
-    4.0,
-    4.0,
-    2.0,
-    0.0,
-    2.0,
-    7.0,
-    0.0
-   ],
-   "td_prob": null,
-   "score": 0.8766,
-   "components": {
-    "softness": 0.8065,
-    "usage": 0.8961,
-    "confidence": 1.0
-   },
-   "rationale": "Buffalo allows 4.74 receptions per game to RBs (26th of 32). D'Andre Swift: 2.75 rec per game, 62% target share."
   },
   {
    "id": "2026_15_CHI_BUF~qb_rushing_yards~00-0034857",
@@ -4519,9 +4448,9 @@
    "projection_base": 34.77,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.846,
+    "factor": 0.845,
     "games": 13,
-    "typical": 20.2,
+    "typical": 20.11,
     "prior": {
      "per_game": 36.19,
      "games": 16,
@@ -4530,11 +4459,11 @@
    },
    "matchup_factor": 1.064,
    "weather": {
-    "wind_mph": 11.8,
-    "temp_f": 30.2,
+    "wind_mph": 10.7,
+    "temp_f": 30.9,
     "factor": 1.0
    },
-   "projection": 31.28,
+   "projection": 31.24,
    "log": [
     23.0,
     69.0,
@@ -4557,7 +4486,7 @@
     "usage": 0.9359,
     "confidence": 1.0
    },
-   "rationale": "Chicago allows 18.48 rushing yards per game to QBs (25th of 32). Josh Allen: 34.77 yds per game, 100% of the team's pass attempts. Big averages tend to come back down: projection pulled 15% toward his 2025 (36) and the typical 20 rushing yards a game."
+   "rationale": "Chicago allows 18.48 rushing yards per game to QBs (25th of 32). Josh Allen: 34.77 yds per game, 100% of the team's pass attempts. Big averages tend to come back down: projection pulled 16% toward his 2025 (36) and the typical 20 rushing yards a game."
   },
   {
    "id": "2026_15_DEN_LV~te_receiving_yards~00-0039338",
@@ -4586,7 +4515,7 @@
      "recent": 0.629,
      "games": 9
     },
-    "expected_per_game": 72.02
+    "expected_per_game": 71.95
    },
    "defense": {
     "team": "DEN",
@@ -4597,10 +4526,10 @@
     "current": 61.69,
     "prior": 59.71
    },
-   "projection_base": 76.62,
+   "projection_base": 76.59,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.074,
-   "projection": 82.28,
+   "matchup_factor": 1.073,
+   "projection": 82.2,
    "log": [
     116.0,
     86.0,
@@ -4620,88 +4549,6 @@
     "confidence": 1.0
    },
    "rationale": "Denver allows 61.22 receiving yards per game to TEs (28th of 32). Brock Bowers: 81.22 yds per game, 51% target share. On the field for 63% of snaps lately (season 74%)."
-  },
-  {
-   "id": "2026_15_ATL_WAS~rb_anytime_td~00-0040242",
-   "game_id": "2026_15_ATL_WAS",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_anytime_td",
-   "market_label": "Anytime TD",
-   "metric": "rushing_tds_receiving_tds",
-   "position": "RB",
-   "player": {
-    "id": "00-0040242",
-    "name": "Jacory Croskey-Merritt",
-    "team": "WAS",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 9,
-    "share": 0.4457,
-    "share_of": "carries",
-    "per_game": 0.67,
-    "unit": "TD",
-    "snap_share": {
-     "season": 0.463,
-     "recent": 0.489,
-     "games": 9
-    },
-    "expected_tds": 0.37
-   },
-   "defense": {
-    "team": "ATL",
-    "allowed_per_game": 1.18,
-    "softness_rank": 5,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 1.31,
-    "prior": 0.76
-   },
-   "projection_base": 0.58,
-   "projection_basis": "expected_tds",
-   "regression": {
-    "factor": 0.929,
-    "games": 9,
-    "typical": 0.35,
-    "prior": {
-     "per_game": 0.45,
-     "games": 17,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.148,
-   "game_script": {
-    "implied": 23.5,
-    "usual": 21.56,
-    "factor": 1.09
-   },
-   "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 48.5,
-    "factor": 1.0
-   },
-   "projection": 0.67,
-   "log": [
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    1.0,
-    2.0,
-    1.0,
-    0.0
-   ],
-   "td_prob": 0.4883,
-   "score": 0.8738,
-   "components": {
-    "softness": 0.871,
-    "usage": 0.8052,
-    "confidence": 1.0
-   },
-   "rationale": "Atlanta allows 1.18 touchdowns per game to RBs (28th of 32). Jacory Croskey-Merritt: 0.67 TD per game, 45% carry share. Where his carries and targets happen is worth 0.37 TDs a game (he has scored 0.67); the projection leans toward that. Vegas expects Washington to score 23.5, above their usual 21.6."
   },
   {
    "id": "2026_15_NYJ_ARI~rb_rushing_yards~00-0038120",
@@ -4747,9 +4594,9 @@
    "regression": {
     "factor": 1.004,
     "games": 8,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.168,
+   "matchup_factor": 1.169,
    "snap_factor": 0.929,
    "projection": 53.25,
    "log": [
@@ -4823,7 +4670,7 @@
    "projection_base": 17.32,
    "projection_basis": "recent",
    "matchup_factor": 1.046,
-   "projection": 18.11,
+   "projection": 18.12,
    "log": [
     17.0,
     5.0,
@@ -4891,8 +4738,8 @@
    },
    "projection_base": 67.31,
    "projection_basis": "recent",
-   "matchup_factor": 1.157,
-   "projection": 77.85,
+   "matchup_factor": 1.158,
+   "projection": 77.91,
    "log": [
     46.0,
     14.0,
@@ -5023,25 +4870,25 @@
    "projection_base": 2.08,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.837,
+    "factor": 0.833,
     "games": 13,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.53,
      "games": 15,
      "season": 2025
     }
    },
-   "matchup_factor": 1.1,
+   "matchup_factor": 1.098,
    "game_script": {
     "implied": 28.0,
     "usual": 23.46,
     "factor": 1.193
    },
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
-    "factor": 0.873
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
+    "factor": 0.878
    },
    "projection": 1.99,
    "log": [
@@ -5066,160 +4913,86 @@
     "usage": 0.8718,
     "confidence": 1.0
    },
-   "rationale": "Miami allows 1.81 passing touchdowns per game to QBs (26th of 32). Jordan Love: 2.08 TD per game, 100% of the team's pass attempts. Big averages tend to come back down: projection pulled 16% toward his 2025 (1.5) and the typical 1.5 passing touchdowns a game. Vegas expects Green Bay to score 28.0, above their usual 23.5. Forecast 13 mph wind at Lambeau Field: projection trimmed 13%."
+   "rationale": "Miami allows 1.81 passing touchdowns per game to QBs (26th of 32). Jordan Love: 2.08 TD per game, 100% of the team's pass attempts. Big averages tend to come back down: projection pulled 17% toward his 2025 (1.5) and the typical 1.5 passing touchdowns a game. Vegas expects Green Bay to score 28.0, above their usual 23.5. Forecast 13 mph wind at Lambeau Field: projection trimmed 12%."
   },
   {
-   "id": "2026_15_CHI_BUF~wr_receiving_yards~00-0034827",
-   "game_id": "2026_15_CHI_BUF",
+   "id": "2026_15_SF_LAC~rb_carries~00-0033280",
+   "game_id": "2026_15_SF_LAC",
    "week": 15,
-   "kickoff": "2026-12-20T01:20:00Z",
-   "market": "wr_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "WR",
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "rb_carries",
+   "market_label": "Carries",
+   "metric": "carries",
+   "position": "RB",
    "player": {
-    "id": "00-0034827",
-    "name": "DJ Moore",
-    "team": "BUF",
-    "position": "WR",
-    "role": "secondary",
-    "depth": 2,
+    "id": "00-0033280",
+    "name": "Christian McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
     "status": "active",
-    "games": 11,
-    "share": 0.3175,
-    "share_of": "targets",
-    "per_game": 55.82,
-    "unit": "yds",
+    "games": 14,
+    "share": 0.6,
+    "share_of": "carries",
+    "per_game": 13.29,
+    "unit": "att",
     "snap_share": {
-     "season": 0.616,
-     "recent": 0.68,
-     "games": 11
+     "season": 0.704,
+     "recent": 0.741,
+     "games": 13
     },
-    "expected_per_game": 52.91
+    "recent_carries": 14.0,
+    "season_carries": 13.29
    },
    "defense": {
-    "team": "CHI",
-    "allowed_per_game": 157.37,
+    "team": "LAC",
+    "allowed_per_game": 24.32,
     "softness_rank": 7,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 156.54,
-    "prior": 160.06
+    "games": 14,
+    "blend_weight": 0.778,
+    "current": 25.64,
+    "prior": 19.71
    },
-   "projection_base": 54.36,
-   "projection_basis": "opportunity",
+   "projection_base": 14.0,
+   "projection_basis": "recent",
    "regression": {
-    "factor": 0.918,
-    "games": 11,
-    "typical": 30.24,
+    "factor": 1.009,
+    "games": 14,
+    "typical": 11.68,
     "prior": {
-     "per_game": 40.12,
+     "per_game": 18.29,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.037,
-   "weather": {
-    "wind_mph": 11.8,
-    "temp_f": 30.2,
-    "factor": 0.947
-   },
-   "projection": 49.0,
+   "matchup_factor": 1.045,
+   "snap_factor": 1.053,
+   "projection": 15.54,
    "log": [
-    100.0,
-    0.0,
-    67.0,
-    11.0,
-    82.0,
-    25.0,
-    90.0,
-    91.0,
+    10.0,
+    10.0,
     15.0,
-    35.0,
-    98.0
+    15.0,
+    11.0,
+    16.0,
+    7.0,
+    18.0,
+    13.0,
+    12.0,
+    13.0,
+    15.0,
+    16.0,
+    15.0
    ],
    "td_prob": null,
    "score": 0.8675,
    "components": {
     "softness": 0.8065,
-    "usage": 0.8703,
+    "usage": 0.8701,
     "confidence": 1.0
    },
-   "rationale": "Chicago allows 157.37 receiving yards per game to WRs (26th of 32). DJ Moore: 55.82 yds per game, 32% target share. Big averages tend to come back down: projection pulled 8% toward his 2025 (40) and the typical 30 receiving yards a game. Forecast 12 mph wind at Highmark Stadium: projection trimmed 5%."
-  },
-  {
-   "id": "2026_15_JAX_HOU~wr_receiving_yards~00-0036554",
-   "game_id": "2026_15_JAX_HOU",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "WR",
-   "player": {
-    "id": "00-0036554",
-    "name": "Nico Collins",
-    "team": "HOU",
-    "position": "WR",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 11,
-    "share": 0.2887,
-    "share_of": "targets",
-    "per_game": 66.91,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.785,
-     "recent": 0.852,
-     "games": 11
-    },
-    "expected_per_game": 65.17
-   },
-   "defense": {
-    "team": "JAX",
-    "allowed_per_game": 161.19,
-    "softness_rank": 6,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 168.38,
-    "prior": 137.82
-   },
-   "projection_base": 66.04,
-   "projection_basis": "opportunity",
-   "regression": {
-    "factor": 1.012,
-    "games": 11,
-    "typical": 30.24,
-    "prior": {
-     "per_game": 74.47,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.049,
-   "projection": 70.16,
-   "log": [
-    75.0,
-    118.0,
-    56.0,
-    74.0,
-    6.0,
-    55.0,
-    94.0,
-    58.0,
-    102.0,
-    15.0,
-    83.0
-   ],
-   "td_prob": null,
-   "score": 0.8674,
-   "components": {
-    "softness": 0.8387,
-    "usage": 0.8285,
-    "confidence": 1.0
-   },
-   "rationale": "Jacksonville allows 161.19 receiving yards per game to WRs (27th of 32). Nico Collins: 66.91 yds per game, 29% target share."
+   "rationale": "Los Angeles allows 24.32 carries per game to RBs (26th of 32). Christian McCaffrey: 13.29 att per game, 60% carry share."
   },
   {
    "id": "2026_15_ATL_WAS~wr_receiving_yards~00-0037238",
@@ -5248,7 +5021,7 @@
      "recent": 0.908,
      "games": 13
     },
-    "expected_per_game": 69.75
+    "expected_per_game": 69.8
    },
    "defense": {
     "team": "WAS",
@@ -5259,12 +5032,12 @@
     "current": 151.15,
     "prior": 162.71
    },
-   "projection_base": 78.06,
+   "projection_base": 78.09,
    "projection_basis": "opportunity",
    "regression": {
     "factor": 0.964,
     "games": 13,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 76.58,
      "games": 12,
@@ -5274,10 +5047,10 @@
    "matchup_factor": 1.025,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.983
    },
-   "projection": 75.83,
+   "projection": 75.86,
    "log": [
     29.0,
     51.0,
@@ -5349,8 +5122,8 @@
     "factor": 1.046
    },
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
     "factor": 1.0
    },
    "projection": 0.4,
@@ -5419,9 +5192,9 @@
    "projection_base": 0.51,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.809,
+    "factor": 0.807,
     "games": 12,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -5451,7 +5224,7 @@
     "usage": 0.9874,
     "confidence": 1.0
    },
-   "rationale": "Detroit allows 1.01 touchdowns per game to WRs (23rd of 32). Justin Jefferson: 0.42 TD per game, 51% target share. Where his carries and targets happen is worth 0.55 TDs a game (he has scored 0.42); the projection leans toward that. Big averages tend to come back down: projection pulled 19% toward 0.27 touchdowns a game. Vegas expects Minnesota to score 24.5, above their usual 22.4."
+   "rationale": "Detroit allows 1.01 touchdowns per game to WRs (23rd of 32). Justin Jefferson: 0.42 TD per game, 51% target share. Where his carries and targets happen is worth 0.55 TDs a game (he has scored 0.42); the projection leans toward that. Big averages tend to come back down: projection pulled 19% toward 0.26 touchdowns a game. Vegas expects Minnesota to score 24.5, above their usual 22.4."
   },
   {
    "id": "2026_15_CLE_NYG~te_anytime_td~00-0037838",
@@ -5500,8 +5273,8 @@
     "factor": 1.107
    },
    "weather": {
-    "wind_mph": 11.1,
-    "temp_f": 44.9,
+    "wind_mph": 11.5,
+    "temp_f": 45.0,
     "factor": 1.0
    },
    "projection": 0.57,
@@ -5530,163 +5303,157 @@
    "rationale": "Cleveland allows 0.54 touchdowns per game to TEs (23rd of 32). Isaiah Likely: 0.69 TD per game, 86% target share. Where his carries and targets happen is worth 0.44 TDs a game (he has scored 0.69); the projection leans toward that. Vegas expects New York to score 22.2, above their usual 20.1."
   },
   {
-   "id": "2026_15_CIN_CAR~te_receptions~00-0037005",
-   "game_id": "2026_15_CIN_CAR",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "te_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "TE",
-   "player": {
-    "id": "00-0037005",
-    "name": "Tommy Tremble",
-    "team": "CAR",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.3968,
-    "share_of": "targets",
-    "per_game": 2.77,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.658,
-     "recent": 0.789,
-     "games": 13
-    }
-   },
-   "defense": {
-    "team": "CIN",
-    "allowed_per_game": 6.02,
-    "softness_rank": 4,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 5.77,
-    "prior": 6.82
-   },
-   "projection_base": 2.77,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.953,
-    "games": 13,
-    "typical": 3.06,
-    "prior": {
-     "per_game": 1.8,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.076,
-   "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
-    "factor": 1.0
-   },
-   "projection": 2.84,
-   "log": [
-    3.0,
-    1.0,
-    3.0,
-    4.0,
-    4.0,
-    1.0,
-    1.0,
-    4.0,
-    4.0,
-    1.0,
-    1.0,
-    4.0,
-    5.0
-   ],
-   "td_prob": null,
-   "score": 0.8636,
-   "components": {
-    "softness": 0.9032,
-    "usage": 0.7348,
-    "confidence": 1.0
-   },
-   "rationale": "Cincinnati allows 6.02 receptions per game to TEs (29th of 32). Tommy Tremble: 2.77 rec per game, 40% target share. On the field for 79% of snaps lately (season 66%)."
-  },
-  {
-   "id": "2026_15_CHI_BUF~rb_receiving_yards~00-0035537",
+   "id": "2026_15_CHI_BUF~wr_receiving_yards~00-0034827",
    "game_id": "2026_15_CHI_BUF",
    "week": 15,
    "kickoff": "2026-12-20T01:20:00Z",
-   "market": "rb_receiving_yards",
+   "market": "wr_receiving_yards",
    "market_label": "Receiving Yards",
    "metric": "receiving_yards",
-   "position": "RB",
+   "position": "WR",
    "player": {
-    "id": "00-0035537",
-    "name": "Ty Johnson",
+    "id": "00-0034827",
+    "name": "DJ Moore",
     "team": "BUF",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
+    "position": "WR",
+    "role": "secondary",
+    "depth": 2,
     "status": "active",
     "games": 11,
-    "share": 0.4769,
+    "share": 0.3175,
     "share_of": "targets",
-    "per_game": 26.55,
+    "per_game": 55.82,
     "unit": "yds",
     "snap_share": {
-     "season": 0.255,
-     "recent": 0.281,
+     "season": 0.616,
+     "recent": 0.68,
      "games": 11
     },
-    "expected_per_game": 17.03
+    "expected_per_game": 52.96
    },
    "defense": {
     "team": "CHI",
-    "allowed_per_game": 34.61,
+    "allowed_per_game": 157.37,
     "softness_rank": 7,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 37.0,
-    "prior": 26.82
+    "current": 156.54,
+    "prior": 160.06
    },
-   "projection_base": 21.79,
+   "projection_base": 54.39,
    "projection_basis": "opportunity",
    "regression": {
-    "factor": 0.918,
+    "factor": 0.919,
     "games": 11,
-    "typical": 9.57,
+    "typical": 30.71,
     "prior": {
-     "per_game": 15.47,
+     "per_game": 40.12,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.043,
+   "matchup_factor": 1.037,
    "weather": {
-    "wind_mph": 11.8,
-    "temp_f": 30.2,
-    "factor": 1.0
+    "wind_mph": 10.7,
+    "temp_f": 30.9,
+    "factor": 0.962
    },
-   "projection": 20.88,
+   "projection": 49.83,
    "log": [
-    50.0,
-    9.0,
-    72.0,
-    24.0,
-    19.0,
-    36.0,
-    4.0,
-    55.0,
-    12.0,
+    100.0,
+    0.0,
+    67.0,
     11.0,
-    0.0
+    82.0,
+    25.0,
+    90.0,
+    91.0,
+    15.0,
+    35.0,
+    98.0
    ],
    "td_prob": null,
-   "score": 0.8629,
+   "score": 0.8631,
    "components": {
     "softness": 0.8065,
-    "usage": 0.8571,
+    "usage": 0.8577,
     "confidence": 1.0
    },
-   "rationale": "Chicago allows 34.61 receiving yards per game to RBs (26th of 32). Ty Johnson: 26.55 yds per game, 48% target share. His targets and air yards are worth 17.0 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 8% toward his 2025 (15) and the typical 9.6 receiving yards a game."
+   "rationale": "Chicago allows 157.37 receiving yards per game to WRs (26th of 32). DJ Moore: 55.82 yds per game, 32% target share. Big averages tend to come back down: projection pulled 8% toward his 2025 (40) and the typical 31 receiving yards a game. Forecast 11 mph wind at Highmark Stadium: projection trimmed 4%."
+  },
+  {
+   "id": "2026_15_JAX_HOU~wr_receiving_yards~00-0036554",
+   "game_id": "2026_15_JAX_HOU",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "wr_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "WR",
+   "player": {
+    "id": "00-0036554",
+    "name": "Nico Collins",
+    "team": "HOU",
+    "position": "WR",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 11,
+    "share": 0.2887,
+    "share_of": "targets",
+    "per_game": 66.91,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.785,
+     "recent": 0.852,
+     "games": 11
+    },
+    "expected_per_game": 65.22
+   },
+   "defense": {
+    "team": "JAX",
+    "allowed_per_game": 161.19,
+    "softness_rank": 6,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 168.38,
+    "prior": 137.82
+   },
+   "projection_base": 66.06,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 1.013,
+    "games": 11,
+    "typical": 30.71,
+    "prior": {
+     "per_game": 74.47,
+     "games": 15,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.049,
+   "projection": 70.19,
+   "log": [
+    75.0,
+    118.0,
+    56.0,
+    74.0,
+    6.0,
+    55.0,
+    94.0,
+    58.0,
+    102.0,
+    15.0,
+    83.0
+   ],
+   "td_prob": null,
+   "score": 0.863,
+   "components": {
+    "softness": 0.8387,
+    "usage": 0.8159,
+    "confidence": 1.0
+   },
+   "rationale": "Jacksonville allows 161.19 receiving yards per game to WRs (27th of 32). Nico Collins: 66.91 yds per game, 29% target share."
   },
   {
    "id": "2026_15_DEN_LV~te_receiving_yards~00-0039066",
@@ -5715,7 +5482,7 @@
      "recent": 0.757,
      "games": 13
     },
-    "expected_per_game": 34.77
+    "expected_per_game": 34.75
    },
    "defense": {
     "team": "DEN",
@@ -5726,10 +5493,10 @@
     "current": 61.69,
     "prior": 59.71
    },
-   "projection_base": 36.92,
+   "projection_base": 36.91,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.074,
-   "projection": 39.65,
+   "matchup_factor": 1.073,
+   "projection": 39.62,
    "log": [
     32.0,
     23.0,
@@ -5794,9 +5561,9 @@
    "projection_base": 5.89,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.911,
+    "factor": 0.912,
     "games": 9,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 5.33,
      "games": 12,
@@ -5826,6 +5593,247 @@
    "rationale": "Denver allows 5.84 receptions per game to TEs (27th of 32). Brock Bowers: 5.89 rec per game, 51% target share. Big averages tend to come back down: projection pulled 9% toward his 2025 (5.3) and the typical 3.1 receptions a game. On the field for 63% of snaps lately (season 74%)."
   },
   {
+   "id": "2026_15_CIN_CAR~te_receptions~00-0037005",
+   "game_id": "2026_15_CIN_CAR",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "te_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "TE",
+   "player": {
+    "id": "00-0037005",
+    "name": "Tommy Tremble",
+    "team": "CAR",
+    "position": "TE",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.3968,
+    "share_of": "targets",
+    "per_game": 2.77,
+    "unit": "rec",
+    "snap_share": {
+     "season": 0.658,
+     "recent": 0.789,
+     "games": 13
+    }
+   },
+   "defense": {
+    "team": "CIN",
+    "allowed_per_game": 6.02,
+    "softness_rank": 4,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 5.77,
+    "prior": 6.82
+   },
+   "projection_base": 2.77,
+   "projection_basis": "average",
+   "regression": {
+    "factor": 0.955,
+    "games": 13,
+    "typical": 3.1,
+    "prior": {
+     "per_game": 1.8,
+     "games": 15,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.076,
+   "weather": {
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
+    "factor": 1.0
+   },
+   "projection": 2.85,
+   "log": [
+    3.0,
+    1.0,
+    3.0,
+    4.0,
+    4.0,
+    1.0,
+    1.0,
+    4.0,
+    4.0,
+    1.0,
+    1.0,
+    4.0,
+    5.0
+   ],
+   "td_prob": null,
+   "score": 0.861,
+   "components": {
+    "softness": 0.9032,
+    "usage": 0.7273,
+    "confidence": 1.0
+   },
+   "rationale": "Cincinnati allows 6.02 receptions per game to TEs (29th of 32). Tommy Tremble: 2.77 rec per game, 40% target share. On the field for 79% of snaps lately (season 66%)."
+  },
+  {
+   "id": "2026_15_CHI_BUF~rb_receiving_yards~00-0035537",
+   "game_id": "2026_15_CHI_BUF",
+   "week": 15,
+   "kickoff": "2026-12-20T01:20:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "RB",
+   "player": {
+    "id": "00-0035537",
+    "name": "Ty Johnson",
+    "team": "BUF",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 11,
+    "share": 0.4769,
+    "share_of": "targets",
+    "per_game": 26.55,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.255,
+     "recent": 0.281,
+     "games": 11
+    },
+    "expected_per_game": 17.16
+   },
+   "defense": {
+    "team": "CHI",
+    "allowed_per_game": 34.61,
+    "softness_rank": 7,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 37.0,
+    "prior": 26.82
+   },
+   "projection_base": 21.86,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 0.918,
+    "games": 11,
+    "typical": 9.64,
+    "prior": {
+     "per_game": 15.47,
+     "games": 17,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.041,
+   "weather": {
+    "wind_mph": 10.7,
+    "temp_f": 30.9,
+    "factor": 1.0
+   },
+   "projection": 20.89,
+   "log": [
+    50.0,
+    9.0,
+    72.0,
+    24.0,
+    19.0,
+    36.0,
+    4.0,
+    55.0,
+    12.0,
+    11.0,
+    0.0
+   ],
+   "td_prob": null,
+   "score": 0.8606,
+   "components": {
+    "softness": 0.8065,
+    "usage": 0.8506,
+    "confidence": 1.0
+   },
+   "rationale": "Chicago allows 34.61 receiving yards per game to RBs (26th of 32). Ty Johnson: 26.55 yds per game, 48% target share. His targets and air yards are worth 17.2 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 8% toward his 2025 (15) and the typical 9.6 receiving yards a game."
+  },
+  {
+   "id": "2026_15_ATL_WAS~rb_anytime_td~00-0040242",
+   "game_id": "2026_15_ATL_WAS",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_anytime_td",
+   "market_label": "Anytime TD",
+   "metric": "rushing_tds_receiving_tds",
+   "position": "RB",
+   "player": {
+    "id": "00-0040242",
+    "name": "Jacory Croskey-Merritt",
+    "team": "WAS",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 9,
+    "share": 0.4457,
+    "share_of": "carries",
+    "per_game": 0.67,
+    "unit": "TD",
+    "snap_share": {
+     "season": 0.463,
+     "recent": 0.489,
+     "games": 9
+    },
+    "expected_tds": 0.37
+   },
+   "defense": {
+    "team": "ATL",
+    "allowed_per_game": 1.18,
+    "softness_rank": 6,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 1.31,
+    "prior": 0.76
+   },
+   "projection_base": 0.58,
+   "projection_basis": "expected_tds",
+   "regression": {
+    "factor": 0.93,
+    "games": 9,
+    "typical": 0.35,
+    "prior": {
+     "per_game": 0.45,
+     "games": 17,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.148,
+   "game_script": {
+    "implied": 23.5,
+    "usual": 21.56,
+    "factor": 1.09
+   },
+   "weather": {
+    "wind_mph": 9.2,
+    "temp_f": 49.1,
+    "factor": 1.0
+   },
+   "projection": 0.68,
+   "log": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    2.0,
+    1.0,
+    0.0
+   ],
+   "td_prob": 0.4934,
+   "score": 0.8592,
+   "components": {
+    "softness": 0.8387,
+    "usage": 0.8052,
+    "confidence": 1.0
+   },
+   "rationale": "Atlanta allows 1.18 touchdowns per game to RBs (27th of 32). Jacory Croskey-Merritt: 0.67 TD per game, 45% carry share. Where his carries and targets happen is worth 0.37 TDs a game (he has scored 0.67); the projection leans toward that. Vegas expects Washington to score 23.5, above their usual 21.6."
+  },
+  {
    "id": "2026_15_NE_KC~rb_receiving_yards~00-0041013",
    "game_id": "2026_15_NE_KC",
    "week": 15,
@@ -5852,7 +5860,7 @@
      "recent": 0.481,
      "games": 13
     },
-    "expected_per_game": 14.03
+    "expected_per_game": 14.07
    },
    "defense": {
     "team": "NE",
@@ -5863,20 +5871,20 @@
     "current": 37.08,
     "prior": 29.88
    },
-   "projection_base": 22.44,
+   "projection_base": 22.46,
    "projection_basis": "opportunity",
    "regression": {
     "factor": 0.959,
     "games": 13,
-    "typical": 9.57
+    "typical": 9.64
    },
-   "matchup_factor": 1.055,
+   "matchup_factor": 1.052,
    "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
     "factor": 1.0
    },
-   "projection": 22.7,
+   "projection": 22.67,
    "log": [
     44.0,
     20.0,
@@ -5893,13 +5901,13 @@
     0.0
    ],
    "td_prob": null,
-   "score": 0.8592,
+   "score": 0.857,
    "components": {
     "softness": 0.8387,
-    "usage": 0.8052,
+    "usage": 0.7987,
     "confidence": 1.0
    },
-   "rationale": "New England allows 35.38 receiving yards per game to RBs (27th of 32). Emmett Johnson: 30.85 yds per game, 44% target share. His targets and air yards are worth 14.0 yds a game; the projection leans toward that."
+   "rationale": "New England allows 35.38 receiving yards per game to RBs (27th of 32). Emmett Johnson: 30.85 yds per game, 44% target share. His targets and air yards are worth 14.1 yds a game; the projection leans toward that."
   },
   {
    "id": "2026_15_CIN_CAR~te_receptions~00-0031610",
@@ -5941,9 +5949,9 @@
    "projection_base": 2.67,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.019,
+    "factor": 1.021,
     "games": 12,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 2.67,
      "games": 9,
@@ -5952,8 +5960,8 @@
    },
    "matchup_factor": 1.076,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
    "projection": 2.93,
@@ -5972,91 +5980,13 @@
     3.0
    ],
    "td_prob": null,
-   "score": 0.8583,
+   "score": 0.8557,
    "components": {
     "softness": 0.9032,
-    "usage": 0.7197,
+    "usage": 0.7121,
     "confidence": 1.0
    },
    "rationale": "Cincinnati allows 6.02 receptions per game to TEs (29th of 32). Darren Waller: 2.67 rec per game, 38% target share."
-  },
-  {
-   "id": "2026_15_SF_LAC~rb_carries~00-0033280",
-   "game_id": "2026_15_SF_LAC",
-   "week": 15,
-   "kickoff": "2026-12-18T01:15:00Z",
-   "market": "rb_carries",
-   "market_label": "Carries",
-   "metric": "carries",
-   "position": "RB",
-   "player": {
-    "id": "00-0033280",
-    "name": "Christian McCaffrey",
-    "team": "SF",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.6085,
-    "share_of": "carries",
-    "per_game": 13.15,
-    "unit": "att",
-    "snap_share": {
-     "season": 0.704,
-     "recent": 0.741,
-     "games": 13
-    },
-    "recent_carries": 13.78,
-    "season_carries": 13.15
-   },
-   "defense": {
-    "team": "LAC",
-    "allowed_per_game": 24.05,
-    "softness_rank": 8,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 25.38,
-    "prior": 19.71
-   },
-   "projection_base": 13.78,
-   "projection_basis": "recent",
-   "regression": {
-    "factor": 1.012,
-    "games": 13,
-    "typical": 11.71,
-    "prior": {
-     "per_game": 18.29,
-     "games": 17,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.039,
-   "snap_factor": 1.053,
-   "projection": 15.25,
-   "log": [
-    10.0,
-    10.0,
-    15.0,
-    15.0,
-    11.0,
-    16.0,
-    7.0,
-    18.0,
-    13.0,
-    12.0,
-    13.0,
-    15.0,
-    16.0
-   ],
-   "td_prob": null,
-   "score": 0.8552,
-   "components": {
-    "softness": 0.7742,
-    "usage": 0.8766,
-    "confidence": 1.0
-   },
-   "rationale": "Los Angeles allows 24.05 carries per game to RBs (25th of 32). Christian McCaffrey: 13.15 att per game, 61% carry share."
   },
   {
    "id": "2026_15_NO_TB~te_receptions~00-0036040",
@@ -6098,9 +6028,9 @@
    "projection_base": 3.08,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.082,
+    "factor": 1.084,
     "games": 12,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 4.53,
      "games": 17,
@@ -6109,11 +6039,11 @@
    },
    "matchup_factor": 1.051,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 3.5,
+   "projection": 3.51,
    "log": [
     3.0,
     4.0,
@@ -6237,7 +6167,7 @@
      "recent": 0.712,
      "games": 13
     },
-    "expected_per_game": 48.39
+    "expected_per_game": 48.42
    },
    "defense": {
     "team": "JAX",
@@ -6248,12 +6178,12 @@
     "current": 168.38,
     "prior": 137.82
    },
-   "projection_base": 43.39,
+   "projection_base": 43.4,
    "projection_basis": "opportunity",
    "regression": {
     "factor": 0.87,
     "games": 13,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 26.75,
      "games": 16,
@@ -6261,7 +6191,7 @@
     }
    },
    "matchup_factor": 1.049,
-   "projection": 39.6,
+   "projection": 39.63,
    "log": [
     32.0,
     37.0,
@@ -6284,7 +6214,87 @@
     "usage": 0.7908,
     "confidence": 1.0
    },
-   "rationale": "Jacksonville allows 161.19 receiving yards per game to WRs (27th of 32). Xavier Hutchinson: 38.38 yds per game, 26% target share. His targets and air yards are worth 48.4 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 13% toward his 2025 (27) and the typical 30 receiving yards a game."
+   "rationale": "Jacksonville allows 161.19 receiving yards per game to WRs (27th of 32). Xavier Hutchinson: 38.38 yds per game, 26% target share. His targets and air yards are worth 48.4 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 13% toward his 2025 (27) and the typical 31 receiving yards a game."
+  },
+  {
+   "id": "2026_15_CIN_CAR~rb_receptions~00-0036555",
+   "game_id": "2026_15_CIN_CAR",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "RB",
+   "player": {
+    "id": "00-0036555",
+    "name": "Chuba Hubbard",
+    "team": "CAR",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.7778,
+    "share_of": "targets",
+    "per_game": 3.15,
+    "unit": "rec",
+    "snap_share": {
+     "season": 0.812,
+     "recent": 0.823,
+     "games": 13
+    }
+   },
+   "defense": {
+    "team": "CIN",
+    "allowed_per_game": 4.56,
+    "softness_rank": 10,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 4.54,
+    "prior": 4.65
+   },
+   "projection_base": 3.15,
+   "projection_basis": "average",
+   "regression": {
+    "factor": 0.926,
+    "games": 13,
+    "typical": 1.85,
+    "prior": {
+     "per_game": 2.0,
+     "games": 15,
+     "season": 2025
+    }
+   },
+   "matchup_factor": 1.032,
+   "weather": {
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
+    "factor": 1.0
+   },
+   "projection": 3.01,
+   "log": [
+    3.0,
+    2.0,
+    4.0,
+    1.0,
+    1.0,
+    4.0,
+    7.0,
+    4.0,
+    5.0,
+    0.0,
+    4.0,
+    4.0,
+    2.0
+   ],
+   "td_prob": null,
+   "score": 0.8534,
+   "components": {
+    "softness": 0.7097,
+    "usage": 0.9545,
+    "confidence": 1.0
+   },
+   "rationale": "Cincinnati allows 4.56 receptions per game to RBs (23rd of 32). Chuba Hubbard: 3.15 rec per game, 78% target share."
   },
   {
    "id": "2026_15_IND_TEN~qb_passing_yards~00-0039164",
@@ -6335,18 +6345,18 @@
    },
    "projection_base": 204.0,
    "projection_basis": "average",
-   "matchup_factor": 1.085,
+   "matchup_factor": 1.084,
    "game_script": {
     "implied": 25.0,
     "usual": 20.48,
     "factor": 1.105
    },
    "weather": {
-    "wind_mph": 8.1,
-    "temp_f": 54.4,
-    "factor": 0.999
+    "wind_mph": 8.2,
+    "temp_f": 54.3,
+    "factor": 0.998
    },
-   "projection": 244.19,
+   "projection": 243.76,
    "log": [
     198.0,
     210.0
@@ -6359,86 +6369,6 @@
     "confidence": 0.3333
    },
    "rationale": "Tennessee allows 272.72 passing yards per game to QBs (32nd of 32). Anthony Richardson: 204 yds per game, 100% of the team's pass attempts. With Daniel Jones out: 204 yds per game over his 2 games since week 12 (season 104). On the field for 71% of snaps lately (season 57%). Vegas expects Indianapolis to score 25.0, above their usual 20.5."
-  },
-  {
-   "id": "2026_15_CIN_CAR~rb_receptions~00-0036555",
-   "game_id": "2026_15_CIN_CAR",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "RB",
-   "player": {
-    "id": "00-0036555",
-    "name": "Chuba Hubbard",
-    "team": "CAR",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.7778,
-    "share_of": "targets",
-    "per_game": 3.15,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.812,
-     "recent": 0.823,
-     "games": 13
-    }
-   },
-   "defense": {
-    "team": "CIN",
-    "allowed_per_game": 4.56,
-    "softness_rank": 10,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 4.54,
-    "prior": 4.65
-   },
-   "projection_base": 3.15,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.925,
-    "games": 13,
-    "typical": 1.84,
-    "prior": {
-     "per_game": 2.0,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.033,
-   "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
-    "factor": 1.0
-   },
-   "projection": 3.01,
-   "log": [
-    3.0,
-    2.0,
-    4.0,
-    1.0,
-    1.0,
-    4.0,
-    7.0,
-    4.0,
-    5.0,
-    0.0,
-    4.0,
-    4.0,
-    2.0
-   ],
-   "td_prob": null,
-   "score": 0.8512,
-   "components": {
-    "softness": 0.7097,
-    "usage": 0.9481,
-    "confidence": 1.0
-   },
-   "rationale": "Cincinnati allows 4.56 receptions per game to RBs (23rd of 32). Chuba Hubbard: 3.15 rec per game, 78% target share."
   },
   {
    "id": "2026_15_IND_TEN~rb_anytime_td~00-0036223",
@@ -6481,7 +6411,7 @@
    "projection_base": 0.8,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 1.01,
+    "factor": 1.011,
     "games": 13,
     "typical": 0.35,
     "prior": {
@@ -6497,8 +6427,8 @@
     "factor": 1.221
    },
    "weather": {
-    "wind_mph": 8.1,
-    "temp_f": 54.4,
+    "wind_mph": 8.2,
+    "temp_f": 54.3,
     "factor": 1.0
    },
    "projection": 1.07,
@@ -6567,9 +6497,9 @@
    "projection_base": 0.39,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.855,
+    "factor": 0.852,
     "games": 9,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -6596,7 +6526,7 @@
     "usage": 0.7782,
     "confidence": 1.0
    },
-   "rationale": "Arizona allows 1.08 touchdowns per game to WRs (27th of 32). Adonai Mitchell: 0.33 TD per game, 26% target share. Where his carries and targets happen is worth 0.41 TDs a game (he has scored 0.33); the projection leans toward that. Big averages tend to come back down: projection pulled 15% toward 0.27 touchdowns a game. Vegas expects New York to score 24.5, above their usual 20.6."
+   "rationale": "Arizona allows 1.08 touchdowns per game to WRs (27th of 32). Adonai Mitchell: 0.33 TD per game, 26% target share. Where his carries and targets happen is worth 0.41 TDs a game (he has scored 0.33); the projection leans toward that. Big averages tend to come back down: projection pulled 15% toward 0.26 touchdowns a game. Vegas expects New York to score 24.5, above their usual 20.6."
   },
   {
    "id": "2026_15_NO_TB~rb_anytime_td~00-0039361",
@@ -6655,8 +6585,8 @@
     "factor": 1.143
    },
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
    "projection": 0.94,
@@ -6726,8 +6656,8 @@
    "projection_basis": "recent",
    "matchup_factor": 1.084,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
    "projection": 24.86,
@@ -6788,14 +6718,14 @@
    "regression": {
     "factor": 0.945,
     "games": 12,
-    "typical": 11.71,
+    "typical": 11.68,
     "prior": {
      "per_game": 14.29,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.027,
+   "matchup_factor": 1.028,
    "snap_factor": 0.934,
    "projection": 19.21,
    "log": [
@@ -6861,9 +6791,9 @@
    "projection_base": 3.85,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.927,
+    "factor": 0.928,
     "games": 13,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 2.69,
      "games": 13,
@@ -6871,7 +6801,7 @@
     }
    },
    "matchup_factor": 1.06,
-   "projection": 3.78,
+   "projection": 3.79,
    "log": [
     6.0,
     3.0,
@@ -6897,77 +6827,79 @@
    "rationale": "Denver allows 5.84 receptions per game to TEs (27th of 32). Michael Mayer: 3.85 rec per game, 42% target share."
   },
   {
-   "id": "2026_15_BAL_PIT~wr_receptions~00-0041489",
-   "game_id": "2026_15_BAL_PIT",
+   "id": "2026_15_DET_MIN~rb_receptions~00-0033293",
+   "game_id": "2026_15_DET_MIN",
    "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_receptions",
+   "kickoff": "2026-12-21T01:20:00Z",
+   "market": "rb_receptions",
    "market_label": "Receptions",
    "metric": "receptions",
-   "position": "WR",
+   "position": "RB",
    "player": {
-    "id": "00-0041489",
-    "name": "Germie Bernard",
-    "team": "PIT",
-    "position": "WR",
-    "role": "secondary",
-    "depth": 2,
+    "id": "00-0033293",
+    "name": "Aaron Jones",
+    "team": "MIN",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
     "status": "active",
-    "games": 12,
-    "share": 0.2788,
+    "games": 13,
+    "share": 0.5965,
     "share_of": "targets",
-    "per_game": 3.58,
+    "per_game": 2.0,
     "unit": "rec",
     "snap_share": {
-     "season": 0.779,
-     "recent": 0.834,
-     "games": 12
+     "season": 0.525,
+     "recent": 0.453,
+     "games": 13
     }
    },
    "defense": {
-    "team": "BAL",
-    "allowed_per_game": 12.41,
-    "softness_rank": 7,
+    "team": "DET",
+    "allowed_per_game": 4.65,
+    "softness_rank": 9,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 12.23,
-    "prior": 13.0
+    "current": 5.0,
+    "prior": 3.53
    },
-   "projection_base": 3.58,
+   "projection_base": 2.0,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.85,
-    "games": 12
+    "factor": 1.001,
+    "games": 13,
+    "typical": 1.85,
+    "prior": {
+     "per_game": 2.33,
+     "games": 12,
+     "season": 2025
+    }
    },
-   "matchup_factor": 1.054,
-   "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.989
-   },
-   "projection": 3.17,
+   "matchup_factor": 1.042,
+   "projection": 2.09,
    "log": [
+    0.0,
+    0.0,
+    5.0,
     4.0,
+    3.0,
     1.0,
     2.0,
-    6.0,
-    11.0,
+    1.0,
+    1.0,
+    1.0,
     3.0,
-    5.0,
-    0.0,
-    6.0,
-    1.0,
-    1.0,
+    2.0,
     3.0
    ],
    "td_prob": null,
-   "score": 0.847,
+   "score": 0.8475,
    "components": {
-    "softness": 0.8065,
-    "usage": 0.8117,
+    "softness": 0.7419,
+    "usage": 0.8961,
     "confidence": 1.0
    },
-   "rationale": "Baltimore allows 12.41 receptions per game to WRs (26th of 32). Germie Bernard: 3.58 rec per game, 28% target share."
+   "rationale": "Detroit allows 4.65 receptions per game to RBs (24th of 32). Aaron Jones: 2 rec per game, 60% target share."
   },
   {
    "id": "2026_15_DEN_LV~te_anytime_td~00-0039338",
@@ -7037,79 +6969,77 @@
    "rationale": "Denver allows 0.55 touchdowns per game to TEs (26th of 32). Brock Bowers: 0.67 TD per game, 51% target share. Where his carries and targets happen is worth 0.54 TDs a game (he has scored 0.67); the projection leans toward that. On the field for 63% of snaps lately (season 74%). Vegas expects Las Vegas to score 19.2, below their usual 20.4."
   },
   {
-   "id": "2026_15_DET_MIN~rb_receptions~00-0033293",
-   "game_id": "2026_15_DET_MIN",
+   "id": "2026_15_BAL_PIT~wr_receptions~00-0041489",
+   "game_id": "2026_15_BAL_PIT",
    "week": 15,
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "rb_receptions",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "wr_receptions",
    "market_label": "Receptions",
    "metric": "receptions",
-   "position": "RB",
+   "position": "WR",
    "player": {
-    "id": "00-0033293",
-    "name": "Aaron Jones",
-    "team": "MIN",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
+    "id": "00-0041489",
+    "name": "Germie Bernard",
+    "team": "PIT",
+    "position": "WR",
+    "role": "secondary",
+    "depth": 2,
     "status": "active",
-    "games": 13,
-    "share": 0.5965,
+    "games": 12,
+    "share": 0.2788,
     "share_of": "targets",
-    "per_game": 2.0,
+    "per_game": 3.58,
     "unit": "rec",
     "snap_share": {
-     "season": 0.525,
-     "recent": 0.453,
-     "games": 13
+     "season": 0.779,
+     "recent": 0.834,
+     "games": 12
     }
    },
    "defense": {
-    "team": "DET",
-    "allowed_per_game": 4.65,
-    "softness_rank": 9,
+    "team": "BAL",
+    "allowed_per_game": 12.41,
+    "softness_rank": 7,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 5.0,
-    "prior": 3.53
+    "current": 12.23,
+    "prior": 13.0
    },
-   "projection_base": 2.0,
+   "projection_base": 3.58,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.001,
-    "games": 13,
-    "typical": 1.84,
-    "prior": {
-     "per_game": 2.33,
-     "games": 12,
-     "season": 2025
-    }
+    "factor": 0.85,
+    "games": 12
    },
-   "matchup_factor": 1.043,
-   "projection": 2.09,
+   "matchup_factor": 1.054,
+   "weather": {
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.992
+   },
+   "projection": 3.18,
    "log": [
-    0.0,
-    0.0,
-    5.0,
     4.0,
-    3.0,
     1.0,
     2.0,
-    1.0,
-    1.0,
-    1.0,
+    6.0,
+    11.0,
     3.0,
-    2.0,
+    5.0,
+    0.0,
+    6.0,
+    1.0,
+    1.0,
     3.0
    ],
    "td_prob": null,
-   "score": 0.8452,
+   "score": 0.8456,
    "components": {
-    "softness": 0.7419,
-    "usage": 0.8896,
+    "softness": 0.8065,
+    "usage": 0.8075,
     "confidence": 1.0
    },
-   "rationale": "Detroit allows 4.65 receptions per game to RBs (24th of 32). Aaron Jones: 2 rec per game, 60% target share."
+   "rationale": "Baltimore allows 12.41 receptions per game to WRs (26th of 32). Germie Bernard: 3.58 rec per game, 28% target share."
   },
   {
    "id": "2026_15_ATL_WAS~rb_rushing_yards~00-0040242",
@@ -7153,18 +7083,18 @@
    "projection_base": 54.11,
    "projection_basis": "recent",
    "regression": {
-    "factor": 0.974,
+    "factor": 0.973,
     "games": 9,
-    "typical": 49.48
+    "typical": 49.4
    },
-   "matchup_factor": 1.149,
+   "matchup_factor": 1.15,
    "snap_factor": 1.056,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 1.0
    },
-   "projection": 63.94,
+   "projection": 63.96,
    "log": [
     63.0,
     43.0,
@@ -7186,86 +7116,7 @@
    "rationale": "Atlanta allows 107.64 rushing yards per game to RBs (26th of 32). Jacory Croskey-Merritt: 53.56 yds per game, 45% carry share."
   },
   {
-   "id": "2026_15_CIN_CAR~wr_receiving_yards~00-0036410",
-   "game_id": "2026_15_CIN_CAR",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "WR",
-   "player": {
-    "id": "00-0036410",
-    "name": "Tee Higgins",
-    "team": "CIN",
-    "position": "WR",
-    "role": "secondary",
-    "depth": 2,
-    "status": "active",
-    "games": 11,
-    "share": 0.2929,
-    "share_of": "targets",
-    "per_game": 83.0,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.794,
-     "recent": 0.798,
-     "games": 11
-    },
-    "expected_per_game": 64.13
-   },
-   "defense": {
-    "team": "CAR",
-    "allowed_per_game": 155.49,
-    "softness_rank": 8,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 165.0,
-    "prior": 124.59
-   },
-   "projection_base": 73.56,
-   "projection_basis": "opportunity",
-   "regression": {
-    "factor": 0.89,
-    "games": 11,
-    "typical": 30.24,
-    "prior": {
-     "per_game": 56.4,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.031,
-   "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
-    "factor": 1.0
-   },
-   "projection": 67.44,
-   "log": [
-    59.0,
-    95.0,
-    90.0,
-    157.0,
-    22.0,
-    148.0,
-    155.0,
-    32.0,
-    66.0,
-    43.0,
-    46.0
-   ],
-   "td_prob": null,
-   "score": 0.8442,
-   "components": {
-    "softness": 0.7742,
-    "usage": 0.8452,
-    "confidence": 1.0
-   },
-   "rationale": "Carolina allows 155.49 receiving yards per game to WRs (25th of 32). Tee Higgins: 83 yds per game, 29% target share. His targets and air yards are worth 64.1 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward his 2025 (56) and the typical 30 receiving yards a game."
-  },
-  {
-   "id": "2026_15_SF_LAC~wr_anytime_td~00-0035719",
+   "id": "2026_15_SF_LAC~wr_anytime_td~00-0031408",
    "game_id": "2026_15_SF_LAC",
    "week": 15,
    "kickoff": "2026-12-18T01:15:00Z",
@@ -7274,40 +7125,40 @@
    "metric": "rushing_tds_receiving_tds",
    "position": "WR",
    "player": {
-    "id": "00-0035719",
-    "name": "Deebo Samuel Sr.",
+    "id": "00-0031408",
+    "name": "Mike Evans",
     "team": "SF",
     "position": "WR",
-    "role": "secondary",
-    "depth": 2,
+    "role": "primary",
+    "depth": 1,
     "status": "Questionable",
-    "games": 9,
-    "share": 0.2337,
+    "games": 11,
+    "share": 0.3483,
     "share_of": "targets",
-    "per_game": 0.55,
+    "per_game": 0.36,
     "unit": "TD",
     "snap_share": {
-     "season": 0.577,
-     "recent": 0.557,
-     "games": 9
+     "season": 0.568,
+     "recent": 0.609,
+     "games": 10
     },
-    "expected_tds": 0.31
+    "expected_tds": 0.42
    },
    "defense": {
     "team": "LAC",
-    "allowed_per_game": 1.08,
-    "softness_rank": 6,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 1.23,
+    "allowed_per_game": 1.02,
+    "softness_rank": 9,
+    "games": 14,
+    "blend_weight": 0.778,
+    "current": 1.14,
     "prior": 0.59
    },
-   "projection_base": 0.38,
+   "projection_base": 0.4,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.858,
-    "games": 9,
-    "typical": 0.27
+    "factor": 0.856,
+    "games": 11,
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -7315,95 +7166,28 @@
     "usual": 25.98,
     "factor": 1.155
    },
-   "projection": 0.38,
+   "projection": 0.4,
    "log": [
     1.0,
     0.0,
     1.0,
+    0.0,
     1.0,
     0.0,
-    2.0,
+    1.0,
+    0.0,
     0.0,
     0.0,
     0.0
    ],
-   "td_prob": 0.3161,
-   "score": 0.8425,
+   "td_prob": 0.3297,
+   "score": 0.8443,
    "components": {
-    "softness": 0.8387,
-    "usage": 0.7573,
+    "softness": 0.7419,
+    "usage": 0.887,
     "confidence": 1.0
    },
-   "rationale": "Los Angeles allows 1.08 touchdowns per game to WRs (27th of 32). Deebo Samuel Sr.: 0.55 TD per game, 23% target share. Listed questionable. Where his carries and targets happen is worth 0.31 TDs a game (he has scored 0.55); the projection leans toward that. Big averages tend to come back down: projection pulled 14% toward 0.27 touchdowns a game. Vegas expects San Francisco to score 30.0, above their usual 26.0."
-  },
-  {
-   "id": "2026_15_DEN_LV~rb_carries~00-0041496",
-   "game_id": "2026_15_DEN_LV",
-   "week": 15,
-   "kickoff": "2026-12-20T21:25:00Z",
-   "market": "rb_carries",
-   "market_label": "Carries",
-   "metric": "carries",
-   "position": "RB",
-   "player": {
-    "id": "00-0041496",
-    "name": "Jonah Coleman",
-    "team": "DEN",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 9,
-    "share": 0.437,
-    "share_of": "carries",
-    "per_game": 13.11,
-    "unit": "att",
-    "snap_share": {
-     "season": 0.544,
-     "recent": 0.579,
-     "games": 9
-    },
-    "recent_carries": 14.77,
-    "season_carries": 13.11
-   },
-   "defense": {
-    "team": "LV",
-    "allowed_per_game": 24.17,
-    "softness_rank": 7,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 24.15,
-    "prior": 24.24
-   },
-   "projection_base": 14.77,
-   "projection_basis": "recent",
-   "regression": {
-    "factor": 0.979,
-    "games": 9,
-    "typical": 11.71
-   },
-   "matchup_factor": 1.042,
-   "snap_factor": 1.064,
-   "projection": 16.04,
-   "log": [
-    0.0,
-    10.0,
-    9.0,
-    11.0,
-    17.0,
-    24.0,
-    15.0,
-    18.0,
-    14.0
-   ],
-   "td_prob": null,
-   "score": 0.8425,
-   "components": {
-    "softness": 0.8065,
-    "usage": 0.7987,
-    "confidence": 1.0
-   },
-   "rationale": "Las Vegas allows 24.17 carries per game to RBs (26th of 32). Jonah Coleman: 13.11 att per game, 44% carry share. Recent carries: 14.8 a game (season 13.1), so the projection uses those."
+   "rationale": "Los Angeles allows 1.02 touchdowns per game to WRs (24th of 32). Mike Evans: 0.36 TD per game, 35% target share. Listed questionable. Where his carries and targets happen is worth 0.42 TDs a game (he has scored 0.36); the projection leans toward that. Big averages tend to come back down: projection pulled 14% toward 0.26 touchdowns a game. Vegas expects San Francisco to score 30.0, above their usual 26.0."
   },
   {
    "id": "2026_15_IND_TEN~te_anytime_td~00-0040128",
@@ -7452,8 +7236,8 @@
     "factor": 1.221
    },
    "weather": {
-    "wind_mph": 8.1,
-    "temp_f": 54.4,
+    "wind_mph": 8.2,
+    "temp_f": 54.3,
     "factor": 1.0
    },
    "projection": 0.33,
@@ -7526,8 +7310,8 @@
     "factor": 1.046
    },
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
     "factor": 1.0
    },
    "projection": 0.27,
@@ -7555,150 +7339,83 @@
    "rationale": "Baltimore allows 0.58 touchdowns per game to TEs (27th of 32). Darnell Washington: 0.25 TD per game, 40% target share."
   },
   {
-   "id": "2026_15_NE_KC~te_receiving_yards~00-0033090",
-   "game_id": "2026_15_NE_KC",
-   "week": 15,
-   "kickoff": "2026-12-22T01:15:00Z",
-   "market": "te_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "TE",
-   "player": {
-    "id": "00-0033090",
-    "name": "Hunter Henry",
-    "team": "NE",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.6163,
-    "share_of": "targets",
-    "per_game": 38.23,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.646,
-     "recent": 0.643,
-     "games": 13
-    },
-    "expected_per_game": 29.44
-   },
-   "defense": {
-    "team": "KC",
-    "allowed_per_game": 57.67,
-    "softness_rank": 9,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 60.77,
-    "prior": 47.59
-   },
-   "projection_base": 33.84,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.042,
-   "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
-    "factor": 0.794
-   },
-   "projection": 28.01,
-   "log": [
-    26.0,
-    40.0,
-    5.0,
-    62.0,
-    44.0,
-    48.0,
-    71.0,
-    30.0,
-    35.0,
-    22.0,
-    38.0,
-    33.0,
-    43.0
-   ],
-   "td_prob": null,
-   "score": 0.8388,
-   "components": {
-    "softness": 0.7419,
-    "usage": 0.8712,
-    "confidence": 1.0
-   },
-   "rationale": "Kansas City allows 57.67 receiving yards per game to TEs (24th of 32). Hunter Henry: 38.23 yds per game, 62% target share. His targets and air yards are worth 29.4 yds a game; the projection leans toward that. Forecast 23 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 21%."
-  },
-  {
-   "id": "2026_15_NO_TB~te_anytime_td~00-0035644",
-   "game_id": "2026_15_NO_TB",
+   "id": "2026_15_CIN_CAR~wr_receiving_yards~00-0036410",
+   "game_id": "2026_15_CIN_CAR",
    "week": 15,
    "kickoff": "2026-12-20T18:00:00Z",
-   "market": "te_anytime_td",
-   "market_label": "Anytime TD",
-   "metric": "rushing_tds_receiving_tds",
-   "position": "TE",
+   "market": "wr_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "WR",
    "player": {
-    "id": "00-0035644",
-    "name": "Noah Fant",
-    "team": "NO",
-    "position": "TE",
+    "id": "00-0036410",
+    "name": "Tee Higgins",
+    "team": "CIN",
+    "position": "WR",
     "role": "secondary",
     "depth": 2,
     "status": "active",
-    "games": 12,
-    "share": 0.3441,
+    "games": 11,
+    "share": 0.2929,
     "share_of": "targets",
-    "per_game": 0.33,
-    "unit": "TD",
+    "per_game": 83.0,
+    "unit": "yds",
     "snap_share": {
-     "season": 0.535,
-     "recent": 0.532,
-     "games": 12
+     "season": 0.794,
+     "recent": 0.798,
+     "games": 11
     },
-    "expected_tds": 0.25
+    "expected_per_game": 64.18
    },
    "defense": {
-    "team": "TB",
-    "allowed_per_game": 0.64,
-    "softness_rank": 5,
+    "team": "CAR",
+    "allowed_per_game": 155.49,
+    "softness_rank": 8,
     "games": 13,
     "blend_weight": 0.765,
-    "current": 0.62,
-    "prior": 0.71
+    "current": 165.0,
+    "prior": 124.59
    },
-   "projection_base": 0.27,
-   "projection_basis": "expected_tds",
-   "matchup_factor": 1.0,
-   "game_script": {
-    "implied": 18.0,
-    "usual": 21.25,
-    "factor": 0.847
+   "projection_base": 73.59,
+   "projection_basis": "opportunity",
+   "regression": {
+    "factor": 0.89,
+    "games": 11,
+    "typical": 30.71,
+    "prior": {
+     "per_game": 56.4,
+     "games": 15,
+     "season": 2025
+    }
    },
+   "matchup_factor": 1.03,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 0.23,
+   "projection": 67.47,
    "log": [
-    1.0,
-    0.0,
-    2.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0
+    59.0,
+    95.0,
+    90.0,
+    157.0,
+    22.0,
+    148.0,
+    155.0,
+    32.0,
+    66.0,
+    43.0,
+    46.0
    ],
-   "td_prob": 0.2055,
-   "score": 0.8385,
+   "td_prob": null,
+   "score": 0.8398,
    "components": {
-    "softness": 0.871,
-    "usage": 0.7045,
+    "softness": 0.7742,
+    "usage": 0.8326,
     "confidence": 1.0
    },
-   "rationale": "Tampa Bay allows 0.64 touchdowns per game to TEs (28th of 32). Noah Fant: 0.33 TD per game, 34% target share. Where his carries and targets happen is worth 0.25 TDs a game (he has scored 0.33); the projection leans toward that. Vegas expects New Orleans to score 18.0, below their usual 21.2."
+   "rationale": "Carolina allows 155.49 receiving yards per game to WRs (25th of 32). Tee Higgins: 83 yds per game, 29% target share. His targets and air yards are worth 64.2 yds a game; the projection leans toward that. Big averages tend to come back down: projection pulled 11% toward his 2025 (56) and the typical 31 receiving yards a game."
   },
   {
    "id": "2026_15_BAL_PIT~qb_passing_yards~00-0034771",
@@ -7756,11 +7473,11 @@
     "factor": 1.023
    },
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.986
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.989
    },
-   "projection": 229.91,
+   "projection": 230.62,
    "log": [
     142.0,
     286.0,
@@ -7828,11 +7545,11 @@
    "projection_basis": "recent",
    "matchup_factor": 1.194,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 77.48,
+   "projection": 77.54,
    "log": [
     85.0,
     48.0
@@ -7888,7 +7605,7 @@
    "regression": {
     "factor": 1.025,
     "games": 13,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 231.24,
      "games": 17,
@@ -7901,7 +7618,7 @@
     "usual": 22.94,
     "factor": 1.07
    },
-   "projection": 231.91,
+   "projection": 231.84,
    "log": [
     131.0,
     288.0,
@@ -7977,8 +7694,8 @@
    "projection_basis": "average",
    "matchup_factor": 1.248,
    "weather": {
-    "wind_mph": 11.1,
-    "temp_f": 44.9,
+    "wind_mph": 11.5,
+    "temp_f": 45.0,
     "factor": 1.0
    },
    "projection": 61.13,
@@ -7994,6 +7711,81 @@
     "confidence": 0.3333
    },
    "rationale": "New York allows 25.42 rushing yards per game to QBs (31st of 32). Shedeur Sanders: 49 yds per game, 100% of the team's pass attempts. With Deshaun Watson out: 49 yds per game over his 2 games since week 13 (season 21). On the field for 70% of snaps lately (season 51%)."
+  },
+  {
+   "id": "2026_15_NO_TB~te_anytime_td~00-0035644",
+   "game_id": "2026_15_NO_TB",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "te_anytime_td",
+   "market_label": "Anytime TD",
+   "metric": "rushing_tds_receiving_tds",
+   "position": "TE",
+   "player": {
+    "id": "00-0035644",
+    "name": "Noah Fant",
+    "team": "NO",
+    "position": "TE",
+    "role": "secondary",
+    "depth": 2,
+    "status": "active",
+    "games": 12,
+    "share": 0.3441,
+    "share_of": "targets",
+    "per_game": 0.33,
+    "unit": "TD",
+    "snap_share": {
+     "season": 0.535,
+     "recent": 0.532,
+     "games": 12
+    },
+    "expected_tds": 0.25
+   },
+   "defense": {
+    "team": "TB",
+    "allowed_per_game": 0.64,
+    "softness_rank": 5,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 0.62,
+    "prior": 0.71
+   },
+   "projection_base": 0.27,
+   "projection_basis": "expected_tds",
+   "matchup_factor": 1.0,
+   "game_script": {
+    "implied": 18.0,
+    "usual": 21.25,
+    "factor": 0.847
+   },
+   "weather": {
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
+    "factor": 1.0
+   },
+   "projection": 0.23,
+   "log": [
+    1.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "td_prob": 0.2055,
+   "score": 0.8332,
+   "components": {
+    "softness": 0.871,
+    "usage": 0.6894,
+    "confidence": 1.0
+   },
+   "rationale": "Tampa Bay allows 0.64 touchdowns per game to TEs (28th of 32). Noah Fant: 0.33 TD per game, 34% target share. Where his carries and targets happen is worth 0.25 TDs a game (he has scored 0.33); the projection leans toward that. Vegas expects New Orleans to score 18.0, below their usual 21.2."
   },
   {
    "id": "2026_15_NO_TB~qb_passing_yards~00-0040743",
@@ -8035,9 +7827,9 @@
    "projection_base": 239.36,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.942,
+    "factor": 0.943,
     "games": 11,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 216.73,
      "games": 11,
@@ -8051,11 +7843,11 @@
     "factor": 0.92
    },
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 212.65,
+   "projection": 212.59,
    "log": [
     410.0,
     252.0,
@@ -8118,22 +7910,22 @@
    "projection_base": 1.79,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.882,
+    "factor": 0.878,
     "games": 14,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.0,
      "games": 10,
      "season": 2025
     }
    },
-   "matchup_factor": 1.138,
+   "matchup_factor": 1.137,
    "game_script": {
     "implied": 24.5,
     "usual": 22.44,
     "factor": 1.092
    },
-   "projection": 1.96,
+   "projection": 1.95,
    "log": [
     3.0,
     3.0,
@@ -8203,16 +7995,16 @@
    "regression": {
     "factor": 1.045,
     "games": 13,
-    "typical": 49.48
+    "typical": 49.4
    },
    "matchup_factor": 1.119,
    "snap_factor": 1.009,
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 48.94,
+   "projection": 48.96,
    "log": [
     56.0,
     80.0,
@@ -8310,6 +8102,75 @@
    "rationale": "Las Vegas allows 1.12 touchdowns per game to RBs (25th of 32). Jonah Coleman: 0.89 TD per game, 44% carry share. Where his carries and targets happen is worth 0.53 TDs a game (he has scored 0.89); the projection leans toward that. Vegas expects Denver to score 26.2, above their usual 22.9."
   },
   {
+   "id": "2026_15_DEN_LV~rb_carries~00-0041496",
+   "game_id": "2026_15_DEN_LV",
+   "week": 15,
+   "kickoff": "2026-12-20T21:25:00Z",
+   "market": "rb_carries",
+   "market_label": "Carries",
+   "metric": "carries",
+   "position": "RB",
+   "player": {
+    "id": "00-0041496",
+    "name": "Jonah Coleman",
+    "team": "DEN",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 9,
+    "share": 0.437,
+    "share_of": "carries",
+    "per_game": 13.11,
+    "unit": "att",
+    "snap_share": {
+     "season": 0.544,
+     "recent": 0.579,
+     "games": 9
+    },
+    "recent_carries": 14.77,
+    "season_carries": 13.11
+   },
+   "defense": {
+    "team": "LV",
+    "allowed_per_game": 24.17,
+    "softness_rank": 8,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 24.15,
+    "prior": 24.24
+   },
+   "projection_base": 14.77,
+   "projection_basis": "recent",
+   "regression": {
+    "factor": 0.979,
+    "games": 9,
+    "typical": 11.68
+   },
+   "matchup_factor": 1.042,
+   "snap_factor": 1.064,
+   "projection": 16.04,
+   "log": [
+    0.0,
+    10.0,
+    9.0,
+    11.0,
+    17.0,
+    24.0,
+    15.0,
+    18.0,
+    14.0
+   ],
+   "td_prob": null,
+   "score": 0.8279,
+   "components": {
+    "softness": 0.7742,
+    "usage": 0.7987,
+    "confidence": 1.0
+   },
+   "rationale": "Las Vegas allows 24.17 carries per game to RBs (25th of 32). Jonah Coleman: 13.11 att per game, 44% carry share. Recent carries: 14.8 a game (season 13.1), so the projection uses those."
+  },
+  {
    "id": "2026_15_SEA_PHI~rb_carries~00-0039165",
    "game_id": "2026_15_SEA_PHI",
    "week": 15,
@@ -8325,7 +8186,7 @@
     "position": "RB",
     "role": "primary",
     "depth": 1,
-    "status": "active",
+    "status": "Questionable",
     "games": 6,
     "share": 0.6119,
     "share_of": "carries",
@@ -8363,8 +8224,8 @@
    "projection_basis": "recent",
    "matchup_factor": 1.091,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
    "projection": 22.12,
@@ -8379,7 +8240,78 @@
     "usage": 0.8831,
     "confidence": 0.3333
    },
-   "rationale": "Philadelphia allows 26.48 carries per game to RBs (32nd of 32). Zach Charbonnet: 20.5 att per game, 61% carry share. With George Holani and Jadarian Price out: 20.5 att per game over his 2 games since week 13 (season 16.33)."
+   "rationale": "Philadelphia allows 26.48 carries per game to RBs (32nd of 32). Zach Charbonnet: 20.5 att per game, 61% carry share. With George Holani and Jadarian Price out: 20.5 att per game over his 2 games since week 13 (season 16.33). Listed questionable."
+  },
+  {
+   "id": "2026_15_NE_KC~te_receiving_yards~00-0033090",
+   "game_id": "2026_15_NE_KC",
+   "week": 15,
+   "kickoff": "2026-12-22T01:15:00Z",
+   "market": "te_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "TE",
+   "player": {
+    "id": "00-0033090",
+    "name": "Hunter Henry",
+    "team": "NE",
+    "position": "TE",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.6163,
+    "share_of": "targets",
+    "per_game": 38.23,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.646,
+     "recent": 0.643,
+     "games": 13
+    },
+    "expected_per_game": 29.43
+   },
+   "defense": {
+    "team": "KC",
+    "allowed_per_game": 57.67,
+    "softness_rank": 10,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 60.77,
+    "prior": 47.59
+   },
+   "projection_base": 33.83,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.042,
+   "weather": {
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
+    "factor": 0.814
+   },
+   "projection": 28.68,
+   "log": [
+    26.0,
+    40.0,
+    5.0,
+    62.0,
+    44.0,
+    48.0,
+    71.0,
+    30.0,
+    35.0,
+    22.0,
+    38.0,
+    33.0,
+    43.0
+   ],
+   "td_prob": null,
+   "score": 0.8243,
+   "components": {
+    "softness": 0.7097,
+    "usage": 0.8712,
+    "confidence": 1.0
+   },
+   "rationale": "Kansas City allows 57.67 receiving yards per game to TEs (23rd of 32). Hunter Henry: 38.23 yds per game, 62% target share. His targets and air yards are worth 29.4 yds a game; the projection leans toward that. Forecast 21 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 19%."
   },
   {
    "id": "2026_15_CLE_NYG~qb_passing_tds~00-0040668",
@@ -8430,18 +8362,18 @@
    },
    "projection_base": 1.5,
    "projection_basis": "average",
-   "matchup_factor": 1.135,
+   "matchup_factor": 1.134,
    "game_script": {
     "implied": 19.25,
     "usual": 18.38,
     "factor": 1.047
    },
    "weather": {
-    "wind_mph": 11.1,
-    "temp_f": 44.9,
-    "factor": 0.926
+    "wind_mph": 11.5,
+    "temp_f": 45.0,
+    "factor": 0.916
    },
-   "projection": 1.65,
+   "projection": 1.63,
    "log": [
     2.0,
     1.0
@@ -8453,7 +8385,7 @@
     "usage": 0.9487,
     "confidence": 0.3333
    },
-   "rationale": "New York allows 1.93 passing touchdowns per game to QBs (30th of 32). Shedeur Sanders: 1.5 TD per game, 100% of the team's pass attempts. With Deshaun Watson out: 1.5 TD per game over his 2 games since week 13 (season 0.83). On the field for 70% of snaps lately (season 51%). Forecast 11 mph wind at MetLife Stadium: projection trimmed 7%."
+   "rationale": "New York allows 1.93 passing touchdowns per game to QBs (30th of 32). Shedeur Sanders: 1.5 TD per game, 100% of the team's pass attempts. With Deshaun Watson out: 1.5 TD per game over his 2 games since week 13 (season 0.83). On the field for 70% of snaps lately (season 51%). Forecast 12 mph wind at MetLife Stadium: projection trimmed 8%."
   },
   {
    "id": "2026_15_SEA_PHI~wr_anytime_td~00-0033908",
@@ -8496,9 +8428,9 @@
    "projection_base": 0.28,
    "projection_basis": "expected_tds",
    "regression": {
-    "factor": 0.98,
+    "factor": 0.976,
     "games": 13,
-    "typical": 0.27
+    "typical": 0.26
    },
    "matchup_factor": 1.0,
    "game_script": {
@@ -8507,8 +8439,8 @@
     "factor": 1.048
    },
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
    "projection": 0.29,
@@ -8578,7 +8510,7 @@
    "regression": {
     "factor": 0.91,
     "games": 14,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 172.1,
      "games": 10,
@@ -8591,7 +8523,7 @@
     "usual": 22.44,
     "factor": 1.045
    },
-   "projection": 257.2,
+   "projection": 257.13,
    "log": [
     160.0,
     253.0,
@@ -8661,7 +8593,7 @@
    "regression": {
     "factor": 0.963,
     "games": 9,
-    "typical": 11.71,
+    "typical": 11.68,
     "prior": {
      "per_game": 10.29,
      "games": 17,
@@ -8672,7 +8604,7 @@
    "snap_factor": 1.056,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 1.0
    },
    "projection": 14.54,
@@ -8723,7 +8655,7 @@
      "recent": 0.645,
      "games": 10
     },
-    "expected_per_game": 41.52
+    "expected_per_game": 41.53
    },
    "defense": {
     "team": "NE",
@@ -8737,9 +8669,9 @@
    "projection_base": 46.91,
    "projection_basis": "opportunity",
    "regression": {
-    "factor": 1.163,
+    "factor": 1.164,
     "games": 10,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 71.38,
      "games": 8,
@@ -8748,11 +8680,11 @@
    },
    "matchup_factor": 1.029,
    "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
-    "factor": 0.794
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
+    "factor": 0.814
    },
-   "projection": 44.61,
+   "projection": 45.73,
    "log": [
     19.0,
     83.0,
@@ -8772,83 +8704,7 @@
     "usage": 0.8033,
     "confidence": 1.0
    },
-   "rationale": "New England allows 155.11 receiving yards per game to WRs (24th of 32). Rashee Rice: 52.3 yds per game, 28% target share. His targets and air yards are worth 41.5 yds a game; the projection leans toward that. Forecast 23 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 21%."
-  },
-  {
-   "id": "2026_15_SEA_PHI~te_receptions~00-0034351",
-   "game_id": "2026_15_SEA_PHI",
-   "week": 15,
-   "kickoff": "2026-12-19T22:00:00Z",
-   "market": "te_receptions",
-   "market_label": "Receptions",
-   "metric": "receptions",
-   "position": "TE",
-   "player": {
-    "id": "00-0034351",
-    "name": "Dallas Goedert",
-    "team": "PHI",
-    "position": "TE",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 9,
-    "share": 0.557,
-    "share_of": "targets",
-    "per_game": 3.67,
-    "unit": "rec",
-    "snap_share": {
-     "season": 0.676,
-     "recent": 0.601,
-     "games": 9
-    }
-   },
-   "defense": {
-    "team": "SEA",
-    "allowed_per_game": 5.44,
-    "softness_rank": 10,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 5.23,
-    "prior": 6.12
-   },
-   "projection_base": 3.67,
-   "projection_basis": "average",
-   "regression": {
-    "factor": 0.995,
-    "games": 9,
-    "typical": 3.06,
-    "prior": {
-     "per_game": 4.0,
-     "games": 15,
-     "season": 2025
-    }
-   },
-   "matchup_factor": 1.023,
-   "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
-    "factor": 1.0
-   },
-   "projection": 3.74,
-   "log": [
-    4.0,
-    1.0,
-    6.0,
-    6.0,
-    5.0,
-    4.0,
-    5.0,
-    1.0,
-    1.0
-   ],
-   "td_prob": null,
-   "score": 0.8057,
-   "components": {
-    "softness": 0.7097,
-    "usage": 0.8182,
-    "confidence": 1.0
-   },
-   "rationale": "Seattle allows 5.44 receptions per game to TEs (23rd of 32). Dallas Goedert: 3.67 rec per game, 56% target share."
+   "rationale": "New England allows 155.11 receiving yards per game to WRs (24th of 32). Rashee Rice: 52.3 yds per game, 28% target share. His targets and air yards are worth 41.5 yds a game; the projection leans toward that. Forecast 21 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 19%."
   },
   {
    "id": "2026_15_CIN_CAR~qb_passing_yards~00-0039150",
@@ -8890,9 +8746,9 @@
    "projection_base": 270.92,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.875,
+    "factor": 0.876,
     "games": 13,
-    "typical": 200.9,
+    "typical": 201.26,
     "prior": {
      "per_game": 188.19,
      "games": 16,
@@ -8906,11 +8762,11 @@
     "factor": 1.078
    },
    "weather": {
-    "wind_mph": 5.9,
-    "temp_f": 52.3,
+    "wind_mph": 6.1,
+    "temp_f": 52.9,
     "factor": 1.0
    },
-   "projection": 260.62,
+   "projection": 260.54,
    "log": [
     361.0,
     287.0,
@@ -8975,9 +8831,9 @@
    "projection_base": 3.1,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.016,
+    "factor": 1.018,
     "games": 10,
-    "typical": 3.06,
+    "typical": 3.1,
     "prior": {
      "per_game": 3.38,
      "games": 13,
@@ -9006,6 +8862,79 @@
     "confidence": 1.0
    },
    "rationale": "Arizona allows 5.48 receptions per game to TEs (24th of 32). Mason Taylor: 3.1 rec per game, 41% target share."
+  },
+  {
+   "id": "2026_15_SF_LAC~wr_anytime_td~00-0035719",
+   "game_id": "2026_15_SF_LAC",
+   "week": 15,
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "wr_anytime_td",
+   "market_label": "Anytime TD",
+   "metric": "rushing_tds_receiving_tds",
+   "position": "WR",
+   "player": {
+    "id": "00-0035719",
+    "name": "Deebo Samuel Sr.",
+    "team": "SF",
+    "position": "WR",
+    "role": "secondary",
+    "depth": 2,
+    "status": "Questionable",
+    "games": 10,
+    "share": 0.2388,
+    "share_of": "targets",
+    "per_game": 0.5,
+    "unit": "TD",
+    "snap_share": {
+     "season": 0.577,
+     "recent": 0.557,
+     "games": 9
+    },
+    "expected_tds": 0.28
+   },
+   "defense": {
+    "team": "LAC",
+    "allowed_per_game": 1.02,
+    "softness_rank": 9,
+    "games": 14,
+    "blend_weight": 0.778,
+    "current": 1.14,
+    "prior": 0.59
+   },
+   "projection_base": 0.35,
+   "projection_basis": "expected_tds",
+   "regression": {
+    "factor": 0.895,
+    "games": 10,
+    "typical": 0.26
+   },
+   "matchup_factor": 1.0,
+   "game_script": {
+    "implied": 30.0,
+    "usual": 25.98,
+    "factor": 1.155
+   },
+   "projection": 0.36,
+   "log": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "td_prob": 0.3023,
+   "score": 0.8004,
+   "components": {
+    "softness": 0.7419,
+    "usage": 0.7615,
+    "confidence": 1.0
+   },
+   "rationale": "Los Angeles allows 1.02 touchdowns per game to WRs (24th of 32). Deebo Samuel Sr.: 0.5 TD per game, 24% target share. Listed questionable. Where his carries and targets happen is worth 0.28 TDs a game (he has scored 0.50); the projection leans toward that. Big averages tend to come back down: projection pulled 10% toward 0.26 touchdowns a game. Vegas expects San Francisco to score 30.0, above their usual 26.0."
   },
   {
    "id": "2026_15_DAL_LA~wr_receptions~00-0040590",
@@ -9075,75 +9004,6 @@
    "rationale": "Dallas allows 12.09 receptions per game to WRs (23rd of 32). Konata Mumpfield: 3.75 rec per game, 49% target share. With Davante Adams and Puka Nacua out: 3.75 rec per game over his 4 games since week 10 (season 2.17). On the field for 79% of snaps lately (season 60%)."
   },
   {
-   "id": "2026_15_NE_KC~te_receiving_yards~00-0041395",
-   "game_id": "2026_15_NE_KC",
-   "week": 15,
-   "kickoff": "2026-12-22T01:15:00Z",
-   "market": "te_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "TE",
-   "player": {
-    "id": "00-0041395",
-    "name": "Eli Raridon",
-    "team": "NE",
-    "position": "TE",
-    "role": "secondary",
-    "depth": 2,
-    "status": "active",
-    "games": 11,
-    "share": 0.3837,
-    "share_of": "targets",
-    "per_game": 32.82,
-    "unit": "yds",
-    "snap_share": {
-     "season": 0.576,
-     "recent": 0.619,
-     "games": 11
-    },
-    "expected_per_game": 23.06
-   },
-   "defense": {
-    "team": "KC",
-    "allowed_per_game": 57.67,
-    "softness_rank": 9,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 60.77,
-    "prior": 47.59
-   },
-   "projection_base": 27.94,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.042,
-   "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
-    "factor": 0.794
-   },
-   "projection": 23.13,
-   "log": [
-    2.0,
-    30.0,
-    12.0,
-    57.0,
-    11.0,
-    56.0,
-    5.0,
-    52.0,
-    6.0,
-    69.0,
-    61.0
-   ],
-   "td_prob": null,
-   "score": 0.7884,
-   "components": {
-    "softness": 0.7419,
-    "usage": 0.7273,
-    "confidence": 1.0
-   },
-   "rationale": "Kansas City allows 57.67 receiving yards per game to TEs (24th of 32). Eli Raridon: 32.82 yds per game, 38% target share. His targets and air yards are worth 23.1 yds a game; the projection leans toward that. Forecast 23 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 21%."
-  },
-  {
    "id": "2026_15_SEA_PHI~rb_carries~00-0038797",
    "game_id": "2026_15_SEA_PHI",
    "week": 15,
@@ -9197,8 +9057,8 @@
    "projection_basis": "recent",
    "matchup_factor": 1.091,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
    "projection": 12.9,
@@ -9255,27 +9115,27 @@
    "projection_base": 1.1,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.231,
+    "factor": 1.223,
     "games": 10,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.53,
      "games": 17,
      "season": 2025
     }
    },
-   "matchup_factor": 1.066,
+   "matchup_factor": 1.064,
    "game_script": {
     "implied": 24.5,
     "usual": 21.44,
     "factor": 1.143
    },
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 1.65,
+   "projection": 1.64,
    "log": [
     0.0,
     1.0,
@@ -9296,6 +9156,75 @@
     "confidence": 1.0
    },
    "rationale": "New Orleans allows 1.7 passing touchdowns per game to QBs (24th of 32). Baker Mayfield: 1.1 TD per game, 75% of the team's pass attempts. Vegas expects Tampa Bay to score 24.5, above their usual 21.4."
+  },
+  {
+   "id": "2026_15_NE_KC~te_receiving_yards~00-0041395",
+   "game_id": "2026_15_NE_KC",
+   "week": 15,
+   "kickoff": "2026-12-22T01:15:00Z",
+   "market": "te_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "TE",
+   "player": {
+    "id": "00-0041395",
+    "name": "Eli Raridon",
+    "team": "NE",
+    "position": "TE",
+    "role": "secondary",
+    "depth": 2,
+    "status": "active",
+    "games": 11,
+    "share": 0.3837,
+    "share_of": "targets",
+    "per_game": 32.82,
+    "unit": "yds",
+    "snap_share": {
+     "season": 0.576,
+     "recent": 0.619,
+     "games": 11
+    },
+    "expected_per_game": 23.04
+   },
+   "defense": {
+    "team": "KC",
+    "allowed_per_game": 57.67,
+    "softness_rank": 10,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 60.77,
+    "prior": 47.59
+   },
+   "projection_base": 27.93,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.042,
+   "weather": {
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
+    "factor": 0.814
+   },
+   "projection": 23.68,
+   "log": [
+    2.0,
+    30.0,
+    12.0,
+    57.0,
+    11.0,
+    56.0,
+    5.0,
+    52.0,
+    6.0,
+    69.0,
+    61.0
+   ],
+   "td_prob": null,
+   "score": 0.7713,
+   "components": {
+    "softness": 0.7097,
+    "usage": 0.7197,
+    "confidence": 1.0
+   },
+   "rationale": "Kansas City allows 57.67 receiving yards per game to TEs (23rd of 32). Eli Raridon: 32.82 yds per game, 38% target share. His targets and air yards are worth 23.0 yds a game; the projection leans toward that. Forecast 21 mph wind at GEHA Field at Arrowhead Stadium: projection trimmed 19%."
   },
   {
    "id": "2026_15_ATL_WAS~wr_receiving_yards~00-0037741",
@@ -9324,7 +9253,7 @@
      "recent": 0.79,
      "games": 11
     },
-    "expected_per_game": 35.28
+    "expected_per_game": 35.32
    },
    "defense": {
     "team": "WAS",
@@ -9335,12 +9264,12 @@
     "current": 151.15,
     "prior": 162.71
    },
-   "projection_base": 36.87,
+   "projection_base": 36.89,
    "projection_basis": "opportunity",
    "regression": {
-    "factor": 0.883,
+    "factor": 0.884,
     "games": 11,
-    "typical": 30.24,
+    "typical": 30.71,
     "prior": {
      "per_game": 17.47,
      "games": 15,
@@ -9350,10 +9279,10 @@
    "matchup_factor": 1.025,
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.983
    },
-   "projection": 32.81,
+   "projection": 32.85,
    "log": [
     19.0,
     11.0,
@@ -9374,7 +9303,7 @@
     "usage": 0.7113,
     "confidence": 1.0
    },
-   "rationale": "Washington allows 153.87 receiving yards per game to WRs (23rd of 32). Jahan Dotson: 38.45 yds per game, 20% target share. Big averages tend to come back down: projection pulled 12% toward his 2025 (17) and the typical 30 receiving yards a game."
+   "rationale": "Washington allows 153.87 receiving yards per game to WRs (23rd of 32). Jahan Dotson: 38.45 yds per game, 20% target share. Big averages tend to come back down: projection pulled 12% toward his 2025 (17) and the typical 31 receiving yards a game."
   },
   {
    "id": "2026_15_IND_TEN~qb_rushing_yards~00-0039164",
@@ -9427,11 +9356,11 @@
    "projection_basis": "average",
    "matchup_factor": 1.071,
    "weather": {
-    "wind_mph": 8.1,
-    "temp_f": 54.4,
+    "wind_mph": 8.2,
+    "temp_f": 54.3,
     "factor": 1.0
    },
-   "projection": 61.06,
+   "projection": 61.05,
    "log": [
     53.0,
     61.0
@@ -9485,9 +9414,9 @@
    "projection_base": 27.83,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.857,
+    "factor": 0.856,
     "games": 6,
-    "typical": 20.2,
+    "typical": 20.11,
     "prior": {
      "per_game": 34.6,
      "games": 5,
@@ -9495,7 +9424,7 @@
     }
    },
    "matchup_factor": 1.091,
-   "projection": 26.04,
+   "projection": 25.98,
    "log": [
     9.0,
     17.0,
@@ -9553,16 +9482,16 @@
    "projection_base": 1.0,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.229,
+    "factor": 1.221,
     "games": 11,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 1.14,
      "games": 7,
      "season": 2025
     }
    },
-   "matchup_factor": 1.056,
+   "matchup_factor": 1.055,
    "game_script": {
     "implied": 23.5,
     "usual": 21.56,
@@ -9570,10 +9499,10 @@
    },
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.971
    },
-   "projection": 1.37,
+   "projection": 1.36,
    "log": [
     2.0,
     1.0,
@@ -9649,11 +9578,11 @@
    "projection_basis": "recent",
    "matchup_factor": 1.046,
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
-   "projection": 19.39,
+   "projection": 19.4,
    "log": [
     18.0,
     19.0
@@ -9707,9 +9636,9 @@
    "projection_base": 23.0,
    "projection_basis": "average",
    "regression": {
-    "factor": 0.98,
+    "factor": 0.979,
     "games": 10,
-    "typical": 20.2,
+    "typical": 20.11,
     "prior": {
      "per_game": 26.47,
      "games": 17,
@@ -9718,11 +9647,11 @@
    },
    "matchup_factor": 1.055,
    "weather": {
-    "wind_mph": 22.7,
-    "temp_f": 58.4,
+    "wind_mph": 21.3,
+    "temp_f": 59.2,
     "factor": 1.0
    },
-   "projection": 23.79,
+   "projection": 23.75,
    "log": [
     47.0,
     17.0,
@@ -9743,6 +9672,78 @@
     "confidence": 1.0
    },
    "rationale": "Kansas City allows 18.19 rushing yards per game to QBs (23rd of 32). Drake Maye: 23 yds per game, 71% of the team's pass attempts. On the field for 70% of snaps lately (season 88%)."
+  },
+  {
+   "id": "2026_15_MIA_GB~rb_receiving_yards~00-0038685",
+   "game_id": "2026_15_MIA_GB",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "RB",
+   "player": {
+    "id": "00-0038685",
+    "name": "Chris Brooks",
+    "team": "GB",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 8,
+    "share": 0.4583,
+    "share_of": "targets",
+    "per_game": 15.5,
+    "unit": "yds",
+    "basis": {
+     "kind": "without",
+     "without": [
+      "Pierre Strong"
+     ],
+     "since_week": 10,
+     "games": 4,
+     "season_per_game": 10.75,
+     "season_share": 0.2162
+    },
+    "snap_share": {
+     "season": 0.405,
+     "recent": 0.4,
+     "games": 8
+    },
+    "expected_per_game": 17.21
+   },
+   "defense": {
+    "team": "MIA",
+    "allowed_per_game": 33.95,
+    "softness_rank": 10,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 33.46,
+    "prior": 35.53
+   },
+   "projection_base": 16.36,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.031,
+   "weather": {
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
+    "factor": 1.0
+   },
+   "projection": 16.86,
+   "log": [
+    2.0,
+    22.0,
+    29.0,
+    9.0
+   ],
+   "td_prob": null,
+   "score": 0.7436,
+   "components": {
+    "softness": 0.7097,
+    "usage": 0.8312,
+    "confidence": 0.6667
+   },
+   "rationale": "Miami allows 33.95 receiving yards per game to RBs (23rd of 32). Chris Brooks: 15.5 yds per game, 46% target share. With Pierre Strong out: 15.5 yds per game over his 4 games since week 10 (season 10.75)."
   },
   {
    "id": "2026_15_BAL_PIT~qb_passing_yards~00-0033119",
@@ -9794,18 +9795,18 @@
    },
    "projection_base": 292.5,
    "projection_basis": "average",
-   "matchup_factor": 1.022,
+   "matchup_factor": 1.021,
    "game_script": {
     "implied": 18.5,
     "usual": 23.06,
     "factor": 0.896
    },
    "weather": {
-    "wind_mph": 9.2,
-    "temp_f": 43.7,
-    "factor": 0.986
+    "wind_mph": 8.9,
+    "temp_f": 43.3,
+    "factor": 0.989
    },
-   "projection": 263.79,
+   "projection": 264.61,
    "log": [
     340.0,
     276.0,
@@ -9820,6 +9821,76 @@
     "confidence": 0.6667
    },
    "rationale": "Pittsburgh allows 241.88 passing yards per game to QBs (25th of 32). Jacoby Brissett: 292.5 yds per game, 89% of the team's pass attempts. With Lamar Jackson and Tyler Huntley out: 292.5 yds per game over his 4 games since week 9 (season 240.75). Vegas expects Baltimore to score 18.5, below their usual 23.1."
+  },
+  {
+   "id": "2026_15_NO_TB~rb_receiving_yards~00-0039361",
+   "game_id": "2026_15_NO_TB",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "rb_receiving_yards",
+   "market_label": "Receiving Yards",
+   "metric": "receiving_yards",
+   "position": "RB",
+   "player": {
+    "id": "00-0039361",
+    "name": "Bucky Irving",
+    "team": "TB",
+    "position": "RB",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 13,
+    "share": 0.7,
+    "share_of": "targets",
+    "per_game": 21.5,
+    "unit": "yds",
+    "basis": {
+     "kind": "without",
+     "without": [
+      "Kenny Gainwell"
+     ],
+     "since_week": 13,
+     "games": 2,
+     "season_per_game": 14.92,
+     "season_share": 0.5467
+    },
+    "snap_share": {
+     "season": 0.662,
+     "recent": 0.716,
+     "games": 13
+    },
+    "expected_per_game": 19.64
+   },
+   "defense": {
+    "team": "NO",
+    "allowed_per_game": 34.01,
+    "softness_rank": 9,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 37.31,
+    "prior": 23.29
+   },
+   "projection_base": 20.57,
+   "projection_basis": "opportunity",
+   "matchup_factor": 1.032,
+   "weather": {
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
+    "factor": 1.0
+   },
+   "projection": 21.22,
+   "log": [
+    33.0,
+    10.0
+   ],
+   "td_prob": null,
+   "score": 0.7255,
+   "components": {
+    "softness": 0.7419,
+    "usage": 0.9286,
+    "confidence": 0.3333
+   },
+   "rationale": "New Orleans allows 34.01 receiving yards per game to RBs (24th of 32). Bucky Irving: 21.5 yds per game, 70% target share. With Kenny Gainwell out: 21.5 yds per game over his 2 games since week 13 (season 14.92)."
   },
   {
    "id": "2026_15_MIA_GB~wr_receptions~00-0041523",
@@ -9872,11 +9943,11 @@
    "projection_basis": "average",
    "matchup_factor": 1.059,
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
-    "factor": 0.952
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
+    "factor": 0.954
    },
-   "projection": 3.53,
+   "projection": 3.54,
    "log": [
     4.0,
     3.0
@@ -9906,7 +9977,7 @@
     "position": "RB",
     "role": "primary",
     "depth": 1,
-    "status": "active",
+    "status": "Questionable",
     "games": 6,
     "share": 0.6119,
     "share_of": "carries",
@@ -9944,11 +10015,11 @@
    "projection_basis": "recent",
    "matchup_factor": 1.133,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
-   "projection": 98.6,
+   "projection": 98.67,
    "log": [
     111.0,
     65.0
@@ -9960,77 +10031,7 @@
     "usage": 0.8831,
     "confidence": 0.3333
    },
-   "rationale": "Philadelphia allows 106.09 rushing yards per game to RBs (24th of 32). Zach Charbonnet: 88 yds per game, 61% carry share. With George Holani and Jadarian Price out: 88 yds per game over his 2 games since week 13 (season 71.33)."
-  },
-  {
-   "id": "2026_15_NO_TB~rb_receiving_yards~00-0039361",
-   "game_id": "2026_15_NO_TB",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "rb_receiving_yards",
-   "market_label": "Receiving Yards",
-   "metric": "receiving_yards",
-   "position": "RB",
-   "player": {
-    "id": "00-0039361",
-    "name": "Bucky Irving",
-    "team": "TB",
-    "position": "RB",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 13,
-    "share": 0.7,
-    "share_of": "targets",
-    "per_game": 21.5,
-    "unit": "yds",
-    "basis": {
-     "kind": "without",
-     "without": [
-      "Kenny Gainwell"
-     ],
-     "since_week": 13,
-     "games": 2,
-     "season_per_game": 14.92,
-     "season_share": 0.5467
-    },
-    "snap_share": {
-     "season": 0.662,
-     "recent": 0.716,
-     "games": 13
-    },
-    "expected_per_game": 19.55
-   },
-   "defense": {
-    "team": "NO",
-    "allowed_per_game": 34.01,
-    "softness_rank": 10,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 37.31,
-    "prior": 23.29
-   },
-   "projection_base": 20.52,
-   "projection_basis": "opportunity",
-   "matchup_factor": 1.034,
-   "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
-    "factor": 1.0
-   },
-   "projection": 21.22,
-   "log": [
-    33.0,
-    10.0
-   ],
-   "td_prob": null,
-   "score": 0.7088,
-   "components": {
-    "softness": 0.7097,
-    "usage": 0.9221,
-    "confidence": 0.3333
-   },
-   "rationale": "New Orleans allows 34.01 receiving yards per game to RBs (23rd of 32). Bucky Irving: 21.5 yds per game, 70% target share. With Kenny Gainwell out: 21.5 yds per game over his 2 games since week 13 (season 14.92)."
+   "rationale": "Philadelphia allows 106.09 rushing yards per game to RBs (24th of 32). Zach Charbonnet: 88 yds per game, 61% carry share. With George Holani and Jadarian Price out: 88 yds per game over his 2 games since week 13 (season 71.33). Listed questionable."
   },
   {
    "id": "2026_15_MIA_GB~rb_rushing_yards~00-0035700",
@@ -10083,13 +10084,13 @@
    },
    "projection_base": 72.66,
    "projection_basis": "recent",
-   "matchup_factor": 1.141,
+   "matchup_factor": 1.142,
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
-   "projection": 82.89,
+   "projection": 82.95,
    "log": [
     69.0,
     76.0
@@ -10102,6 +10103,81 @@
     "confidence": 0.3333
    },
    "rationale": "Miami allows 106.87 rushing yards per game to RBs (25th of 32). Josh Jacobs: 72.5 yds per game, 52% carry share. With Pierre Strong out: 72.5 yds per game over his 2 games since week 10 (season 45)."
+  },
+  {
+   "id": "2026_15_MIA_GB~wr_anytime_td~00-0041525",
+   "game_id": "2026_15_MIA_GB",
+   "week": 15,
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "wr_anytime_td",
+   "market_label": "Anytime TD",
+   "metric": "rushing_tds_receiving_tds",
+   "position": "WR",
+   "player": {
+    "id": "00-0041525",
+    "name": "Chris Bell",
+    "team": "MIA",
+    "position": "WR",
+    "role": "primary",
+    "depth": 1,
+    "status": "active",
+    "games": 12,
+    "share": 0.2895,
+    "share_of": "targets",
+    "per_game": 0.5,
+    "unit": "TD",
+    "basis": {
+     "kind": "without",
+     "without": [
+      "Malik Washington"
+     ],
+     "since_week": 13,
+     "games": 2,
+     "season_per_game": 0.08,
+     "season_share": 0.1957
+    },
+    "snap_share": {
+     "season": 0.658,
+     "recent": 0.732,
+     "games": 12
+    },
+    "expected_tds": 0.19
+   },
+   "defense": {
+    "team": "GB",
+    "allowed_per_game": 1.07,
+    "softness_rank": 8,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 1.08,
+    "prior": 1.06
+   },
+   "projection_base": 0.28,
+   "projection_basis": "expected_tds",
+   "matchup_factor": 1.0,
+   "game_script": {
+    "implied": 14.5,
+    "usual": 16.29,
+    "factor": 0.89
+   },
+   "weather": {
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
+    "factor": 1.0
+   },
+   "projection": 0.25,
+   "log": [
+    1.0,
+    0.0
+   ],
+   "td_prob": 0.2212,
+   "score": 0.7021,
+   "components": {
+    "softness": 0.7742,
+    "usage": 0.8201,
+    "confidence": 0.3333
+   },
+   "rationale": "Green Bay allows 1.07 touchdowns per game to WRs (25th of 32). Chris Bell: 0.5 TD per game, 29% target share. With Malik Washington out: 0.5 TD per game over his 2 games since week 13 (season 0.08). Where his carries and targets happen is worth 0.19 TDs a game (he has scored 0.50); the projection leans toward that. Vegas expects Miami to score 14.5, below their usual 16.3."
   },
   {
    "id": "2026_15_NYJ_ARI~rb_rushing_yards~00-0037157",
@@ -10154,8 +10230,8 @@
    },
    "projection_base": 36.92,
    "projection_basis": "recent",
-   "matchup_factor": 1.157,
-   "projection": 42.7,
+   "matchup_factor": 1.158,
+   "projection": 42.73,
    "log": [
     19.0,
     35.0,
@@ -10169,81 +10245,6 @@
     "confidence": 0.5
    },
    "rationale": "New York allows 108.35 rushing yards per game to RBs (27th of 32). Bam Knight: 36 yds per game, 19% carry share. With Jeremiyah Love out: 36 yds per game over his 3 games since week 9 (season 34.5)."
-  },
-  {
-   "id": "2026_15_MIA_GB~wr_anytime_td~00-0041525",
-   "game_id": "2026_15_MIA_GB",
-   "week": 15,
-   "kickoff": "2026-12-20T18:00:00Z",
-   "market": "wr_anytime_td",
-   "market_label": "Anytime TD",
-   "metric": "rushing_tds_receiving_tds",
-   "position": "WR",
-   "player": {
-    "id": "00-0041525",
-    "name": "Chris Bell",
-    "team": "MIA",
-    "position": "WR",
-    "role": "primary",
-    "depth": 1,
-    "status": "active",
-    "games": 12,
-    "share": 0.2895,
-    "share_of": "targets",
-    "per_game": 0.5,
-    "unit": "TD",
-    "basis": {
-     "kind": "without",
-     "without": [
-      "Malik Washington"
-     ],
-     "since_week": 13,
-     "games": 2,
-     "season_per_game": 0.08,
-     "season_share": 0.1957
-    },
-    "snap_share": {
-     "season": 0.658,
-     "recent": 0.732,
-     "games": 12
-    },
-    "expected_tds": 0.19
-   },
-   "defense": {
-    "team": "GB",
-    "allowed_per_game": 1.07,
-    "softness_rank": 9,
-    "games": 13,
-    "blend_weight": 0.765,
-    "current": 1.08,
-    "prior": 1.06
-   },
-   "projection_base": 0.28,
-   "projection_basis": "expected_tds",
-   "matchup_factor": 1.0,
-   "game_script": {
-    "implied": 14.5,
-    "usual": 16.29,
-    "factor": 0.89
-   },
-   "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
-    "factor": 1.0
-   },
-   "projection": 0.25,
-   "log": [
-    1.0,
-    0.0
-   ],
-   "td_prob": 0.2212,
-   "score": 0.6919,
-   "components": {
-    "softness": 0.7419,
-    "usage": 0.8326,
-    "confidence": 0.3333
-   },
-   "rationale": "Green Bay allows 1.07 touchdowns per game to WRs (24th of 32). Chris Bell: 0.5 TD per game, 29% target share. With Malik Washington out: 0.5 TD per game over his 2 games since week 13 (season 0.08). Where his carries and targets happen is worth 0.19 TDs a game (he has scored 0.50); the projection leans toward that. Vegas expects Miami to score 14.5, below their usual 16.3."
   },
   {
    "id": "2026_15_MIA_GB~wr_anytime_td~00-0041523",
@@ -10287,7 +10288,7 @@
    "defense": {
     "team": "GB",
     "allowed_per_game": 1.07,
-    "softness_rank": 9,
+    "softness_rank": 8,
     "games": 13,
     "blend_weight": 0.765,
     "current": 1.08,
@@ -10302,8 +10303,8 @@
     "factor": 0.89
    },
    "weather": {
-    "wind_mph": 13.3,
-    "temp_f": 39.4,
+    "wind_mph": 13.1,
+    "temp_f": 39.7,
     "factor": 1.0
    },
    "projection": 0.27,
@@ -10312,13 +10313,13 @@
     1.0
    ],
    "td_prob": 0.2366,
-   "score": 0.6758,
+   "score": 0.6904,
    "components": {
-    "softness": 0.7419,
+    "softness": 0.7742,
     "usage": 0.7866,
     "confidence": 0.3333
    },
-   "rationale": "Green Bay allows 1.07 touchdowns per game to WRs (24th of 32). Caleb Douglas: 0.5 TD per game, 26% target share. With Malik Washington out: 0.5 TD per game over his 2 games since week 13 (season 0.3). Where his carries and targets happen is worth 0.22 TDs a game (he has scored 0.50); the projection leans toward that. Vegas expects Miami to score 14.5, below their usual 16.3."
+   "rationale": "Green Bay allows 1.07 touchdowns per game to WRs (25th of 32). Caleb Douglas: 0.5 TD per game, 26% target share. With Malik Washington out: 0.5 TD per game over his 2 games since week 13 (season 0.3). Where his carries and targets happen is worth 0.22 TDs a game (he has scored 0.50); the projection leans toward that. Vegas expects Miami to score 14.5, below their usual 16.3."
   },
   {
    "id": "2026_15_SEA_PHI~rb_rushing_yards~00-0038797",
@@ -10374,11 +10375,11 @@
    "projection_basis": "recent",
    "matchup_factor": 1.133,
    "weather": {
-    "wind_mph": 4.9,
-    "temp_f": 37.1,
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
     "factor": 1.0
    },
-   "projection": 88.76,
+   "projection": 88.83,
    "log": [
     87.0,
     72.0
@@ -10429,38 +10430,38 @@
      "recent": 0.185,
      "games": 3
     },
-    "expected_per_game": 8.62
+    "expected_per_game": 8.67
    },
    "defense": {
     "team": "NO",
     "allowed_per_game": 34.01,
-    "softness_rank": 10,
+    "softness_rank": 9,
     "games": 13,
     "blend_weight": 0.765,
     "current": 37.31,
     "prior": 23.29
    },
-   "projection_base": 16.06,
+   "projection_base": 16.09,
    "projection_basis": "opportunity",
-   "matchup_factor": 1.034,
+   "matchup_factor": 1.032,
    "weather": {
-    "wind_mph": 7.2,
-    "temp_f": 64.0,
+    "wind_mph": 6.6,
+    "temp_f": 64.3,
     "factor": 1.0
    },
-   "projection": 16.61,
+   "projection": 16.6,
    "log": [
     0.0,
     47.0
    ],
    "td_prob": null,
-   "score": 0.636,
+   "score": 0.6482,
    "components": {
-    "softness": 0.7097,
-    "usage": 0.7143,
+    "softness": 0.7419,
+    "usage": 0.7078,
     "confidence": 0.3333
    },
-   "rationale": "New Orleans allows 34.01 receiving yards per game to RBs (23rd of 32). Josh Williams: 23.5 yds per game, 30% target share. With Kenny Gainwell out: 23.5 yds per game over his 2 games since week 13 (season 15.67). His targets and air yards are worth 8.6 yds a game; the projection leans toward that."
+   "rationale": "New Orleans allows 34.01 receiving yards per game to RBs (24th of 32). Josh Williams: 23.5 yds per game, 30% target share. With Kenny Gainwell out: 23.5 yds per game over his 2 games since week 13 (season 15.67). His targets and air yards are worth 8.7 yds a game; the projection leans toward that."
   },
   {
    "id": "2026_15_ATL_WAS~qb_passing_tds~00-0027973",
@@ -10502,16 +10503,16 @@
    "projection_base": 1.0,
    "projection_basis": "average",
    "regression": {
-    "factor": 1.279,
+    "factor": 1.265,
     "games": 3,
-    "typical": 1.48,
+    "typical": 1.46,
     "prior": {
      "per_game": 0.25,
      "games": 4,
      "season": 2025
     }
    },
-   "matchup_factor": 1.118,
+   "matchup_factor": 1.116,
    "game_script": {
     "implied": 18.0,
     "usual": 21.38,
@@ -10519,10 +10520,10 @@
    },
    "weather": {
     "wind_mph": 9.2,
-    "temp_f": 48.5,
+    "temp_f": 49.1,
     "factor": 0.971
    },
-   "projection": 1.17,
+   "projection": 1.15,
    "log": [
     0.0,
     1.0,
@@ -10536,6 +10537,74 @@
     "confidence": 0.5
    },
    "rationale": "Washington allows 1.87 passing touchdowns per game to QBs (27th of 32). Andy Dalton: 1 TD per game, 20% of the team's pass attempts. On the field for 78% of snaps lately (season 68%). Vegas expects Atlanta to score 18.0, below their usual 21.4."
+  },
+  {
+   "id": "2026_15_SEA_PHI~te_receptions~00-0030061",
+   "game_id": "2026_15_SEA_PHI",
+   "week": 15,
+   "kickoff": "2026-12-19T22:00:00Z",
+   "market": "te_receptions",
+   "market_label": "Receptions",
+   "metric": "receptions",
+   "position": "TE",
+   "player": {
+    "id": "00-0030061",
+    "name": "Zach Ertz",
+    "team": "PHI",
+    "position": "TE",
+    "role": "secondary",
+    "depth": 2,
+    "status": "active",
+    "games": 5,
+    "share": 0.4,
+    "share_of": "targets",
+    "per_game": 5.0,
+    "unit": "rec",
+    "basis": {
+     "kind": "without",
+     "without": [
+      "Dallas Goedert"
+     ],
+     "since_week": 13,
+     "games": 1,
+     "season_per_game": 1.6,
+     "season_share": 0.1772
+    },
+    "snap_share": {
+     "season": 0.302,
+     "recent": 0.318,
+     "games": 5
+    }
+   },
+   "defense": {
+    "team": "SEA",
+    "allowed_per_game": 5.44,
+    "softness_rank": 10,
+    "games": 13,
+    "blend_weight": 0.765,
+    "current": 5.23,
+    "prior": 6.12
+   },
+   "projection_base": 5.0,
+   "projection_basis": "average",
+   "matchup_factor": 1.023,
+   "weather": {
+    "wind_mph": 5.0,
+    "temp_f": 33.8,
+    "factor": 1.0
+   },
+   "projection": 5.11,
+   "log": [
+    5.0
+   ],
+   "td_prob": null,
+   "score": 0.6125,
+   "components": {
+    "softness": 0.7097,
+    "usage": 0.7424,
+    "confidence": 0.1667
+   },
+   "rationale": "Seattle allows 5.44 receptions per game to TEs (23rd of 32). Zach Ertz: 5 rec per game, 40% target share. With Dallas Goedert out: 5 rec per game over his 1 game since week 13 (season 1.6)."
   }
  ]
 }
