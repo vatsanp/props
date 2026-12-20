@@ -242,3 +242,57 @@ def test_openers_survive_a_run_without_odds():
     record = results.snapshot(fresh(), picks(card()), feed, BEFORE)
     record = results.snapshot(record, picks(card()), None, BEFORE + dt.timedelta(minutes=10))
     assert entries(record)[card()["id"]]["open_quotes"] == {"fanduel": [52.5, -110, -110]}
+
+
+# --------------------------------------------------------------------------
+# closing lines
+
+
+def closed(quotes=None, fetched_at="2026-12-13T16:30:00Z"):
+    return odds(quotes, fetched_at)
+
+
+def test_a_card_frozen_without_quotes_gets_the_closing_ones():
+    record = results.snapshot(fresh(), picks(card()), None, BEFORE - dt.timedelta(hours=5))
+    entry = entries(record)[card()["id"]]
+    assert entry["quotes"] == {}
+    results.attach_closing(record, closed())
+    assert entry["quotes"] == {"draftkings": [55.5, -110, -110], "fanduel": [54.5, -115, -105]}
+    assert entry["quotes_at"] == "2026-12-13T16:30:00Z"
+    assert entry["close_quotes"] == entry["quotes"]
+    assert entry["close_at"] == "2026-12-13T16:30:00Z"
+
+
+def test_a_card_with_earlier_quotes_keeps_them_beside_the_close():
+    early = odds({"fanduel": {"player_reception_yds": {"Travis Kelce": [52.5, -110, -110]}}},
+                 fetched_at="2026-12-13T10:00:00Z")
+    record = results.snapshot(fresh(), picks(card()), early, BEFORE - dt.timedelta(hours=6))
+    results.attach_closing(record, closed())
+    entry = entries(record)[card()["id"]]
+    assert entry["quotes"] == {"fanduel": [52.5, -110, -110]}, "the price the card was shown at"
+    assert entry["close_quotes"]["fanduel"] == [54.5, -115, -105]
+
+
+def test_lines_fetched_after_kickoff_are_not_closing_lines():
+    record = results.snapshot(fresh(), picks(card()), None, BEFORE)
+    results.attach_closing(record, closed(fetched_at="2026-12-13T18:10:00Z"))
+    entry = entries(record)[card()["id"]]
+    assert entry["quotes"] == {} and "close_quotes" not in entry
+    results.attach_closing(record, None)
+    results.attach_closing(record, {"events": {}})
+
+
+def test_graded_cards_still_get_their_closing_lines():
+    record = results.snapshot(fresh(), picks(card()), None, BEFORE)
+    entries(record)[card()["id"]]["result"] = {"status": "final", "actual": 61.0}
+    results.attach_closing(record, closed())
+    assert entries(record)[card()["id"]]["close_quotes"]
+
+
+def test_validation_checks_closing_quotes(tmp_path):
+    record = results.snapshot(fresh(), picks(card()), None, BEFORE)
+    entries(record)[card()["id"]]["close_quotes"] = {"fanduel": [54.5]}
+    (tmp_path / "results.json").write_text(json.dumps(results.publishable(record)))
+    problems = []
+    validate._check_results(tmp_path, problems)
+    assert any("close_quotes" in p for p in problems)

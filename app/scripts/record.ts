@@ -15,7 +15,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { resultsSchema } from '../src/api/schemas';
-import { summarize, type Bucket, type Overrides, type Summary } from '../src/domain/record';
+import {
+  MIN_CALIBRATION_BETS,
+  modelWeightFit,
+  summarize,
+  type Bucket,
+  type Overrides,
+  type Summary,
+} from '../src/domain/record';
 
 const FLAGS: Record<string, keyof Overrides> = {
   '--ev-scale': 'ev_scale',
@@ -90,6 +97,17 @@ function report(heading: string, s: Summary): void {
           `we ${pct(r.avgChance)}  books ${pct(r.avgBook)}`,
       );
     }
+  }
+  if (s.byClv.length) table('Closing-line value (best book)', s.byClv);
+  const fit = modelWeightFit(s.bets);
+  if (fit[0] && fit[0].bets >= MIN_CALIBRATION_BETS) {
+    const best = fit.reduce((a, b) => (b.logLoss < a.logLoss ? b : a));
+    console.log(`\nModel weight: log loss of our chance blended with the books' (${fit[0].bets} bets; lower is better)`);
+    for (const r of fit) {
+      console.log(`  ${r.weight.toFixed(1)}  ${r.logLoss.toFixed(4)}${r === best ? '  <- best' : ''}`);
+    }
+  } else {
+    console.log(`\nModel weight: needs ${MIN_CALIBRATION_BETS} settled bets with both chances (have ${fit[0]?.bets ?? 0}).`);
   }
   table('No line: did he beat his average? (pipeline score)', s.noLineByScore, false);
 }

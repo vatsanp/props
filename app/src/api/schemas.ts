@@ -328,6 +328,11 @@ export const resultsSchema = z.object({
           card: recommendationSchema.omit({ rationale: true }),
           quotes: z.record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber])),
           quotes_at: z.string().nullish(),
+          /** The last quotes before kickoff (the Worker's closed lines). */
+          close_quotes: z
+            .record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber]))
+            .optional(),
+          close_at: z.string().nullish(),
           /** Each book's opening quote, for the books whose quote had moved. */
           open_quotes: z
             .record(z.string(), z.tuple([nullableNumber, nullableNumber, nullableNumber]))

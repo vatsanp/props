@@ -364,7 +364,7 @@ def _check_results(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"{where}: status {status!r}")
             elif status == "final" and not isinstance(result.get("actual"), (int, float)):
                 problems.append(f"{where}: final with no actual")
-            for key in ("quotes", "open_quotes"):
+            for key in ("quotes", "open_quotes", "close_quotes"):
                 for book, quote in (entry.get(key) or {}).items():
                     if not isinstance(quote, list) or len(quote) != 3:
                         problems.append(f"{where}: {book} {key} {quote!r}")

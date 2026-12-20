@@ -12,7 +12,9 @@ import {
   band,
   CHANCE_BANDS,
   chanceBand,
+  CLV_LABELS,
   gradeEntry,
+  modelWeightFit,
   summarize,
   type GradedBet,
   type GradedNoLine,
@@ -75,6 +77,42 @@ function entry(
 const bet = (e: ResultsEntry, week = WEEK) => gradeEntry(e, week) as GradedBet;
 
 // --------------------------------------------------------------------------
+
+test('closing-line value: the bet price against the close, only when both were seen', () => {
+  const withClose = (close: ResultsEntry['quotes'], closeAt = '2026-12-13T16:30:00Z') => ({
+    ...entry(70, { fanduel: [54.5, -110, -110] }),
+    quotes_at: '2026-12-13T09:00:00Z',
+    close_quotes: close,
+    close_at: closeAt,
+  });
+  assert.equal(bet(withClose({ fanduel: [57.5, -110, -110] })).clv, 'beat');
+  assert.equal(bet(withClose({ fanduel: [52.5, -110, -110] })).clv, 'lost');
+  assert.equal(bet(withClose({ fanduel: [54.5, -110, -110] })).clv, 'same');
+  assert.equal(bet(withClose({ fanduel: [54.5, -130, +100] })).clv, 'beat', 'a shorter over at the same line');
+  assert.equal(bet(entry(70)).clv, null, 'no close');
+  const sameFetch = { ...withClose({ fanduel: [54.5, -110, -110] }), quotes_at: '2026-12-13T16:30:00Z' };
+  assert.equal(bet(sameFetch).clv, null, 'the price is the close: nothing to compare');
+  const results: Results = {
+    season: 2026,
+    weeks: { '14': { ...WEEK, cards: {
+      a: { ...withClose({ fanduel: [57.5, -110, -110] }), card: card({ id: 'a' }) },
+      b: { ...withClose({ fanduel: [52.5, -110, -110] }), card: card({ id: 'b' }) },
+      c: { ...entry(70), card: card({ id: 'c' }) },
+    } } },
+  };
+  const s = summarize(results);
+  assert.deepEqual(s.byClv.map((r) => [r.label, r.count]), [[CLV_LABELS.beat, 1], [CLV_LABELS.lost, 1]]);
+});
+
+test('model weight fit: log loss of the blend, pushes and unknowns left out', () => {
+  const b = (chance: number | null, pBook: number | null, outcome: 'win' | 'loss' | 'push') =>
+    ({ chance, pBook, outcome }) as GradedBet;
+  const bets = [b(0.8, 0.5, 'win'), b(0.7, 0.5, 'win'), b(0.6, 0.5, 'loss'), b(0.9, 0.5, 'push'), b(null, 0.5, 'win')];
+  const fit = modelWeightFit(bets, [0, 1]);
+  assert.equal(fit[0]!.bets, 3);
+  near(fit[0]!.logLoss, -Math.log(0.5), 1e-9);
+  near(fit[1]!.logLoss, -(Math.log(0.8) + Math.log(0.7) + Math.log(0.4)) / 3, 1e-9);
+});
 
 test('movement: bets split by which way the best line moved, unknown left out', () => {
   const withOpen = (open: ResultsEntry['quotes'], id: string, quotes?: ResultsEntry['quotes']) => ({

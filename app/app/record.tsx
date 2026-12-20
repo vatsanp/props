@@ -69,6 +69,13 @@ export default function RecordScreen() {
         </>
       ) : null}
 
+      {summary.byClv.length ? (
+        <>
+          <SectionTitle>Against the closing line</SectionTitle>
+          <BucketTable rows={summary.byClv} />
+        </>
+      ) : null}
+
       {summary.bets.length >= MIN_CALIBRATION_BETS && summary.byChance.length ? (
         <>
           <SectionTitle>Our chance vs how often it hit</SectionTitle>

@@ -7,7 +7,13 @@ record. This keeps one: each build that makes props.json also
    previous snapshot, together with every book's quote for that player and
    market from the Worker's odds.json. The last build before kickoff wins;
    once a game starts its cards are never touched again, except to grade them.
-2. **grades** cards whose game is final once nflverse has published that
+2. **attaches closing lines**: the Worker keeps each game's last lines
+   fetched before kickoff (odds-closed.json, 4 days). Every frozen card of a
+   kicked-off game gets them as `close_quotes`, and as its `quotes` too when
+   no build caught the game's lines before kickoff -- scheduled builds run
+   at random delays, so most did not. With both, the record can measure
+   closing-line value: whether the price a card was shown at beat the close.
+3. **grades** cards whose game is final once nflverse has published that
    game's player rows: `actual` is the market's stat, summed over its columns.
    A player with no row did not dress (nflverse writes zero-stat rows for
    players who played), and the books void those bets too.
@@ -40,6 +46,7 @@ RESULTS_FILE = "results.json"
 ARCHIVE_DIR = "archive"
 
 DEFAULT_ODDS_URL = "https://props-data.vatsanp.workers.dev/v1/odds.json"
+DEFAULT_CLOSED_URL = "https://props-data.vatsanp.workers.dev/v1/odds-closed.json"
 ODDS_TIMEOUT = 10
 
 #: Same tolerance as the app's findEvent: a flexed kickoff, not next week's rematch.
@@ -73,9 +80,9 @@ def load(out: pathlib.Path, season: int) -> dict:
     return {"season": season, "weeks": {}}
 
 
-def fetch_odds(sess) -> Optional[dict]:
+def fetch_odds(sess, env: str = "PROPS_ODDS_URL", default: str = DEFAULT_ODDS_URL) -> Optional[dict]:
     """The Worker's current odds, or None. A failure only costs this run's quotes."""
-    url = os.environ.get("PROPS_ODDS_URL", DEFAULT_ODDS_URL)
+    url = os.environ.get(env, default)
     try:
         response = sess.get(url, timeout=ODDS_TIMEOUT)
         if response.status_code != 200:
@@ -143,6 +150,42 @@ def snapshot(results: dict, picks: dict, odds: Optional[dict], now: _dt.datetime
             ):
                 entry = old  # unchanged: keep its timestamp, so the file does too
             held[card["id"]] = entry
+    return results
+
+
+def fetch_closed(sess) -> Optional[dict]:
+    """Kicked-off games' last pre-kickoff lines from the Worker, or None."""
+    return fetch_odds(sess, "PROPS_CLOSED_URL", DEFAULT_CLOSED_URL)
+
+
+# --------------------------------------------------------------------------
+# Closing lines
+
+
+def attach_closing(results: dict, closed: Optional[dict]) -> dict:
+    """Give every frozen card of a kicked-off game its closing quotes, and its
+    quotes too where it has none."""
+    if not closed or not closed.get("events"):
+        return results
+    for week in results.get("weeks", {}).values():
+        for entry in week.get("cards", {}).values():
+            card = entry["card"]
+            event = _find_event(closed, card)
+            fetched = _parse(event.get("fetched_at")) if event else None
+            kickoff = _parse(card.get("kickoff"))
+            if not event or not fetched or not kickoff or fetched >= kickoff:
+                continue
+            quotes = _quotes(event, card)
+            if not quotes:
+                continue
+            entry["close_quotes"] = quotes
+            entry["close_at"] = event["fetched_at"]
+            if not entry.get("quotes"):
+                entry["quotes"] = quotes
+                entry["quotes_at"] = event["fetched_at"]
+                opens = _quotes(event, card, "open")
+                if opens and not entry.get("open_quotes"):
+                    entry["open_quotes"] = opens
     return results
 
 

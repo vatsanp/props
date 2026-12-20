@@ -205,6 +205,10 @@ def _track_record(out, season, picks, player_rows, games, record_source, written
                   reachable=odds is not None)
     results = results_module.load(out, season)
     results_module.snapshot(results, picks, odds, results_module.utcnow())
+    closed = results_module.fetch_closed(http.session())
+    record_source("odds_closed", True, events=len(closed["events"]) if closed else 0,
+                  reachable=closed is not None)
+    results_module.attach_closing(results, closed)
     results_module.grade(results, player_rows, games)
     written[results_module.RESULTS_FILE] = write_json(
         out / results_module.RESULTS_FILE, _wrap(results_module.publishable(results))

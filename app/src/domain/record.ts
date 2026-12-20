@@ -18,6 +18,13 @@
  * which way it moved: toward our over (the market agreed) or away from it.
  * The score ignores movement; this is how we find out whether it should not.
  *
+ * Where the card's price was caught before the closing line (the Worker's last
+ * fetch before kickoff), bets are split by closing-line value: did the price
+ * we would have bet at beat the close? Beating it consistently is the usual
+ * sign of a real edge, long before win-loss records settle down. And
+ * `modelWeightFit` scores, on settled bets, how far our chance should be
+ * trusted against the books' (the line model's `model_weight`).
+ *
  * Overrides re-score everything with different tuning (scripts/record.ts), to
  * see whether, say, a lower cap would have picked better.
  *
@@ -26,7 +33,7 @@
 
 import type { LineModel, Recommendation, Results, ResultsEntry, ResultsWeek } from '../api/schemas';
 import { americanToDecimal, DEFAULT_LINE_MODEL } from './chance';
-import { linesFromQuotes, type BookQuote } from './odds';
+import { lineMove, linesFromQuotes, type BookQuote } from './odds';
 import { liveScore } from './score';
 
 export type Outcome = 'win' | 'loss' | 'push';
@@ -58,6 +65,10 @@ export interface GradedBet {
    * leaned toward the book's, and the book's own no-vig chance. */
   chance: number | null;
   pBook: number | null;
+  /** The bet's price against the best book's closing quote: the close moved
+   * toward the over (we beat it), away, or not at all. Null without a close
+   * caught after the price, or when the price is the close. */
+  clv: 'beat' | 'lost' | 'same' | null;
 }
 
 export interface GradedNoLine {
@@ -107,6 +118,8 @@ export interface Summary {
   byMove: Bucket[];
   /** Bets by our chance of winning, to set against how often they won. */
   byChance: Bucket[];
+  /** Bets whose closing line is known, by closing-line value. */
+  byClv: Bucket[];
   noLineByScore: Bucket[];
 }
 
@@ -114,6 +127,12 @@ export const MOVE_LABELS = {
   toward: 'Line moved our way',
   against: 'Line moved against us',
   none: 'No move',
+} as const;
+
+export const CLV_LABELS = {
+  beat: 'Beat the closing line',
+  same: 'Closed where we bet',
+  lost: 'Closing line beat us',
 } as const;
 
 export const SCORE_BANDS: Array<[string, number]> = [
@@ -221,7 +240,43 @@ export function gradeEntry(
         : null,
     chance: best.chance?.p ?? null,
     pBook: best.pBook,
+    clv: closingValue(entry, best.book, lines.isTd),
   };
+}
+
+function closingValue(entry: ResultsEntry, book: string, isTd: boolean): GradedBet['clv'] {
+  const bet = entry.quotes[book];
+  const close = entry.close_quotes?.[book];
+  if (!bet || !close || !entry.close_at || entry.close_at === entry.quotes_at) return null;
+  const move = lineMove(bet, close, isTd);
+  return !move ? 'same' : move.toward === 'over' ? 'beat' : move.toward === 'under' ? 'lost' : 'same';
+}
+
+export interface WeightFit {
+  weight: number;
+  /** Mean log loss of weight x our chance + (1 - weight) x the book's. */
+  logLoss: number;
+  bets: number;
+}
+
+/**
+ * How well each model_weight would have predicted the settled bets: our
+ * chance blended with the book's no-vig chance, scored by log loss (lower is
+ * better). Pushes and bets missing either chance are left out.
+ */
+export function modelWeightFit(
+  bets: GradedBet[],
+  weights: number[] = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+): WeightFit[] {
+  const usable = bets.filter((b) => b.chance !== null && b.pBook !== null && b.outcome !== 'push');
+  return weights.map((weight) => {
+    let total = 0;
+    for (const b of usable) {
+      const p = Math.min(Math.max(weight * b.chance! + (1 - weight) * b.pBook!, 1e-4), 1 - 1e-4);
+      total -= b.outcome === 'win' ? Math.log(p) : Math.log(1 - p);
+    }
+    return { weight, logLoss: usable.length ? total / usable.length : NaN, bets: usable.length };
+  });
 }
 
 export function bucket(label: string, graded: Graded[]): Bucket {
@@ -300,6 +355,11 @@ export function summarize(results: Results, overrides: Overrides = {}): Summary 
       bets.filter((b) => b.chance !== null),
       (b) => chanceBand(b.chance!),
       CHANCE_BANDS.map(([label]) => label),
+    ),
+    byClv: grouped(
+      bets.filter((b) => b.clv !== null),
+      (b) => CLV_LABELS[b.clv!],
+      [CLV_LABELS.beat, CLV_LABELS.same, CLV_LABELS.lost],
     ),
     noLineByScore: grouped(noLine, (b) => band(b.score), bands),
   };
