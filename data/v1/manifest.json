@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-20T08:51:05Z",
+ "generated_at": "2026-12-20T16:03:55Z",
  "season": 2026,
  "current_week": 15,
  "season_type": "REG",
@@ -8,66 +8,72 @@
  "next_kickoff": "2026-12-20",
  "files": {
   "dvp.json": {
-   "hash": "420846fe2a66",
-   "bytes": 95105,
-   "changed": false
+   "hash": "f1cc3779673d",
+   "bytes": 95099,
+   "changed": true
   },
   "h2h.json": {
-   "hash": "f7d4b0e51dac",
+   "hash": "76b607767bcb",
    "bytes": 78175,
-   "changed": false
+   "changed": true
   },
   "lines.json": {
    "hash": "682feba725f6",
    "bytes": 4034,
-   "changed": true
+   "changed": false
   },
   "props.json": {
-   "hash": "3772e16db828",
-   "bytes": 236304,
+   "hash": "4687a990c14f",
+   "bytes": 236001,
    "changed": true
   },
   "records.json": {
    "hash": "a3ac7c89e3d9",
    "bytes": 6547,
-   "changed": true
+   "changed": false
   },
   "results.json": {
-   "hash": "482907f3825d",
-   "bytes": 438099,
+   "hash": "030ddb062654",
+   "bytes": 438101,
    "changed": true
   },
   "schedule.json": {
-   "hash": "224bd5438bbd",
-   "bytes": 103238,
+   "hash": "1693750f9c21",
+   "bytes": 103235,
    "changed": true
   },
   "stats.json": {
-   "hash": "f2f2bba6120b",
-   "bytes": 155720,
-   "changed": false
+   "hash": "29df4f4ae70a",
+   "bytes": 155795,
+   "changed": true
   },
   "usage.json": {
-   "hash": "9f3bd49e881d",
-   "bytes": 479730,
-   "changed": false
+   "hash": "d6bd50df0e39",
+   "bytes": 481587,
+   "changed": true
   }
  },
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:02Z",
+   "fetched_at": "2026-12-20T16:03:07Z",
    "games": 7548,
    "season": 2026
   },
   "open_meteo": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:02Z",
+   "fetched_at": "2026-12-20T16:03:07Z",
    "games": 9
+  },
+  "teamrankings": {
+   "ok": true,
+   "fetched_at": "2026-12-20T16:03:52Z",
+   "stats": 20,
+   "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:04Z",
+   "fetched_at": "2026-12-20T16:03:53Z",
    "player_weeks": 14612,
    "prior_player_weeks": 19400,
    "injuries": 4865,
@@ -75,23 +81,23 @@
   },
   "ffopportunity": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:04Z",
+   "fetched_at": "2026-12-20T16:03:54Z",
    "player_games": 4119
   },
   "ffopportunity_prior": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:05Z",
+   "fetched_at": "2026-12-20T16:03:54Z",
    "player_games": 5653
   },
   "nflverse_snaps": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:05Z",
-   "rows": 19509
+   "fetched_at": "2026-12-20T16:03:54Z",
+   "rows": 19697
   },
   "odds_snapshot": {
    "ok": true,
-   "fetched_at": "2026-12-20T08:51:05Z",
-   "events": 17,
+   "fetched_at": "2026-12-20T16:03:55Z",
+   "events": 19,
    "reachable": true
   }
  }
