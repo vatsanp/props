@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 import {
   basisSummary,
+  outlierNote,
   projectionSteps,
   listNames,
   localDayKey,
@@ -61,6 +62,16 @@ assert.equal(
 assert.equal(
   basisSummary({ kind: 'estimated', without: ['A', 'B'], since_week: 7, games: 1 }),
   'A and B are out: estimated from his 1 game since week 7, scaled up for the work left behind.',
+);
+
+// One game propping up his average: shown, with whole numbers kept whole.
+assert.equal(
+  outlierNote({ value: 150, average: 66.67, without: 50 }, 'yds'),
+  'One big game: 150 yds in a single game lifts his average from 50.0 to 66.7. His hit rate counts it as one game.',
+);
+assert.equal(
+  outlierNote({ value: 15.4, average: 6.5, without: 3.6 }, 'rec'),
+  'One big game: 15.4 rec in a single game lifts his average from 3.6 to 6.5. His hit rate counts it as one game.',
 );
 
 // How a projection was built.

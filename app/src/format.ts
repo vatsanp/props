@@ -89,6 +89,18 @@ export function basisSummary(basis: {
   return `${who}: estimated from ${from}, scaled up for the work left behind.`;
 }
 
+/**
+ * One game propping up his average (the pipeline's `outlier`). Shown, not used:
+ * capping such games did not make projections better in the backtest.
+ */
+export function outlierNote(
+  outlier: { value: number; average: number; without: number },
+  unit: string,
+): string {
+  const value = Number.isInteger(outlier.value) ? String(outlier.value) : outlier.value.toFixed(1);
+  return `One big game: ${value} ${unit} in a single game lifts his average from ${trim(outlier.without)} to ${trim(outlier.average)}. His hit rate counts it as one game.`;
+}
+
 export interface ProjectionStep {
   label: string;
   value: string;

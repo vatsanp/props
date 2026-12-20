@@ -1365,3 +1365,97 @@ def test_cards_name_last_season_in_the_regression():
         {"base": 55.0, "games": 10, "season": 2025, "weight": 6},
     )
     assert "toward his 2025 (55) and the typical 15 rushing yards a game" in sentence
+
+
+# -- one game propping up his average -------------------------------------------
+
+
+def test_one_big_game_is_flagged_with_his_average_without_it():
+    market = MARKETS["rb_rushing_yards"]
+    log = [50.0, 48.0, 52.0, 150.0, 51.0, 49.0]
+    got = recommender.outlier_game(log, sum(log) / len(log), market)
+    assert got == {"value": 150.0, "index": 3, "average": 66.67, "without": 50.0}
+    sentence = recommender._outlier_sentence(market, got)
+    assert sentence == " His 67 rushing yards a game include one 150-yard game; without it, 50."
+
+
+def test_ordinary_games_are_not_outliers():
+    rush = MARKETS["rb_rushing_yards"]
+    steady = [50.0, 48.0, 52.0, 70.0, 51.0, 49.0]
+    assert recommender.outlier_game(steady, sum(steady) / 6, rush) is None
+    # Too few games for a median of the rest to mean anything.
+    short = [50.0, 48.0, 150.0]
+    assert recommender.outlier_game(short, sum(short) / 3, rush) is None
+    # A receiver's yards swing this much routinely (the chance model's spread).
+    wr = [50.0, 48.0, 52.0, 150.0, 51.0, 49.0]
+    assert recommender.outlier_game(wr, sum(wr) / 6, MARKETS["wr_receiving_yards"]) is None
+    # A big game among many barely moves the average.
+    long = [50.0] * 16 + [120.0]
+    assert recommender.outlier_game(long, sum(long) / 17, rush) is None
+    # Two big games are a pattern, not one outlier.
+    twice = [50.0, 48.0, 150.0, 52.0, 140.0, 49.0]
+    assert recommender.outlier_game(twice, sum(twice) / 6, rush) is None
+    # A three- or four-touchdown game is an ordinary count.
+    tds = [0.0, 0.0, 0.0, 3.0, 0.0]
+    assert recommender.outlier_game(tds, 0.6, MARKETS["rb_anytime_td"]) is None
+    passing = [1.0, 1.0, 2.0, 1.0, 0.0, 4.0, 1.0]
+    assert recommender.outlier_game(passing, sum(passing) / 7, MARKETS["qb_passing_tds"]) is None
+
+
+def test_counts_use_their_dispersion_and_whole_units_read_whole():
+    market = MARKETS["te_receptions"]
+    log = [4.0, 3.0, 2.0, 13.0, 1.0]
+    got = recommender.outlier_game(log, sum(log) / 5, market)
+    assert got["value"] == 13.0 and got["without"] == 2.5
+    assert "one 13-catch game; without it, 2.5." in recommender._outlier_sentence(market, got)
+
+
+def test_cards_flag_the_outlier_but_do_not_use_it():
+    defense_rows = [
+        week_row(week=w, opponent_team="DEN", player_id=f"x{w}",
+                 receiving_yards=120, receptions=9, targets=11)
+        for w in range(1, 7)
+    ] + [
+        week_row(week=w, opponent_team="LV", player_id=f"y{w}", receptions=1)
+        for w in range(1, 7)
+    ]
+    offense_rows = [
+        week_row(week=w, team="KC", opponent_team="LV",
+                 player_display_name="Star Tight End", player_id="te1",
+                 targets=10 if w != 4 else 22, receptions=7 if w != 4 else 20,
+                 receiving_yards=95)
+        for w in range(1, 7)
+    ]
+    schedule_payload, _, _ = _fixture_payloads()
+    payload = recommender.build(
+        schedule_payload, dvp.build(defense_rows, season=2026),
+        usage.build(offense_rows, [], season=2026, week=6), max_rank=32,
+    )
+    card = next(c for c in payload["recommendations"] if c["market"] == "te_receptions")
+    assert card["outlier"] == {"value": 20.0, "index": 3, "average": 9.17, "without": 7.0}
+    assert "one 20-catch game; without it, 7.0." in card["rationale"]
+    # The projection is built exactly as without the flag.
+    assert card["projection"] == pytest.approx(
+        card["projection_base"] * card["regression"]["factor"] * card["matchup_factor"], abs=0.02
+    )
+    yards = next(c for c in payload["recommendations"] if c["market"] == "te_receiving_yards")
+    assert "outlier" not in yards
+
+
+def test_no_outlier_on_a_card_rebuilt_around_an_injured_teammate():
+    cards = _rb_recommendations(_fresh_injury_room())
+    assert all("outlier" not in c for c in cards if c["player"].get("basis"))
+
+
+def test_validation_catches_a_bad_outlier(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = result["recommendations"][0]
+    card["outlier"] = {"value": 999.0, "index": 0, "average": 10.0, "without": 12.0}
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("outlier" in p for p in problems)

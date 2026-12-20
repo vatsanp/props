@@ -79,6 +79,17 @@ a fresh backup starts at quarterback -- one with under two starts this season
 in place of the man who has thrown the most. Fitted on 2019-2024 and
 confirmed on 2025-26; tight ends and backs showed no effect.
 
+`outlier` flags one game that props up his average: the biggest game in his
+log, when it sits more than OUTLIER_SPREADS typical spreads (the chance
+model's yards_cv or count dispersion) above the median of the rest, at least
+one spread clear of his next-best game, and dropping it lowers the average by
+OUTLIER_NOTE_GAP or more. Not for touchdown markets, where a three-TD game is
+an ordinary count. It is shown, not used: capping such games in the base was
+backtested (2025 fit, 2026 confirm) and regression to the mean already
+absorbs them -- no market gained more than 0.3%, QB passing and rushing yards
+got worse, and capping the defenses' games did nothing. The hit-rate half of
+the chance counts the game once, like any other over.
+
 Sportsbook lines are not known here: they move every few minutes and arrive
 through the Worker, not the pipeline. Instead each card carries a `projection`
 (and, for touchdown markets, a `td_prob`) plus a `log` of his per-game values,
@@ -94,8 +105,10 @@ score is exactly this one.
 from __future__ import annotations
 
 import math
+import statistics
 from typing import Dict, List, Optional, Tuple
 
+from .. import chance as chance_module
 from .. import teams as registry
 from ..markets import EXPECTED_TD_COLUMNS, MARKETS, MARKET_ORDER, Market, share_column_for
 from . import dvp as dvp_module
@@ -303,6 +316,19 @@ TEAM_CHANGE_WEIGHT = 0.5
 
 #: A regression factor at or below this gets a sentence on the card.
 REGRESSION_NOTE_FACTOR = 0.92
+
+#: A single game is flagged as an outlier when it sits this many typical
+#: spreads above the median of his other games, and OUTLIER_APART spreads
+#: above the next-best one (two big games are a pattern, not an outlier)...
+OUTLIER_SPREADS = 2.0
+OUTLIER_APART = 1.0
+#: ...dropping it lowers his average by at least this share...
+OUTLIER_NOTE_GAP = 0.10
+#: ...and he has at least this many games (fewer have no real median).
+OUTLIER_MIN_GAMES = 4
+
+#: The word for one of a market's units, as in "a 150-yard game".
+UNIT_WORDS = {"yds": "yard", "rec": "catch", "att": "carry"}
 
 #: A fresh backup quarterback (usage.py `qb_change`): what his receivers keep
 #: of their usual numbers. Fitted on 2019-2024 (260 team-games where a
@@ -555,6 +581,7 @@ def _card(
         base * (regression or 1.0) * matchup * vegas * (snaps or 1.0) * wind * qb_factor, 2
     )
     signals = _market_signals(player, market)
+    outlier = None if basis else outlier_game(log, produced, market)
     weather_field = (
         {"wind_mph": weather["wind_mph"], "temp_f": weather.get("temp_f"), "factor": round(wind, 3)}
         if weather and weather.get("wind_mph") is not None
@@ -655,6 +682,8 @@ def _card(
             if qb_change
             else {}
         ),
+        # One game propping up his average; shown, not used.
+        **({"outlier": outlier} if outlier else {}),
         "projection": projected,
         # This market's value in each game his per_game was averaged from, so
         # the app can count how often he cleared a line.
@@ -671,6 +700,7 @@ def _card(
             market, defense, cell, player, produced, share, share_column
         ) + _base_sentence(market, produced, base, how, signals)
         + _regression_sentence(market, base, regression, typical, prior)
+        + _outlier_sentence(market, outlier)
         + _snap_sentence(player.get("snap_share"))
         + _script_sentence(offense, script_field)
         + _weather_sentence(game, weather_field)
@@ -786,6 +816,52 @@ def _regression_sentence(
     return (
         f" Big averages tend to come back down: projection pulled"
         f" {round(100 * (1 - factor))}% toward {toward}."
+    )
+
+
+def typical_spread(market: Market, center: float) -> float:
+    """How far one game usually strays from `center`, from the chance model's
+    own shape: yards_cv x center for yards, sqrt(dispersion x center) for
+    counts."""
+    if market.unit == "yds":
+        return chance_module.yards_cv(LINE_MODEL, {"market": market.id, "metric": market.metric}) * center
+    dispersion = LINE_MODEL.get("count_dispersion", {}).get(market.id, 1.0)
+    return math.sqrt(dispersion * max(center, 0.0))
+
+
+def outlier_game(log: List[float], average: float, market: Market) -> Optional[dict]:
+    """{value, index, average, without} for one game that props up his
+    average, None when no game does. Not for touchdown markets: a three-TD
+    game is an ordinary count."""
+    if market.unit == "TD" or len(log) < OUTLIER_MIN_GAMES:
+        return None
+    if average <= 0:
+        return None
+    index = max(range(len(log)), key=lambda i: log[i])
+    value = log[index]
+    rest = log[:index] + log[index + 1:]
+    middle = statistics.median(rest)
+    spread = typical_spread(market, middle)
+    if value <= middle + OUTLIER_SPREADS * spread or value < max(rest) + OUTLIER_APART * spread:
+        return None
+    without = max((average * len(log) - value) / len(rest), 0.0)
+    if (average - without) / average < OUTLIER_NOTE_GAP:
+        return None
+    return {
+        "value": value,
+        "index": index,
+        "average": round(average, 2),
+        "without": round(without, 2),
+    }
+
+
+def _outlier_sentence(market: Market, outlier: Optional[dict]) -> str:
+    if not outlier:
+        return ""
+    word = UNIT_WORDS.get(market.unit, market.unit)
+    return (
+        f" His {_fmt(outlier['average'])} {market.noun} a game include one"
+        f" {outlier['value']:g}-{word} game; without it, {_fmt(outlier['without'])}."
     )
 
 

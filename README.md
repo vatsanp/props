@@ -32,7 +32,10 @@ is judged as a bet:
   carries and rushing yards follow his recent snap share, outdoor passing
   props are trimmed for the kickoff wind forecast (Open-Meteo), and a
   receiver's catches and yards are trimmed when a fresh backup starts at
-  quarterback.
+  quarterback. When one big game props up his average (say a 150-yard game
+  for a 50-yard back), the card says so and gives his average without it.
+  That game is flagged, not removed: capping such games tested no better,
+  because the pull toward the typical average already absorbs them.
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
 

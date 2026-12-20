@@ -263,6 +263,10 @@ export const recommendationSchema = z.object({
         .optional(),
     })
     .optional(),
+  /** One game propping up his average (`log[index]`); shown, not used. */
+  outlier: z
+    .object({ value: z.number(), index: z.number(), average: z.number(), without: z.number() })
+    .optional(),
   /** The kickoff forecast at an outdoor stadium, and its toll on this market. */
   weather: z.object({ wind_mph: z.number(), temp_f: nullableNumber, factor: z.number() }).optional(),
   /** This market's value in each game `per_game` was averaged from. */

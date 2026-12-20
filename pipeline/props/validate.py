@@ -252,6 +252,16 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
             or (regression.get("prior") or {}).get("per_game", 0) < 0
         ):
             problems.append(f"props: {player['name']} regression {regression!r}")
+        outlier = card.get("outlier")
+        if outlier is not None:
+            log = card.get("log") or []
+            index = outlier.get("index", -1)
+            if not (
+                0 <= index < len(log)
+                and log[index] == outlier.get("value")
+                and outlier["value"] >= outlier.get("average", -1) > outlier.get("without", -1) >= 0
+            ):
+                problems.append(f"props: {player['name']} outlier {outlier!r}")
         snap = card.get("snap_factor")
         if snap is not None and not 0.75 <= snap <= 1.3:
             problems.append(f"props: {player['name']} snap_factor {snap}")
