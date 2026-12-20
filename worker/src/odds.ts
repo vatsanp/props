@@ -33,6 +33,17 @@
  * early fetch, so the 90-minute fetch has something to compare against: about
  * double the credits per game, so it is off (0) on the free tier.
  *
+ * ## Closing lines
+ *
+ * At kickoff a game leaves odds.json. If it was fetched, its lines move to a
+ * second key, `odds/closed`, served at /v1/odds-closed.json and kept for
+ * CLOSED_KEEP_DAYS. The pipeline's track record attaches them to that game's
+ * frozen cards on its next build. GitHub's scheduled builds run a few times
+ * a game day, at random delays, so a build rarely lands in the 90 minutes
+ * between a game's fetch and its kickoff, and the record was left without
+ * quotes. Moving a game costs one KV read and one write, and only on a tick
+ * where a fetched game kicked off.
+ *
  * ## The free-plan limits this is shaped around
  *
  *   - 10 ms CPU per invocation: JSON.parse of a props response is the cost, so
@@ -112,6 +123,8 @@ export interface OddsPayload {
 
 export interface PollReport {
   skipped?: string;
+  /** Kicked-off games whose lines moved to the closed key this tick. */
+  closed?: string[];
   listed: boolean;
   fetched: string[];
   failed: string[];
@@ -120,6 +133,50 @@ export interface PollReport {
 }
 
 export const ODDS_KEY = 'odds/current';
+/** Games that have kicked off, with the last lines fetched before kickoff. */
+export const CLOSED_KEY = 'odds/closed';
+/** How long a kicked-off game's lines are kept for the pipeline to collect. */
+export const CLOSED_KEEP_DAYS = 4;
+
+export interface ClosedPayload {
+  schema_version: 1;
+  updated_at: string | null;
+  /** event id -> the event as it stood at kickoff (fetched_at is before it). */
+  events: Record<string, OddsEvent>;
+}
+
+export function emptyClosed(): ClosedPayload {
+  return { schema_version: 1, updated_at: null, events: {} };
+}
+
+/**
+ * Fold kicked-off games into the closed payload, and drop ones older than
+ * CLOSED_KEEP_DAYS. Only games that were fetched carry lines worth keeping.
+ * Returns whether anything changed.
+ */
+export function closeEvents(
+  closed: ClosedPayload,
+  started: Record<string, OddsEvent>,
+  now: number,
+): boolean {
+  let changed = false;
+  for (const [id, event] of Object.entries(started)) {
+    if (!event.fetched_at || closed.events[id]) continue;
+    closed.events[id] = event;
+    changed = true;
+  }
+  for (const [id, event] of Object.entries(closed.events)) {
+    if (now - Date.parse(event.commence) > CLOSED_KEEP_DAYS * 24 * 60 * MINUTE) {
+      delete closed.events[id];
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+export async function readClosed(env: OddsEnv): Promise<ClosedPayload | null> {
+  return env.MISMATCH_STORE.get<ClosedPayload>(CLOSED_KEY, 'json');
+}
 /** Written by the payload sync from the pipeline's data/v1/lines.json. */
 export const LINES_KEY = 'v1/lines.json';
 
@@ -528,6 +585,26 @@ export async function pollOdds(env: OddsEnv, now = Date.now()): Promise<PollRepo
   payload.books = cfg.books;
   const stamp = new Date(now).toISOString();
   const errors: string[] = [];
+
+  // Kicked-off games with lines go to the closed key before the listing or
+  // dropStarted below removes them.
+  const started = Object.fromEntries(
+    Object.entries(payload.events).filter(
+      ([, event]) => event.fetched_at && !(Date.parse(event.commence) > now),
+    ),
+  );
+  if (Object.keys(started).length) {
+    try {
+      const closed = (await readClosed(env)) ?? emptyClosed();
+      if (closeEvents(closed, started, now)) {
+        closed.updated_at = stamp;
+        await env.MISMATCH_STORE.put(CLOSED_KEY, JSON.stringify(closed));
+        report.closed = Object.keys(started);
+      }
+    } catch (error) {
+      errors.push(`closed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
 
   const listedAt = payload.events_listed_at ? Date.parse(payload.events_listed_at) : 0;
   if (now - listedAt >= LIST_EVERY_MS) {

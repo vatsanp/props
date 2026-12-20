@@ -51,6 +51,7 @@ KV writes are capped at 1,000/day on the free plan. A sync with nothing new writ
 | `/v1/stats.json` etc. | the payloads, `max-age=300` with an ETag |
 | `/v1/h2h/<TEAM>.json` | per-team head-to-head, lazily cached |
 | `/v1/odds.json` | sportsbook lines, polled from The Odds API, `max-age=30` with an ETag |
+| `/v1/odds-closed.json` | games that have kicked off, with the last lines fetched before kickoff (kept 4 days), for the pipeline's track record |
 
 The URL layout mirrors `data/v1/` exactly, so the app only ever changes its base
 URL. There is no `/api/mismatches`: edges are not computed server-side.

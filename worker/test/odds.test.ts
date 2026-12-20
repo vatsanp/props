@@ -9,8 +9,13 @@ import assert from 'node:assert/strict';
 
 import { ODDS_MARKETS } from '../../app/src/domain/markets';
 import {
+  CLOSED_KEY,
+  CLOSED_KEEP_DAYS,
   LINES_KEY,
   ODDS_KEY,
+  closeEvents,
+  emptyClosed,
+  type ClosedPayload,
   applyFetch,
   compactEvent,
   config,
@@ -350,6 +355,7 @@ function fakeKV(initial?: OddsPayload) {
   return {
     kv: kv as unknown as KVNamespace,
     read: () => JSON.parse(store.get(ODDS_KEY)!) as OddsPayload,
+    closed: () => (store.has(CLOSED_KEY) ? (JSON.parse(store.get(CLOSED_KEY)!) as ClosedPayload) : null),
     puts: () => puts,
   };
 }
@@ -445,6 +451,33 @@ test('off, or without a key, it spends nothing', async () => {
   const keyless = await pollOdds({ MISMATCH_STORE: kv.kv, ODDS_ENABLED: 'true' } as OddsEnv, NOW);
   assert.ok(off.skipped && keyless.skipped);
   assert.equal(calls.length, 0);
+});
+
+test('kicked-off games with lines are kept as closing lines; old ones expire', () => {
+  const closed = emptyClosed();
+  const fetched = { ...event(-10, 80), books: { fanduel: { player_rush_yds: { 'A B': [59.5, -110, -110] } } } } as OddsEvent;
+  assert.equal(closeEvents(closed, { g1: fetched, g2: event(-10) }, NOW), true);
+  assert.deepEqual(Object.keys(closed.events), ['g1'], 'a game never fetched has nothing to keep');
+  assert.equal(closeEvents(closed, { g1: fetched }, NOW), false, 'already held: no rewrite');
+  const later = NOW + (CLOSED_KEEP_DAYS * 24 * 60 + 1) * MIN;
+  assert.equal(closeEvents(closed, {}, later), true);
+  assert.deepEqual(closed.events, {});
+});
+
+test('a tick moves a fetched game to the closed key at kickoff', async () => {
+  const held = payloadWith({ done: { ...event(-5, 85), books: { fanduel: {} } }, soon: event(200) });
+  held.events_listed_at = iso(NOW);
+  const kv = fakeKV(held);
+  fakeApi(() => ({ body: [] }));
+  const env = { MISMATCH_STORE: kv.kv, ODDS_API_KEY: 'k', ODDS_ENABLED: 'true' } as OddsEnv;
+  const report = await pollOdds(env, NOW);
+  assert.deepEqual(report.closed, ['done']);
+  assert.deepEqual(Object.keys(kv.closed()!.events), ['done']);
+  assert.deepEqual(Object.keys(kv.read().events), ['soon'], 'odds.json drops it as before');
+  assert.equal(kv.puts(), 2);
+  // Nothing new kicks off on the next tick: no read or write of the closed key.
+  await pollOdds(env, NOW + 5 * MIN);
+  assert.equal(kv.puts(), 2);
 });
 
 // --------------------------------------------------------------------------

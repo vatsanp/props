@@ -38,7 +38,17 @@
  */
 
 import { loadTemplate, serveManifest, serveOpenPage, type ExpoEnv } from './expo';
-import { ODDS_KEY, emptyPayload, pollOdds, readOdds, type OddsEnv, type OddsPayload } from './odds';
+import {
+  CLOSED_KEY,
+  ODDS_KEY,
+  emptyClosed,
+  emptyPayload,
+  pollOdds,
+  readOdds,
+  type ClosedPayload,
+  type OddsEnv,
+  type OddsPayload,
+} from './odds';
 
 export interface Env extends ExpoEnv, OddsEnv {
   /** Every payload. Binding name is fixed by wrangler.jsonc. */
@@ -469,6 +479,21 @@ async function serveOdds(request: Request, env: Env): Promise<Response> {
   return respond(body, { cache: ODDS_CACHE, etag, method: request.method });
 }
 
+/**
+ * Kicked-off games and the last lines fetched before kickoff, for the
+ * pipeline's track record. Empty, never a 404, before the first one.
+ */
+async function serveClosed(request: Request, env: Env): Promise<Response> {
+  const stored = await env.MISMATCH_STORE.get(CLOSED_KEY, 'text');
+  const body = stored ?? JSON.stringify(emptyClosed());
+  const updated = stored ? (JSON.parse(stored) as ClosedPayload).updated_at : null;
+  const etag = updated ? `"closed-${Date.parse(updated)}"` : undefined;
+  if (etagMatches(request.headers.get('if-none-match'), etag)) {
+    return respond(null, { status: 304, cache: ODDS_CACHE, etag, method: request.method });
+  }
+  return respond(body, { cache: ODDS_CACHE, etag, method: request.method });
+}
+
 /** A quick look at what the Worker is holding, for when something looks stale. */
 async function serveStatus(request: Request, env: Env): Promise<Response> {
   const held = await storedMeta(env);
@@ -554,6 +579,9 @@ export default {
     try {
       if (path === 'odds.json') {
         return await serveOdds(request, env);
+      }
+      if (path === 'odds-closed.json') {
+        return await serveClosed(request, env);
       }
       const team = H2H_TEAM_PATH.exec(path)?.[1];
       return team
