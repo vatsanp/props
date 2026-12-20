@@ -49,6 +49,18 @@ from the ones before it) said it helps:
   one place last season enters: as part of the recommender's regression
   prior (props.py), never as a share or a role.
 
+- `lineup` ({weights, effective_games, per_game, changes, ...}): his games
+  weighted by how closely each one's lineup matches this week's. A game with
+  a different main passer than this week's starter counts LINEUP_QB_WEIGHT;
+  for backs, a game where a key backfield teammate's status (played or not)
+  differs from now counts LINEUP_TEAMMATE_WEIGHT, scaled by that teammate's
+  share. Fitted on 2025 (each week from the weeks before) and checked on
+  2026: backs' carries error fell 1.0-1.2% and 3% on the cards it touched.
+  The quarterback term did not help by itself (receivers' error rose up to
+  0.2% on 2026) and is kept, mild, by choice. Not for
+  quarterbacks, a fresh backup's first starts (qb_change trims those
+  instead) or cards rebuilt around an injured teammate (`basis`).
+
 - `snap_share` ({season, recent}): the share of his team's offensive snaps he
   was on the field for, over the season and weighted toward his latest games
   (half-life SNAP_HALF_LIFE). Snap share moves before targets and carries do,
@@ -121,6 +133,22 @@ MIN_QB_STARTS = 2
 #: Attempts a quarterback needs in a game to count as its main passer.
 MAIN_PASSER_ATTEMPTS = 10
 
+#: Lineup weighting (see the module docstring). A game whose main passer is
+#: not this week's starter counts this much...
+LINEUP_QB_WEIGHT = 0.75
+#: ...and, per position, a game where a key teammate of the same position
+#: played when he is out now (or the reverse) counts this much, raised to his
+#: share / LINEUP_SHARE_SCALE, so a bigger teammate matters more.
+LINEUP_TEAMMATE_WEIGHT = {"RB": 0.5}
+LINEUP_SHARE_SCALE = 0.20
+#: A teammate is key with this share of his team's targets or carries...
+LINEUP_KEY_SHARE = 0.10
+#: ...and played a game when he has a row for it and, where snap counts cover
+#: it, was on the field for at least this share of snaps.
+LINEUP_PLAYED_SNAPS = 0.25
+#: Positions whose games are weighted.
+LINEUP_POSITIONS = ("RB", "WR", "TE")
+
 
 def _metric_columns() -> Dict[str, set]:
     """position -> every column any market for that position needs."""
@@ -158,6 +186,9 @@ def build(
     # team -> "position:share_column" -> week -> volume, for windowed shares.
     team_week_volume: Dict[str, Dict[str, Dict[int, float]]] = {}
     team_weeks: Dict[str, set] = {}
+    # team -> "targets"/"carries" -> total, over every position, for the
+    # team-wide shares that decide who is a key teammate.
+    team_touches: Dict[str, Dict[str, float]] = {}
 
     for row in rows:
         if row.get("season_type") != "REG":
@@ -181,6 +212,7 @@ def build(
                 "games": 0,
                 "totals": {column: 0.0 for column in needed[position]},
                 "weeks": [],
+                "touches": {},
             },
         )
         # A midseason trade: file him with his current team.
@@ -195,6 +227,13 @@ def build(
         if week_number is not None:
             player["weeks"].append((week_number, team, values))
             team_weeks.setdefault(team, set()).add(week_number)
+
+        for column in ("targets", "carries"):
+            amount = nflverse.num(row.get(column, ""))
+            touches = team_touches.setdefault(team, {})
+            touches[column] = touches.get(column, 0.0) + amount
+            mine = player["touches"].setdefault(team, {})
+            mine[column] = mine.get(column, 0.0) + amount
 
         volume = team_volume.setdefault(team, {})
         for share_column in SHARE_COLUMNS[position]:
@@ -215,6 +254,7 @@ def build(
 
     out: Dict[str, Dict[str, list]] = {}
     weekly: Dict[int, list] = {}
+    team_share: Dict[int, float] = {}
     for player in players.values():
         if not player["games"]:
             continue
@@ -254,6 +294,12 @@ def build(
             entry["prior"] = prior
         out.setdefault(player["team"], {}).setdefault(position, []).append(entry)
         weekly[id(entry)] = player["weeks"]
+        touches = player["touches"].get(player["team"], {})
+        totals = team_touches.get(player["team"], {})
+        team_share[id(entry)] = max(
+            (touches.get(c, 0.0) / totals[c] for c in ("targets", "carries") if totals.get(c)),
+            default=0.0,
+        )
 
     for team, positions in out.items():
         change = _qb_change(positions.get("QB", []), weekly)
@@ -275,6 +321,19 @@ def build(
         for position, entries in positions.items():
             for entry in entries:
                 _signals(entry, fits.get(position))
+
+    for team, positions in out.items():
+        quarterbacks = positions.get("QB", [])
+        passers = _main_passers(quarterbacks, weekly, team)
+        starter = _expected_starter(quarterbacks)
+        for position in LINEUP_POSITIONS:
+            for entry in positions.get(position, []):
+                lineup = _lineup(
+                    entry, positions.get(position, []), passers, starter,
+                    weekly, team_share, snap_index, fits.get(position),
+                )
+                if lineup:
+                    entry["lineup"] = lineup
 
     # Depth and role are per share column: a back can be RB2 in carries and
     # RB1 in targets, and each market asks about a different one of those.
@@ -369,6 +428,13 @@ class SnapIndex:
             if team:
                 self.by_name[(_status_key(team, row.get("player")), week)] = pct
 
+    def pct(self, player_id: Optional[str], name: str, team: str, week: int) -> Optional[float]:
+        """His snap share in one game, None where the file does not cover it."""
+        pct = self.by_id.get((player_id, week)) if player_id else None
+        if pct is None:
+            pct = self.by_name.get((_status_key(team, name), week))
+        return pct
+
     def series(self, player: dict) -> List[float]:
         """His snap share in each of his games the file covers, in week order."""
         out = []
@@ -461,7 +527,7 @@ def public(payload: dict) -> dict:
         "teams": {
             team: {
                 position: [
-                    {k: v for k, v in entry.items() if k not in ("log", "prior")}
+                    {k: v for k, v in entry.items() if k not in ("log", "prior", "lineup")}
                     for entry in entries
                 ]
                 for position, entries in positions.items()
@@ -594,15 +660,31 @@ def _qb_change(quarterbacks: List[dict], weekly: Dict[int, list]) -> Optional[di
     every market worse -- five or six games are noisier than a season."""
     if not quarterbacks:
         return None
-    attempts = lambda e: e["shares"].get("attempts", 0.0)
-    usual = max(quarterbacks, key=lambda e: (attempts(e), e["games"], e["name"]))
+    usual = max(quarterbacks, key=_passer_rank)
+    starter = _expected_starter(quarterbacks)
+    if starter is None or starter is usual:
+        return None
+    by_week = _main_passers(quarterbacks, weekly, usual["team"])
+    starts = sum(1 for entry in by_week.values() if entry is starter)
+    usual_starts = sum(1 for entry in by_week.values() if entry is usual)
+    if starts >= MIN_QB_STARTS or usual_starts < MIN_QB_STARTS:
+        return None
+    return {"starter": starter["name"], "usual": usual["name"], "starts": starts}
+
+
+def _passer_rank(entry: dict) -> tuple:
+    return (entry["shares"].get("attempts", 0.0), entry["games"], entry["name"])
+
+
+def _expected_starter(quarterbacks: List[dict]) -> Optional[dict]:
+    """The available quarterback who has thrown the most, None if none is."""
     able = [e for e in quarterbacks if available(e)]
-    if not able:
-        return None
-    starter = max(able, key=lambda e: (attempts(e), e["games"], e["name"]))
-    if starter is usual:
-        return None
-    team = usual["team"]
+    return max(able, key=_passer_rank) if able else None
+
+
+def _main_passers(quarterbacks: List[dict], weekly: Dict[int, list], team: str) -> Dict[int, dict]:
+    """week -> the quarterback who threw the most for `team` that week, with
+    at least MAIN_PASSER_ATTEMPTS attempts. Weeks with none are absent."""
     by_week: Dict[int, tuple] = {}
     for entry in quarterbacks:
         for week, played_for, values in weekly.get(id(entry), []):
@@ -610,11 +692,98 @@ def _qb_change(quarterbacks: List[dict], weekly: Dict[int, list]) -> Optional[di
             if played_for == team and thrown >= MAIN_PASSER_ATTEMPTS:
                 if week not in by_week or thrown > by_week[week][0]:
                     by_week[week] = (thrown, entry)
-    starts = sum(1 for _, entry in by_week.values() if entry is starter)
-    usual_starts = sum(1 for _, entry in by_week.values() if entry is usual)
-    if starts >= MIN_QB_STARTS or usual_starts < MIN_QB_STARTS:
+    return {week: entry for week, (_, entry) in by_week.items()}
+
+
+def _played(entry: dict, week: int, team: str, weekly: Dict[int, list], snaps: "SnapIndex") -> bool:
+    """He has a row for `team` that week and, where snap counts cover it, was
+    on the field for at least LINEUP_PLAYED_SNAPS of the snaps."""
+    if not any(w == week and t == team for w, t, _ in weekly.get(id(entry), [])):
+        return False
+    pct = snaps.pct(entry["id"], entry["name"], team, week)
+    return pct is None or pct >= LINEUP_PLAYED_SNAPS
+
+
+def _lineup(
+    entry: dict,
+    group: List[dict],
+    passers: Dict[int, dict],
+    starter: Optional[dict],
+    weekly: Dict[int, list],
+    team_share: Dict[int, float],
+    snaps: "SnapIndex",
+    fit: Optional[dict],
+) -> Optional[dict]:
+    """His games weighted by how closely each lineup matches this week's; see
+    the module docstring. None when every game counts the same."""
+    if entry.get("basis") or not entry.get("log"):
         return None
-    return {"starter": starter["name"], "usual": usual["name"], "starts": starts}
+    team = entry["team"]
+    weeks = [week for week, _ in entry["log"]]
+    weights = [1.0] * len(weeks)
+    changes: List[dict] = []
+
+    if starter is not None and not entry.get("qb_change") and LINEUP_QB_WEIGHT < 1:
+        others: Dict[str, int] = {}
+        for i, week in enumerate(weeks):
+            passer = passers.get(week)
+            if passer is not None and passer is not starter:
+                weights[i] *= LINEUP_QB_WEIGHT
+                others[passer["name"]] = others.get(passer["name"], 0) + 1
+        if others:
+            changes.append({
+                "role": "qb",
+                "name": starter["name"],
+                "others": sorted(others, key=lambda n: (-others[n], n)),
+                "games": sum(others.values()),
+                "weight": LINEUP_QB_WEIGHT,
+            })
+
+    base_weight = LINEUP_TEAMMATE_WEIGHT.get(entry["position"])
+    if base_weight is not None and base_weight < 1:
+        for mate in group:
+            share = team_share.get(id(mate), 0.0)
+            if mate is entry or share < LINEUP_KEY_SHARE:
+                continue
+            now = available(mate)
+            weight = base_weight ** (share / LINEUP_SHARE_SCALE)
+            missed = [i for i, week in enumerate(weeks) if _played(mate, week, team, weekly, snaps) != now]
+            for i in missed:
+                weights[i] *= weight
+            if missed:
+                changes.append({
+                    "role": "teammate",
+                    "name": mate["name"],
+                    "now": "in" if now else "out",
+                    "games": len(missed),
+                    "weight": round(weight, 2),
+                })
+
+    if max(weights) - min(weights) < 1e-9:
+        return None
+    total = sum(weights)
+    columns = sorted({c for _, values in entry["log"] for c in values})
+    per_game = {
+        c: round(sum(w * values.get(c, 0.0) for w, (_, values) in zip(weights, entry["log"])) / total, 2)
+        for c in columns
+    }
+    lineup = {
+        "weights": [round(w, 4) for w in weights],
+        "effective_games": round(total ** 2 / sum(w * w for w in weights), 2),
+        "per_game": per_game,
+        "changes": changes,
+    }
+    if fit and "targets" in per_game:
+        expected = fit["targets"] * per_game["targets"] + fit["air_yards"] * per_game.get(AIR_YARDS, 0.0)
+        lineup["expected_per_game"] = {"receiving_yards": round(max(expected, 0.0), 2)}
+    if entry["position"] == "RB":
+        n = len(weeks)
+        recency = [0.5 ** ((n - 1 - i) / RECENT_HALF_LIFE) * w for i, w in enumerate(weights)]
+        carries = [values.get("carries", 0.0) for _, values in entry["log"]]
+        lineup["recent_per_game"] = {
+            "carries": round(sum(r * c for r, c in zip(recency, carries)) / sum(recency), 2)
+        }
+    return lineup
 
 
 def _role(index: int, share: float) -> str:

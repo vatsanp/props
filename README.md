@@ -32,7 +32,11 @@ is judged as a bet:
   carries and rushing yards follow his recent snap share, outdoor passing
   props are trimmed for the kickoff wind forecast (Open-Meteo), and a
   receiver's catches and yards are trimmed when a fresh backup starts at
-  quarterback. When one big game props up his average (say a 150-yard game
+  quarterback. Each past game is also weighted by who played in it. Games
+  with a different starting QB than this week's count 75%. For backs, games
+  where a key backfield teammate's status differs from now count less (about
+  half), so an RB2's big games while the RB1 was hurt count less once the
+  RB1 is back. When one big game props up his average (say a 150-yard game
   for a 50-yard back), the card says so and gives his average without it.
   That game is flagged, not removed: capping such games tested no better,
   because the pull toward the typical average already absorbs them.

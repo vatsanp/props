@@ -79,6 +79,15 @@ a fresh backup starts at quarterback -- one with under two starts this season
 in place of the man who has thrown the most. Fitted on 2019-2024 and
 confirmed on 2025-26; tight ends and backs showed no effect.
 
+`lineup.factor` moves the base to his games weighted by lineup (usage.py
+`lineup`): games with another main passer than this week's starter count
+less, and for backs so do games where a key backfield teammate's status
+differs from now. The regression then counts his effective games. Applied
+to every RB, WR and TE market. Backs' markets gained (carries 1.0-1.2% less
+error, rushing yards 0.5%, anytime TD log loss 0.5-0.8%); for receivers and
+tight ends the quarterback term cost up to 0.2% on 2026 and is kept, mild,
+by choice. LINEUP_SKIP_MARKETS turns a market off.
+
 `outlier` flags one game that props up his average: the biggest game in his
 log, when it sits more than OUTLIER_SPREADS typical spreads (the chance
 model's yards_cv or count dispersion) above the median of the rest, at least
@@ -327,6 +336,11 @@ OUTLIER_NOTE_GAP = 0.10
 #: ...and he has at least this many games (fewer have no real median).
 OUTLIER_MIN_GAMES = 4
 
+#: Markets whose base ignores lineup weighting.
+LINEUP_SKIP_MARKETS: set = set()
+#: A lineup factor this far from 1 gets a sentence on the card.
+LINEUP_NOTE_GAP = 0.04
+
 #: The word for one of a market's units, as in "a 150-yard game".
 UNIT_WORDS = {"yds": "yard", "rec": "catch", "att": "carry"}
 
@@ -551,13 +565,18 @@ def _card(
     if gate < market.min_per_game:
         return None
     log = _game_log(player, market)
+    lineup = lineup_factor(player, market, base)
     # Not on a card rebuilt around an injured teammate: its few games since
     # measure a new role, not a lucky stretch, and the backtest never saw one.
     prior = _prior(player, market, offense)
     regression = (
         None
         if player.get("basis")
-        else regression_factor(base, len(log), typical, market, prior)
+        else regression_factor(
+            base * (lineup or 1.0),
+            player["lineup"]["effective_games"] if lineup else len(log),
+            typical, market, prior,
+        )
     )
 
     share = player["shares"][share_column]
@@ -578,7 +597,17 @@ def _card(
     qb_change = player.get("qb_change")
     qb_factor = QB_CHANGE_FACTOR.get(market.id, 1.0) if qb_change else 1.0
     projected = round(
-        base * (regression or 1.0) * matchup * vegas * (snaps or 1.0) * wind * qb_factor, 2
+        base * (lineup or 1.0) * (regression or 1.0) * matchup * vegas * (snaps or 1.0)
+        * wind * qb_factor, 2
+    )
+    lineup_field = (
+        {
+            "factor": round(lineup, 3),
+            "effective_games": player["lineup"]["effective_games"],
+            "changes": player["lineup"]["changes"],
+        }
+        if lineup
+        else None
     )
     signals = _market_signals(player, market)
     outlier = None if basis else outlier_game(log, produced, market)
@@ -641,6 +670,8 @@ def _card(
         # "expected_tds" (anytime TD).
         "projection_base": round(base, 2),
         "projection_basis": how,
+        # His games weighted toward this week's lineup, where that moved the base.
+        **({"lineup": lineup_field} if lineup_field else {}),
         # Pulled toward the market's typical base, where that is applied.
         **(
             {"regression": {
@@ -699,6 +730,7 @@ def _card(
         "rationale": _rationale(
             market, defense, cell, player, produced, share, share_column
         ) + _base_sentence(market, produced, base, how, signals)
+        + _lineup_sentence(lineup_field)
         + _regression_sentence(market, base, regression, typical, prior)
         + _outlier_sentence(market, outlier)
         + _snap_sentence(player.get("snap_share"))
@@ -817,6 +849,45 @@ def _regression_sentence(
         f" Big averages tend to come back down: projection pulled"
         f" {round(100 * (1 - factor))}% toward {toward}."
     )
+
+
+def lineup_factor(player: dict, market: Market, base: float) -> Optional[float]:
+    """His base from games weighted by lineup over his plain base, None where
+    no weighting applies or it moves the base under half a percent."""
+    lineup = player.get("lineup")
+    if not lineup or player.get("basis") or market.id in LINEUP_SKIP_MARKETS or base <= 0:
+        return None
+    view = {
+        **player,
+        "per_game": lineup["per_game"],
+        "expected_per_game": lineup.get("expected_per_game", player.get("expected_per_game", {})),
+        "recent_per_game": lineup.get("recent_per_game", player.get("recent_per_game", {})),
+    }
+    produced = sum(lineup["per_game"].get(column, 0.0) for column in market.columns)
+    weighted, _ = projection_base(view, market, produced)
+    factor = weighted / base
+    return factor if abs(factor - 1) >= 0.005 else None
+
+
+def _lineup_sentence(lineup: Optional[dict]) -> str:
+    if not lineup or abs(lineup["factor"] - 1) < LINEUP_NOTE_GAP:
+        return ""
+    parts = [lineup_phrase(change) for change in lineup["changes"]]
+    direction = "up" if lineup["factor"] > 1 else "down"
+    return (
+        f" Weighted toward games like this week's lineup ({'; '.join(parts)}):"
+        f" projection {direction} {round(100 * abs(lineup['factor'] - 1))}%."
+    )
+
+
+def lineup_phrase(change: dict) -> str:
+    """"3 games with Wentz at QB count 75%"; "4 games without Hall count 50%"."""
+    games = f"{change['games']} game{'s' if change['games'] != 1 else ''}"
+    weight = f"count {round(100 * change['weight'])}%"
+    if change["role"] == "qb":
+        return f"{games} with {_names(change['others'][:2])} at QB {weight}"
+    joined = "without" if change["now"] == "in" else "with"
+    return f"{games} {joined} {change['name']} {weight}"
 
 
 def typical_spread(market: Market, center: float) -> float:

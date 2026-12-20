@@ -1459,3 +1459,135 @@ def test_validation_catches_a_bad_outlier(tmp_path):
     problems = []
     validate._check_props(tmp_path, problems)
     assert any("outlier" in p for p in problems)
+
+
+# -- lineup: each game weighted by who played in it ------------------------------
+
+
+def _qb_back_room():
+    """The starter threw weeks 1-4, a backup started weeks 5-6, and the starter
+    is healthy for week 7. The receiver caught more with the backup."""
+    rows = _room("QB", {
+        "Starter": [(range(1, 5), QB_LINE)],
+        "Backup": [(range(1, 5), MOP_UP), (range(5, 7), QB_LINE)],
+    })
+    rows += _room("WR", {"Receiver": [(range(1, 5), WR_LINE),
+                                      (range(5, 7), {"targets": 16, "receptions": 14,
+                                                     "receiving_yards": 150})]})
+    return usage.build(rows, [], season=2026, week=7)
+
+
+def test_games_with_another_quarterback_count_less_once_the_starter_is_back():
+    receiver = _by_name(_qb_back_room(), "WR")["Receiver"]
+    lineup = receiver["lineup"]
+    w = usage.LINEUP_QB_WEIGHT
+    assert lineup["weights"] == [1.0, 1.0, 1.0, 1.0, w, w]
+    assert lineup["changes"] == [
+        {"role": "qb", "name": "Starter", "others": ["Backup"], "games": 2, "weight": w}
+    ]
+    total = 4 + 2 * w
+    assert lineup["per_game"]["receptions"] == pytest.approx((4 * 6 + 2 * w * 14) / total, abs=0.01)
+    assert lineup["effective_games"] == pytest.approx(total ** 2 / (4 + 2 * w * w), abs=0.01)
+    assert receiver["per_game"]["receptions"] == pytest.approx(52 / 6, abs=0.01), "his average is untouched"
+    assert "lineup" not in usage.public(_qb_back_room())["teams"]["KC"]["WR"][0]
+
+
+def test_a_fresh_backup_keeps_the_trim_and_no_quarterback_weighting():
+    payload = _qb_room([(range(1, 7), QB_LINE)], [(range(1, 7), MOP_UP)])
+    receiver = _by_name(payload, "WR")["Receiver"]
+    assert receiver["qb_change"]
+    assert "lineup" not in receiver
+
+
+def _backfield(starter_weeks, status=None, snaps=None):
+    rows = _room("RB", {
+        "Starter": [(starter_weeks, RB_LINE)],
+        "Backup": [([w for w in range(1, 7) if w not in starter_weeks], RB_LINE),
+                   (starter_weeks, BACKUP_LINE)],
+    })
+    injuries = ([{"season": "2026", "week": "7", "team": "KC", "full_name": "Starter",
+                  "position": "RB", "report_status": status}] if status else [])
+    return usage.build(rows, injuries, season=2026, week=7, snaps=snaps)
+
+
+def test_a_backs_games_without_his_teammate_count_less_once_the_teammate_is_back():
+    payload = _backfield([1, 2, 3, 6])
+    backup = _by_name(payload, "RB")["Backup"]
+    share = (4 * 20) / (4 * 20 + 4 * 6 + 2 * 20)
+    weight = usage.LINEUP_TEAMMATE_WEIGHT["RB"] ** (share / usage.LINEUP_SHARE_SCALE)
+    assert backup["lineup"]["weights"] == pytest.approx([1, 1, 1, weight, weight, 1], abs=1e-4)
+    assert backup["lineup"]["changes"] == [
+        {"role": "teammate", "name": "Starter", "now": "in", "games": 2, "weight": round(weight, 2)}
+    ]
+    assert backup["lineup"]["per_game"]["carries"] < backup["per_game"]["carries"]
+    assert backup["lineup"]["recent_per_game"]["carries"] < backup["recent_per_game"]["carries"]
+    # The starter's games all came with the backup playing, as he will now.
+    assert "lineup" not in _by_name(payload, "RB")["Starter"]
+
+
+def test_a_card_rebuilt_around_an_injured_teammate_is_not_weighted():
+    backup = _by_name(_backfield([1, 2, 3, 4], status="Out"), "RB")["Backup"]
+    assert backup.get("basis")
+    assert "lineup" not in backup
+
+
+def test_a_teammate_who_barely_played_counts_as_missing():
+    snaps = [{"game_type": "REG", "week": str(w), "team": "KC", "player": "Starter",
+              "pfr_player_id": "", "offense_pct": "0.1" if w == 3 else "0.6"}
+             for w in range(1, 7)]
+    backup = _by_name(_backfield(list(range(1, 7)), snaps=snaps), "RB")["Backup"]
+    weights = backup["lineup"]["weights"]
+    assert weights[2] < 1 and weights[:2] == [1.0, 1.0] and weights[3:] == [1.0, 1.0, 1.0]
+
+
+def test_the_lineup_factor_moves_the_base_and_feeds_the_regression():
+    defense_rows = [
+        week_row(week=w, opponent_team="DEN", player_id=f"x{w}", position="WR",
+                 position_group="WR", receptions=9, targets=12, receiving_yards=120)
+        for w in range(1, 7)
+    ] + [
+        week_row(week=w, opponent_team="LV", player_id=f"y{w}", position="WR",
+                 position_group="WR", receptions=1, targets=2, receiving_yards=10)
+        for w in range(1, 7)
+    ]
+    schedule_payload, _, _ = _fixture_payloads()
+    payload = recommender.build(
+        schedule_payload, dvp.build(defense_rows, season=2026), _qb_back_room(), max_rank=32,
+    )
+    card = next(c for c in payload["recommendations"] if c["market"] == "wr_receptions")
+    lineup = card["lineup"]
+    w = usage.LINEUP_QB_WEIGHT
+    assert lineup["factor"] == pytest.approx((24 + 2 * w * 14) / (4 + 2 * w) / (52 / 6), abs=0.005)
+    assert lineup["changes"][0]["others"] == ["Backup"]
+    regression = card.get("regression", {}).get("factor", 1.0)
+    assert card["projection"] == pytest.approx(
+        card["projection_base"] * lineup["factor"] * regression * card["matchup_factor"], abs=0.03
+    )
+    assert "Weighted toward games like this week's lineup (2 games with Backup at QB count 75%)" \
+        in card["rationale"]
+
+
+def test_lineup_phrases():
+    assert recommender.lineup_phrase(
+        {"role": "qb", "name": "A", "others": ["B", "C", "D"], "games": 3, "weight": 0.75}
+    ) == "3 games with B and C at QB count 75%"
+    assert recommender.lineup_phrase(
+        {"role": "teammate", "name": "Hall", "now": "in", "games": 1, "weight": 0.5}
+    ) == "1 game without Hall count 50%"
+    assert recommender.lineup_phrase(
+        {"role": "teammate", "name": "Hall", "now": "out", "games": 4, "weight": 0.25}
+    ) == "4 games with Hall count 25%"
+    assert recommender._lineup_sentence({"factor": 1.02, "changes": []}) == ""
+
+
+def test_validation_catches_a_bad_lineup(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["lineup"] = {"factor": 3.0, "effective_games": 99, "changes": []}
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("lineup" in p for p in problems)

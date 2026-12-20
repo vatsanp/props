@@ -5,6 +5,8 @@ import { join } from 'node:path';
 
 import {
   basisSummary,
+  lineupNote,
+  lineupPhrase,
   outlierNote,
   projectionSteps,
   listNames,
@@ -73,6 +75,33 @@ assert.equal(
   outlierNote({ value: 15.4, average: 6.5, without: 3.6 }, 'rec'),
   'One big game: 15.4 rec in a single game lifts his average from 3.6 to 6.5. His hit rate counts it as one game.',
 );
+
+// Lineup weighting: same phrases as the pipeline's lineup_phrase.
+assert.equal(
+  lineupPhrase({ role: 'qb', name: 'A', others: ['B', 'C', 'D'], games: 3, weight: 0.75 }),
+  '3 games with B and C at QB count 75%',
+);
+assert.equal(
+  lineupPhrase({ role: 'teammate', name: 'Hall', now: 'in', games: 1, weight: 0.5 }),
+  '1 game without Hall count 50%',
+);
+assert.equal(
+  lineupNote({
+    factor: 0.92,
+    changes: [
+      { role: 'qb', name: 'Starter', others: ['Backup'], games: 2, weight: 0.75 },
+      { role: 'teammate', name: 'Hall', now: 'out', games: 4, weight: 0.25 },
+    ],
+  }),
+  "Lineup: 2 games with Backup at QB count 75%; 4 games with Hall count 25%, to match this week's. That moves his base down 8%.",
+);
+{
+  const steps = projectionSteps({
+    projection: 50, projection_base: 54, projection_basis: 'average', lineup: { factor: 0.95 },
+    defense: { team: 'CIN' }, player: { per_game: 54, unit: 'yds' },
+  });
+  assert.deepEqual(steps[1], { label: "Games like this week's lineup", value: '× 0.95' });
+}
 
 // How a projection was built.
 {

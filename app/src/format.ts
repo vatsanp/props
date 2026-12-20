@@ -101,6 +101,30 @@ export function outlierNote(
   return `One big game: ${value} ${unit} in a single game lifts his average from ${trim(outlier.without)} to ${trim(outlier.average)}. His hit rate counts it as one game.`;
 }
 
+export interface LineupChange {
+  role: 'qb' | 'teammate';
+  name: string;
+  games: number;
+  weight: number;
+  now?: 'in' | 'out';
+  others?: string[];
+}
+
+/** "3 games with Wentz at QB count 75%"; mirrors the pipeline's lineup_phrase. */
+export function lineupPhrase(change: LineupChange): string {
+  const games = `${change.games} game${change.games === 1 ? '' : 's'}`;
+  const weight = `count ${Math.round(change.weight * 100)}%`;
+  if (change.role === 'qb') return `${games} with ${listNames((change.others ?? []).slice(0, 2))} at QB ${weight}`;
+  return `${games} ${change.now === 'in' ? 'without' : 'with'} ${change.name} ${weight}`;
+}
+
+/** Why his games were weighted, for the prop screen's notes. */
+export function lineupNote(lineup: { factor: number; changes: LineupChange[] }): string {
+  const direction = lineup.factor > 1 ? 'up' : 'down';
+  const pct = Math.round(Math.abs(lineup.factor - 1) * 100);
+  return `Lineup: ${lineup.changes.map(lineupPhrase).join('; ')}, to match this week's. That moves his base ${direction} ${pct}%.`;
+}
+
 export interface ProjectionStep {
   label: string;
   value: string;
@@ -132,6 +156,7 @@ export function projectionSteps(card: {
     prior?: { per_game: number; season: number | null };
   };
   qb_change?: { starter: string; factor: number };
+  lineup?: { factor: number };
   defense: { team: string };
   player: {
     per_game: number;
@@ -165,6 +190,9 @@ export function projectionSteps(card: {
   } else if (card.projection_basis === 'expected_tds' && player.expected_tds !== undefined) {
     steps.push({ label: 'Where his touches happen, worth', value: `${fig(player.expected_tds)} ${unit}` });
     steps.push({ label: 'Leaning toward that', value: `${fig(base)} ${unit}` });
+  }
+  if (card.lineup) {
+    steps.push(...factorStep("Games like this week's lineup", card.lineup.factor));
   }
   if (card.regression) {
     const { typical, prior, games } = card.regression;

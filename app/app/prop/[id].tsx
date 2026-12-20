@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useDvp, useProps, useSchedule, useUsage } from '../../src/api/queries';
 import type { Recommendation, UsagePlayer } from '../../src/api/schemas';
 import { Card, Chip, Empty, Loading, SectionTitle } from '../../src/components/common';
-import { basisSummary, ordinal, outlierNote, projectionSteps, scoreOutOf100, trim } from '../../src/format';
+import { basisSummary, lineupNote, ordinal, outlierNote, projectionSteps, scoreOutOf100, trim } from '../../src/format';
 import { MARKETS } from '../../src/domain/markets';
 import { ago, bookName, formatAmerican, type Lines } from '../../src/domain/odds';
 import type { LiveScore } from '../../src/domain/score';
@@ -664,6 +664,9 @@ function Caveats({ card, hasLine }: { card: Recommendation; hasLine: boolean }) 
         ? `Backup QB: ${starter} starts for ${usual}. Receivers have lost about ${Math.round((1 - factor) * 100)}% of this with a fresh backup, and the projection is trimmed to match.`
         : `Backup QB: ${starter} starts for ${usual}. For this market that has not mattered much in the past, so the projection is unchanged.`,
     );
+  }
+  if (card.lineup && Math.abs(card.lineup.factor - 1) >= 0.04) {
+    notes.push(lineupNote(card.lineup));
   }
   if (card.outlier) {
     notes.push(outlierNote(card.outlier, player.unit));

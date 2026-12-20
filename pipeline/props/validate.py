@@ -252,6 +252,18 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
             or (regression.get("prior") or {}).get("per_game", 0) < 0
         ):
             problems.append(f"props: {player['name']} regression {regression!r}")
+        lineup = card.get("lineup")
+        if lineup is not None and not (
+            0.5 <= lineup.get("factor", 0) <= 2.0
+            and 0 < lineup.get("effective_games", 0) <= len(card.get("log") or [])
+            and lineup.get("changes")
+            and all(
+                c.get("role") in ("qb", "teammate") and c.get("games", 0) >= 1
+                and 0 < c.get("weight", 0) <= 1 and c.get("name")
+                for c in lineup["changes"]
+            )
+        ):
+            problems.append(f"props: {player['name']} lineup {lineup!r}")
         outlier = card.get("outlier")
         if outlier is not None:
             log = card.get("log") or []

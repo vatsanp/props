@@ -263,6 +263,23 @@ export const recommendationSchema = z.object({
         .optional(),
     })
     .optional(),
+  /** His games weighted toward this week's lineup (pipeline usage.py `lineup`). */
+  lineup: z
+    .object({
+      factor: z.number(),
+      effective_games: z.number(),
+      changes: z.array(
+        z.object({
+          role: z.enum(['qb', 'teammate']),
+          name: z.string(),
+          games: z.number(),
+          weight: z.number(),
+          now: z.enum(['in', 'out']).optional(),
+          others: z.array(z.string()).optional(),
+        }),
+      ),
+    })
+    .optional(),
   /** One game propping up his average (`log[index]`); shown, not used. */
   outlier: z
     .object({ value: z.number(), index: z.number(), average: z.number(), without: z.number() })
