@@ -156,9 +156,11 @@ export function projectionSteps(card: {
     prior?: { per_game: number; season: number | null };
   };
   qb_change?: { starter: string; factor: number };
+  status_factor?: number;
   lineup?: { factor: number };
   defense: { team: string };
   player: {
+    status?: string;
     per_game: number;
     unit: string;
     expected_per_game?: number;
@@ -232,6 +234,9 @@ export function projectionSteps(card: {
     }
     if (card.qb_change) {
       steps.push(...factorStep(`Backup QB ${card.qb_change.starter} starting`, card.qb_change.factor));
+    }
+    if (card.status_factor !== undefined) {
+      steps.push(...factorStep(`Listed ${(player.status ?? 'questionable').toLowerCase()}`, card.status_factor));
     }
   } else if (base > 0) {
     // Older payloads: one combined matchup factor.

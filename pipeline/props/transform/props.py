@@ -21,6 +21,7 @@ before) showed it helps:
 
     projection = base x regression x matchup_factor x game_script.factor
                  x snap_factor x weather.factor x qb_change.factor
+                 x status_factor
 
 `base` is his average, except:
 
@@ -78,6 +79,17 @@ touchdown props, where the fit was noise.
 a fresh backup starts at quarterback -- one with under two starts this season
 in place of the man who has thrown the most. Fitted on 2019-2024 and
 confirmed on 2025-26; tight ends and backs showed no effect.
+
+`status_factor` trims a player listed Questionable on this week's injury
+report (STATUS_FACTOR): backs' carries and catches x0.86, their yards x0.96
+and touchdowns x0.90, receivers' and tight ends' markets x0.96. Fitted on
+2025 (players who then played; those ruled out never get a card) and
+confirmed on 2026, where it cut the error on those cards in every market
+group, backs' carries and catches most (27%). Quarterbacks were too few to
+fit. Not used: a first game back after missing games (2025 x0.5, 2026 x0.8,
+and no gain on 2026) and the opponent's injured defenders (Out or Doubtful
+starters at corner, safety, linebacker or the line moved nothing, and in
+the wrong direction).
 
 `lineup.factor` moves the base to his games weighted by lineup (usage.py
 `lineup`): games with another main passer than this week's starter count
@@ -352,6 +364,30 @@ UNIT_WORDS = {"yds": "yard", "rec": "catch", "att": "carry"}
 #: touchdowns, though lower, were not clear of noise, so they get none.
 QB_CHANGE_FACTOR = {"wr_receptions": 0.91, "wr_receiving_yards": 0.89}
 
+#: What a player listed with this injury status keeps of his projection, per
+#: market. Fitted on 2025 cards for players who then played -- actual over
+#: projection, against unlisted players' -- and confirmed on 2026, where the
+#: listed came in lower still (backs x0.75, receivers x0.85 on catches).
+#: Practice status (limited, full) did not separate them.
+_RB_COUNTS, _RB_YARDS, _RB_TD, _RECEIVER = 0.86, 0.96, 0.90, 0.96
+STATUS_FACTOR = {
+    "Questionable": {
+        "rb_carries": _RB_COUNTS, "rb_receptions": _RB_COUNTS,
+        "rb_rushing_yards": _RB_YARDS, "rb_receiving_yards": _RB_YARDS,
+        "rb_anytime_td": _RB_TD,
+        **{
+            f"{position}_{kind}": _RECEIVER
+            for position in ("wr", "te")
+            for kind in ("receptions", "receiving_yards", "anytime_td")
+        },
+    },
+}
+
+
+def status_factor(player: dict, market: Market) -> float:
+    """His injury status's toll on this market (1 where the fit showed none)."""
+    return STATUS_FACTOR.get(player.get("status"), {}).get(market.id, 1.0)
+
 
 def league_averages(dvp_payload: dict) -> Dict[Tuple[str, str], float]:
     """Mean allowed per game across every defense, per (position, metric)."""
@@ -596,9 +632,10 @@ def _card(
     wind = weather_factor(weather, market)
     qb_change = player.get("qb_change")
     qb_factor = QB_CHANGE_FACTOR.get(market.id, 1.0) if qb_change else 1.0
+    status = status_factor(player, market)
     projected = round(
         base * (lineup or 1.0) * (regression or 1.0) * matchup * vegas * (snaps or 1.0)
-        * wind * qb_factor, 2
+        * wind * qb_factor * status, 2
     )
     lineup_field = (
         {
@@ -713,6 +750,8 @@ def _card(
             if qb_change
             else {}
         ),
+        # Listed questionable, and its toll on this market.
+        **({"status_factor": status} if status != 1.0 else {}),
         # One game propping up his average; shown, not used.
         **({"outlier": outlier} if outlier else {}),
         "projection": projected,
@@ -1150,7 +1189,10 @@ def _rationale(
     if player.get("basis"):
         sentence += _basis_sentence(market, player, produced, share_column)
     if player["status"] in usage_module.WARN_STATUSES:
-        sentence += f" Listed {player['status'].lower()}."
+        trim = status_factor(player, market)
+        sentence += f" Listed {player['status'].lower()}" + (
+            f": projection trimmed {round(100 * (1 - trim))}%." if trim < 1 else "."
+        )
     return sentence
 
 

@@ -172,6 +172,14 @@ assert.equal(
     qb_change: { starter: 'Tyson Bagent', factor: 1 }, player: { per_game: 45, unit: 'yds' },
   });
   assert.ok(!unchanged.some((s) => s.label.startsWith('Backup QB')), 'no step when nothing is trimmed');
+  const questionable = projectionSteps({
+    defense: { team: 'DEN' }, projection: 15.5, projection_base: 18, matchup_factor: 1.0, status_factor: 0.86,
+    player: { per_game: 18, unit: 'att', status: 'Questionable' },
+  });
+  assert.deepEqual(questionable.slice(-2).map((s) => [s.label, s.value]), [
+    ['Listed questionable', '× 0.86'],
+    ['Projection', '15.5 att'],
+  ]);
   const own = projectionSteps({
     defense: { team: 'DEN' }, projection: 38.4, projection_base: 30, matchup_factor: 1.0,
     regression: { factor: 1.28, games: 3, typical: 15, prior: { per_game: 55, season: 2025 } },

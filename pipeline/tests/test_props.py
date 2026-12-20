@@ -1591,3 +1591,41 @@ def test_validation_catches_a_bad_lineup(tmp_path):
     problems = []
     validate._check_props(tmp_path, problems)
     assert any("lineup" in p for p in problems)
+
+
+def test_status_factor_trims_questionable_backs_and_receivers_only():
+    questionable = {"status": "Questionable"}
+    assert recommender.status_factor(questionable, MARKETS["rb_carries"]) == 0.86
+    assert recommender.status_factor(questionable, MARKETS["rb_rushing_yards"]) == 0.96
+    assert recommender.status_factor(questionable, MARKETS["rb_anytime_td"]) == 0.90
+    assert recommender.status_factor(questionable, MARKETS["te_receiving_yards"]) == 0.96
+    assert recommender.status_factor(questionable, MARKETS["qb_passing_yards"]) == 1.0
+    assert recommender.status_factor({"status": "active"}, MARKETS["rb_carries"]) == 1.0
+
+
+def test_a_questionable_card_is_trimmed_and_says_so():
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    before = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    plain = next(c for c in before["recommendations"] if c["market"] == "te_receiving_yards")
+    assert "status_factor" not in plain
+    for players in usage_payload["teams"].values():
+        for player in players.get("TE", []):
+            player["status"] = "Questionable"
+    after = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = next(c for c in after["recommendations"] if c["market"] == "te_receiving_yards")
+    assert card["status_factor"] == 0.96
+    assert card["projection"] == pytest.approx(plain["projection"] * 0.96, abs=0.02)
+    assert "Listed questionable: projection trimmed 4%." in card["rationale"]
+
+
+def test_validation_catches_a_status_factor_without_the_status(tmp_path):
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    result["recommendations"][0]["status_factor"] = 0.9
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("status_factor" in p for p in problems)

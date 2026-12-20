@@ -251,6 +251,8 @@ export const recommendationSchema = z.object({
   snap_factor: z.number().optional(),
   // A fresh backup at quarterback, and his toll on this market (1 = none).
   qb_change: z.object({ starter: z.string(), usual: z.string(), factor: z.number() }).optional(),
+  // Listed questionable, and its toll on this market (pipeline STATUS_FACTOR).
+  status_factor: z.number().optional(),
   // Pulled toward the market's typical base (pipeline REGRESSION).
   regression: z
     .object({

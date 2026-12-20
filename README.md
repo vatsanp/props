@@ -40,6 +40,9 @@ is judged as a bet:
   for a 50-yard back), the card says so and gives his average without it.
   That game is flagged, not removed: capping such games tested no better,
   because the pull toward the typical average already absorbs them.
+  A back or receiver listed Questionable is trimmed (backs' carries and
+  catches 14%, other markets 4-10%): listed players who played came in under
+  their projections in both 2025 and 2026.
 - **What that chance is worth at the price:** expected value. A -150 over has to
   win 60% of the time just to break even; a +100 over only 50%.
 

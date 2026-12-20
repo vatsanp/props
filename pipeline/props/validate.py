@@ -17,6 +17,7 @@ from typing import List
 from . import teams as registry
 from .config import STAT_ORDER
 from .markets import MARKETS, POSITIONS
+from .transform.props import STATUS_FACTOR
 
 REG_SEASON_GAMES = 272
 
@@ -246,6 +247,11 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
             not 0.5 <= qb.get("factor", 0) <= 1.0 or not qb.get("starter") or not qb.get("usual")
         ):
             problems.append(f"props: {player['name']} qb_change {qb!r}")
+        status = card.get("status_factor")
+        if status is not None and (
+            not 0.5 <= status < 1.0 or player.get("status") not in STATUS_FACTOR
+        ):
+            problems.append(f"props: {player['name']} status_factor {status} ({player.get('status')})")
         regression = card.get("regression")
         if regression is not None and (
             not 0.3 <= regression.get("factor", 0) <= 1.6
