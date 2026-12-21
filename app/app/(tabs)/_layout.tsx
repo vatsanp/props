@@ -6,8 +6,8 @@ import { useTheme } from '../../src/theme';
 /**
  * Expo Go compatible, so no native icon package: the tab glyphs are text.
  */
-function Glyph({ label, color }: { label: string; color: ColorValue }) {
-  return <Text style={{ color, fontSize: 18 }}>{label}</Text>;
+function Glyph({ label, color, size = 18 }: { label: string; color: ColorValue; size?: number }) {
+  return <Text style={{ color, fontSize: size }}>{label}</Text>;
 }
 
 export default function TabsLayout() {
@@ -56,7 +56,7 @@ export default function TabsLayout() {
         name="teams"
         options={{
           title: 'Explore',
-          tabBarIcon: ({ color }) => <Glyph label="⌕" color={color} />,
+          tabBarIcon: ({ color }) => <Glyph label="⌕" color={color} size={26} />,
         }}
       />
     </Tabs>

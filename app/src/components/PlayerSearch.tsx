@@ -13,7 +13,8 @@ const POSITIONS = ['QB', 'RB', 'WR', 'TE'] as const;
 /**
  * Every QB, RB, WR and TE who has played this season (players.json), searchable
  * by name and filterable by position. With nothing typed, players with a prop
- * this week come first, then the busiest by share of the team's touches.
+ * this week come first, best score first, then the busiest by his bigger share
+ * of the team's targets or carries.
  */
 export function PlayerSearch() {
   const theme = useTheme();
@@ -23,19 +24,24 @@ export function PlayerSearch() {
   const [query, setQuery] = useState('');
   const [position, setPosition] = useState<string | null>(null);
 
-  const carded = useMemo(
-    () => new Set((picks.data?.recommendations ?? []).map((c) => c.player.id).filter(Boolean)),
-    [picks.data],
-  );
+  // Player id -> his best card's score this week.
+  const carded = useMemo(() => {
+    const best = new Map<string, number>();
+    for (const c of picks.data?.recommendations ?? []) {
+      if (c.player.id) best.set(c.player.id, Math.max(best.get(c.player.id) ?? 0, c.score));
+    }
+    return best;
+  }, [picks.data]);
   const list = useMemo(() => {
     const all = players.data?.players ?? [];
-    const busy = (p: PlayerProfile) => (p.shares.targets ?? 0) + (p.shares.carries ?? 0);
+    // His bigger share, targets or carries: a WR1 and an RB1 rank alike.
+    const busy = (p: PlayerProfile) => Math.max(p.shares.targets ?? 0, p.shares.carries ?? 0);
     return all
       .filter((p) => (position ? p.position === position : true))
       .filter((p) => (query ? matchesSearch(p.name, query) : true))
       .sort(
         (a, b) =>
-          Number(carded.has(b.id)) - Number(carded.has(a.id)) ||
+          (carded.get(b.id) ?? -1) - (carded.get(a.id) ?? -1) ||
           busy(b) - busy(a) ||
           a.name.localeCompare(b.name),
       );
@@ -100,7 +106,9 @@ export function PlayerSearch() {
                 borderRadius: theme.radius,
               })}
             >
-              <TeamPill id={item.team} />
+              <View style={{ width: 52 }}>
+                <TeamPill id={item.team} />
+              </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: theme.text, fontWeight: '600' }} numberOfLines={1}>
                   {item.name}

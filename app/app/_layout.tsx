@@ -53,7 +53,8 @@ export default function RootLayout() {
               contentStyle: { backgroundColor: theme.bg },
             }}
           >
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            {/* Its title is the back button's label on every screen pushed from a tab. */}
+            <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
             <Stack.Screen name="matchup/[gameId]" options={{ title: 'Matchup' }} />
             <Stack.Screen name="team/[id]" options={{ title: 'Team' }} />
             <Stack.Screen name="prop/[id]" options={{ title: 'Prop' }} />
