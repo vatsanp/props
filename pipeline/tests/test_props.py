@@ -1629,3 +1629,9 @@ def test_validation_catches_a_status_factor_without_the_status(tmp_path):
     problems = []
     validate._check_props(tmp_path, problems)
     assert any("status_factor" in p for p in problems)
+
+
+def test_a_negative_last_season_is_floored_at_zero():
+    # Two games of kneel-downs: -0.5 rushing yards a game.
+    player = {"prior": {"per_game": {"rushing_yards": -0.5}, "games": 2, "season": 2025}}
+    assert recommender.prior_base(player, MARKETS["qb_rushing_yards"]) == 0.0

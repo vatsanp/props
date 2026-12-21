@@ -804,7 +804,9 @@ def typical_bases(usage_payload: dict) -> Dict[str, float]:
 
 def prior_base(player: dict, market: Market) -> Optional[float]:
     """His per-game number in this market over last season, None without one.
-    Anytime TD leans toward his expected touchdowns as this season's base does."""
+    Anytime TD leans toward his expected touchdowns as this season's base does.
+    Never below zero: a quarterback's kneel-downs can leave his rushing yards
+    negative, and no projection should be pulled toward that."""
     prior = player.get("prior")
     if not prior:
         return None
@@ -814,8 +816,8 @@ def prior_base(player: dict, market: Market) -> Optional[float]:
         columns = [c for c in EXPECTED_TD_COLUMNS.values() if c in per_game]
         if columns:
             w = TD_EXPECTED_WEIGHT_BY_MARKET.get(market.id, TD_EXPECTED_WEIGHT)
-            return (1 - w) * produced + w * sum(per_game[c] for c in columns)
-    return produced
+            return max(0.0, (1 - w) * produced + w * sum(per_game[c] for c in columns))
+    return max(0.0, produced)
 
 
 def _prior(player: dict, market: Market, team: str) -> Optional[dict]:
