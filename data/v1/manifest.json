@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T21:14:49Z",
+ "generated_at": "2026-12-21T21:40:22Z",
  "season": 2026,
  "current_week": 15,
  "season_type": "REG",
@@ -22,10 +22,15 @@
    "bytes": 4108,
    "changed": false
   },
+  "players.json": {
+   "hash": "7d157a39a866",
+   "bytes": 595702,
+   "changed": true
+  },
   "props.json": {
-   "hash": "6fac38efd78a",
-   "bytes": 568089,
-   "changed": false
+   "hash": "33576297e05e",
+   "bytes": 258499,
+   "changed": true
   },
   "records.json": {
    "hash": "0de19f911843",
@@ -38,9 +43,9 @@
    "changed": false
   },
   "schedule.json": {
-   "hash": "314ef9580bad",
+   "hash": "062ffd4b6515",
    "bytes": 102108,
-   "changed": false
+   "changed": true
   },
   "stats.json": {
    "hash": "b1e18e0ec199",
@@ -56,18 +61,24 @@
  "sources": {
   "nflverse_games": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:25Z",
+   "fetched_at": "2026-12-21T21:39:40Z",
    "games": 7548,
    "season": 2026
   },
   "open_meteo": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:45Z",
+   "fetched_at": "2026-12-21T21:39:40Z",
    "games": 1
+  },
+  "teamrankings": {
+   "ok": true,
+   "fetched_at": "2026-12-21T21:40:20Z",
+   "stats": 20,
+   "season": 2026
   },
   "nflverse_players": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:47Z",
+   "fetched_at": "2026-12-21T21:40:21Z",
    "player_weeks": 15436,
    "prior_player_weeks": 19400,
    "injuries": 4865,
@@ -75,28 +86,28 @@
   },
   "ffopportunity": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:47Z",
+   "fetched_at": "2026-12-21T21:40:21Z",
    "player_games": 4392
   },
   "ffopportunity_prior": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:47Z",
+   "fetched_at": "2026-12-21T21:40:21Z",
    "player_games": 5653
   },
   "nflverse_snaps": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:48Z",
+   "fetched_at": "2026-12-21T21:40:21Z",
    "rows": 20824
   },
   "odds_snapshot": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:48Z",
+   "fetched_at": "2026-12-21T21:40:22Z",
    "events": 16,
    "reachable": true
   },
   "odds_closed": {
    "ok": true,
-   "fetched_at": "2026-12-21T21:14:49Z",
+   "fetched_at": "2026-12-21T21:40:22Z",
    "events": 4,
    "reachable": true
   }
