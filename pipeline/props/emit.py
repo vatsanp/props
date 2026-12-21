@@ -35,8 +35,11 @@ def content_hash(payload: Dict[str, Any]) -> str:
     return hashlib.sha256(canonical_json(stripped).encode()).hexdigest()[:12]
 
 
-def write_json(path, payload: Dict[str, Any]) -> bool:
-    """Write `payload` to `path`. Returns True if the file actually changed."""
+def write_json(path, payload: Dict[str, Any], compact: bool = False) -> bool:
+    """Write `payload` to `path`. Returns True if the file actually changed.
+
+    `compact` drops the indentation and spaces, for a payload big enough that
+    the bytes matter (players.json: every player's game log)."""
     target = pathlib.Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
 
@@ -49,7 +52,10 @@ def write_json(path, payload: Dict[str, Any]) -> bool:
         if existing is not None and content_hash(existing) == new_hash:
             return False
 
-    target.write_text(json.dumps(payload, indent=1, sort_keys=False) + "\n")
+    if compact:
+        target.write_text(json.dumps(payload, separators=(",", ":"), sort_keys=False) + "\n")
+    else:
+        target.write_text(json.dumps(payload, indent=1, sort_keys=False) + "\n")
     return True
 
 

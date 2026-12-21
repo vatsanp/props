@@ -1,18 +1,19 @@
-"""Each carded player's game log for the season, for the app's game-log screen.
+"""Every skill player's season, for the app's Explore tab and player profiles.
 
 A card's own `log` holds only its market's number per game, with no week or
-opponent; usage.json drops logs before publishing and is not rebuilt on game
-days. So props.json carries this alongside its cards, keyed by player id:
+opponent, and usage.json drops logs before publishing. So players.json carries
+every QB, RB, WR and TE who has played this season (each usage entry), written
+compact and rebuilt on game days:
 
-    {name, team, position, columns, games: [
-        {week, team, opponent, home, result, snap_pct, stats: [..aligned to columns..]},
-        {week, team, opponent, home, result, played: false},   # missed it
-    ]}
+    {season, columns: {QB: [...], RB: [...], WR: [...], TE: [...]},
+     players: [{id, name, team, position, status, shares, snap_share,
+                games: [[week, opponent, home, result, snap_pct, stats, team], ...]}]}
 
-`stats` is a list aligned to `columns` rather than a dict, to keep the file
-small. A game his team played, with stats published for it, but no row for him
-reads as `played: false`: the injury stretches a projection is built around.
-A trade shows as the `team` on each row.
+`shares` are his share of his team's targets and carries, every position, in
+the games he played. Each game is a 7-item list to keep the file small. `stats` lines up with the
+position's `columns`; it is null for a game his team played, with stats
+published for it, that he missed -- the injury stretches a projection is built
+around. `team` is null unless it differs from his current team (a trade).
 """
 
 from __future__ import annotations
@@ -76,33 +77,42 @@ def _games_by_team(games: List[dict], season: int) -> Dict[Tuple[str, int], dict
     return out
 
 
+def _shares(mine: Dict[int, dict], team_touches: Dict[Tuple[str, int], Dict[str, float]]) -> dict:
+    """His share of his team's targets and carries (every position) over the
+    games he played -- not usage.py's share within his position group."""
+    out = {}
+    for column in ("targets", "carries"):
+        his = sum(nflverse.num(g["row"].get(column, "")) for g in mine.values())
+        team = sum(team_touches.get((g["team"], w), {}).get(column, 0.0) for w, g in mine.items())
+        out[column] = round(his / team, 4) if team else 0.0
+    return out
+
+
 def build(
+    usage_payload: dict,
     rows: List[dict],
     games: List[dict],
     snaps: Optional[List[dict]],
     rosters: Optional[List[dict]],
-    cards: List[dict],
     season: int,
-) -> Dict[str, dict]:
-    """player id -> his game log, for every player with a card."""
-    wanted: Dict[str, dict] = {}
-    for card in cards:
-        player = card["player"]
-        if player.get("id") and player["id"] not in wanted:
-            wanted[player["id"]] = {
-                "name": player["name"],
-                "team": player["team"],
-                "position": card["position"],
-            }
-    if not wanted:
-        return {}
-
+) -> dict:
+    """The players.json payload: every usage entry with his game log."""
     schedule = _games_by_team(games, season)
     snap_index = SnapIndex(snaps or [], rosters or [])
-    mine: Dict[str, Dict[int, dict]] = {pid: {} for pid in wanted}
+    entries = [
+        entry
+        for positions in usage_payload["teams"].values()
+        for position, players in positions.items()
+        if position in COLUMNS
+        for entry in players
+    ]
+    by_id: Dict[str, Dict[int, dict]] = {e["id"]: {} for e in entries if e.get("id")}
     # (team, week) pairs whose stats are published: a finished game missing
     # from the weekly file yet is not a game he sat out.
     covered = set()
+    # (team, week) -> the team's targets and carries, every position, for each
+    # player's share of them in the games he played.
+    team_touches: Dict[Tuple[str, int], Dict[str, float]] = {}
     for row in rows:
         if row.get("season_type") != "REG" or nflverse.as_int(row.get("season")) not in (None, season):
             continue
@@ -111,39 +121,51 @@ def build(
         if week is None or not team:
             continue
         covered.add((team, week))
+        touches = team_touches.setdefault((team, week), {"targets": 0.0, "carries": 0.0})
+        for column in touches:
+            touches[column] += nflverse.num(row.get(column, ""))
         pid = row.get("player_id")
-        if pid in mine:
-            mine[pid][week] = {"row": row, "team": team}
+        if pid in by_id:
+            by_id[pid][week] = {"row": row, "team": team}
 
-    out: Dict[str, dict] = {}
-    for pid, info in wanted.items():
-        columns = COLUMNS[info["position"]]
+    players = []
+    for entry in entries:
+        pid = entry.get("id")
+        if not pid:
+            continue
+        columns = COLUMNS[entry["position"]]
+        mine = by_id[pid]
         log = []
-        for week, entry in mine[pid].items():
-            row, team = entry["row"], entry["team"]
+        for week, played in mine.items():
+            row, team = played["row"], played["team"]
             game = schedule.get((team, week), {})
-            opponent = game.get("opponent") or _team(row.get("opponent_team"))
-            pct = snap_index.pct(pid, info["name"], team, week)
-            log.append({
-                "week": week,
-                "team": team,
-                "opponent": opponent,
-                "home": game.get("home"),
-                "result": game.get("result"),
-                "snap_pct": round(pct, 3) if pct is not None else None,
-                "stats": [round(nflverse.num(row.get(column, "")), 1) for column in columns],
-            })
-        played = set(mine[pid])
+            pct = snap_index.pct(pid, entry["name"], team, week)
+            log.append([
+                week,
+                game.get("opponent") or _team(row.get("opponent_team")),
+                game.get("home"),
+                game.get("result"),
+                round(pct, 3) if pct is not None else None,
+                [round(nflverse.num(row.get(column, "")), 1) for column in columns],
+                team if team != entry["team"] else None,
+            ])
         for (team, week), game in schedule.items():
-            if team == info["team"] and week not in played and (team, week) in covered:
-                log.append({
-                    "week": week,
-                    "team": team,
-                    "opponent": game["opponent"],
-                    "home": game["home"],
-                    "result": game["result"],
-                    "played": False,
-                })
-        log.sort(key=lambda g: g["week"])
-        out[pid] = {**info, "columns": list(columns), "games": log}
-    return out
+            if team == entry["team"] and week not in mine and (team, week) in covered:
+                log.append([week, game["opponent"], game["home"], game["result"], None, None, None])
+        log.sort(key=lambda g: g[0])
+        players.append({
+            "id": pid,
+            "name": entry["name"],
+            "team": entry["team"],
+            "position": entry["position"],
+            "status": entry.get("status"),
+            "shares": _shares(mine, team_touches),
+            "snap_share": entry.get("snap_share"),
+            "games": log,
+        })
+    players.sort(key=lambda p: (p["team"], p["position"], p["name"]))
+    return {
+        "season": season,
+        "columns": {position: list(columns) for position, columns in COLUMNS.items()},
+        "players": players,
+    }

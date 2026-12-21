@@ -45,6 +45,7 @@ def validate(out_dir: str) -> List[str]:
     _check_h2h(out, problems)
     _check_dvp(out, problems)
     _check_props(out, problems)
+    _check_players(out, problems)
     _check_lines(out, problems)
     _check_results(out, problems)
 
@@ -187,7 +188,6 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
     if payload is None:
         return
 
-    _check_game_logs(payload, problems)
     line_weight = payload.get("line_weight")
     if line_weight is not None and not 0.0 < line_weight <= 0.5:
         problems.append(f"props: line_weight {line_weight} out of range")
@@ -322,39 +322,57 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"props: {player['name']} is out in his own basis")
 
 
-def _check_game_logs(payload: dict, problems: List[str]) -> None:
-    """Every carded player has a well-formed log. Payloads from before game
-    logs existed have none, and pass."""
-    logs = payload.get("game_logs")
-    if logs is None:
+#: Fewer players than this in players.json means the build lost most of them.
+MIN_PLAYERS = 300
+
+
+def _check_players(out: pathlib.Path, problems: List[str], min_players: int = MIN_PLAYERS) -> None:
+    """players.json: every skill player's game log, and every carded player in it."""
+    path = out / "players.json"
+    if not path.exists():
         return
-    for card in payload.get("recommendations", []):
-        pid = card["player"].get("id")
-        if pid and pid not in logs:
-            problems.append(f"props: {card['player']['name']} has no game log")
-        elif pid:
-            missing = set(MARKETS[card["market"]].columns) - set(logs[pid].get("columns") or [])
-            if missing:
-                problems.append(f"props: {card['player']['name']} game log lacks {sorted(missing)}")
-    for pid, log in logs.items():
-        columns = log.get("columns") or []
-        weeks = [game.get("week") for game in log.get("games", [])]
-        if weeks != sorted(set(weeks)):
-            problems.append(f"props: game log {pid} weeks {weeks}")
-        for game in log.get("games", []):
-            pct = game.get("snap_pct")
+    payload = _load(path, problems)
+    if payload is None:
+        return
+    players = payload.get("players") or []
+    columns = payload.get("columns") or {}
+    if len(players) < min_players:
+        problems.append(f"players: only {len(players)} players")
+    ids = [p.get("id") for p in players]
+    if len(ids) != len(set(ids)):
+        problems.append("players: duplicate ids")
+    for player in players:
+        name = player.get("name")
+        cols = columns.get(player.get("position"))
+        if not cols:
+            problems.append(f"players: {name} position {player.get('position')!r} has no columns")
+            continue
+        weeks = [game[0] if isinstance(game, list) and game else None for game in player.get("games", [])]
+        if weeks != sorted(set(w for w in weeks if w is not None)):
+            problems.append(f"players: {name} weeks {weeks}")
+        for game in player.get("games", []):
+            if not isinstance(game, list) or len(game) != 7:
+                problems.append(f"players: {name} game row {game!r}")
+                continue
+            week, _, _, _, pct, stats, _ = game
             if pct is not None and not 0.0 <= pct <= 1.0:
-                problems.append(f"props: game log {pid} week {game.get('week')} snap_pct {pct}")
-            if game.get("played") is False:
+                problems.append(f"players: {name} week {week} snap_pct {pct}")
+            if stats is None:
                 continue
-            stats = game.get("stats") or []
-            if len(stats) != len(columns):
-                problems.append(f"props: game log {pid} week {game.get('week')} has "
-                                f"{len(stats)} stats for {len(columns)} columns")
+            if len(stats) != len(cols):
+                problems.append(f"players: {name} week {week} has {len(stats)} stats for {len(cols)} columns")
                 continue
-            bad = [c for c, v in zip(columns, stats) if v < 0 and c not in GAME_LOG_SIGNED]
+            bad = [c for c, v in zip(cols, stats) if v < 0 and c not in GAME_LOG_SIGNED]
             if bad:
-                problems.append(f"props: game log {pid} week {game.get('week')} negative {bad}")
+                problems.append(f"players: {name} week {week} negative {bad}")
+    props_path = out / "props.json"
+    if props_path.exists():
+        picks = json.loads(props_path.read_text())
+        known = set(ids)
+        for card in picks.get("recommendations", []):
+            pid = card["player"].get("id")
+            if pid and pid not in known:
+                problems.append(f"players: {card['player']['name']} has a card but no profile")
 
 
 def _check_lines(out: pathlib.Path, problems: List[str]) -> None:

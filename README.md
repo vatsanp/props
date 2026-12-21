@@ -49,11 +49,14 @@ is judged as a bet:
 When a line has moved since it opened (only with an early fetch, see
 worker/README.md), the prop screen says which way; the score ignores it.
 
-The prop screen's **Game log** button opens every game of his season: the
-opponent, the result, his stats, his snap share, and the games he missed. The
-prop's column is highlighted, and the games that cleared the best line are
-green. The logs ride in props.json (`game_logs`), so a game shows up once the
-gameday build scores it.
+The **Explore** tab searches every QB, RB, WR and TE who has played this
+season (and still lists the teams). A player's profile shows his share of the
+team's targets, carries and snaps, his season stats, an over/under chart for
+any prop at any line (starting at the book's line when he has one this week,
+else his average), and every game: opponent, result, stats, snap share, and
+the games he missed. A prop's **Player profile** button opens it with that
+prop and line picked. The data is players.json, written compact (about 70 KB
+gzipped) and rebuilt on game days, so a game shows up once it is scored.
 
 The row shows the book with the best EV. EV moves the score by up to 20 points
 and also caps it: a bet with no edge at its price tops out at 80, however good
@@ -183,7 +186,7 @@ cd pipeline && python -m pytest -q        # pipeline tests
 cd app && npm run typecheck && npm test   # app typecheck and rule parity
 cd app && npm run test:payloads           # data/v1 parses against the app schemas
 cd app && npm run test:detail             # every prop's detail screen resolves its data
-cd app && npm run test:gamelog            # game-log table, and every card has a log
+cd app && npm run test:gamelog            # profile, chart and search helpers; every card has a profile
 
 make worker                               # the worker against local data, on :8787
 make worker-check                         # and what it serves parses too

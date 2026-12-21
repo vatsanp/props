@@ -16,6 +16,7 @@ import {
   scheduleSchema,
   statsSchema,
   usageSchema,
+  playersSchema,
   type Dvp,
   type H2HSummary,
   type H2HTeam,
@@ -27,6 +28,7 @@ import {
   type Schedule,
   type Stats,
   type Usage,
+  type Players,
 } from './schemas';
 
 const MINUTE = 60 * 1000;
@@ -77,6 +79,9 @@ export const useProps = () => useVersioned<PropsPayload>('props.json', propsSche
 // Only the detail screen needs these, so they are not fetched on open.
 export const useDvp = () => useVersioned<Dvp>('dvp.json', dvpSchema);
 export const useUsage = () => useVersioned<Usage>('usage.json', usageSchema);
+// Only Explore's player search and the player profile: every skill player's
+// season, the biggest payload, so never fetched on open.
+export const usePlayers = () => useVersioned<Players>('players.json', playersSchema);
 // Only the track record screen.
 export const useResults = () => useVersioned<Results>('results.json', resultsSchema);
 

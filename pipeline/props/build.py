@@ -130,15 +130,20 @@ def build(
                 written["usage.json"] = write_json(
                     out / "usage.json", _wrap(usage_module.public(usage_payload))
                 )
+            # Every skill player's season, for the Explore tab and player
+            # profiles. Written with props too, so game days refresh it once a
+            # game is scored. Compact: it is the biggest payload by far.
+            if wanted & {"usage", "props"}:
+                written["players.json"] = write_json(
+                    out / "players.json",
+                    _wrap(gamelog.build(
+                        usage_payload, current_rows, games, snaps, rosters, state.season
+                    )),
+                    compact=True,
+                )
             if "props" in wanted:
                 picks = props_module.build(
                     schedule_payload, dvp_payload, usage_payload, week=state.week
-                )
-                # Every carded player's games this season, for the app's game
-                # log screen. Here rather than in usage.json: props.json is
-                # rebuilt on game days, so a game shows up once it is scored.
-                picks["game_logs"] = gamelog.build(
-                    current_rows, games, snaps, rosters, picks["recommendations"], state.season
                 )
                 written["props.json"] = write_json(out / "props.json", _wrap(picks))
                 # Which markets each game needs, read by the Worker's odds poller.

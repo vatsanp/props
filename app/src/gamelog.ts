@@ -3,7 +3,8 @@
  * labels, each game's values, and how the prop's column fared against a line.
  * Kept out of the screen so it can be tested without React.
  */
-import type { GameLog, GameLogGame } from './api/schemas';
+import type { GameLog, GameLogGame, Players } from './api/schemas';
+import { MARKETS, MARKET_ORDER, type MarketDef } from './domain/markets';
 
 const LABELS: Record<string, string> = {
   completions: 'Cmp',
@@ -95,4 +96,106 @@ export function lineSummary(log: GameLog, column: LogColumn | undefined, line: n
 export function figure(value: number | null): string {
   if (value == null) return '—';
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+/** One player's season from players.json, in the shape the table reads. */
+export function playerLog(players: Players | undefined, id: string): GameLog | undefined {
+  const player = players?.players.find((p) => p.id === id);
+  if (!players || !player) return undefined;
+  return {
+    name: player.name,
+    team: player.team,
+    position: player.position,
+    columns: players.columns[player.position] ?? [],
+    games: player.games,
+  };
+}
+
+export interface SeasonRow {
+  column: string;
+  label: string;
+  total: number;
+  perGame: number;
+}
+
+/** Games played and missed, and each column's total and per-game average. */
+export function seasonStats(log: GameLog): { played: number; missed: number; rows: SeasonRow[] } {
+  const games = log.games.filter(played);
+  const rows = log.columns.map((column, i) => {
+    const total = games.reduce((sum, g) => sum + (g.stats?.[i] ?? 0), 0);
+    return { column, label: columnLabel(column), total, perGame: games.length ? total / games.length : 0 };
+  });
+  return { played: games.length, missed: log.games.length - games.length, rows };
+}
+
+/** The prop markets a position has, in the app's usual order. */
+export function marketsFor(position: string): MarketDef[] {
+  return MARKET_ORDER.map((id) => MARKETS[id]!).filter((m) => m.position === position);
+}
+
+function isTd(market: MarketDef): boolean {
+  return market.oddsMarket === 'player_anytime_td';
+}
+
+/**
+ * The line a chart starts at: half a TD for anytime TD; else the book's line
+ * when he has one this week; else his per-game average, snapped to the x.5
+ * below it, since lines sit on halves.
+ */
+export function defaultLine(log: GameLog, market: MarketDef, bookLine?: number | null): number {
+  if (isTd(market)) return 0.5;
+  if (bookLine != null && Number.isFinite(bookLine)) return bookLine;
+  const column = tableColumns(log, market.columns, market.unit).find((c) => c.prop);
+  const avg = column ? average(log, column) : null;
+  return avg == null ? 0.5 : Math.floor(avg) + 0.5;
+}
+
+/** The nudges the line stepper offers: none for TD, 1 for counts, 1 and 5 for yards. */
+export function lineSteps(market: MarketDef): number[] {
+  if (isTd(market)) return [];
+  return market.unit === 'yds' ? [-5, -1, 1, 5] : [-1, 1];
+}
+
+export interface HitRecord {
+  over: number;
+  under: number;
+  push: number;
+  games: number;
+  last5: { over: number; games: number };
+}
+
+/** How his games played went against a line, overall and over the last five. */
+export function hitRecord(log: GameLog, column: LogColumn | undefined, line: number): HitRecord {
+  const values = column
+    ? log.games.filter(played).map(column.value).filter((v): v is number => v != null)
+    : [];
+  const tally = (vs: number[]) => ({
+    over: vs.filter((v) => overLine(v, line) === true).length,
+    under: vs.filter((v) => overLine(v, line) === false).length,
+  });
+  const all = tally(values);
+  const recent = values.slice(-5);
+  return {
+    ...all,
+    push: values.length - all.over - all.under,
+    games: values.length,
+    last5: { over: tally(recent).over, games: recent.length },
+  };
+}
+
+function normalize(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[.'’-]/g, '');
+}
+
+/** True when every word typed appears in the name, ignoring case, accents and punctuation. */
+export function matchesSearch(name: string, query: string): boolean {
+  const target = normalize(name);
+  return normalize(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => target.includes(word));
 }

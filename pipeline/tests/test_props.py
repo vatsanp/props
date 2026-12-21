@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 
 from props.markets import MARKETS, share_column_for
-from props.transform import dvp, gamelog, props as recommender, usage
+from props.transform import dvp, props as recommender, usage
 
 
 def week_row(**kw):
@@ -1636,38 +1636,3 @@ def test_a_negative_last_season_is_floored_at_zero():
     player = {"prior": {"per_game": {"rushing_yards": -0.5}, "games": 2, "season": 2025}}
     assert recommender.prior_base(player, MARKETS["qb_rushing_yards"]) == 0.0
 
-
-def _game_log_problems(tmp_path, mutate):
-    import json
-    from props import validate
-
-    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
-    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
-    pid = result["recommendations"][0]["player"]["id"]
-    result["game_logs"] = {
-        p: {"name": "x", "team": "KC", "position": "TE", "columns": list(gamelog.COLUMNS["TE"]),
-            "games": [{"week": 1, "team": "KC", "opponent": "DEN", "home": True, "result": "W 1-0",
-                       "snap_pct": 0.8, "stats": [5, 4, 40, 0, 0, 0, 0]}]}
-        for p in {c["player"]["id"] for c in result["recommendations"]}
-    }
-    mutate(result["game_logs"], pid)
-    (tmp_path / "props.json").write_text(json.dumps(result))
-    problems = []
-    validate._check_props(tmp_path, problems)
-    return problems
-
-
-def test_validation_passes_good_game_logs(tmp_path):
-    assert _game_log_problems(tmp_path, lambda logs, pid: None) == []
-
-
-def test_validation_catches_a_carded_player_without_a_game_log(tmp_path):
-    problems = _game_log_problems(tmp_path, lambda logs, pid: logs.pop(pid))
-    assert any("has no game log" in p for p in problems)
-
-
-def test_validation_catches_stats_that_do_not_match_the_columns(tmp_path):
-    def mutate(logs, pid):
-        logs[pid]["games"][0]["stats"] = [5]
-    problems = _game_log_problems(tmp_path, mutate)
-    assert any("1 stats for 7 columns" in p for p in problems)

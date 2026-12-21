@@ -1,20 +1,26 @@
+import { useMemo, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 
-import { useProps } from '../../src/api/queries';
-import type { GameLog, GameLogGame } from '../../src/api/schemas';
-import { Card, Empty, Loading, SectionTitle, TeamPill } from '../../src/components/common';
+import { usePlayers, useProps } from '../../src/api/queries';
+import type { GameLog, GameLogGame, PlayerProfile } from '../../src/api/schemas';
+import { HitChart } from '../../src/components/HitChart';
+import { Card, Chip, Empty, ErrorNote, Loading, SectionTitle, TeamPill } from '../../src/components/common';
 import { MARKETS } from '../../src/domain/markets';
 import {
   average,
+  defaultLine,
   figure,
-  lineSummary,
+  marketsFor,
   opponentLabel,
   overLine,
+  playerLog,
+  seasonStats,
   tableColumns,
   type LogColumn,
 } from '../../src/gamelog';
 import { useTheme, type Theme } from '../../src/theme';
+import { useLiveCards } from '../../src/useLines';
 
 const ROW = 36;
 const WEEK_W = 40;
@@ -24,54 +30,92 @@ const STAT_W = 62;
 const SNAP_W = 56;
 
 /**
- * Every game this season for the player behind a prop: opponent, result, his
- * stats and snap share. Opened from the prop screen, which passes the market
- * (its column is highlighted) and the line (cells that cleared it are green).
- * Week and opponent stay put while the stats scroll sideways.
+ * A player's profile: who he is and how much of the offense he gets, his
+ * season stats, a chart of how often he cleared a line for the prop you pick,
+ * and every game. Reached from Explore's search or a prop's screen, which
+ * passes its market and best line to start the chart and highlight the log.
  */
-export default function GameLogScreen() {
+export default function PlayerScreen() {
   const theme = useTheme();
-  const { id, market, line } = useLocalSearchParams<{ id: string; market?: string; line?: string }>();
+  const params = useLocalSearchParams<{ id: string; market?: string; line?: string }>();
+  const id = decodeURIComponent(String(params.id));
+  const players = usePlayers();
   const picks = useProps();
-  const log = picks.data?.game_logs?.[decodeURIComponent(String(id))];
+  const { cards } = useLiveCards(picks.data);
 
-  if (!log) {
-    return picks.isLoading ? (
-      <Loading what="his game log" />
+  const profile = players.data?.players.find((p) => p.id === id);
+  const log = playerLog(players.data, id);
+
+  // His book lines this week, by market: half a TD for anytime TD.
+  const bookLines = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const { card, lines } of cards) {
+      if (card.player.id !== id || !lines) continue;
+      const line = lines.isTd ? 0.5 : (lines.best?.line ?? lines.consensus);
+      if (line != null) out[card.market] = line;
+    }
+    return out;
+  }, [cards, id]);
+  const cardMarkets = cards.filter((c) => c.card.player.id === id).map((c) => c.card.market);
+
+  const [marketId, setMarketId] = useState<string | null>(null);
+  const [lineOverride, setLineOverride] = useState<number | null>(null);
+
+  if (!profile || !log) {
+    if (players.error && !players.data) return <ErrorNote error={players.error} />;
+    return players.isLoading || players.isPending ? (
+      <Loading what="his profile" />
     ) : (
-      <Empty title="No game log in this build" detail="It appears once the data next refreshes." />
+      <Empty title="No profile for this player" detail="He has not played this season, or the data has not refreshed yet." />
     );
   }
 
-  const def = market ? MARKETS[market] : undefined;
-  const columns = tableColumns(log, def?.columns ?? [], def?.unit ?? '');
+  const markets = marketsFor(profile.position);
+  const market =
+    MARKETS[marketId ?? ''] ??
+    (params.market && MARKETS[params.market]?.position === profile.position ? MARKETS[params.market] : undefined) ??
+    MARKETS[cardMarkets[0] ?? ''] ??
+    markets[0];
+  const fromParams =
+    marketId === null && params.market === market?.id && params.line ? Number(params.line) : null;
+  const bookLine = market ? (bookLines[market.id] ?? null) : null;
+  const line =
+    lineOverride ??
+    (fromParams != null && Number.isFinite(fromParams) ? fromParams : null) ??
+    (market ? defaultLine(log, market, bookLine) : null);
+
+  const columns = tableColumns(log, market?.columns ?? [], market?.unit ?? '');
   const propColumn = columns.find((c) => c.prop);
-  const threshold = line !== undefined && line !== '' ? Number(line) : null;
-  const summary = lineSummary(log, propColumn, threshold);
-  const played = log.games.filter((g) => g.played !== false).length;
-  const missed = log.games.length - played;
 
   return (
     <>
-      <Stack.Screen options={{ title: `${log.name} · game log` }} />
+      <Stack.Screen options={{ title: profile.name }} />
       <ScrollView style={{ flex: 1, backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: 40 }}>
-        <Card>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <TeamPill id={log.team} />
-            <Text style={{ color: theme.text, fontWeight: '700', fontSize: 17, flex: 1 }}>{log.name}</Text>
-            <Text style={{ color: theme.muted }}>{log.position}</Text>
-          </View>
-          <Text style={{ color: theme.muted, marginTop: 6 }}>
-            {played} game{played === 1 ? '' : 's'} played
-            {missed ? `, ${missed} missed` : ''}
-            {def ? ` · ${def.label} highlighted` : ''}
-          </Text>
-          {summary ? (
-            <Text style={{ color: theme.text, marginTop: 4, fontWeight: '600' }}>{summary}</Text>
-          ) : null}
-        </Card>
+        <Header theme={theme} profile={profile} log={log} />
+        <SeasonStats theme={theme} log={log} />
 
-        <SectionTitle>This season</SectionTitle>
+        {market && line != null ? (
+          <>
+            <SectionTitle>Over or under</SectionTitle>
+            <Card>
+              <HitChart
+                log={log}
+                markets={markets}
+                market={market}
+                onMarket={(next) => {
+                  setMarketId(next);
+                  setLineOverride(null);
+                }}
+                column={propColumn}
+                line={line}
+                onLine={setLineOverride}
+                bookLine={bookLine}
+              />
+            </Card>
+          </>
+        ) : null}
+
+        <SectionTitle>Game log</SectionTitle>
         <Card style={{ paddingHorizontal: 0, paddingVertical: 4 }}>
           <View style={{ flexDirection: 'row' }}>
             <View>
@@ -98,19 +142,72 @@ export default function GameLogScreen() {
                   <HeaderCell theme={theme} width={SNAP_W} label="Snap%" />
                 </View>
                 {log.games.map((g) => (
-                  <GameRow key={g.week} theme={theme} game={g} columns={columns} line={threshold} />
+                  <GameRow key={g.week} theme={theme} game={g} columns={columns} line={line} />
                 ))}
                 <AverageRow theme={theme} log={log} columns={columns} />
               </View>
             </ScrollView>
           </View>
         </Card>
-        {threshold !== null && propColumn ? (
+        {line != null && propColumn ? (
           <Text style={{ color: theme.faint, fontSize: 12, marginHorizontal: 16, marginTop: 6 }}>
-            Green: cleared {threshold}. Scroll sideways for more columns.
+            {market?.label} highlighted; green cleared {line}. Scroll sideways for more columns.
           </Text>
         ) : null}
       </ScrollView>
+    </>
+  );
+}
+
+function pct(value: number): string {
+  return `${Math.round(value * 100)}%`;
+}
+
+function Header({ theme, profile, log }: { theme: Theme; profile: PlayerProfile; log: GameLog }) {
+  const { played, missed } = seasonStats(log);
+  const usage = [
+    profile.shares.targets ? `${pct(profile.shares.targets)} of targets` : null,
+    profile.shares.carries && profile.shares.carries >= 0.02 ? `${pct(profile.shares.carries)} of carries` : null,
+    profile.snap_share ? `${pct(profile.snap_share.season)} of snaps` : null,
+  ].filter(Boolean);
+  return (
+    <Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <TeamPill id={profile.team} />
+        <Text style={{ color: theme.text, fontWeight: '700', fontSize: 18, flex: 1 }} numberOfLines={1}>
+          {profile.name}
+        </Text>
+        {profile.status && profile.status !== 'active' ? <Chip text={profile.status} tone="warn" /> : null}
+        <Text style={{ color: theme.muted, fontWeight: '600' }}>{profile.position}</Text>
+      </View>
+      <Text style={{ color: theme.muted, marginTop: 6 }}>
+        {played} game{played === 1 ? '' : 's'} played{missed ? `, ${missed} missed` : ''}
+      </Text>
+      {usage.length ? <Text style={{ color: theme.muted, marginTop: 2 }}>{usage.join(' · ')}</Text> : null}
+    </Card>
+  );
+}
+
+function SeasonStats({ theme, log }: { theme: Theme; log: GameLog }) {
+  const { played, rows } = seasonStats(log);
+  if (!played) return null;
+  return (
+    <>
+      <SectionTitle>Season stats</SectionTitle>
+      <Card>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 }}>
+          {rows.map((row) => (
+            <View key={row.column} style={{ width: '25%' }}>
+              <Text style={{ color: theme.muted, fontSize: 12 }}>{row.label}</Text>
+              <Text style={{ color: theme.text, fontWeight: '700', fontSize: 17, fontVariant: ['tabular-nums'] }}>
+                {row.perGame.toFixed(1)}
+              </Text>
+              <Text style={{ color: theme.faint, fontSize: 11 }}>{figure(row.total)} total</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={{ color: theme.faint, fontSize: 11, marginTop: 10 }}>Per game, over {played} games played.</Text>
+      </Card>
     </>
   );
 }

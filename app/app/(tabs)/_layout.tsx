@@ -55,8 +55,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="teams"
         options={{
-          title: 'Teams',
-          tabBarIcon: ({ color }) => <Glyph label="⬢" color={color} />,
+          title: 'Explore',
+          tabBarIcon: ({ color }) => <Glyph label="⌕" color={color} />,
         }}
       />
     </Tabs>

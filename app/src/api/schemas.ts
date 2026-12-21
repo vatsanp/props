@@ -298,9 +298,8 @@ export const recommendationSchema = z.object({
 });
 
 /**
- * One carded player's games this season (pipeline transform/gamelog.py).
- * `stats` lines up with `columns`; a game he missed has `played: false` and
- * no stats.
+ * One game of a player's season, as the app uses it. `stats` lines up with
+ * the position's columns; a game he missed has `played: false` and no stats.
  */
 export const gameLogGameSchema = z.object({
   week: z.number(),
@@ -320,6 +319,53 @@ export const gameLogSchema = z.object({
   games: z.array(gameLogGameSchema),
 });
 
+/**
+ * players.json (pipeline transform/gamelog.py): every QB, RB, WR and TE who
+ * has played this season. Each game arrives as a 7-item list to keep the file
+ * small -- [week, opponent, home, result, snap_pct, stats | null, team | null]
+ * -- and is turned into a gameLogGameSchema object here. `team` is null unless
+ * it differs from his current team (a trade).
+ */
+const playerGameRowSchema = z.tuple([
+  z.number(),
+  z.string().nullable(),
+  z.boolean().nullable(),
+  z.string().nullable(),
+  z.number().nullable(),
+  z.array(z.number()).nullable(),
+  z.string().nullable(),
+]);
+export const playerProfileSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    team: z.string(),
+    position: z.string(),
+    status: z.string().nullable().optional(),
+    /** His share of his team's targets and carries in the games he played. */
+    shares: z.object({ targets: z.number(), carries: z.number() }).partial(),
+    snap_share: z.object({ season: z.number(), recent: z.number(), games: z.number() }).nullable().optional(),
+    games: z.array(playerGameRowSchema),
+  })
+  .transform((p) => ({
+    ...p,
+    games: p.games.map(([week, opponent, home, result, snap_pct, stats, team]) => ({
+      week,
+      team: team ?? p.team,
+      opponent,
+      home,
+      result,
+      snap_pct,
+      stats: stats ?? undefined,
+      played: stats != null,
+    })),
+  }));
+export const playersSchema = z.object({
+  season: z.number(),
+  columns: z.record(z.string(), z.array(z.string())),
+  players: z.array(playerProfileSchema),
+});
+
 export const propsSchema = z.object({
   week: z.number().nullable(),
   max_softness_rank: z.number(),
@@ -332,8 +378,6 @@ export const propsSchema = z.object({
   line_model: lineModelSchema.nullish(),
   note: z.string(),
   recommendations: z.array(recommendationSchema),
-  /** Player id -> his game log. Optional: payloads before game logs have none. */
-  game_logs: z.record(z.string(), gameLogSchema).optional(),
 });
 
 /**
@@ -465,6 +509,8 @@ export const usageSchema = z.object({
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GameLog = z.infer<typeof gameLogSchema>;
 export type GameLogGame = z.infer<typeof gameLogGameSchema>;
+export type Players = z.infer<typeof playersSchema>;
+export type PlayerProfile = Players['players'][number];
 export type Dvp = z.infer<typeof dvpSchema>;
 export type DvpCell = z.infer<typeof dvpCellSchema>;
 export type Usage = z.infer<typeof usageSchema>;

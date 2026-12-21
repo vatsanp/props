@@ -15,6 +15,7 @@ import {
   h2hTeamSchema,
   manifestSchema,
   oddsSchema,
+  playersSchema,
   propsSchema,
   recordsSchema,
   scheduleSchema,
@@ -74,6 +75,19 @@ async function main(): Promise<void> {
     } catch (error) {
       fail(`${name}: ${String(error)}`);
     }
+  }
+
+  // Player profiles, once a build has published them (the manifest lists it).
+  try {
+    const { body: manifest } = await get('manifest.json');
+    if ((manifest as { files?: Record<string, unknown> }).files?.['players.json']) {
+      const { body } = await get('players.json');
+      const result = playersSchema.safeParse(body);
+      if (!result.success) fail('players.json does not match its schema');
+      else console.log(`  ok  players.json (${result.data.players.length} players)`);
+    }
+  } catch (error) {
+    fail(`players.json: ${String(error)}`);
   }
 
   // Every team's head-to-head file has to resolve; a missing one is a screen

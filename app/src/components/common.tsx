@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { team as lookupTeam } from '../domain/teams';
 import { rankTone, useTheme } from '../theme';
@@ -147,5 +147,43 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
     >
       {children}
     </Text>
+  );
+}
+
+/** A pill that is on or off: filters, market pickers, segment switches. */
+export function Toggle({
+  label,
+  active,
+  onPress,
+  grow,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+  /** Share a row equally with its siblings, as a segmented switch. */
+  grow?: boolean;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      style={({ pressed }) => ({
+        opacity: pressed ? 0.7 : 1,
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        borderRadius: 999,
+        alignItems: 'center',
+        backgroundColor: active ? theme.accent : theme.card,
+        borderWidth: 1,
+        borderColor: active ? theme.accent : theme.border,
+        ...(grow ? { flex: 1 } : {}),
+      })}
+    >
+      <Text numberOfLines={1} style={{ color: active ? '#FFFFFF' : theme.muted, fontWeight: '600', fontSize: 13 }}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
