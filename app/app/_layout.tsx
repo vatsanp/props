@@ -57,6 +57,7 @@ export default function RootLayout() {
             <Stack.Screen name="matchup/[gameId]" options={{ title: 'Matchup' }} />
             <Stack.Screen name="team/[id]" options={{ title: 'Team' }} />
             <Stack.Screen name="prop/[id]" options={{ title: 'Prop' }} />
+            <Stack.Screen name="player/[id]" options={{ title: 'Game log' }} />
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
             <Stack.Screen name="record" options={{ title: 'Track record' }} />
           </Stack>

@@ -8,6 +8,8 @@ export interface MarketDef {
   unit: string;
   noun: string;
   oddsMarket: string;
+  /** The weekly stat columns this market sums (game_logs columns). */
+  columns: string[];
 }
 
 export const MARKETS: Record<string, MarketDef> = {
@@ -17,7 +19,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "WR",
     "unit": "yds",
     "noun": "receiving yards",
-    "oddsMarket": "player_reception_yds"
+    "oddsMarket": "player_reception_yds",
+    "columns": [
+      "receiving_yards"
+    ]
   },
   "wr_receptions": {
     "id": "wr_receptions",
@@ -25,7 +30,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "WR",
     "unit": "rec",
     "noun": "receptions",
-    "oddsMarket": "player_receptions"
+    "oddsMarket": "player_receptions",
+    "columns": [
+      "receptions"
+    ]
   },
   "te_receiving_yards": {
     "id": "te_receiving_yards",
@@ -33,7 +41,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "TE",
     "unit": "yds",
     "noun": "receiving yards",
-    "oddsMarket": "player_reception_yds"
+    "oddsMarket": "player_reception_yds",
+    "columns": [
+      "receiving_yards"
+    ]
   },
   "te_receptions": {
     "id": "te_receptions",
@@ -41,7 +52,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "TE",
     "unit": "rec",
     "noun": "receptions",
-    "oddsMarket": "player_receptions"
+    "oddsMarket": "player_receptions",
+    "columns": [
+      "receptions"
+    ]
   },
   "rb_receiving_yards": {
     "id": "rb_receiving_yards",
@@ -49,7 +63,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "RB",
     "unit": "yds",
     "noun": "receiving yards",
-    "oddsMarket": "player_reception_yds"
+    "oddsMarket": "player_reception_yds",
+    "columns": [
+      "receiving_yards"
+    ]
   },
   "rb_receptions": {
     "id": "rb_receptions",
@@ -57,7 +74,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "RB",
     "unit": "rec",
     "noun": "receptions",
-    "oddsMarket": "player_receptions"
+    "oddsMarket": "player_receptions",
+    "columns": [
+      "receptions"
+    ]
   },
   "rb_rushing_yards": {
     "id": "rb_rushing_yards",
@@ -65,7 +85,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "RB",
     "unit": "yds",
     "noun": "rushing yards",
-    "oddsMarket": "player_rush_yds"
+    "oddsMarket": "player_rush_yds",
+    "columns": [
+      "rushing_yards"
+    ]
   },
   "rb_carries": {
     "id": "rb_carries",
@@ -73,7 +96,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "RB",
     "unit": "att",
     "noun": "carries",
-    "oddsMarket": "player_rush_attempts"
+    "oddsMarket": "player_rush_attempts",
+    "columns": [
+      "carries"
+    ]
   },
   "qb_rushing_yards": {
     "id": "qb_rushing_yards",
@@ -81,7 +107,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "QB",
     "unit": "yds",
     "noun": "rushing yards",
-    "oddsMarket": "player_rush_yds"
+    "oddsMarket": "player_rush_yds",
+    "columns": [
+      "rushing_yards"
+    ]
   },
   "qb_passing_yards": {
     "id": "qb_passing_yards",
@@ -89,7 +118,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "QB",
     "unit": "yds",
     "noun": "passing yards",
-    "oddsMarket": "player_pass_yds"
+    "oddsMarket": "player_pass_yds",
+    "columns": [
+      "passing_yards"
+    ]
   },
   "qb_passing_tds": {
     "id": "qb_passing_tds",
@@ -97,7 +129,10 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "QB",
     "unit": "TD",
     "noun": "passing touchdowns",
-    "oddsMarket": "player_pass_tds"
+    "oddsMarket": "player_pass_tds",
+    "columns": [
+      "passing_tds"
+    ]
   },
   "rb_anytime_td": {
     "id": "rb_anytime_td",
@@ -105,7 +140,11 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "RB",
     "unit": "TD",
     "noun": "touchdowns",
-    "oddsMarket": "player_anytime_td"
+    "oddsMarket": "player_anytime_td",
+    "columns": [
+      "rushing_tds",
+      "receiving_tds"
+    ]
   },
   "wr_anytime_td": {
     "id": "wr_anytime_td",
@@ -113,7 +152,11 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "WR",
     "unit": "TD",
     "noun": "touchdowns",
-    "oddsMarket": "player_anytime_td"
+    "oddsMarket": "player_anytime_td",
+    "columns": [
+      "rushing_tds",
+      "receiving_tds"
+    ]
   },
   "te_anytime_td": {
     "id": "te_anytime_td",
@@ -121,7 +164,11 @@ export const MARKETS: Record<string, MarketDef> = {
     "position": "TE",
     "unit": "TD",
     "noun": "touchdowns",
-    "oddsMarket": "player_anytime_td"
+    "oddsMarket": "player_anytime_td",
+    "columns": [
+      "rushing_tds",
+      "receiving_tds"
+    ]
   }
 };
 

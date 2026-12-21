@@ -19,7 +19,7 @@ from . import season as season_module
 from .emit import SCHEMA_VERSION, content_hash, now, stats_payload, write_json
 from .sources import http, nflverse, weather as weather_source
 from .transform import dvp as dvp_module
-from .transform import headtohead, props as props_module, records, schedule
+from .transform import gamelog, headtohead, props as props_module, records, schedule
 from .transform import stats as stats_transform
 from .transform import usage as usage_module
 
@@ -133,6 +133,12 @@ def build(
             if "props" in wanted:
                 picks = props_module.build(
                     schedule_payload, dvp_payload, usage_payload, week=state.week
+                )
+                # Every carded player's games this season, for the app's game
+                # log screen. Here rather than in usage.json: props.json is
+                # rebuilt on game days, so a game shows up once it is scored.
+                picks["game_logs"] = gamelog.build(
+                    current_rows, games, snaps, rosters, picks["recommendations"], state.season
                 )
                 written["props.json"] = write_json(out / "props.json", _wrap(picks))
                 # Which markets each game needs, read by the Worker's odds poller.

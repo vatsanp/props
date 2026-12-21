@@ -47,6 +47,9 @@ export default function PropDetailScreen() {
       >
         <Headline card={card} />
         {lines ? <TheLines card={card} lines={lines} /> : null}
+        {picks.data?.game_logs?.[card.player.id ?? ''] ? (
+          <GameLogLink card={card} lines={lines} />
+        ) : null}
         <TheMatchup card={card} />
         <HisUsage card={card} />
         <TheScore card={card} live={live} lines={lines} />
@@ -700,6 +703,43 @@ function Caveats({ card, hasLine }: { card: Recommendation; hasLine: boolean }) 
         ))}
       </Card>
     </>
+  );
+}
+
+/**
+ * Opens his game log, with this prop's column highlighted and, when there is a
+ * line, the games that cleared it marked. Anytime TD is judged at half a TD.
+ */
+function GameLogLink({ card, lines }: { card: Recommendation; lines: Lines | null }) {
+  const theme = useTheme();
+  const router = useRouter();
+  const line = lines?.isTd ? 0.5 : (lines?.best?.line ?? lines?.consensus ?? null);
+
+  return (
+    <Pressable
+      onPress={() =>
+        router.push({
+          pathname: '/player/[id]',
+          params: {
+            id: card.player.id ?? '',
+            market: card.market,
+            ...(line != null ? { line: String(line) } : {}),
+          },
+        })
+      }
+    >
+      <Card>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: theme.text, fontWeight: '600' }}>Game log</Text>
+            <Text style={{ color: theme.muted, fontSize: 12, marginTop: 2 }}>
+              Every game this season, with snaps and results
+            </Text>
+          </View>
+          <Text style={{ color: theme.faint, fontSize: 18 }}>›</Text>
+        </View>
+      </Card>
+    </Pressable>
   );
 }
 

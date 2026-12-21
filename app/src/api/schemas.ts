@@ -297,6 +297,29 @@ export const recommendationSchema = z.object({
   rationale: z.string(),
 });
 
+/**
+ * One carded player's games this season (pipeline transform/gamelog.py).
+ * `stats` lines up with `columns`; a game he missed has `played: false` and
+ * no stats.
+ */
+export const gameLogGameSchema = z.object({
+  week: z.number(),
+  team: z.string(),
+  opponent: z.string().nullable(),
+  home: z.boolean().nullable(),
+  result: z.string().nullable(),
+  snap_pct: z.number().nullable().optional(),
+  stats: z.array(z.number()).optional(),
+  played: z.boolean().optional(),
+});
+export const gameLogSchema = z.object({
+  name: z.string(),
+  team: z.string(),
+  position: z.string(),
+  columns: z.array(z.string()),
+  games: z.array(gameLogGameSchema),
+});
+
 export const propsSchema = z.object({
   week: z.number().nullable(),
   max_softness_rank: z.number(),
@@ -309,6 +332,8 @@ export const propsSchema = z.object({
   line_model: lineModelSchema.nullish(),
   note: z.string(),
   recommendations: z.array(recommendationSchema),
+  /** Player id -> his game log. Optional: payloads before game logs have none. */
+  game_logs: z.record(z.string(), gameLogSchema).optional(),
 });
 
 /**
@@ -438,6 +463,8 @@ export const usageSchema = z.object({
 });
 
 export type Manifest = z.infer<typeof manifestSchema>;
+export type GameLog = z.infer<typeof gameLogSchema>;
+export type GameLogGame = z.infer<typeof gameLogGameSchema>;
 export type Dvp = z.infer<typeof dvpSchema>;
 export type DvpCell = z.infer<typeof dvpCellSchema>;
 export type Usage = z.infer<typeof usageSchema>;

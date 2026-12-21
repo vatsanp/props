@@ -88,6 +88,7 @@ def markets_ts() -> str:
             "unit": MARKETS[market_id].unit,
             "noun": MARKETS[market_id].noun,
             "oddsMarket": MARKETS[market_id].odds_market,
+            "columns": list(MARKETS[market_id].columns),
         }
         for market_id in MARKET_ORDER
     }
@@ -96,7 +97,9 @@ def markets_ts() -> str:
         BANNER
         + "export interface MarketDef {\n"
         "  id: string;\n  label: string;\n  position: string;\n"
-        "  unit: string;\n  noun: string;\n  oddsMarket: string;\n}\n\n"
+        "  unit: string;\n  noun: string;\n  oddsMarket: string;\n"
+        "  /** The weekly stat columns this market sums (game_logs columns). */\n"
+        "  columns: string[];\n}\n\n"
         f"export const MARKETS: Record<string, MarketDef> = {json.dumps(entries, indent=2)};\n\n"
         f"export const MARKET_ORDER: string[] = {json.dumps(list(MARKET_ORDER), indent=2)};\n\n"
         "export const POSITIONS = ['QB', 'RB', 'WR', 'TE'] as const;\n\n"

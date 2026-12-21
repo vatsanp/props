@@ -17,6 +17,7 @@ from typing import List
 from . import teams as registry
 from .config import STAT_ORDER
 from .markets import MARKETS, POSITIONS
+from .transform.gamelog import SIGNED_COLUMNS as GAME_LOG_SIGNED
 from .transform.props import STATUS_FACTOR
 
 REG_SEASON_GAMES = 272
@@ -186,6 +187,7 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
     if payload is None:
         return
 
+    _check_game_logs(payload, problems)
     line_weight = payload.get("line_weight")
     if line_weight is not None and not 0.0 < line_weight <= 0.5:
         problems.append(f"props: line_weight {line_weight} out of range")
@@ -318,6 +320,41 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
                 problems.append(f"props: {player['name']} basis names nobody out")
             elif player["name"] in basis["without"]:
                 problems.append(f"props: {player['name']} is out in his own basis")
+
+
+def _check_game_logs(payload: dict, problems: List[str]) -> None:
+    """Every carded player has a well-formed log. Payloads from before game
+    logs existed have none, and pass."""
+    logs = payload.get("game_logs")
+    if logs is None:
+        return
+    for card in payload.get("recommendations", []):
+        pid = card["player"].get("id")
+        if pid and pid not in logs:
+            problems.append(f"props: {card['player']['name']} has no game log")
+        elif pid:
+            missing = set(MARKETS[card["market"]].columns) - set(logs[pid].get("columns") or [])
+            if missing:
+                problems.append(f"props: {card['player']['name']} game log lacks {sorted(missing)}")
+    for pid, log in logs.items():
+        columns = log.get("columns") or []
+        weeks = [game.get("week") for game in log.get("games", [])]
+        if weeks != sorted(set(weeks)):
+            problems.append(f"props: game log {pid} weeks {weeks}")
+        for game in log.get("games", []):
+            pct = game.get("snap_pct")
+            if pct is not None and not 0.0 <= pct <= 1.0:
+                problems.append(f"props: game log {pid} week {game.get('week')} snap_pct {pct}")
+            if game.get("played") is False:
+                continue
+            stats = game.get("stats") or []
+            if len(stats) != len(columns):
+                problems.append(f"props: game log {pid} week {game.get('week')} has "
+                                f"{len(stats)} stats for {len(columns)} columns")
+                continue
+            bad = [c for c, v in zip(columns, stats) if v < 0 and c not in GAME_LOG_SIGNED]
+            if bad:
+                problems.append(f"props: game log {pid} week {game.get('week')} negative {bad}")
 
 
 def _check_lines(out: pathlib.Path, problems: List[str]) -> None:
