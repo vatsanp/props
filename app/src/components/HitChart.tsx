@@ -7,6 +7,8 @@ import { useTheme } from '../theme';
 import { Toggle } from './common';
 
 const HEIGHT = 140;
+/** Room a bar's number takes above it, label plus margin. */
+const LABEL = 14;
 
 /**
  * Over or under a line, game by game: one bar per game, green over, red under,
@@ -111,20 +113,39 @@ export function HitChart({
           }
           const cleared = overLine(value, line);
           const color = cleared === true ? theme.good : cleared === false ? theme.bad : theme.faint;
+          const barHeight = Math.max(2, (Math.max(0, value) / top) * HEIGHT);
+          // A bar ending just under the line would put its number across the
+          // line; the number goes inside the top of the bar instead.
+          const inside = barHeight < lineY && lineY - barHeight < LABEL && barHeight >= LABEL;
+          const label = (
+            <Text
+              style={{
+                color: inside ? '#FFFFFF' : theme.muted,
+                fontSize: 9,
+                fontWeight: inside ? '700' : '400',
+                marginBottom: inside ? 0 : 2,
+                marginTop: inside ? 2 : 0,
+              }}
+              numberOfLines={1}
+            >
+              {figure(value)}
+            </Text>
+          );
           return (
             <View key={game.week} style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
-              <Text style={{ color: theme.muted, fontSize: 9, marginBottom: 2 }} numberOfLines={1}>
-                {figure(value)}
-              </Text>
+              {inside ? null : label}
               <View
                 style={{
                   width: '100%',
-                  height: Math.max(2, (Math.max(0, value) / top) * HEIGHT),
+                  height: barHeight,
+                  alignItems: 'center',
                   backgroundColor: color,
                   borderTopLeftRadius: 3,
                   borderTopRightRadius: 3,
                 }}
-              />
+              >
+                {inside ? label : null}
+              </View>
             </View>
           );
         })}
