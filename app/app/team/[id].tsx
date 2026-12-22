@@ -6,6 +6,7 @@ import { useProps, useRecords, useSchedule, useStats } from '../../src/api/queri
 import { Card, Chip, Empty, Loading, SectionTitle } from '../../src/components/common';
 import { trim as format } from '../../src/format';
 import { PropRow } from '../../src/components/PropRow';
+import { byLiveScore, useLiveCards } from '../../src/useLines';
 import { STAT_ORDER, STATS } from '../../src/domain/stats';
 import { team as lookupTeam } from '../../src/domain/teams';
 import { rankTone, useTheme } from '../../src/theme';
@@ -27,9 +28,8 @@ export default function TeamScreen() {
   const next = schedule.data?.games
     .filter((g) => (g.home === teamId || g.away === teamId) && g.status !== 'final')
     .sort((a, b) => (a.kickoff ?? '').localeCompare(b.kickoff ?? ''))[0];
-  const teamPicks = (picks.data?.recommendations ?? []).filter(
-    (card) => card.player.team === teamId,
-  );
+  const { cards: live } = useLiveCards(picks.data);
+  const teamPicks = live.filter(({ card }) => card.player.team === teamId).sort(byLiveScore);
 
   if (stats.isLoading && !stats.data) return <Loading what={info.name} />;
 
@@ -104,8 +104,8 @@ export default function TeamScreen() {
         {teamPicks.length ? (
           <>
             <SectionTitle>This week's props</SectionTitle>
-            {teamPicks.map((card) => (
-              <PropRow key={card.id} card={card} />
+            {teamPicks.map(({ card, lines, live: score }) => (
+              <PropRow key={card.id} card={card} lines={lines} live={score} />
             ))}
           </>
         ) : null}

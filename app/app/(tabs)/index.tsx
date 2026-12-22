@@ -9,7 +9,7 @@ import { POSITIONS } from '../../src/domain/markets';
 import { ago, bookName } from '../../src/domain/odds';
 import { formatKickoff } from '../../src/format';
 import { useTheme } from '../../src/theme';
-import { useLiveCards, type LiveCard } from '../../src/useLines';
+import { byLiveScore, useLiveCards, type LiveCard } from '../../src/useLines';
 
 /**
  * The home screen: this week's recommendations, strongest first.
@@ -55,7 +55,7 @@ export default function PropsScreen() {
           ({ card }) =>
             (!position || card.position === position) && (!gameId || card.game_id === gameId),
         )
-        .sort((a, b) => b.live.score - a.live.score || a.card.player.name.localeCompare(b.card.player.name)),
+        .sort(byLiveScore),
     [live, position, gameId],
   );
 

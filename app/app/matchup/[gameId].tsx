@@ -12,6 +12,7 @@ import {
 import { Card, Chip, Empty, Loading, SectionTitle } from '../../src/components/common';
 import { trim as format } from '../../src/format';
 import { PropRow } from '../../src/components/PropRow';
+import { byLiveScore, useLiveCards } from '../../src/useLines';
 import { findEdges, summarize, type Edge } from '../../src/domain/mismatch';
 import { STATS } from '../../src/domain/stats';
 import { useSettings } from '../../src/settings';
@@ -131,7 +132,10 @@ export default function MatchupScreen() {
 
 function PropsTab({ gameId }: { gameId: string }) {
   const picks = useProps();
-  const cards = (picks.data?.recommendations ?? []).filter((c) => c.game_id === gameId);
+  // The same line-aware scores and book lines as the Props tab, not the
+  // pipeline's matchup-only score.
+  const { cards: live } = useLiveCards(picks.data);
+  const cards = live.filter(({ card }) => card.game_id === gameId).sort(byLiveScore);
   if (picks.isLoading && !picks.data) return <Loading what="props" />;
   if (!cards.length) {
     return (
@@ -143,8 +147,8 @@ function PropsTab({ gameId }: { gameId: string }) {
   }
   return (
     <>
-      {cards.map((card) => (
-        <PropRow key={card.id} card={card} />
+      {cards.map(({ card, lines, live: score }) => (
+        <PropRow key={card.id} card={card} lines={lines} live={score} />
       ))}
     </>
   );

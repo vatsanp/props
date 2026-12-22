@@ -33,3 +33,8 @@ export function useLiveCards(payload: PropsPayload | undefined) {
   const withLines = cards.filter((c) => c.lines).length;
   return { cards, odds, withLines };
 }
+
+/** Strongest first by the line-aware score, which moves as the lines do. */
+export function byLiveScore(a: LiveCard, b: LiveCard): number {
+  return b.live.score - a.live.score || a.card.player.name.localeCompare(b.card.player.name);
+}
