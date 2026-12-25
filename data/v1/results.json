@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T11:41:43Z",
+ "generated_at": "2026-12-25T17:38:35Z",
  "season": 2026,
  "weeks": {
   "14": {
@@ -21426,6 +21426,121 @@
       "actual": null
      }
     },
+    "2026_16_ARI_NO~rb_anytime_td~00-0037263": {
+     "card": {
+      "id": "2026_16_ARI_NO~rb_anytime_td~00-0037263",
+      "game_id": "2026_16_ARI_NO",
+      "week": 16,
+      "kickoff": "2026-12-27T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0037263",
+       "name": "Tyler Allgeier",
+       "team": "ARI",
+       "position": "RB",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 14,
+       "share": 0.541,
+       "share_of": "carries",
+       "per_game": 0.35,
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.596,
+        "recent": 0.669,
+        "games": 14
+       },
+       "expected_tds": 0.24
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 1.35,
+       "softness_rank": 2,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 1.5,
+       "prior": 0.82
+      },
+      "projection_base": 0.32,
+      "projection_basis": "expected_tds",
+      "lineup": {
+       "factor": 0.795,
+       "effective_games": 13.06,
+       "changes": [
+        {
+         "role": "teammate",
+         "name": "Jeremiyah Love",
+         "now": "in",
+         "games": 9,
+         "weight": 0.48
+        },
+        {
+         "role": "teammate",
+         "name": "Bam Knight",
+         "now": "in",
+         "games": 9,
+         "weight": 0.59
+        }
+       ]
+      },
+      "regression": {
+       "factor": 1.073,
+       "games": 14,
+       "typical": 0.33,
+       "prior": {
+        "per_game": 0.45,
+        "games": 17,
+        "season": 2025
+       }
+      },
+      "matchup_factor": 1.23,
+      "game_script": {
+       "implied": 19.0,
+       "usual": 19.09,
+       "factor": 0.995
+      },
+      "qb_change": {
+       "starter": "Kedon Slovis",
+       "usual": "Gardner Minshew",
+       "factor": 1.0
+      },
+      "projection": 0.33,
+      "log": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       0.0
+      ],
+      "td_prob": 0.2811,
+      "score": 0.9309,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.8442,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-25T17:38:35Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
     "2026_16_ARI_NO~rb_anytime_td~00-0039373": {
      "card": {
       "id": "2026_16_ARI_NO~rb_anytime_td~00-0039373",
@@ -21497,9 +21612,9 @@
        ]
       },
       "regression": {
-       "factor": 0.931,
+       "factor": 0.926,
        "games": 7,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.24,
         "games": 5,
@@ -21512,7 +21627,7 @@
        "usual": 21.05,
        "factor": 1.211
       },
-      "projection": 0.48,
+      "projection": 0.47,
       "log": [
        1.0,
        1.0,
@@ -21522,17 +21637,99 @@
        0.0,
        2.0
       ],
-      "td_prob": 0.3812,
-      "score": 0.7475,
+      "td_prob": 0.375,
+      "score": 0.7498,
       "components": {
        "softness": 0.7419,
-       "usage": 0.6104,
+       "usage": 0.6169,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_16_ARI_NO~rb_anytime_td~00-0041027": {
+     "card": {
+      "id": "2026_16_ARI_NO~rb_anytime_td~00-0041027",
+      "game_id": "2026_16_ARI_NO",
+      "week": 16,
+      "kickoff": "2026-12-27T18:00:00Z",
+      "market": "rb_anytime_td",
+      "market_label": "Anytime TD",
+      "metric": "rushing_tds_receiving_tds",
+      "position": "RB",
+      "player": {
+       "id": "00-0041027",
+       "name": "Jeremiyah Love",
+       "team": "ARI",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 6,
+       "share": 0.2492,
+       "share_of": "carries",
+       "per_game": 0.34,
+       "unit": "TD",
+       "snap_share": {
+        "season": 0.433,
+        "recent": 0.39,
+        "games": 6
+       },
+       "expected_tds": 0.4
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 1.35,
+       "softness_rank": 2,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 1.5,
+       "prior": 0.82
+      },
+      "projection_base": 0.36,
+      "projection_basis": "expected_tds",
+      "regression": {
+       "factor": 0.989,
+       "games": 6,
+       "typical": 0.33
+      },
+      "matchup_factor": 1.23,
+      "game_script": {
+       "implied": 19.0,
+       "usual": 19.09,
+       "factor": 0.995
+      },
+      "qb_change": {
+       "starter": "Kedon Slovis",
+       "usual": "Gardner Minshew",
+       "factor": 1.0
+      },
+      "projection": 0.43,
+      "log": [
+       1.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "td_prob": 0.3495,
+      "score": 0.8764,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.6883,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21610,9 +21807,9 @@
        ]
       },
       "regression": {
-       "factor": 1.007,
+       "factor": 1.006,
        "games": 9,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 15.29,
         "games": 17,
@@ -21621,7 +21818,7 @@
       },
       "matchup_factor": 1.083,
       "snap_factor": 1.002,
-      "projection": 13.21,
+      "projection": 13.2,
       "log": [
        9.0,
        8.0,
@@ -21634,16 +21831,16 @@
        13.0
       ],
       "td_prob": null,
-      "score": 0.9082,
+      "score": 0.9059,
       "components": {
        "softness": 0.9677,
-       "usage": 0.7792,
+       "usage": 0.7727,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21668,27 +21865,17 @@
        "depth": 1,
        "status": "active",
        "games": 14,
-       "share": 0.7209,
+       "share": 0.541,
        "share_of": "carries",
-       "per_game": 15.5,
+       "per_game": 11.79,
        "unit": "att",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Jeremiyah Love"
-        ],
-        "since_week": 9,
-        "games": 6,
-        "season_per_game": 11.79,
-        "season_share": 0.541
-       },
        "snap_share": {
         "season": 0.596,
         "recent": 0.669,
         "games": 14
        },
-       "recent_carries": 16.5,
-       "season_carries": 15.5
+       "recent_carries": 14.41,
+       "season_carries": 11.79
       },
       "defense": {
        "team": "NO",
@@ -21699,16 +21886,61 @@
        "current": 26.07,
        "prior": 25.59
       },
-      "projection_base": 16.5,
+      "projection_base": 14.41,
       "projection_basis": "recent",
+      "lineup": {
+       "factor": 0.883,
+       "effective_games": 13.06,
+       "changes": [
+        {
+         "role": "teammate",
+         "name": "Jeremiyah Love",
+         "now": "in",
+         "games": 9,
+         "weight": 0.48
+        },
+        {
+         "role": "teammate",
+         "name": "Bam Knight",
+         "now": "in",
+         "games": 9,
+         "weight": 0.59
+        }
+       ]
+      },
+      "regression": {
+       "factor": 0.98,
+       "games": 14,
+       "typical": 11.17,
+       "prior": {
+        "per_game": 8.41,
+        "games": 17,
+        "season": 2025
+       }
+      },
       "matchup_factor": 1.078,
+      "snap_factor": 1.122,
       "qb_change": {
        "starter": "Kedon Slovis",
        "usual": "Gardner Minshew",
        "factor": 1.0
       },
-      "projection": 17.79,
+      "outlier": {
+       "value": 29.0,
+       "index": 12,
+       "average": 11.79,
+       "without": 10.47
+      },
+      "projection": 15.09,
       "log": [
+       17.0,
+       5.0,
+       2.0,
+       8.0,
+       3.0,
+       18.0,
+       8.0,
+       11.0,
        17.0,
        5.0,
        7.0,
@@ -21717,16 +21949,16 @@
        14.0
       ],
       "td_prob": null,
-      "score": 0.9505,
+      "score": 0.9164,
       "components": {
        "softness": 0.9355,
-       "usage": 0.9416,
+       "usage": 0.8442,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21804,9 +22036,9 @@
        ]
       },
       "regression": {
-       "factor": 1.057,
+       "factor": 1.055,
        "games": 7,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 9.2,
         "games": 5,
@@ -21821,7 +22053,7 @@
        "average": 9.29,
        "without": 7.67
       },
-      "projection": 9.3,
+      "projection": 9.29,
       "log": [
        9.0,
        15.0,
@@ -21832,16 +22064,101 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.8491,
+      "score": 0.8514,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6104,
+       "usage": 0.6169,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_16_ARI_NO~rb_carries~00-0041027": {
+     "card": {
+      "id": "2026_16_ARI_NO~rb_carries~00-0041027",
+      "game_id": "2026_16_ARI_NO",
+      "week": 16,
+      "kickoff": "2026-12-27T18:00:00Z",
+      "market": "rb_carries",
+      "market_label": "Carries",
+      "metric": "carries",
+      "position": "RB",
+      "player": {
+       "id": "00-0041027",
+       "name": "Jeremiyah Love",
+       "team": "ARI",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 6,
+       "share": 0.2492,
+       "share_of": "carries",
+       "per_game": 12.67,
+       "unit": "att",
+       "snap_share": {
+        "season": 0.433,
+        "recent": 0.39,
+        "games": 6
+       },
+       "recent_carries": 12.45,
+       "season_carries": 12.67
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 25.96,
+       "softness_rank": 3,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 26.07,
+       "prior": 25.59
+      },
+      "projection_base": 12.45,
+      "projection_basis": "recent",
+      "regression": {
+       "factor": 0.985,
+       "games": 6,
+       "typical": 11.17
+      },
+      "matchup_factor": 1.078,
+      "snap_factor": 0.901,
+      "qb_change": {
+       "starter": "Kedon Slovis",
+       "usual": "Gardner Minshew",
+       "factor": 1.0
+      },
+      "outlier": {
+       "value": 21.0,
+       "index": 2,
+       "average": 12.67,
+       "without": 11.0
+      },
+      "projection": 11.91,
+      "log": [
+       11.0,
+       9.0,
+       21.0,
+       14.0,
+       12.0,
+       9.0
+      ],
+      "td_prob": null,
+      "score": 0.8619,
+      "components": {
+       "softness": 0.9355,
+       "usage": 0.6883,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21919,9 +22236,9 @@
        ]
       },
       "regression": {
-       "factor": 1.009,
+       "factor": 1.008,
        "games": 9,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.176,
       "snap_factor": 1.002,
@@ -21931,7 +22248,7 @@
        "average": 50.11,
        "without": 41.62
       },
-      "projection": 56.19,
+      "projection": 56.14,
       "log": [
        46.0,
        25.0,
@@ -21944,16 +22261,16 @@
        46.0
       ],
       "td_prob": null,
-      "score": 0.8792,
+      "score": 0.8769,
       "components": {
        "softness": 0.9032,
-       "usage": 0.7792,
+       "usage": 0.7727,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21978,27 +22295,17 @@
        "depth": 1,
        "status": "active",
        "games": 14,
-       "share": 0.7209,
+       "share": 0.541,
        "share_of": "carries",
-       "per_game": 59.17,
+       "per_game": 48.43,
        "unit": "yds",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Jeremiyah Love"
-        ],
-        "since_week": 9,
-        "games": 6,
-        "season_per_game": 48.43,
-        "season_share": 0.541
-       },
        "snap_share": {
         "season": 0.596,
         "recent": 0.669,
         "games": 14
        },
-       "recent_carries": 16.5,
-       "season_carries": 15.5
+       "recent_carries": 14.41,
+       "season_carries": 11.79
       },
       "defense": {
        "team": "NO",
@@ -22009,16 +22316,50 @@
        "current": 113.57,
        "prior": 102.71
       },
-      "projection_base": 62.99,
+      "projection_base": 59.19,
       "projection_basis": "recent",
+      "lineup": {
+       "factor": 0.814,
+       "effective_games": 13.06,
+       "changes": [
+        {
+         "role": "teammate",
+         "name": "Jeremiyah Love",
+         "now": "in",
+         "games": 9,
+         "weight": 0.48
+        },
+        {
+         "role": "teammate",
+         "name": "Bam Knight",
+         "now": "in",
+         "games": 9,
+         "weight": 0.59
+        }
+       ]
+      },
+      "regression": {
+       "factor": 1.001,
+       "games": 14,
+       "typical": 48.41
+      },
       "matchup_factor": 1.185,
+      "snap_factor": 1.122,
       "qb_change": {
        "starter": "Kedon Slovis",
        "usual": "Gardner Minshew",
        "factor": 1.0
       },
-      "projection": 74.63,
+      "projection": 64.15,
       "log": [
+       61.0,
+       10.0,
+       -1.0,
+       42.0,
+       7.0,
+       38.0,
+       19.0,
+       147.0,
        46.0,
        14.0,
        23.0,
@@ -22027,16 +22368,16 @@
        48.0
       ],
       "td_prob": null,
-      "score": 0.965,
+      "score": 0.9309,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9416,
+       "usage": 0.8442,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22114,9 +22455,9 @@
        ]
       },
       "regression": {
-       "factor": 1.184,
+       "factor": 1.183,
        "games": 7,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.176,
       "snap_factor": 0.983,
@@ -22126,7 +22467,7 @@
        "average": 41.29,
        "without": 30.5
       },
-      "projection": 45.46,
+      "projection": 45.4,
       "log": [
        19.0,
        72.0,
@@ -22137,16 +22478,101 @@
        57.0
       ],
       "td_prob": null,
-      "score": 0.8201,
+      "score": 0.8224,
       "components": {
        "softness": 0.9032,
-       "usage": 0.6104,
+       "usage": 0.6169,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_16_ARI_NO~rb_rushing_yards~00-0041027": {
+     "card": {
+      "id": "2026_16_ARI_NO~rb_rushing_yards~00-0041027",
+      "game_id": "2026_16_ARI_NO",
+      "week": 16,
+      "kickoff": "2026-12-27T18:00:00Z",
+      "market": "rb_rushing_yards",
+      "market_label": "Rushing Yards",
+      "metric": "rushing_yards",
+      "position": "RB",
+      "player": {
+       "id": "00-0041027",
+       "name": "Jeremiyah Love",
+       "team": "ARI",
+       "position": "RB",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 6,
+       "share": 0.2492,
+       "share_of": "carries",
+       "per_game": 44.67,
+       "unit": "yds",
+       "snap_share": {
+        "season": 0.433,
+        "recent": 0.39,
+        "games": 6
+       },
+       "recent_carries": 12.45,
+       "season_carries": 12.67
+      },
+      "defense": {
+       "team": "NO",
+       "allowed_per_game": 111.16,
+       "softness_rank": 2,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 113.57,
+       "prior": 102.71
+      },
+      "projection_base": 43.89,
+      "projection_basis": "recent",
+      "regression": {
+       "factor": 1.041,
+       "games": 6,
+       "typical": 48.41
+      },
+      "matchup_factor": 1.185,
+      "snap_factor": 0.901,
+      "qb_change": {
+       "starter": "Kedon Slovis",
+       "usual": "Gardner Minshew",
+       "factor": 1.0
+      },
+      "outlier": {
+       "value": 90.0,
+       "index": 2,
+       "average": 44.67,
+       "without": 35.6
+      },
+      "projection": 48.77,
+      "log": [
+       41.0,
+       29.0,
+       90.0,
+       63.0,
+       22.0,
+       23.0
+      ],
+      "td_prob": null,
+      "score": 0.8764,
+      "components": {
+       "softness": 0.9677,
+       "usage": 0.6883,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22755,7 +23181,7 @@
        ]
       },
       "regression": {
-       "factor": 0.907,
+       "factor": 0.91,
        "games": 14,
        "typical": 0.26
       },
@@ -22792,7 +23218,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22855,7 +23281,7 @@
        ]
       },
       "regression": {
-       "factor": 0.86,
+       "factor": 0.862,
        "games": 14,
        "typical": 0.26
       },
@@ -22892,7 +23318,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22950,8 +23376,8 @@
       },
       "matchup_factor": 1.124,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "outlier": {
@@ -22987,7 +23413,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23048,22 +23474,22 @@
        ]
       },
       "regression": {
-       "factor": 0.951,
+       "factor": 0.949,
        "games": 10,
-       "typical": 0.35
+       "typical": 0.33
       },
       "matchup_factor": 1.08,
       "game_script": {
-       "implied": 24.75,
+       "implied": 25.25,
        "usual": 23.12,
-       "factor": 1.07
+       "factor": 1.092
       },
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
-      "projection": 0.8,
+      "projection": 0.81,
       "log": [
        0.0,
        1.0,
@@ -23076,17 +23502,17 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.5507,
-      "score": 0.8057,
+      "td_prob": 0.5551,
+      "score": 0.8035,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8182,
+       "usage": 0.8117,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23136,7 +23562,7 @@
       "regression": {
        "factor": 0.926,
        "games": 12,
-       "typical": 10.05,
+       "typical": 10.07,
        "prior": {
         "per_game": 15.47,
         "games": 17,
@@ -23145,8 +23571,8 @@
       },
       "matchup_factor": 1.086,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "projection": 21.75,
@@ -23174,7 +23600,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23245,8 +23671,8 @@
       },
       "matchup_factor": 1.056,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "projection": 4.27,
@@ -23271,7 +23697,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23331,14 +23757,14 @@
        ]
       },
       "regression": {
-       "factor": 0.94,
+       "factor": 0.941,
        "games": 10,
        "typical": 1.84
       },
       "matchup_factor": 1.056,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "outlier": {
@@ -23370,7 +23796,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23419,8 +23845,8 @@
       "projection_basis": "opportunity",
       "matchup_factor": 1.104,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "outlier": {
@@ -23455,7 +23881,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23513,8 +23939,8 @@
       },
       "matchup_factor": 1.085,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 53.1,
+       "wind_mph": 3.9,
+       "temp_f": 54.2,
        "factor": 1.0
       },
       "projection": 3.54,
@@ -23543,7 +23969,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23606,8 +24032,8 @@
        "factor": 0.99
       },
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 220.83,
@@ -23627,7 +24053,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23675,9 +24101,9 @@
       "projection_base": 22.95,
       "projection_basis": "opportunity",
       "regression": {
-       "factor": 0.925,
+       "factor": 0.926,
        "games": 14,
-       "typical": 10.05,
+       "typical": 10.07,
        "prior": {
         "per_game": 14.87,
         "games": 15,
@@ -23686,8 +24112,8 @@
       },
       "matchup_factor": 1.112,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "outlier": {
@@ -23696,7 +24122,7 @@
        "average": 24.36,
        "without": 20.08
       },
-      "projection": 23.62,
+      "projection": 23.63,
       "log": [
        38.0,
        11.0,
@@ -23723,7 +24149,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23785,7 +24211,7 @@
        ]
       },
       "regression": {
-       "factor": 0.962,
+       "factor": 0.963,
        "games": 11,
        "typical": 1.84,
        "prior": {
@@ -23796,8 +24222,8 @@
       },
       "matchup_factor": 1.069,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 2.48,
@@ -23824,7 +24250,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23882,8 +24308,8 @@
       },
       "matchup_factor": 1.141,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 3.33,
@@ -23913,7 +24339,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23982,7 +24408,7 @@
        ]
       },
       "regression": {
-       "factor": 0.953,
+       "factor": 0.954,
        "games": 14,
        "typical": 1.84,
        "prior": {
@@ -23993,8 +24419,8 @@
       },
       "matchup_factor": 1.069,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 2.76,
@@ -24024,7 +24450,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24095,18 +24521,18 @@
        ]
       },
       "regression": {
-       "factor": 0.959,
+       "factor": 0.958,
        "games": 14,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.112,
       "snap_factor": 0.924,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
-      "projection": 57.54,
+      "projection": 57.51,
       "log": [
        46.0,
        43.0,
@@ -24124,16 +24550,16 @@
        19.0
       ],
       "td_prob": null,
-      "score": 0.8421,
+      "score": 0.8444,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9221,
+       "usage": 0.9286,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24192,8 +24618,8 @@
       },
       "matchup_factor": 1.05,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 57.08,
@@ -24223,7 +24649,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24292,8 +24718,8 @@
       },
       "matchup_factor": 1.05,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 38.35,
@@ -24322,7 +24748,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24394,8 +24820,8 @@
       },
       "matchup_factor": 1.076,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "outlier": {
@@ -24431,7 +24857,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24488,8 +24914,8 @@
       },
       "matchup_factor": 1.061,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "projection": 3.5,
@@ -24518,7 +24944,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24575,8 +25001,8 @@
       },
       "matchup_factor": 1.061,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "outlier": {
@@ -24612,7 +25038,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24679,8 +25105,8 @@
       },
       "matchup_factor": 1.076,
       "weather": {
-       "wind_mph": 2.5,
-       "temp_f": 45.6,
+       "wind_mph": 4.2,
+       "temp_f": 45.1,
        "factor": 1.0
       },
       "outlier": {
@@ -24715,7 +25141,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25193,8 +25619,8 @@
        "factor": 1.022
       },
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "projection": 229.79,
@@ -25213,7 +25639,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25282,8 +25708,8 @@
        "factor": 1.045
       },
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "projection": 0.26,
@@ -25313,7 +25739,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25384,8 +25810,8 @@
        "factor": 0.979
       },
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "projection": 0.2,
@@ -25412,7 +25838,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25481,8 +25907,8 @@
       },
       "matchup_factor": 1.066,
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "projection": 46.65,
@@ -25511,7 +25937,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25580,8 +26006,8 @@
       },
       "matchup_factor": 1.066,
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "outlier": {
@@ -25617,7 +26043,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25684,8 +26110,8 @@
       },
       "matchup_factor": 1.058,
       "weather": {
-       "wind_mph": 6.1,
-       "temp_f": 42.8,
+       "wind_mph": 6.7,
+       "temp_f": 45.0,
        "factor": 1.0
       },
       "projection": 3.81,
@@ -25715,7 +26141,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25778,11 +26204,11 @@
        "factor": 0.96
       },
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
-       "factor": 0.929
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
+       "factor": 0.923
       },
-      "projection": 229.4,
+      "projection": 227.92,
       "log": [
        387.0,
        145.0,
@@ -25807,9 +26233,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       261.5,
+       -135,
+       100
+      ],
+      "draftkings": [
+       263.5,
+       -113,
+       -111
+      ],
+      "espnbet": [
+       264.5,
+       -120,
+       -110
+      ],
+      "fanduel": [
+       266.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25880,9 +26327,9 @@
        ]
       },
       "regression": {
-       "factor": 0.908,
+       "factor": 0.907,
        "games": 13,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.59,
         "games": 16,
@@ -25896,11 +26343,11 @@
        "factor": 1.004
       },
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 0.94,
+      "projection": 0.93,
       "log": [
        3.0,
        0.0,
@@ -25916,17 +26363,33 @@
        0.0,
        1.0
       ],
-      "td_prob": 0.6094,
-      "score": 0.8874,
+      "td_prob": 0.6054,
+      "score": 0.8897,
       "components": {
        "softness": 0.871,
-       "usage": 0.8442,
+       "usage": 0.8506,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       null,
+       105,
+       null
+      ],
+      "draftkings": [
+       null,
+       -105,
+       null
+      ],
+      "fanduel": [
+       null,
+       -105,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25997,9 +26460,9 @@
        ]
       },
       "regression": {
-       "factor": 0.864,
+       "factor": 0.862,
        "games": 9,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.32,
         "games": 17,
@@ -26013,11 +26476,11 @@
        "factor": 1.004
       },
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 0.67,
+      "projection": 0.66,
       "log": [
        1.0,
        0.0,
@@ -26029,7 +26492,7 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.4883,
+      "td_prob": 0.4831,
       "score": 0.8533,
       "components": {
        "softness": 0.871,
@@ -26037,9 +26500,25 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       null,
+       135,
+       null
+      ],
+      "draftkings": [
+       null,
+       120,
+       null
+      ],
+      "fanduel": [
+       null,
+       120,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26111,9 +26590,9 @@
        ]
       },
       "regression": {
-       "factor": 1.001,
+       "factor": 1.0,
        "games": 13,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 13.94,
         "games": 16,
@@ -26123,11 +26602,11 @@
       "matchup_factor": 1.047,
       "snap_factor": 0.949,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 12.49,
+      "projection": 12.48,
       "log": [
        18.0,
        16.0,
@@ -26144,16 +26623,32 @@
        9.0
       ],
       "td_prob": null,
-      "score": 0.8874,
+      "score": 0.8897,
       "components": {
        "softness": 0.871,
-       "usage": 0.8442,
+       "usage": 0.8506,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       12.5,
+       105,
+       -140
+      ],
+      "draftkings": [
+       12.5,
+       100,
+       -127
+      ],
+      "espnbet": [
+       11.5,
+       -140,
+       110
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26225,9 +26720,9 @@
        ]
       },
       "regression": {
-       "factor": 0.984,
+       "factor": 0.983,
        "games": 9,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 9.94,
         "games": 17,
@@ -26237,8 +26732,8 @@
       "matchup_factor": 1.047,
       "snap_factor": 1.094,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
       "outlier": {
@@ -26247,7 +26742,7 @@
        "average": 13.11,
        "without": 11.0
       },
-      "projection": 13.04,
+      "projection": 13.03,
       "log": [
        10.0,
        10.0,
@@ -26267,9 +26762,25 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       11.5,
+       -110,
+       -120
+      ],
+      "draftkings": [
+       11.5,
+       -101,
+       -127
+      ],
+      "espnbet": [
+       11.5,
+       105,
+       -135
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26294,16 +26805,26 @@
        "depth": 1,
        "status": "active",
        "games": 6,
-       "share": 0.2716,
+       "share": 0.2973,
        "share_of": "targets",
-       "per_game": 19.0,
+       "per_game": 20.8,
        "unit": "yds",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Kaleb Johnson"
+        ],
+        "since_week": null,
+        "games": 6,
+        "season_per_game": 19.0,
+        "season_share": 0.2716
+       },
        "snap_share": {
         "season": 0.533,
         "recent": 0.552,
         "games": 6
        },
-       "expected_per_game": 23.19
+       "expected_per_game": 25.4
       },
       "defense": {
        "team": "CHI",
@@ -26314,70 +26835,55 @@
        "current": 36.07,
        "prior": 26.82
       },
-      "projection_base": 21.09,
+      "projection_base": 23.1,
       "projection_basis": "opportunity",
-      "lineup": {
-       "factor": 1.049,
-       "effective_games": 5.34,
-       "changes": [
-        {
-         "role": "teammate",
-         "name": "MarShawn Lloyd",
-         "now": "in",
-         "games": 5,
-         "weight": 0.52
-        },
-        {
-         "role": "teammate",
-         "name": "Kaleb Johnson",
-         "now": "in",
-         "games": 5,
-         "weight": 0.49
-        }
-       ]
-      },
-      "regression": {
-       "factor": 0.898,
-       "games": 6,
-       "typical": 10.05,
-       "prior": {
-        "per_game": 18.8,
-        "games": 15,
-        "season": 2025
-       }
-      },
       "matchup_factor": 1.035,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "outlier": {
-       "value": 55.0,
-       "index": 0,
-       "average": 19.0,
-       "without": 11.8
-      },
-      "projection": 20.58,
+      "projection": 23.91,
       "log": [
-       55.0,
-       13.0,
+       60.2,
+       14.2,
        0.0,
-       8.0,
-       15.0,
-       23.0
+       8.8,
+       16.4,
+       25.2
       ],
       "td_prob": null,
-      "score": 0.7625,
+      "score": 0.7148,
       "components": {
        "softness": 0.7097,
-       "usage": 0.6948,
-       "confidence": 1.0
+       "usage": 0.7013,
+       "confidence": 0.75
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       17.5,
+       -120,
+       -110
+      ],
+      "draftkings": [
+       18.5,
+       -111,
+       -112
+      ],
+      "espnbet": [
+       19.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       18.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26449,18 +26955,18 @@
        ]
       },
       "regression": {
-       "factor": 0.988,
+       "factor": 0.987,
        "games": 13,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.151,
       "snap_factor": 0.949,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 54.89,
+      "projection": 54.85,
       "log": [
        124.0,
        45.0,
@@ -26477,16 +26983,37 @@
        25.0
       ],
       "td_prob": null,
-      "score": 0.8874,
+      "score": 0.8897,
       "components": {
        "softness": 0.871,
-       "usage": 0.8442,
+       "usage": 0.8506,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       49.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       48.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       49.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       47.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26558,15 +27085,15 @@
        ]
       },
       "regression": {
-       "factor": 0.967,
+       "factor": 0.966,
        "games": 9,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.151,
       "snap_factor": 1.094,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
       "outlier": {
@@ -26575,7 +27102,7 @@
        "average": 59.56,
        "without": 48.75
       },
-      "projection": 65.8,
+      "projection": 65.75,
       "log": [
        100.0,
        47.0,
@@ -26595,9 +27122,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       48.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       48.5,
+       -115,
+       -110
+      ],
+      "espnbet": [
+       49.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       45.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26661,7 +27209,7 @@
        ]
       },
       "regression": {
-       "factor": 0.873,
+       "factor": 0.875,
        "games": 14,
        "typical": 0.26
       },
@@ -26672,11 +27220,11 @@
        "factor": 1.004
       },
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 0.34,
+      "projection": 0.35,
       "log": [
        0.0,
        0.0,
@@ -26693,7 +27241,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.2882,
+      "td_prob": 0.2953,
       "score": 0.8611,
       "components": {
        "softness": 0.8065,
@@ -26701,9 +27249,25 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       null,
+       180,
+       null
+      ],
+      "draftkings": [
+       null,
+       170,
+       null
+      ],
+      "fanduel": [
+       null,
+       175,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26767,7 +27331,7 @@
        ]
       },
       "regression": {
-       "factor": 0.906,
+       "factor": 0.908,
        "games": 14,
        "typical": 0.26
       },
@@ -26778,11 +27342,11 @@
        "factor": 1.004
       },
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
        "factor": 1.0
       },
-      "projection": 0.31,
+      "projection": 0.32,
       "log": [
        0.0,
        0.0,
@@ -26799,7 +27363,7 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.2666,
+      "td_prob": 0.2739,
       "score": 0.8841,
       "components": {
        "softness": 0.8065,
@@ -26807,9 +27371,25 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       null,
+       185,
+       null
+      ],
+      "draftkings": [
+       null,
+       170,
+       null
+      ],
+      "fanduel": [
+       null,
+       185,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26868,11 +27448,11 @@
       },
       "matchup_factor": 1.058,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
-       "factor": 0.917
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
+       "factor": 0.91
       },
-      "projection": 68.71,
+      "projection": 68.18,
       "log": [
        147.0,
        41.0,
@@ -26897,9 +27477,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       71.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       74.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       69.5,
+       -120,
+       -110
+      ],
+      "fanduel": [
+       75.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26958,11 +27559,11 @@
       },
       "matchup_factor": 1.058,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
-       "factor": 0.917
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
+       "factor": 0.91
       },
-      "projection": 61.47,
+      "projection": 61.0,
       "log": [
        95.0,
        58.0,
@@ -26987,9 +27588,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       72.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       75.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       74.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       72.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -27046,11 +27668,11 @@
       },
       "matchup_factor": 1.044,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
-       "factor": 0.947
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
+       "factor": 0.942
       },
-      "projection": 3.31,
+      "projection": 3.3,
       "log": [
        2.0,
        3.0,
@@ -27075,9 +27697,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       3.5,
+       -160,
+       120
+      ],
+      "draftkings": [
+       3.5,
+       -148,
+       116
+      ],
+      "espnbet": [
+       3.5,
+       -155,
+       120
+      ],
+      "fanduel": [
+       3.5,
+       -158,
+       118
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -27134,11 +27777,11 @@
       },
       "matchup_factor": 1.044,
       "weather": {
-       "wind_mph": 13.9,
-       "temp_f": 32.2,
-       "factor": 0.947
+       "wind_mph": 14.4,
+       "temp_f": 30.8,
+       "factor": 0.942
       },
-      "projection": 3.78,
+      "projection": 3.76,
       "log": [
        5.0,
        3.0,
@@ -27163,9 +27806,30 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       4.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       4.5,
+       -114,
+       -112
+      ],
+      "espnbet": [
+       4.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       4.5,
+       -108,
+       -122
+      ]
+     },
+     "quotes_at": "2026-12-25T16:30:29.539Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -27976,11 +28640,11 @@
       },
       "matchup_factor": 1.126,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.199
+       "factor": 1.22
       },
-      "projection": 2.19,
+      "projection": 2.23,
       "log": [
        4.0,
        0.0,
@@ -28006,7 +28670,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28064,11 +28728,11 @@
       },
       "matchup_factor": 1.037,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.095
+       "factor": 1.105
       },
-      "projection": 265.68,
+      "projection": 267.96,
       "log": [
        245.0,
        189.0,
@@ -28094,7 +28758,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28171,9 +28835,9 @@
        ]
       },
       "regression": {
-       "factor": 1.024,
+       "factor": 1.021,
        "games": 13,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.54,
         "games": 12,
@@ -28182,11 +28846,11 @@
       },
       "matchup_factor": 1.23,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.199
+       "factor": 1.22
       },
-      "projection": 0.57,
+      "projection": 0.58,
       "log": [
        0.0,
        0.0,
@@ -28202,17 +28866,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4345,
-      "score": 0.8741,
+      "td_prob": 0.4401,
+      "score": 0.8718,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6818,
+       "usage": 0.6753,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28289,9 +28953,9 @@
        ]
       },
       "regression": {
-       "factor": 0.902,
+       "factor": 0.9,
        "games": 12,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.42,
         "games": 15,
@@ -28300,11 +28964,11 @@
       },
       "matchup_factor": 1.23,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.199
+       "factor": 1.22
       },
-      "projection": 0.94,
+      "projection": 0.95,
       "log": [
        0.0,
        1.0,
@@ -28319,17 +28983,17 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.6094,
-      "score": 0.9354,
+      "td_prob": 0.6133,
+      "score": 0.9377,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8571,
+       "usage": 0.8636,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28407,9 +29071,9 @@
        ]
       },
       "regression": {
-       "factor": 0.925,
+       "factor": 0.924,
        "games": 12,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 5.53,
         "games": 15,
@@ -28418,7 +29082,7 @@
       },
       "matchup_factor": 1.032,
       "snap_factor": 0.983,
-      "projection": 14.8,
+      "projection": 14.79,
       "log": [
        15.0,
        13.0,
@@ -28434,16 +29098,16 @@
        21.0
       ],
       "td_prob": null,
-      "score": 0.8338,
+      "score": 0.8361,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8571,
+       "usage": 0.8636,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28522,7 +29186,7 @@
       "regression": {
        "factor": 0.876,
        "games": 12,
-       "typical": 10.05,
+       "typical": 10.07,
        "prior": {
         "per_game": 5.27,
         "games": 15,
@@ -28555,7 +29219,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28717,13 +29381,13 @@
        ]
       },
       "regression": {
-       "factor": 0.942,
+       "factor": 0.941,
        "games": 12,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.222,
       "snap_factor": 0.983,
-      "projection": 69.56,
+      "projection": 69.51,
       "log": [
        66.0,
        65.0,
@@ -28739,16 +29403,16 @@
        70.0
       ],
       "td_prob": null,
-      "score": 0.95,
+      "score": 0.9523,
       "components": {
        "softness": 1.0,
-       "usage": 0.8571,
+       "usage": 0.8636,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28811,17 +29475,17 @@
        ]
       },
       "regression": {
-       "factor": 0.861,
+       "factor": 0.863,
        "games": 14,
        "typical": 0.26
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.199
+       "factor": 1.22
       },
-      "projection": 0.43,
+      "projection": 0.44,
       "log": [
        1.0,
        0.0,
@@ -28838,7 +29502,7 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.3495,
+      "td_prob": 0.356,
       "score": 0.9626,
       "components": {
        "softness": 1.0,
@@ -28848,7 +29512,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28911,17 +29575,17 @@
        ]
       },
       "regression": {
-       "factor": 0.764,
+       "factor": 0.766,
        "games": 11,
        "typical": 0.26
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 29.0,
+       "implied": 29.5,
        "usual": 24.18,
-       "factor": 1.199
+       "factor": 1.22
       },
-      "projection": 0.53,
+      "projection": 0.54,
       "log": [
        1.0,
        0.0,
@@ -28935,7 +29599,7 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4114,
+      "td_prob": 0.4173,
       "score": 0.9568,
       "components": {
        "softness": 1.0,
@@ -28945,7 +29609,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29545,8 +30209,8 @@
        "factor": 1.165
       },
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
       "projection": 1.65,
@@ -29575,7 +30239,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29639,8 +30303,8 @@
        "factor": 1.168
       },
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
       "projection": 0.54,
@@ -29656,16 +30320,16 @@
        0.0
       ],
       "td_prob": 0.4173,
-      "score": 0.9246,
+      "score": 0.9269,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9091,
+       "usage": 0.9156,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29742,9 +30406,9 @@
        ]
       },
       "regression": {
-       "factor": 1.062,
+       "factor": 1.059,
        "games": 14,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.56,
         "games": 9,
@@ -29758,8 +30422,8 @@
        "factor": 1.165
       },
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
       "projection": 0.5,
@@ -29780,16 +30444,16 @@
        0.0
       ],
       "td_prob": 0.3935,
-      "score": 0.8444,
+      "score": 0.8466,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9286,
+       "usage": 0.9351,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29849,8 +30513,8 @@
       "projection_basis": "recent",
       "matchup_factor": 1.044,
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
       "projection": 15.26,
@@ -29866,16 +30530,16 @@
        7.0
       ],
       "td_prob": null,
-      "score": 0.8956,
+      "score": 0.8979,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9091,
+       "usage": 0.9156,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29953,9 +30617,9 @@
        ]
       },
       "regression": {
-       "factor": 0.983,
+       "factor": 0.982,
        "games": 14,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 13.78,
         "games": 9,
@@ -29965,11 +30629,11 @@
       "matchup_factor": 1.05,
       "snap_factor": 1.247,
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
-      "projection": 18.48,
+      "projection": 18.47,
       "log": [
        12.0,
        23.0,
@@ -29987,16 +30651,16 @@
        12.0
       ],
       "td_prob": null,
-      "score": 0.9314,
+      "score": 0.9337,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9286,
+       "usage": 0.9351,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30076,16 +30740,16 @@
       "regression": {
        "factor": 0.969,
        "games": 14,
-       "typical": 48.53
+       "typical": 48.41
       },
       "matchup_factor": 1.141,
       "snap_factor": 1.247,
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
-      "projection": 76.82,
+      "projection": 76.78,
       "log": [
        43.0,
        94.0,
@@ -30103,16 +30767,16 @@
        44.0
       ],
       "td_prob": null,
-      "score": 0.8879,
+      "score": 0.8902,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9286,
+       "usage": 0.9351,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30176,8 +30840,8 @@
       },
       "matchup_factor": 1.054,
       "weather": {
-       "wind_mph": 5.0,
-       "temp_f": 80.3,
+       "wind_mph": 6.4,
+       "temp_f": 75.6,
        "factor": 1.0
       },
       "outlier": {
@@ -30212,7 +30876,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30273,8 +30937,8 @@
       "projection_basis": "opportunity",
       "matchup_factor": 1.117,
       "weather": {
-       "wind_mph": 4.8,
-       "temp_f": 41.7,
+       "wind_mph": 5.4,
+       "temp_f": 42.3,
        "factor": 1.0
       },
       "projection": 31.47,
@@ -30293,7 +30957,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30364,8 +31028,8 @@
       },
       "matchup_factor": 1.035,
       "weather": {
-       "wind_mph": 4.8,
-       "temp_f": 41.7,
+       "wind_mph": 5.4,
+       "temp_f": 42.3,
        "factor": 1.0
       },
       "outlier": {
@@ -30401,7 +31065,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30461,8 +31125,8 @@
       "projection_basis": "average",
       "matchup_factor": 1.043,
       "weather": {
-       "wind_mph": 4.8,
-       "temp_f": 41.7,
+       "wind_mph": 5.4,
+       "temp_f": 42.3,
        "factor": 1.0
       },
       "projection": 2.59,
@@ -30481,7 +31145,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30539,8 +31203,8 @@
        "factor": 0.896
       },
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 1.22,
@@ -30563,7 +31227,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30626,8 +31290,8 @@
        "factor": 0.896
       },
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 1.58,
@@ -30653,7 +31317,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30717,8 +31381,8 @@
        "factor": 0.896
       },
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 0.62,
@@ -30732,16 +31396,16 @@
        0.0
       ],
       "td_prob": 0.4621,
-      "score": 0.8688,
+      "score": 0.8711,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9156,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30801,8 +31465,8 @@
       "projection_basis": "recent",
       "matchup_factor": 1.04,
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 16.23,
@@ -30816,16 +31480,16 @@
        23.0
       ],
       "td_prob": null,
-      "score": 0.8834,
+      "score": 0.8857,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9156,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30885,8 +31549,8 @@
       "projection_basis": "recent",
       "matchup_factor": 1.132,
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 75.16,
@@ -30900,16 +31564,16 @@
        81.0
       ],
       "td_prob": null,
-      "score": 0.8688,
+      "score": 0.8711,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9156,
+       "usage": 0.9221,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30958,8 +31622,8 @@
       "projection_basis": "opportunity",
       "matchup_factor": 1.073,
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 36.74,
@@ -30989,7 +31653,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31053,8 +31717,8 @@
       },
       "matchup_factor": 1.073,
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 32.26,
@@ -31082,7 +31746,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31140,8 +31804,8 @@
       },
       "matchup_factor": 1.029,
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 3.55,
@@ -31171,7 +31835,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31219,7 +31883,7 @@
       "projection_base": 0.43,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.847,
+       "factor": 0.849,
        "games": 13,
        "typical": 0.26
       },
@@ -31230,8 +31894,8 @@
        "factor": 1.066
       },
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 0.39,
@@ -31260,7 +31924,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31308,7 +31972,7 @@
       "projection_base": 0.36,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.876,
+       "factor": 0.879,
        "games": 10,
        "typical": 0.26
       },
@@ -31319,8 +31983,8 @@
        "factor": 1.066
       },
       "weather": {
-       "wind_mph": 5.8,
-       "temp_f": 45.6,
+       "wind_mph": 3.1,
+       "temp_f": 45.2,
        "factor": 1.0
       },
       "projection": 0.33,
@@ -31346,7 +32010,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31855,7 +32519,7 @@
       "projection_base": 0.65,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.781,
+       "factor": 0.782,
        "games": 14,
        "typical": 0.26
       },
@@ -31892,7 +32556,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31940,7 +32604,7 @@
       "projection_base": 0.56,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.804,
+       "factor": 0.806,
        "games": 14,
        "typical": 0.26
       },
@@ -31977,7 +32641,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32041,7 +32705,7 @@
        ]
       },
       "regression": {
-       "factor": 0.865,
+       "factor": 0.867,
        "games": 14,
        "typical": 0.26
       },
@@ -32078,7 +32742,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32443,7 +33107,7 @@
        "factor": 0.913
       },
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32474,7 +33138,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32534,7 +33198,7 @@
        ]
       },
       "regression": {
-       "factor": 0.926,
+       "factor": 0.927,
        "games": 11,
        "typical": 1.84,
        "prior": {
@@ -32545,7 +33209,7 @@
       },
       "matchup_factor": 1.12,
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32564,16 +33228,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.9423,
+      "score": 0.9446,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8766,
+       "usage": 0.8831,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32633,13 +33297,13 @@
        ]
       },
       "regression": {
-       "factor": 1.016,
+       "factor": 1.017,
        "games": 14,
        "typical": 1.84
       },
       "matchup_factor": 1.12,
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32670,7 +33334,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32719,7 +33383,7 @@
       "projection_basis": "opportunity",
       "matchup_factor": 1.069,
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32750,7 +33414,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32808,7 +33472,7 @@
       },
       "matchup_factor": 1.099,
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32839,7 +33503,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32912,7 +33576,7 @@
       },
       "matchup_factor": 1.079,
       "weather": {
-       "wind_mph": 4.2,
+       "wind_mph": 4.6,
        "temp_f": 43.9,
        "factor": 1.0
       },
@@ -32943,7 +33607,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33254,16 +33918,16 @@
        0.0
       ],
       "td_prob": 0.5507,
-      "score": 0.76,
+      "score": 0.7623,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9026,
+       "usage": 0.9091,
        "confidence": 0.3333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33695,16 +34359,16 @@
        48.0
       ],
       "td_prob": null,
-      "score": 0.7164,
+      "score": 0.7187,
       "components": {
        "softness": 0.7419,
-       "usage": 0.9026,
+       "usage": 0.9091,
        "confidence": 0.3333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34484,9 +35148,9 @@
        ]
       },
       "regression": {
-       "factor": 1.017,
+       "factor": 1.015,
        "games": 14,
-       "typical": 0.35,
+       "typical": 0.33,
        "prior": {
         "per_game": 0.54,
         "games": 17,
@@ -34517,16 +35181,16 @@
        1.0
       ],
       "td_prob": 0.4727,
-      "score": 0.8284,
+      "score": 0.8307,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8831,
+       "usage": 0.8896,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34816,7 +35480,7 @@
       "projection_base": 0.3,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.944,
+       "factor": 0.946,
        "games": 14,
        "typical": 0.26
       },
@@ -34853,7 +35517,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35430,9 +36094,9 @@
        ]
       },
       "regression": {
-       "factor": 1.028,
+       "factor": 1.027,
        "games": 14,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 11.0,
         "games": 12,
@@ -35441,7 +36105,7 @@
       },
       "matchup_factor": 1.034,
       "snap_factor": 0.94,
-      "projection": 9.34,
+      "projection": 9.33,
       "log": [
        12.0,
        23.0,
@@ -35459,16 +36123,16 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.8552,
+      "score": 0.8575,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8766,
+       "usage": 0.8831,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35533,9 +36197,9 @@
        ]
       },
       "regression": {
-       "factor": 0.988,
+       "factor": 0.987,
        "games": 10,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 9.94,
         "games": 16,
@@ -35544,7 +36208,7 @@
       },
       "matchup_factor": 1.034,
       "snap_factor": 0.873,
-      "projection": 10.19,
+      "projection": 10.18,
       "log": [
        15.0,
        15.0,
@@ -35558,16 +36222,16 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.8279,
+      "score": 0.8257,
       "components": {
        "softness": 0.7742,
-       "usage": 0.7987,
+       "usage": 0.7922,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35646,9 +36310,9 @@
        ]
       },
       "regression": {
-       "factor": 0.968,
+       "factor": 0.967,
        "games": 10,
-       "typical": 11.3,
+       "typical": 11.17,
        "prior": {
         "per_game": 10.29,
         "games": 17,
@@ -35657,7 +36321,7 @@
       },
       "matchup_factor": 1.031,
       "snap_factor": 1.02,
-      "projection": 13.34,
+      "projection": 13.33,
       "log": [
        16.0,
        12.0,
@@ -35680,7 +36344,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35753,7 +36417,7 @@
       "regression": {
        "factor": 0.989,
        "games": 14,
-       "typical": 10.05,
+       "typical": 10.07,
        "prior": {
         "per_game": 16.58,
         "games": 12,
@@ -35788,7 +36452,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36075,7 +36739,7 @@
        ]
       },
       "regression": {
-       "factor": 0.798,
+       "factor": 0.8,
        "games": 13,
        "typical": 0.26
       },
@@ -36111,7 +36775,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
       "status": "pending",
       "actual": null
