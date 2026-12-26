@@ -2,10 +2,13 @@
 
     python -m props build --out data/v1
 
-Exits non-zero if any source fails, unless --allow-partial is passed (which the
-game-day refresh uses so a flaky ESPN call cannot block the rest). This is the
-deliberate opposite of the original scraper, which caught every exception and
-printed "I don't think the file saved, you should double check."
+Exits non-zero if any source fails, unless --allow-partial is passed. Both
+scheduled refreshes pass it, so one failing source cannot block the rest: that
+source keeps its last published file and is marked failed in the manifest. The
+daily workflow then fails the run on any failed source after committing, so a
+failure is still loud. This is the deliberate opposite of the original scraper,
+which caught every exception and printed "I don't think the file saved, you
+should double check."
 """
 
 from __future__ import annotations

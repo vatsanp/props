@@ -53,7 +53,7 @@ jobs:
         if: steps.season.outputs.offseason != 'true'
         run: |
           python -m props build --out data/v1 --only schedule,records,props --allow-partial
-          python -m props validate data/v1
+          python -m props validate data/v1 --allow-failed-sources
 
       - name: Commit if anything changed
         if: steps.season.outputs.offseason != 'true'
@@ -68,3 +68,9 @@ jobs:
           git commit -m "Scores: $(date -u '+%Y-%m-%d %H:%M UTC')"
           git pull --rebase --autostash
           git push
+
+      # After the commit, so fresh scores are published either way, but a
+      # failed source still fails the run.
+      - name: Fail if a source failed
+        if: steps.season.outputs.offseason != 'true'
+        run: python -m props validate data/v1

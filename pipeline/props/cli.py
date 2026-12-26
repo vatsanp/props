@@ -50,6 +50,10 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     validate_cmd = sub.add_parser("validate", help="check a built directory")
     validate_cmd.add_argument("out", nargs="?", default=DEFAULT_OUT)
+    validate_cmd.add_argument(
+        "--allow-failed-sources", action="store_true",
+        help="warn, not fail, on sources a partial build marked failed",
+    )
 
     week_cmd = sub.add_parser("week", help="this week's games")
     week_cmd.add_argument("--week", type=int)
@@ -187,7 +191,7 @@ def _build(args) -> int:
 def _validate(args) -> int:
     from .validate import main as validate_main
 
-    return validate_main(args.out)
+    return validate_main(args.out, allow_failed_sources=args.allow_failed_sources)
 
 
 def _week(args) -> int:

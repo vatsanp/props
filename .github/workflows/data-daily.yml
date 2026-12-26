@@ -29,11 +29,14 @@ jobs:
       - name: Install
         run: pip install -e ./pipeline
 
+      # --allow-partial: a source that fails keeps its last published file and
+      # everything else still ships (TeamRankings walling itself off once froze
+      # every payload for a day). The run still goes red: see the last step.
       - name: Build
-        run: python -m props build --out data/v1 --cache .cache
+        run: python -m props build --out data/v1 --cache .cache --allow-partial
 
       - name: Validate
-        run: python -m props validate data/v1
+        run: python -m props validate data/v1 --allow-failed-sources
 
       - name: Commit if anything changed
         run: |
@@ -47,6 +50,11 @@ jobs:
           git commit -m "Data: $(date -u '+%Y-%m-%d %H:%M UTC')"
           git pull --rebase --autostash
           git push
+
+      # After the commit, so fresh data is published either way, but a failed
+      # source still fails the run (strict validation) and opens the issue below.
+      - name: Fail if a source failed
+        run: python -m props validate data/v1
 
       # The raw HTML is what you need to see when a scrape breaks, and it is
       # gone by the time you look at the site by hand.

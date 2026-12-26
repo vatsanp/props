@@ -27,8 +27,13 @@ class ValidationError(RuntimeError):
     pass
 
 
-def validate(out_dir: str) -> List[str]:
-    """Returns a list of problems; empty means the build is publishable."""
+def validate(out_dir: str, allow_failed_sources: bool = False) -> List[str]:
+    """Returns a list of problems; empty means the build is publishable.
+
+    A source the manifest marks failed is a problem unless allow_failed_sources:
+    a partial build (--allow-partial) keeps that source's last published file,
+    and the payload checks above still vouch for every file on disk.
+    """
     out = pathlib.Path(out_dir)
     problems: List[str] = []
 
@@ -49,11 +54,18 @@ def validate(out_dir: str) -> List[str]:
     _check_lines(out, problems)
     _check_results(out, problems)
 
-    for name, entry in (manifest.get("sources") or {}).items():
-        if not entry.get("ok"):
-            problems.append(f"source {name} failed: {entry.get('error')}")
+    if not allow_failed_sources:
+        problems.extend(failed_sources(manifest))
 
     return problems
+
+
+def failed_sources(manifest: dict) -> List[str]:
+    return [
+        f"source {name} failed: {entry.get('error')}"
+        for name, entry in (manifest.get("sources") or {}).items()
+        if not entry.get("ok")
+    ]
 
 
 def _load(path: pathlib.Path, problems: List[str]):
@@ -434,8 +446,13 @@ def _check_results(out: pathlib.Path, problems: List[str]) -> None:
                     problems.append(f"{where}: snapshot taken after kickoff")
 
 
-def main(out_dir: str) -> int:
-    problems = validate(out_dir)
+def main(out_dir: str, allow_failed_sources: bool = False) -> int:
+    problems = validate(out_dir, allow_failed_sources=allow_failed_sources)
+    if allow_failed_sources:
+        manifest_path = pathlib.Path(out_dir) / "manifest.json"
+        if manifest_path.exists():
+            for warning in failed_sources(json.loads(manifest_path.read_text())):
+                print(f"warning: {warning} (kept its last published file)")
     if problems:
         print(f"{len(problems)} problem(s) in {out_dir}:")
         for problem in problems:
