@@ -1,4 +1,5 @@
-"""nflverse datasets: game results, weekly player stats, injuries, rosters.
+"""nflverse datasets: game results, weekly player and team stats, injuries,
+rosters, and first-quarter scores from play-by-play.
 
 One CSV covers 1999 through the current season's full schedule — completed
 games carry scores, future ones do not, so the same file answers "who plays
@@ -12,10 +13,11 @@ build loudly rather than silently producing an empty payload.
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 import pathlib
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from . import http
 
@@ -25,6 +27,9 @@ PLAYER_WEEK_URL = RELEASE + "/stats_player/stats_player_week_{season}.csv"
 INJURIES_URL = RELEASE + "/injuries/injuries_{season}.csv"
 ROSTERS_URL = RELEASE + "/weekly_rosters/roster_weekly_{season}.csv"
 SNAP_COUNTS_URL = RELEASE + "/snap_counts/snap_counts_{season}.csv"
+TEAM_WEEK_URL = RELEASE + "/stats_team/stats_team_week_{season}.csv"
+#: 15-20 MB gzipped a season; only five columns are kept (see fetch_q1_scores).
+PBP_URL = RELEASE + "/pbp/play_by_play_{season}.csv.gz"
 #: ffverse's expected-points model, built on nflverse play-by-play: what each
 #: player's carries and targets were worth given where they happened.
 EXPECTED_POINTS_URL = (
@@ -160,6 +165,93 @@ def fetch_expected_points(
             num(row.get("rec_touchdown_exp", "")),
         )
     return out
+
+
+TEAM_WEEK_COLUMNS = [
+    "game_id", "team", "opponent_team", "season_type", "week",
+    "passing_yards", "sack_yards_lost", "passing_tds", "passing_interceptions",
+    "sacks_suffered", "rushing_yards", "rushing_tds", "def_tds",
+    "fumble_recovery_tds", "fg_made", "fg_att",
+]
+
+
+def fetch_team_weeks(season: int, cache_dir: Optional[str] = ".cache", sess=None) -> List[dict]:
+    """Per-team, per-game totals (REG and POST), one row per team per game."""
+    sess = sess or http.session()
+    url = TEAM_WEEK_URL.format(season=season)
+    text = _fetch_cached(sess, url, cache_dir, f"team_week_{season}.csv")
+    rows = _rows(text)
+    _require_columns(rows, TEAM_WEEK_COLUMNS, f"stats_team_week_{season}.csv")
+    return rows
+
+
+PBP_COLUMNS = ["game_id", "qtr", "home_team", "total_home_score", "total_away_score"]
+
+
+def fetch_q1_scores(
+    season: int, cache_dir: Optional[str] = ".cache", sess=None
+) -> Dict[str, Tuple[float, float]]:
+    """game_id -> (home, away) points at the end of the first quarter."""
+    sess = sess or http.session()
+    url = PBP_URL.format(season=season)
+    raw = _fetch_cached_bytes(sess, url, cache_dir, f"pbp_{season}.csv.gz")
+    return parse_q1_scores(raw, f"play_by_play_{season}.csv.gz")
+
+
+def parse_q1_scores(raw: bytes, what: str = "play-by-play") -> Dict[str, Tuple[float, float]]:
+    """The running score on a game's last first-quarter play. Streamed: the
+    file has ~370 columns and only five matter."""
+    out: Dict[str, Tuple[float, float]] = {}
+    with gzip.open(io.BytesIO(raw), "rt", newline="") as fh:
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if header is None:
+            raise DatasetError(f"{what}: no rows")
+        index = {column: i for i, column in enumerate(header)}
+        missing = [column for column in PBP_COLUMNS if column not in index]
+        if missing:
+            raise DatasetError(f"{what}: missing columns {missing} — the schema moved")
+        game, qtr = index["game_id"], index["qtr"]
+        home, away = index["total_home_score"], index["total_away_score"]
+        for row in reader:
+            if row[qtr] != "1":
+                continue
+            home_score, away_score = as_float(row[home]), as_float(row[away])
+            if home_score is None or away_score is None:
+                continue
+            out[row[game]] = (home_score, away_score)
+    return out
+
+
+def _fetch_cached_bytes(sess, url: str, cache_dir: Optional[str], name: str) -> bytes:
+    """_fetch_cached for binary files (the gzipped play-by-play)."""
+    if not cache_dir:
+        return http.get_bytes(sess, url)
+
+    directory = pathlib.Path(cache_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    body = directory / name
+    meta = directory / f"{name}.etag.json"
+
+    headers = {}
+    if body.exists() and meta.exists():
+        try:
+            etag = json.loads(meta.read_text()).get("etag")
+            if etag:
+                headers["If-None-Match"] = etag
+        except json.JSONDecodeError:
+            pass
+
+    response = sess.get(url, headers=headers, timeout=http.TIMEOUT * 3)
+    if response.status_code == 304 and body.exists():
+        return body.read_bytes()
+    if response.status_code != 200:
+        raise http.FetchError(f"GET {url} returned {response.status_code}")
+
+    body.write_bytes(response.content)
+    if response.headers.get("ETag"):
+        meta.write_text(json.dumps({"etag": response.headers["ETag"]}))
+    return response.content
 
 
 def _fetch_cached(sess, url: str, cache_dir: Optional[str], name: str) -> str:

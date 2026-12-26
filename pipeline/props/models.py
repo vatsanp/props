@@ -11,7 +11,7 @@ class TeamStat:
     """One team's row in one stat table."""
 
     team: str                    # canonical id
-    rank: int                    # TeamRankings rank; 1 is always best
+    rank: int                    # 1 is always best, ties share a rank
     tied: bool                   # another team shares this rank
     pct: float                   # 1.0 = best, 0.0 = worst, for percentile mode
     season: Optional[float]      # season-to-date average
@@ -25,10 +25,10 @@ class TeamStat:
 
 @dataclass(frozen=True)
 class StatTable:
-    """One scraped stat, all 32 teams."""
+    """One stat, all 32 teams."""
 
     stat_id: str
-    season: int                  # parsed from the header, never assumed
+    season: int                  # the season the values cover
     prev_season_year: int
     teams: Dict[str, TeamStat]
 

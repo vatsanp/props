@@ -1,4 +1,8 @@
-"""Assemble a StatSet from scraped tables or from the legacy CSV archives."""
+"""Assemble a StatSet from built tables or from the legacy CSV archives.
+
+The live tables come from nflverse (transform/teamstats.py). The archives are
+CSVs the original TeamRankings scraper wrote, read for history and fixtures.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +13,26 @@ from typing import Dict, Optional
 from .. import teams as registry
 from ..config import BY_LABEL, STATS
 from ..models import StatSet, StatTable, TeamStat
-from ..sources.teamrankings import MISSING_VALUES, _rank_by_value
+
+#: How the archived TeamRankings CSVs spell "no value yet" (e.g. no home game).
+MISSING_VALUES = {"--", "", "-", "N/A", "n/a"}
+
+
+def _rank_by_value(values: Dict[str, Optional[float]], higher_is_better: bool) -> Dict[str, int]:
+    """Competition ranking (1,1,3); None values are left unranked."""
+    present = {team: value for team, value in values.items() if value is not None}
+    ordered = sorted(present.items(), key=lambda kv: kv[1], reverse=higher_is_better)
+    ranks: Dict[str, int] = {}
+    previous_value = None
+    previous_rank = 0
+    for index, (team, value) in enumerate(ordered, start=1):
+        if value == previous_value:
+            ranks[team] = previous_rank
+        else:
+            ranks[team] = index
+            previous_rank = index
+            previous_value = value
+    return ranks
 
 
 def from_tables(tables: Dict[str, StatTable]) -> StatSet:

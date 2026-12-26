@@ -73,9 +73,9 @@ the terminal and compares tuning.
 ## How it fits together
 
 ```
-teamrankings.com  ─┐
-nflverse games.csv ├─► Python pipeline ─► data/v1/*.json ─► git ─┐
-nflverse players   ┘     (GitHub Actions)                        │
+nflverse team stats ─┐
+nflverse games.csv  ├─► Python pipeline ─► data/v1/*.json ─► git ─┐
+nflverse players    ┘     (GitHub Actions)                        │
                                                                  ▼
                               Expo app ◄── KV ◄── Cloudflare Worker
                                                    (sync every 15 min,
@@ -95,8 +95,8 @@ on the phone, not on a server, because the thresholds are user settings.
 
 | Path | What it is |
 |---|---|
-| `pipeline/props/` | the pipeline: scraping, transforms, the recommender, the CLI |
-| `pipeline/tests/` | 1242 tests, including golden parity against the original script |
+| `pipeline/props/` | the pipeline: sources, transforms, the recommender, the CLI |
+| `pipeline/tests/` | 1329 tests, including golden parity against the original script |
 | `data/v1/` | generated payloads, committed and served to the app |
 | `worker/` | the Cloudflare Worker that serves those payloads from KV |
 | `app/` | the Expo app: Props, This Week, Compare, Teams, plus matchup and team screens |
@@ -204,23 +204,27 @@ python -m props codegen --ts app/src/domain
 ```
 
 `pipeline/tools/gen_teams.py` regenerates `teams.json` from ESPN and
-TeamRankings when a team relocates or rebrands.
+TeamRankings when a team relocates or rebrands (TeamRankings' pages are behind
+a bot challenge since December 2026, so expect to fill that part in by hand).
 
 ## Things worth knowing before changing anything
 
-- **`softness_rank` 1 means a defense allows the *most*.** TeamRankings' rank 1
+- **`softness_rank` 1 means a defense allows the *most*.** A team stat's rank 1
   means the opposite — best. Mixing them up inverts every recommendation, so the
   two are deliberately never called the same thing.
 - **The mismatch rule iterates all 20 stats and keeps all 20.** "Passing Yards
   Per Game" compares team 1's offense to team 2's defense; the mirror compares
   team 1's defense to team 2's offense. Those are different matchups. Do not
   deduplicate them.
-- **`--` cells carry `data-sort="0"`.** On TeamRankings a team with no home game
-  yet renders `--` in the Home column, and the sort attribute says `0`. The text
-  has to be checked first, or "hasn't played at home" becomes "scored zero".
-- **Season columns rename themselves every year.** The header is literally
-  `2026`. It is parsed, never assumed, which is what retired the annual
-  hand-edit.
+- **Team stats reproduce TeamRankings' definitions exactly.** They were scraped
+  from TeamRankings until it went behind a bot challenge in December 2026, and
+  are computed from nflverse now (`pipeline/props/transform/teamstats.py`).
+  Checked against TeamRankings' last snapshot, every value and rank matched.
+  Four definitions are easy to get wrong: passing yards are net of sack yards;
+  a defense's sacks are its opponents' sacks suffered (not `def_sacks`);
+  defensive TDs include fumble-return TDs; and a neutral-site game counts as
+  away for both teams. A season includes its playoff games. Ranks use last
+  season until every team has played this one.
 - **Defense-vs-position is blended with last season** by games played, because
   one September game moves a defense twenty ranks. Player usage is *not*
   blended: a player may have changed teams or lost his job, and last year's
@@ -237,9 +241,9 @@ TeamRankings when a team relocates or rebrands.
 
 ## Data sources
 
-- [TeamRankings](https://www.teamrankings.com/nfl/) — the 20 team stat tables.
 - [nflverse](https://github.com/nflverse) — game results and schedule
-  (`nfldata/games.csv`), weekly player stats, injury reports, and weekly
+  (`nfldata/games.csv`), weekly player and team stats (the 20 team stat
+  tables), play-by-play (first-quarter scores), injury reports, and weekly
   rosters (for injured reserve). CC-BY 4.0.
 - [ESPN](https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard) —
   team metadata, and live scores if that gets wired up.
@@ -251,4 +255,6 @@ no claim of ownership over any of this data.
 
 The original scraper was a vendored copy of
 [TeamRankingsWebScraper](https://github.com/tymiguel/TeamRankingsWebScraper) by
-Tyler Miguel (MIT). It has been replaced by `pipeline/props/sources/teamrankings.py`.
+Tyler Miguel (MIT). It was replaced by a stricter TeamRankings scraper, and
+that, in December 2026, by team stats computed from nflverse; the 20 stats and
+their definitions are still TeamRankings'.

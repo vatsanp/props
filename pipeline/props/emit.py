@@ -1,7 +1,7 @@
 """Serialize payloads for the app, and write them only when they change.
 
 Content hashes are computed over the payload with `generated_at` removed, so a
-run that scrapes identical numbers rewrites nothing and the cron job produces
+run that builds identical numbers rewrites nothing and the cron job produces
 no empty commit.
 """
 
@@ -80,7 +80,7 @@ def _stat_payload(table: StatTable) -> Dict[str, Any]:
         "phrase": definition.phrase,
         "mirror": definition.mirror,
         "higher_is_better": definition.higher_is_better,
-        "source": definition.url,
+        "source": definition.source,
         "max_rank": table.max_rank,
         "teams": {
             team_id: {

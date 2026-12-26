@@ -3,7 +3,7 @@
     props show KC DAL              # the original two-team mismatch view
     props show BUF                 # one team's 20 stats
     props show KC DAL --from-csv archive/csv/2025
-    props scrape --out data/v1/stats.json
+    props team-stats --out data/v1/stats.json
 
 No path is hardcoded; `--out` defaults to $PROPS_OUT or ./data/v1.
 """
@@ -36,16 +36,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     show.add_argument("--elite", type=int, default=ELITE_RANK)
     show.add_argument("--weak", type=int, default=WEAK_RANK)
 
-    scrape = sub.add_parser("scrape", help="fetch the 20 stat tables")
-    scrape.add_argument("--out", default=None, help="write stats.json here")
-    scrape.add_argument("--cache", default=".cache/raw")
-    scrape.add_argument("--no-pause", action="store_true")
+    team_stats = sub.add_parser("team-stats", help="build the 20 team stat tables from nflverse")
+    team_stats.add_argument("--out", default=None, help="write stats.json here")
+    team_stats.add_argument("--cache", default=".cache")
 
     build_cmd = sub.add_parser("build", help="build every payload for the app")
     build_cmd.add_argument("--out", default=DEFAULT_OUT)
     build_cmd.add_argument("--only", help="comma separated: stats,schedule,records,h2h,dvp,usage,props")
     build_cmd.add_argument("--allow-partial", action="store_true")
-    build_cmd.add_argument("--no-scrape", action="store_true", help="skip TeamRankings")
+    build_cmd.add_argument("--no-team-stats", action="store_true", help="skip the team stat tables")
     build_cmd.add_argument("--cache", default=".cache")
 
     validate_cmd = sub.add_parser("validate", help="check a built directory")
@@ -93,7 +92,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 def _dispatch(args) -> int:
     handlers = {
         "show": _show,
-        "scrape": _scrape,
+        "team-stats": _team_stats,
         "build": _build,
         "validate": _validate,
         "week": _week,
@@ -116,7 +115,7 @@ def _read(out_dir: str, name: str) -> dict:
 
 
 def _load_stats(args):
-    from .transform.stats import from_csv_dir, from_tables
+    from .transform.stats import from_csv_dir
 
     if getattr(args, "from_csv", None):
         return from_csv_dir(args.from_csv)
@@ -131,9 +130,12 @@ def _load_stats(args):
 
         return stats_from_json(json.loads(default_json.read_text()))
 
-    from .sources.teamrankings import fetch_all
+    from . import season as season_module
+    from .build import team_stat_set
+    from .sources import nflverse
 
-    return from_tables(fetch_all())
+    games = nflverse.fetch_games()
+    return team_stat_set(games, season_module.current(games).season, ".cache")[0]
 
 
 def _show(args) -> int:
@@ -156,13 +158,14 @@ def _show(args) -> int:
     return 0
 
 
-def _scrape(args) -> int:
+def _team_stats(args) -> int:
+    from . import season as season_module
+    from .build import team_stat_set
     from .emit import stats_payload, write_json
-    from .sources.teamrankings import fetch_all
-    from .transform.stats import from_tables
+    from .sources import nflverse
 
-    tables = fetch_all(cache_dir=args.cache, pause=not args.no_pause)
-    stats = from_tables(tables)
+    games = nflverse.fetch_games(cache_dir=args.cache)
+    stats, _ = team_stat_set(games, season_module.current(games).season, args.cache)
     out = args.out or str(pathlib.Path(DEFAULT_OUT) / "stats.json")
     write_json(out, stats_payload(stats))
     print(f"wrote {out}: {len(stats.tables)} stats, season {stats.season}")
@@ -178,7 +181,7 @@ def _build(args) -> int:
         only=only,
         allow_partial=args.allow_partial,
         cache_dir=args.cache,
-        scrape=not args.no_scrape,
+        team_stats=not args.no_team_stats,
     )
     changed = [name for name, did in result["written"].items() if did]
     print(f"{result['state'].label}")

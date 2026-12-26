@@ -4,8 +4,8 @@ on:
   push:
   pull_request:
   schedule:
-    # Weekly canary: runs the real scrape against the live site so upstream
-    # markup changes surface here rather than in a failed data commit.
+    # Weekly canary: runs a real build against the live sources so upstream
+    # schema changes surface here rather than in a failed data commit.
     - cron: "0 15 * * 1"
 
 jobs:
@@ -84,7 +84,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ./pipeline
-      - name: Live scrape still parses
+      - name: Live sources still build
         run: python -m props build --out /tmp/contract --cache /tmp/cache
       - name: Live payloads still validate
         run: python -m props validate /tmp/contract

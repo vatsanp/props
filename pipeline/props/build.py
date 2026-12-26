@@ -23,7 +23,7 @@ from .emit import SCHEMA_VERSION, content_hash, now, stats_payload, write_json
 from .sources import http, nflverse, weather as weather_source
 from .transform import dvp as dvp_module
 from .transform import gamelog, headtohead, props as props_module, records, schedule
-from .transform import stats as stats_transform
+from .transform import teamstats
 from .transform import usage as usage_module
 
 ARTIFACTS = ("stats", "schedule", "records", "h2h", "dvp", "usage", "props")
@@ -38,7 +38,7 @@ def build(
     only: Optional[List[str]] = None,
     allow_partial: bool = False,
     cache_dir: str = ".cache",
-    scrape: bool = True,
+    team_stats: bool = True,
 ) -> dict:
     wanted = set(only or ARTIFACTS)
     unknown = wanted - set(ARTIFACTS)
@@ -83,18 +83,19 @@ def build(
                 _wrap({"team": team, "since": built["summary"]["since"], "opponents": opponents}),
             )
 
-    # --- TeamRankings
-    if "stats" in wanted and scrape:
+    # --- team stats, from nflverse (TeamRankings until it went behind a bot
+    # challenge): this season and last, so every table has its prior column.
+    if "stats" in wanted and team_stats:
         try:
-            from .sources.teamrankings import fetch_all
-
-            tables = fetch_all(cache_dir=str(pathlib.Path(cache_dir) / "raw"))
-            stat_set = stats_transform.from_tables(tables)
+            stat_set, counts = team_stat_set(games, state.season, cache_dir)
             written["stats.json"] = write_json(out / "stats.json", stats_payload(stat_set))
-            record_source("teamrankings", True, stats=len(tables), season=stat_set.season)
+            record_source(
+                "nflverse_team_stats", True, stats=len(stat_set.tables),
+                season=stat_set.season, **counts,
+            )
         except Exception as exc:  # noqa: BLE001 - reported, then re-raised below
-            record_source("teamrankings", False, error=f"{type(exc).__name__}: {exc}")
-            failures.append(f"teamrankings: {exc}")
+            record_source("nflverse_team_stats", False, error=f"{type(exc).__name__}: {exc}")
+            failures.append(f"nflverse team stats: {exc}")
             traceback.print_exc()
 
     # --- player-level data for the props engine
@@ -166,6 +167,15 @@ def build(
     if failures and not allow_partial:
         raise BuildError("; ".join(failures))
     return {"state": state, "written": written, "failures": failures}
+
+
+def team_stat_set(games: List[dict], season: int, cache_dir: Optional[str]):
+    """The 20 stat tables for `season`, with last season as the prior column.
+    Returns (StatSet, counts for the manifest)."""
+    weeks = {year: nflverse.fetch_team_weeks(year, cache_dir=cache_dir) for year in (season, season - 1)}
+    q1 = {year: nflverse.fetch_q1_scores(year, cache_dir=cache_dir) for year in (season, season - 1)}
+    stat_set = teamstats.build(games, weeks[season], weeks[season - 1], q1[season], q1[season - 1], season)
+    return stat_set, {"team_games": len(weeks[season]), "q1_games": len(q1[season])}
 
 
 def _expected_points(season, cache_dir, record_source, name="ffopportunity") -> dict:
