@@ -5,6 +5,10 @@ import { join } from 'node:path';
 
 import {
   basisSummary,
+  formatChance,
+  formatLine,
+  formatPrice,
+  profitPer100,
   lineupNote,
   lineupPhrase,
   outlierNote,
@@ -205,6 +209,18 @@ if (new Date('2026-09-25T00:15:00Z').getTimezoneOffset() >= 240) {
   assert.equal(localDayKey('2026-09-28T00:20:00Z'), '2026-09-27'); // SNF, Sunday
   assert.equal(localDayKey('2026-09-29T00:15:00Z'), '2026-09-28'); // MNF, Monday
 }
+
+// Game lines: prices, team lines and what $100 pays.
+assert.equal(formatPrice(150), '+150');
+assert.equal(formatPrice(-110), '−110');
+assert.equal(formatLine(-6.5), '−6.5');
+assert.equal(formatLine(2.5), '+2.5');
+assert.equal(formatLine(7), '+7');
+assert.equal(formatLine(0), 'PK');
+assert.equal(profitPer100(-300), 33);
+assert.equal(profitPer100(250), 250);
+assert.equal(profitPer100(-110), 91);
+assert.equal(formatChance(0.7134), '71%');
 
 // Nothing in the real data ends up longer than the row can hold.
 const DATA = join(import.meta.dirname, '..', '..', '..', 'data', 'v1', 'props.json');

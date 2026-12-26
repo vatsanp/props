@@ -246,3 +246,29 @@ export function projectionSteps(card: {
   return steps;
 }
 
+
+/** American odds as printed: "+150", "−110" (a true minus sign). */
+export function formatPrice(price: number): string {
+  return price > 0 ? `+${Math.round(price)}` : `−${Math.abs(Math.round(price))}`;
+}
+
+/** A team's line: "−6.5", "+2.5", "PK". */
+export function formatLine(line: number): string {
+  if (line === 0) return 'PK';
+  return line > 0 ? `+${trimHalf(line)}` : `−${trimHalf(-line)}`;
+}
+
+/** Profit on a $100 stake at an American price: −300 → 33, +250 → 250. */
+export function profitPer100(price: number): number {
+  return Math.round(price > 0 ? price : 10000 / -price);
+}
+
+/** "71%". */
+export function formatChance(p: number): string {
+  return `${Math.round(p * 100)}%`;
+}
+
+/** 7 → "7", 6.5 → "6.5", 28.25 → "28.25": lines keep their halves and quarters. */
+function trimHalf(value: number): string {
+  return String(Math.round(value * 100) / 100);
+}

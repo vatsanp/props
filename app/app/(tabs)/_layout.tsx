@@ -46,10 +46,10 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="compare"
+        name="lines"
         options={{
-          title: 'Compare',
-          tabBarIcon: ({ color }) => <Glyph label="⇄" color={color} />,
+          title: 'Lines',
+          tabBarIcon: ({ color }) => <Glyph label="±" color={color} size={20} />,
         }}
       />
       <Tabs.Screen

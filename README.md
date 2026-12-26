@@ -57,6 +57,19 @@ else his average), and every game: opponent, result, stats, snap share, and
 the games he missed. A prop's **Player profile** button opens it with that
 prop and line picked. The data is players.json, written compact (about 70 KB
 gzipped) and rebuilt on game days, so a game shows up once it is scored.
+Explore also holds **Compare**: any two teams' stat edges, as `python main.py
+KC DAL` used to print.
+
+The **Lines** tab covers moneylines, spreads, totals and team totals
+(gamelines.json, from nflverse's lines). A backtest over 2,989 games
+(`pipeline/tools/backtest_games.py`: fit 2016–23, chosen on 2024–25, confirmed
+on 2026) found nothing that beat the closing line. Team ratings from
+play-by-play EPA, starting QBs, injured starters, rest and weather all lost to
+it. So the tab shows what holds up: each team's chance to win from the
+moneyline with the vig removed (favorites won about as often as priced),
+spreads and totals as the coin flips they are, and 6-point teaser legs that
+cross 3 and 7 (76% over 747 legs; worth it at −120 or better). The model's own
+line and what moves it appear as context only, never as a pick.
 
 The row shows the book with the best EV. EV moves the score by up to 20 points
 and also caps it: a bet with no edge at its price tops out at 80, however good
@@ -96,10 +109,10 @@ on the phone, not on a server, because the thresholds are user settings.
 | Path | What it is |
 |---|---|
 | `pipeline/props/` | the pipeline: sources, transforms, the recommender, the CLI |
-| `pipeline/tests/` | 1329 tests, including golden parity against the original script |
+| `pipeline/tests/` | 1348 tests, including golden parity against the original script |
 | `data/v1/` | generated payloads, committed and served to the app |
 | `worker/` | the Cloudflare Worker that serves those payloads from KV |
-| `app/` | the Expo app: Props, This Week, Compare, Teams, plus matchup and team screens |
+| `app/` | the Expo app: Props, This Week, Lines, Explore (players, teams, compare), plus matchup and team screens |
 | `archive/csv/` | the original CSV archives, 2024-2026 |
 
 ## Using it from the terminal
@@ -243,7 +256,8 @@ a bot challenge since December 2026, so expect to fill that part in by hand).
 
 - [nflverse](https://github.com/nflverse) — game results and schedule
   (`nfldata/games.csv`), weekly player and team stats (the 20 team stat
-  tables), play-by-play (first-quarter scores), injury reports, and weekly
+  tables), play-by-play (first-quarter scores, team EPA ratings and QB value),
+  betting lines (in games.csv), injury reports, snap counts, and weekly
   rosters (for injured reserve). CC-BY 4.0.
 - [ESPN](https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard) —
   team metadata, and live scores if that gets wired up.

@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 import { ODDS_BASE, getJson } from './client';
 import {
   dvpSchema,
+  gameLinesSchema,
   h2hSummarySchema,
   h2hTeamSchema,
   manifestSchema,
@@ -18,6 +19,7 @@ import {
   usageSchema,
   playersSchema,
   type Dvp,
+  type GameLines,
   type H2HSummary,
   type H2HTeam,
   type Manifest,
@@ -75,6 +77,7 @@ export const useSchedule = () => useVersioned<Schedule>('schedule.json', schedul
 export const useRecords = () => useVersioned<Records>('records.json', recordsSchema);
 export const useH2HSummary = () => useVersioned<H2HSummary>('h2h.json', h2hSummarySchema);
 export const useProps = () => useVersioned<PropsPayload>('props.json', propsSchema);
+export const useGameLines = () => useVersioned<GameLines>('gamelines.json', gameLinesSchema);
 
 // Only the detail screen needs these, so they are not fetched on open.
 export const useDvp = () => useVersioned<Dvp>('dvp.json', dvpSchema);

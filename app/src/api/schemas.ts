@@ -506,6 +506,91 @@ export const usageSchema = z.object({
   ),
 });
 
+/**
+ * Game lines (pipeline/props/transform/gamelines.py): this week's market with
+ * the vig removed, the 6-point teaser legs, and the model's own line with what
+ * moves it. The model is context, not a pick: it did not beat closing lines.
+ */
+const factorSchema = z.object({ label: z.string(), points: z.number() });
+const injuredSchema = z.object({
+  name: z.string(),
+  position: z.string(),
+  unit: z.string(),
+  status: z.string(),
+});
+const gameQbSchema = z.object({
+  id: z.string().nullable(),
+  name: z.string().nullable(),
+  vs_usual: z.number(),
+  points: z.number(),
+});
+const hitSchema = z.object({ won: z.number(), legs: z.number(), hit_rate: z.number() });
+const sideHitSchema = z.object({
+  games: z.number(),
+  mae_market: z.number(),
+  mae_model: z.number(),
+  mae_market_2026: z.number(),
+  mae_model_2026: z.number(),
+  model_side_hit: z.record(z.string(), z.number()),
+});
+
+export const gameLineSchema = z.object({
+  id: z.string(),
+  kickoff: z.string().nullable(),
+  status: z.string().nullable(),
+  home: z.string(),
+  away: z.string(),
+  neutral: z.boolean(),
+  home_score: nullableNumber,
+  away_score: nullableNumber,
+  market: z.object({
+    spread: nullableNumber,
+    total: nullableNumber,
+    home_ml: nullableNumber,
+    away_ml: nullableNumber,
+    home_spread_odds: nullableNumber,
+    away_spread_odds: nullableNumber,
+    over_odds: nullableNumber,
+    under_odds: nullableNumber,
+    home_team_total: nullableNumber,
+    away_team_total: nullableNumber,
+  }),
+  chances: z.object({
+    home_win: nullableNumber,
+    away_win: nullableNumber,
+    home_cover: nullableNumber,
+    away_cover: nullableNumber,
+    over: nullableNumber,
+    under: nullableNumber,
+  }),
+  teaser: z.object({ team: z.string(), line: z.number(), from: z.number() }).nullable(),
+  model: z.object({
+    spread: z.number(),
+    total: z.number(),
+    home_points: z.number(),
+    away_points: z.number(),
+    spread_factors: z.array(factorSchema),
+    total_factors: z.array(factorSchema),
+  }),
+  qbs: z.object({ home: gameQbSchema, away: gameQbSchema }),
+  injuries: z.object({ home: z.array(injuredSchema), away: z.array(injuredSchema) }),
+  weather: z.object({ outdoor: z.boolean(), wind_mph: nullableNumber, temp_f: nullableNumber }),
+});
+
+export const gameLinesSchema = z.object({
+  season: z.number(),
+  week: z.number().nullable(),
+  teaser: z.object({
+    points: z.number(),
+    legs: z.number(),
+    hit_rate: z.number(),
+    by_period: z.record(z.string(), hitSchema),
+    breakeven: z.record(z.string(), z.number()),
+  }),
+  backtest: z.object({ margin: sideHitSchema, total: sideHitSchema }),
+  games: z.array(gameLineSchema),
+});
+
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GameLog = z.infer<typeof gameLogSchema>;
 export type GameLogGame = z.infer<typeof gameLogGameSchema>;
@@ -532,3 +617,5 @@ export type OddsEvent = Odds['events'][string];
 export type Quote = z.infer<typeof quoteSchema>;
 export type Recommendation = z.infer<typeof recommendationSchema>;
 export type TeamStat = z.infer<typeof teamStatSchema>;
+export type GameLines = z.infer<typeof gameLinesSchema>;
+export type GameLine = z.infer<typeof gameLineSchema>;

@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
+  gameLinesSchema,
   h2hSummarySchema,
   h2hTeamSchema,
   manifestSchema,
@@ -53,11 +54,12 @@ for (const [name, schema] of files) {
   }
 }
 
-// The track record and the player profiles each appear with the first build
+// The track record, the player profiles and the game lines each appear with the first build
 // after they shipped, so they are checked only when present.
 for (const [name, schema] of [
   ['results.json', resultsSchema],
   ['players.json', playersSchema],
+  ['gamelines.json', gameLinesSchema],
 ] as const) {
   const path = join(DATA, name);
   if (existsSync(path)) {

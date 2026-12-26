@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 
 import {
+  useGameLines,
   useH2HSummary,
   useH2HTeam,
   useProps,
@@ -11,6 +12,7 @@ import {
 } from '../../src/api/queries';
 import { Card, Chip, Empty, Loading, SectionTitle } from '../../src/components/common';
 import { trim as format } from '../../src/format';
+import { GameLineDetail } from '../../src/components/GameLines';
 import { PropRow } from '../../src/components/PropRow';
 import { byLiveScore, useLiveCards } from '../../src/useLines';
 import { findEdges, summarize, type Edge } from '../../src/domain/mismatch';
@@ -19,12 +21,16 @@ import { useSettings } from '../../src/settings';
 import { team as lookupTeam } from '../../src/domain/teams';
 import { rankTone, useTheme } from '../../src/theme';
 
-type Tab = 'props' | 'edges' | 'h2h' | 'stats';
+type Tab = 'props' | 'lines' | 'edges' | 'h2h' | 'stats';
+const TABS: Tab[] = ['props', 'lines', 'edges', 'h2h', 'stats'];
 
 export default function MatchupScreen() {
   const theme = useTheme();
-  const { gameId } = useLocalSearchParams<{ gameId: string }>();
-  const [tab, setTab] = useState<Tab>('props');
+  const { gameId, tab: initialTab } = useLocalSearchParams<{ gameId: string; tab?: string }>();
+  // The Lines tab opens a game here with ?tab=lines.
+  const [tab, setTab] = useState<Tab>(
+    TABS.includes(initialTab as Tab) ? (initialTab as Tab) : 'props',
+  );
 
   const schedule = useSchedule();
   const picks = useProps();
@@ -84,7 +90,7 @@ export default function MatchupScreen() {
             paddingVertical: 8,
           }}
         >
-          {(['props', 'edges', 'h2h', 'stats'] as Tab[]).map((name) => (
+          {TABS.map((name) => (
             <Pressable
               key={name}
               onPress={() => setTab(name)}
@@ -105,7 +111,7 @@ export default function MatchupScreen() {
                   fontSize: 13,
                 }}
               >
-                {{ props: 'Props', edges: 'Edges', h2h: 'H2H', stats: 'Stats' }[name]}
+                {{ props: 'Props', lines: 'Lines', edges: 'Edges', h2h: 'H2H', stats: 'Stats' }[name]}
               </Text>
             </Pressable>
           ))}
@@ -113,6 +119,8 @@ export default function MatchupScreen() {
 
         {tab === 'props' ? (
           <PropsTab gameId={game.id} />
+        ) : tab === 'lines' ? (
+          <LinesTab gameId={game.id} />
         ) : tab === 'edges' ? (
           <EdgesTab away={game.away} home={game.home} stats={stats.data} />
         ) : tab === 'h2h' ? (
@@ -128,6 +136,16 @@ export default function MatchupScreen() {
       </ScrollView>
     </>
   );
+}
+
+function LinesTab({ gameId }: { gameId: string }) {
+  const lines = useGameLines();
+  if (lines.isLoading && !lines.data) return <Loading what="game lines" />;
+  const game = lines.data?.games.find((g) => g.id === gameId);
+  if (!lines.data || !game) {
+    return <Empty title="No lines for this game" detail="Lines are published for this week's games." />;
+  }
+  return <GameLineDetail game={game} payload={lines.data} />;
 }
 
 function PropsTab({ gameId }: { gameId: string }) {

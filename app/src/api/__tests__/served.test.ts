@@ -11,6 +11,7 @@
 import assert from 'node:assert/strict';
 
 import {
+  gameLinesSchema,
   h2hSummarySchema,
   h2hTeamSchema,
   manifestSchema,
@@ -88,6 +89,19 @@ async function main(): Promise<void> {
     }
   } catch (error) {
     fail(`players.json: ${String(error)}`);
+  }
+
+  // Game lines, likewise once published.
+  try {
+    const { body: manifest } = await get('manifest.json');
+    if ((manifest as { files?: Record<string, unknown> }).files?.['gamelines.json']) {
+      const { body } = await get('gamelines.json');
+      const result = gameLinesSchema.safeParse(body);
+      if (!result.success) fail('gamelines.json does not match its schema');
+      else console.log(`  ok  gamelines.json (${result.data.games.length} games)`);
+    }
+  } catch (error) {
+    fail(`gamelines.json: ${String(error)}`);
   }
 
   // Every team's head-to-head file has to resolve; a missing one is a screen

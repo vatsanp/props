@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
-import { useStats } from '../../src/api/queries';
-import { Card, Empty, ErrorNote, Loading, SectionTitle } from '../../src/components/common';
-import { trim as format } from '../../src/format';
-import { findEdges, summarize } from '../../src/domain/mismatch';
-import { STATS } from '../../src/domain/stats';
-import { TEAMS, TEAM_IDS, team as lookupTeam } from '../../src/domain/teams';
-import { useSettings } from '../../src/settings';
-import { rankTone, useTheme } from '../../src/theme';
+import { useStats } from '../api/queries';
+import { Card, Empty, ErrorNote, Loading, SectionTitle } from './common';
+import { trim as format } from '../format';
+import { findEdges, summarize } from '../domain/mismatch';
+import { STATS } from '../domain/stats';
+import { TEAMS, TEAM_IDS, team as lookupTeam } from '../domain/teams';
+import { useSettings } from '../settings';
+import { rankTone, useTheme } from '../theme';
 
 /**
  * Any two teams, whether or not they play each other — the direct successor to
- * `python main.py KC DAL`.
+ * `python main.py KC DAL`. Explore's third segment (it was a tab of its own
+ * until Lines took the slot).
  */
-export default function CompareScreen() {
+export function CompareTeams() {
   const theme = useTheme();
   const stats = useStats();
   const { settings } = useSettings();
