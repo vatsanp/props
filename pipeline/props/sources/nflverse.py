@@ -17,7 +17,8 @@ import gzip
 import io
 import json
 import pathlib
-from typing import Dict, Iterable, List, Optional, Tuple
+from dataclasses import dataclass, field
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from . import http
 
@@ -186,22 +187,57 @@ def fetch_team_weeks(season: int, cache_dir: Optional[str] = ".cache", sess=None
 
 
 PBP_COLUMNS = ["game_id", "qtr", "home_team", "total_home_score", "total_away_score"]
+#: Read when present, for the game model's team and QB aggregates.
+PBP_PLAY_COLUMNS = [
+    "posteam", "defteam", "epa", "success", "pass", "rush", "qb_dropback",
+    "passer_id", "rusher_id", "qb_epa", "wp",
+]
+
+
+@dataclass
+class PbpSummary:
+    """One season of play-by-play, reduced to what the build uses.
+
+    q1:         game_id -> (home, away) points at the end of the first quarter.
+    team_games: (game_id, offense) -> sums over its scrimmage plays (pass or
+                rush, EPA known): plays, epa, success, pass_plays, pass_epa,
+                rush_plays, rush_epa, and the same three restricted to plays
+                with win probability 10-90% (wp_plays, wp_epa, wp_success).
+    qbs:        (game_id, qb id) -> {"team", "dropbacks", "epa"}: qb_epa on his
+                dropbacks (passes, sacks, scrambles).
+    """
+
+    q1: Dict[str, Tuple[float, float]] = field(default_factory=dict)
+    team_games: Dict[Tuple[str, str], Dict[str, float]] = field(default_factory=dict)
+    qbs: Dict[Tuple[str, str], Dict[str, Any]] = field(default_factory=dict)
+
+
+def fetch_pbp(season: int, cache_dir: Optional[str] = ".cache", sess=None) -> PbpSummary:
+    sess = sess or http.session()
+    url = PBP_URL.format(season=season)
+    raw = _fetch_cached_bytes(sess, url, cache_dir, f"pbp_{season}.csv.gz")
+    return parse_pbp(raw, f"play_by_play_{season}.csv.gz")
 
 
 def fetch_q1_scores(
     season: int, cache_dir: Optional[str] = ".cache", sess=None
 ) -> Dict[str, Tuple[float, float]]:
     """game_id -> (home, away) points at the end of the first quarter."""
-    sess = sess or http.session()
-    url = PBP_URL.format(season=season)
-    raw = _fetch_cached_bytes(sess, url, cache_dir, f"pbp_{season}.csv.gz")
-    return parse_q1_scores(raw, f"play_by_play_{season}.csv.gz")
+    return fetch_pbp(season, cache_dir=cache_dir, sess=sess).q1
 
 
 def parse_q1_scores(raw: bytes, what: str = "play-by-play") -> Dict[str, Tuple[float, float]]:
-    """The running score on a game's last first-quarter play. Streamed: the
-    file has ~370 columns and only five matter."""
-    out: Dict[str, Tuple[float, float]] = {}
+    return parse_pbp(raw, what).q1
+
+
+_TEAM_KEYS = ("plays", "epa", "success", "pass_plays", "pass_epa", "rush_plays",
+              "rush_epa", "wp_plays", "wp_epa", "wp_success")
+
+
+def parse_pbp(raw: bytes, what: str = "play-by-play") -> PbpSummary:
+    """Streamed: the file has ~370 columns and a dozen matter. The first-quarter
+    score is the running score on a game's last first-quarter play."""
+    out = PbpSummary()
     with gzip.open(io.BytesIO(raw), "rt", newline="") as fh:
         reader = csv.reader(fh)
         header = next(reader, None)
@@ -211,15 +247,55 @@ def parse_q1_scores(raw: bytes, what: str = "play-by-play") -> Dict[str, Tuple[f
         missing = [column for column in PBP_COLUMNS if column not in index]
         if missing:
             raise DatasetError(f"{what}: missing columns {missing} — the schema moved")
+        plays = all(column in index for column in PBP_PLAY_COLUMNS)
         game, qtr = index["game_id"], index["qtr"]
         home, away = index["total_home_score"], index["total_away_score"]
+        if plays:
+            pos, epa_i, succ = index["posteam"], index["epa"], index["success"]
+            is_pass, is_rush, drop = index["pass"], index["rush"], index["qb_dropback"]
+            passer, rusher, qb_epa, wp_i = index["passer_id"], index["rusher_id"], index["qb_epa"], index["wp"]
         for row in reader:
-            if row[qtr] != "1":
+            if row[qtr] == "1":
+                home_score, away_score = as_float(row[home]), as_float(row[away])
+                if home_score is not None and away_score is not None:
+                    out.q1[row[game]] = (home_score, away_score)
+            if not plays:
                 continue
-            home_score, away_score = as_float(row[home]), as_float(row[away])
-            if home_score is None or away_score is None:
+            passing, rushing = row[is_pass] == "1", row[is_rush] == "1"
+            if not (passing or rushing) or not row[pos]:
                 continue
-            out[row[game]] = (home_score, away_score)
+            epa = as_float(row[epa_i])
+            if epa is None:
+                continue
+            success = as_float(row[succ]) or 0.0
+            key = (row[game], row[pos])
+            agg = out.team_games.get(key)
+            if agg is None:
+                agg = out.team_games[key] = dict.fromkeys(_TEAM_KEYS, 0.0)
+            agg["plays"] += 1
+            agg["epa"] += epa
+            agg["success"] += success
+            if passing:
+                agg["pass_plays"] += 1
+                agg["pass_epa"] += epa
+            else:
+                agg["rush_plays"] += 1
+                agg["rush_epa"] += epa
+            wp = as_float(row[wp_i])
+            if wp is not None and 0.1 <= wp <= 0.9:
+                agg["wp_plays"] += 1
+                agg["wp_epa"] += epa
+                agg["wp_success"] += success
+            if row[drop] == "1":
+                qb = row[passer] or row[rusher]
+                if qb:
+                    qkey = (row[game], qb)
+                    entry = out.qbs.get(qkey)
+                    if entry is None:
+                        entry = out.qbs[qkey] = {"team": row[pos], "dropbacks": 0, "epa": 0.0}
+                    entry["dropbacks"] += 1
+                    value = as_float(row[qb_epa])
+                    entry["epa"] += epa if value is None else value
     return out
 
 

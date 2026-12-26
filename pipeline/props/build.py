@@ -22,6 +22,7 @@ from . import season as season_module
 from .emit import SCHEMA_VERSION, content_hash, now, stats_payload, write_json
 from .sources import http, nflverse, weather as weather_source
 from .transform import dvp as dvp_module
+from .transform import gamelines as gamelines_module
 from .transform import gamelog, headtohead, props as props_module, records, schedule
 from .transform import teamstats
 from .transform import usage as usage_module
@@ -52,6 +53,14 @@ def build(
 
     def record_source(name: str, ok: bool, **extra) -> None:
         sources[name] = {"ok": ok, "fetched_at": now(), **extra}
+
+    # Play-by-play summaries, read once: team stats and the game model share them.
+    pbp: Dict[int, nflverse.PbpSummary] = {}
+
+    def pbp_for(year: int) -> nflverse.PbpSummary:
+        if year not in pbp:
+            pbp[year] = nflverse.fetch_pbp(year, cache_dir=cache_dir)
+        return pbp[year]
 
     # --- nflverse games: the schedule, records and head-to-head all hang off
     # this one file, so a failure here is fatal regardless of --allow-partial.
@@ -87,7 +96,7 @@ def build(
     # challenge): this season and last, so every table has its prior column.
     if "stats" in wanted and team_stats:
         try:
-            stat_set, counts = team_stat_set(games, state.season, cache_dir)
+            stat_set, counts = team_stat_set(games, state.season, cache_dir, pbp_for)
             written["stats.json"] = write_json(out / "stats.json", stats_payload(stat_set))
             record_source(
                 "nflverse_team_stats", True, stats=len(stat_set.tables),
@@ -161,6 +170,18 @@ def build(
             failures.append(f"nflverse players: {exc}")
             traceback.print_exc()
 
+    # --- game lines: this week's market with the vig removed, teaser legs and
+    # the model's own line. Rewritten whenever lines or injuries can move.
+    if wanted & {"schedule", "props"}:
+        try:
+            payload = _game_lines(games, state, schedule_payload, cache_dir, pbp_for)
+            written["gamelines.json"] = write_json(out / "gamelines.json", _wrap(payload))
+            record_source("game_model", True, games=len(payload["games"]))
+        except Exception as exc:  # noqa: BLE001
+            record_source("game_model", False, error=f"{type(exc).__name__}: {exc}")
+            failures.append(f"game model: {exc}")
+            traceback.print_exc()
+
     manifest = _manifest(out, state, sources, written)
     write_json(out / "manifest.json", manifest)
 
@@ -169,13 +190,30 @@ def build(
     return {"state": state, "written": written, "failures": failures}
 
 
-def team_stat_set(games: List[dict], season: int, cache_dir: Optional[str]):
+def team_stat_set(games: List[dict], season: int, cache_dir: Optional[str], pbp_for=None):
     """The 20 stat tables for `season`, with last season as the prior column.
     Returns (StatSet, counts for the manifest)."""
     weeks = {year: nflverse.fetch_team_weeks(year, cache_dir=cache_dir) for year in (season, season - 1)}
-    q1 = {year: nflverse.fetch_q1_scores(year, cache_dir=cache_dir) for year in (season, season - 1)}
+    if pbp_for is None:
+        q1 = {year: nflverse.fetch_q1_scores(year, cache_dir=cache_dir) for year in (season, season - 1)}
+    else:
+        q1 = {year: pbp_for(year).q1 for year in (season, season - 1)}
     stat_set = teamstats.build(games, weeks[season], weeks[season - 1], q1[season], q1[season - 1], season)
     return stat_set, {"team_games": len(weeks[season]), "q1_games": len(q1[season])}
+
+
+def _game_lines(games, state, schedule_payload, cache_dir, pbp_for) -> dict:
+    """gamelines.json from this season's and last season's play-by-play, the
+    injury report and snap counts (to tell who is a starter)."""
+    summaries = {year: pbp_for(year) for year in (state.season, state.season - 1)}
+    injuries = nflverse.fetch_injuries(state.season, cache_dir=cache_dir)
+    try:
+        snaps = nflverse.fetch_snap_counts(state.season, cache_dir=cache_dir)
+    except Exception:  # noqa: BLE001 - without snaps no one counts as a starter out
+        snaps = []
+    return gamelines_module.build(
+        games, summaries, injuries, snaps, schedule_payload, state.season, state.week
+    )
 
 
 def _expected_points(season, cache_dir, record_source, name="ffopportunity") -> dict:

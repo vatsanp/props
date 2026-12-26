@@ -52,6 +52,7 @@ def validate(out_dir: str, allow_failed_sources: bool = False) -> List[str]:
     _check_props(out, problems)
     _check_players(out, problems)
     _check_lines(out, problems)
+    _check_gamelines(out, problems)
     _check_results(out, problems)
 
     if not allow_failed_sources:
@@ -411,6 +412,47 @@ def _check_lines(out: pathlib.Path, problems: List[str]) -> None:
             if card["game_id"] not in listed:
                 problems.append(f"lines: no entry for {card['game_id']}, which has cards")
                 break
+
+
+def _check_gamelines(out: pathlib.Path, problems: List[str]) -> None:
+    """Every game this week, chances that are probabilities and add up per
+    market, team totals that add to the total, teaser legs that are legs."""
+    path = out / "gamelines.json"
+    if not path.exists():
+        return
+    payload = _load(path, problems)
+    if payload is None:
+        return
+    schedule = _load(out / "schedule.json", []) if (out / "schedule.json").exists() else None
+    if schedule and payload.get("week") is not None:
+        expected = {g["id"] for g in schedule.get("games", []) if g.get("week") == payload["week"]}
+        missing = expected - {g.get("id") for g in payload.get("games", [])}
+        if missing:
+            problems.append(f"gamelines: missing {sorted(missing)}")
+    for game in payload.get("games", []):
+        where = f"gamelines {game.get('id')}"
+        for side in ("home", "away"):
+            if game.get(side) not in registry.TEAM_IDS:
+                problems.append(f"{where}: bad {side} {game.get(side)!r}")
+        chances = game.get("chances") or {}
+        for a, b in (("home_win", "away_win"), ("home_cover", "away_cover"), ("over", "under")):
+            pa, pb = chances.get(a), chances.get(b)
+            if pa is None and pb is None:
+                continue
+            if not all(isinstance(p, (int, float)) and 0 <= p <= 1 for p in (pa, pb)) or abs(pa + pb - 1) > 0.01:
+                problems.append(f"{where}: {a}/{b} chances {pa!r}/{pb!r}")
+        market = game.get("market") or {}
+        if market.get("total") is not None and market.get("home_team_total") is not None:
+            if abs(market["home_team_total"] + market["away_team_total"] - market["total"]) > 0.11:
+                problems.append(f"{where}: team totals do not add to {market['total']}")
+        model = game.get("model") or {}
+        for key in ("spread", "total", "home_points", "away_points"):
+            if not isinstance(model.get(key), (int, float)):
+                problems.append(f"{where}: model {key} {model.get(key)!r}")
+        leg = game.get("teaser")
+        if leg is not None and (leg.get("team") not in (game.get("home"), game.get("away"))
+                                or not 1.5 <= abs(leg.get("line", 0)) <= 8.5):
+            problems.append(f"{where}: teaser leg {leg!r}")
 
 
 def _check_results(out: pathlib.Path, problems: List[str]) -> None:
