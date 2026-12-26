@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-25T17:38:35Z",
+ "generated_at": "2026-12-26T20:27:43Z",
  "season": 2026,
  "weeks": {
   "14": {
@@ -21276,14 +21276,24 @@
        "name": "Spencer Rattler",
        "team": "NO",
        "position": "QB",
-       "role": "secondary",
-       "depth": 2,
+       "role": "primary",
+       "depth": 1,
        "status": "active",
        "games": 4,
-       "share": 0.1834,
+       "share": 1.0,
        "share_of": "attempts",
-       "per_game": 1.25,
+       "per_game": 1.67,
        "unit": "TD",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Tyler Shough"
+        ],
+        "since_week": 13,
+        "games": 3,
+        "season_per_game": 1.25,
+        "season_share": 0.1834
+       },
        "snap_share": {
         "season": 0.775,
         "recent": 0.876,
@@ -21299,128 +21309,31 @@
        "current": 2.14,
        "prior": 1.82
       },
-      "projection_base": 1.25,
+      "projection_base": 1.67,
       "projection_basis": "average",
-      "regression": {
-       "factor": 0.995,
-       "games": 4,
-       "typical": 1.42,
-       "prior": {
-        "per_game": 0.89,
-        "games": 9,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.175,
+      "matchup_factor": 1.176,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
-      "projection": 1.77,
+      "projection": 2.42,
       "log": [
-       0.0,
        2.0,
        2.0,
        1.0
       ],
       "td_prob": null,
-      "score": 0.7314,
+      "score": 0.8955,
       "components": {
        "softness": 1.0,
-       "usage": 0.4231,
-       "confidence": 0.6667
+       "usage": 0.9872,
+       "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_ARI_NO~qb_passing_tds~00-0040743": {
-     "card": {
-      "id": "2026_16_ARI_NO~qb_passing_tds~00-0040743",
-      "game_id": "2026_16_ARI_NO",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "qb_passing_tds",
-      "market_label": "Passing TDs",
-      "metric": "passing_tds",
-      "position": "QB",
-      "player": {
-       "id": "00-0040743",
-       "name": "Tyler Shough",
-       "team": "NO",
-       "position": "QB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 11,
-       "share": 0.8166,
-       "share_of": "attempts",
-       "per_game": 1.55,
-       "unit": "TD",
-       "snap_share": {
-        "season": 0.988,
-        "recent": 0.968,
-        "games": 11
-       }
-      },
-      "defense": {
-       "team": "ARI",
-       "allowed_per_game": 2.07,
-       "softness_rank": 1,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 2.14,
-       "prior": 1.82
-      },
-      "projection_base": 1.55,
-      "projection_basis": "average",
-      "regression": {
-       "factor": 0.879,
-       "games": 11,
-       "typical": 1.42,
-       "prior": {
-        "per_game": 0.91,
-        "games": 11,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.175,
-      "game_script": {
-       "implied": 25.5,
-       "usual": 21.05,
-       "factor": 1.211
-      },
-      "projection": 1.94,
-      "log": [
-       3.0,
-       1.0,
-       4.0,
-       1.0,
-       0.0,
-       3.0,
-       1.0,
-       1.0,
-       1.0,
-       1.0,
-       1.0
-      ],
-      "td_prob": null,
-      "score": 0.9058,
-      "components": {
-       "softness": 1.0,
-       "usage": 0.7308,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21468,9 +21381,20 @@
       "projection_base": 0.32,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 0.795,
-       "effective_games": 13.06,
+       "factor": 0.751,
+       "effective_games": 12.49,
        "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Carson Beck",
+          "Gardner Minshew",
+          "Kedon Slovis"
+         ],
+         "games": 5,
+         "weight": 0.75
+        },
         {
          "role": "teammate",
          "name": "Jeremiyah Love",
@@ -21488,25 +21412,20 @@
        ]
       },
       "regression": {
-       "factor": 1.073,
+       "factor": 1.092,
        "games": 14,
-       "typical": 0.33,
+       "typical": 0.34,
        "prior": {
         "per_game": 0.45,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.23,
+      "matchup_factor": 1.233,
       "game_script": {
-       "implied": 19.0,
+       "implied": 19.5,
        "usual": 19.09,
-       "factor": 0.995
-      },
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
+       "factor": 1.022
       },
       "projection": 0.33,
       "log": [
@@ -21526,16 +21445,16 @@
        0.0
       ],
       "td_prob": 0.2811,
-      "score": 0.9309,
+      "score": 0.929,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8442,
+       "usage": 0.8387,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21583,16 +21502,16 @@
       "projection_base": 0.48,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 0.805,
-       "effective_games": 6.01,
+       "factor": 0.872,
+       "effective_games": 6.29,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 4,
          "weight": 0.75
         },
         {
@@ -21612,22 +21531,22 @@
        ]
       },
       "regression": {
-       "factor": 0.926,
+       "factor": 0.917,
        "games": 7,
-       "typical": 0.33,
+       "typical": 0.34,
        "prior": {
         "per_game": 0.24,
         "games": 5,
         "season": 2025
        }
       },
-      "matchup_factor": 1.085,
+      "matchup_factor": 1.087,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
-      "projection": 0.47,
+      "projection": 0.52,
       "log": [
        1.0,
        1.0,
@@ -21637,17 +21556,17 @@
        0.0,
        2.0
       ],
-      "td_prob": 0.375,
-      "score": 0.7498,
+      "td_prob": 0.4055,
+      "score": 0.7506,
       "components": {
        "softness": 0.7419,
-       "usage": 0.6169,
+       "usage": 0.6194,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21695,22 +21614,17 @@
       "projection_base": 0.36,
       "projection_basis": "expected_tds",
       "regression": {
-       "factor": 0.989,
+       "factor": 0.994,
        "games": 6,
-       "typical": 0.33
+       "typical": 0.34
       },
-      "matchup_factor": 1.23,
+      "matchup_factor": 1.233,
       "game_script": {
-       "implied": 19.0,
+       "implied": 19.5,
        "usual": 19.09,
-       "factor": 0.995
+       "factor": 1.022
       },
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
-      "projection": 0.43,
+      "projection": 0.45,
       "log": [
        1.0,
        0.0,
@@ -21719,17 +21633,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.3495,
-      "score": 0.8764,
+      "td_prob": 0.3624,
+      "score": 0.8748,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6883,
+       "usage": 0.6839,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21778,16 +21692,16 @@
       "projection_base": 12.48,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.969,
-       "effective_games": 7.97,
+       "factor": 0.99,
+       "effective_games": 8.17,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 6,
          "weight": 0.75
         },
         {
@@ -21807,9 +21721,9 @@
        ]
       },
       "regression": {
-       "factor": 1.006,
+       "factor": 1.004,
        "games": 9,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 15.29,
         "games": 17,
@@ -21818,7 +21732,7 @@
       },
       "matchup_factor": 1.083,
       "snap_factor": 1.002,
-      "projection": 13.2,
+      "projection": 13.45,
       "log": [
        9.0,
        8.0,
@@ -21831,16 +21745,16 @@
        13.0
       ],
       "td_prob": null,
-      "score": 0.9059,
+      "score": 0.9019,
       "components": {
        "softness": 0.9677,
-       "usage": 0.7727,
+       "usage": 0.7613,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -21889,9 +21803,20 @@
       "projection_base": 14.41,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.883,
-       "effective_games": 13.06,
+       "factor": 0.858,
+       "effective_games": 12.49,
        "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Carson Beck",
+          "Gardner Minshew",
+          "Kedon Slovis"
+         ],
+         "games": 5,
+         "weight": 0.75
+        },
         {
          "role": "teammate",
          "name": "Jeremiyah Love",
@@ -21909,9 +21834,9 @@
        ]
       },
       "regression": {
-       "factor": 0.98,
+       "factor": 0.983,
        "games": 14,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 8.41,
         "games": 17,
@@ -21920,18 +21845,13 @@
       },
       "matchup_factor": 1.078,
       "snap_factor": 1.122,
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
       "outlier": {
        "value": 29.0,
        "index": 12,
        "average": 11.79,
        "without": 10.47
       },
-      "projection": 15.09,
+      "projection": 14.7,
       "log": [
        17.0,
        5.0,
@@ -21949,16 +21869,16 @@
        14.0
       ],
       "td_prob": null,
-      "score": 0.9164,
+      "score": 0.9145,
       "components": {
        "softness": 0.9355,
-       "usage": 0.8442,
+       "usage": 0.8387,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22007,16 +21927,16 @@
       "projection_base": 8.68,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.953,
-       "effective_games": 6.01,
+       "factor": 0.962,
+       "effective_games": 6.29,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 4,
          "weight": 0.75
         },
         {
@@ -22036,9 +21956,9 @@
        ]
       },
       "regression": {
-       "factor": 1.055,
+       "factor": 1.054,
        "games": 7,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 9.2,
         "games": 5,
@@ -22053,7 +21973,7 @@
        "average": 9.29,
        "without": 7.67
       },
-      "projection": 9.29,
+      "projection": 9.36,
       "log": [
        9.0,
        15.0,
@@ -22064,16 +21984,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.8514,
+      "score": 0.8523,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6169,
+       "usage": 0.6194,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22121,25 +22041,42 @@
       },
       "projection_base": 12.45,
       "projection_basis": "recent",
+      "lineup": {
+       "factor": 1.018,
+       "effective_games": 5.94,
+       "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Gardner Minshew"
+         ],
+         "games": 1,
+         "weight": 0.75
+        },
+        {
+         "role": "teammate",
+         "name": "Bam Knight",
+         "now": "in",
+         "games": 6,
+         "weight": 0.59
+        }
+       ]
+      },
       "regression": {
        "factor": 0.985,
        "games": 6,
-       "typical": 11.17
+       "typical": 11.36
       },
       "matchup_factor": 1.078,
       "snap_factor": 0.901,
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
       "outlier": {
        "value": 21.0,
        "index": 2,
        "average": 12.67,
        "without": 11.0
       },
-      "projection": 11.91,
+      "projection": 12.13,
       "log": [
        11.0,
        9.0,
@@ -22149,16 +22086,16 @@
        9.0
       ],
       "td_prob": null,
-      "score": 0.8619,
+      "score": 0.8603,
       "components": {
        "softness": 0.9355,
-       "usage": 0.6883,
+       "usage": 0.6839,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22207,16 +22144,16 @@
       "projection_base": 52.6,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.898,
-       "effective_games": 7.97,
+       "factor": 0.953,
+       "effective_games": 8.17,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 6,
          "weight": 0.75
         },
         {
@@ -22236,11 +22173,11 @@
        ]
       },
       "regression": {
-       "factor": 1.008,
+       "factor": 0.996,
        "games": 9,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.176,
+      "matchup_factor": 1.177,
       "snap_factor": 1.002,
       "outlier": {
        "value": 118.0,
@@ -22248,7 +22185,7 @@
        "average": 50.11,
        "without": 41.62
       },
-      "projection": 56.14,
+      "projection": 58.87,
       "log": [
        46.0,
        25.0,
@@ -22261,16 +22198,16 @@
        46.0
       ],
       "td_prob": null,
-      "score": 0.8769,
+      "score": 0.8729,
       "components": {
        "softness": 0.9032,
-       "usage": 0.7727,
+       "usage": 0.7613,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22319,9 +22256,20 @@
       "projection_base": 59.19,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.814,
-       "effective_games": 13.06,
+       "factor": 0.766,
+       "effective_games": 12.49,
        "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Carson Beck",
+          "Gardner Minshew",
+          "Kedon Slovis"
+         ],
+         "games": 5,
+         "weight": 0.75
+        },
         {
          "role": "teammate",
          "name": "Jeremiyah Love",
@@ -22339,18 +22287,13 @@
        ]
       },
       "regression": {
-       "factor": 1.001,
+       "factor": 1.022,
        "games": 14,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.185,
+      "matchup_factor": 1.186,
       "snap_factor": 1.122,
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
-      "projection": 64.15,
+      "projection": 61.71,
       "log": [
        61.0,
        10.0,
@@ -22368,16 +22311,16 @@
        48.0
       ],
       "td_prob": null,
-      "score": 0.9309,
+      "score": 0.929,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8442,
+       "usage": 0.8387,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22426,16 +22369,16 @@
       "projection_base": 38.58,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.861,
-       "effective_games": 6.01,
+       "factor": 0.975,
+       "effective_games": 6.29,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 4,
          "weight": 0.75
         },
         {
@@ -22455,11 +22398,11 @@
        ]
       },
       "regression": {
-       "factor": 1.183,
+       "factor": 1.122,
        "games": 7,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.176,
+      "matchup_factor": 1.177,
       "snap_factor": 0.983,
       "outlier": {
        "value": 106.0,
@@ -22467,7 +22410,7 @@
        "average": 41.29,
        "without": 30.5
       },
-      "projection": 45.4,
+      "projection": 48.84,
       "log": [
        19.0,
        72.0,
@@ -22478,16 +22421,16 @@
        57.0
       ],
       "td_prob": null,
-      "score": 0.8224,
+      "score": 0.8232,
       "components": {
        "softness": 0.9032,
-       "usage": 0.6169,
+       "usage": 0.6194,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22535,25 +22478,42 @@
       },
       "projection_base": 43.89,
       "projection_basis": "recent",
+      "lineup": {
+       "factor": 1.027,
+       "effective_games": 5.94,
+       "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Gardner Minshew"
+         ],
+         "games": 1,
+         "weight": 0.75
+        },
+        {
+         "role": "teammate",
+         "name": "Bam Knight",
+         "now": "in",
+         "games": 6,
+         "weight": 0.59
+        }
+       ]
+      },
       "regression": {
-       "factor": 1.041,
+       "factor": 1.039,
        "games": 6,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.185,
+      "matchup_factor": 1.186,
       "snap_factor": 0.901,
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
       "outlier": {
        "value": 90.0,
        "index": 2,
        "average": 44.67,
        "without": 35.6
       },
-      "projection": 48.77,
+      "projection": 50.03,
       "log": [
        41.0,
        29.0,
@@ -22563,16 +22523,16 @@
        23.0
       ],
       "td_prob": null,
-      "score": 0.8764,
+      "score": 0.8748,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6883,
+       "usage": 0.6839,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22620,27 +22580,27 @@
       "projection_base": 0.25,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 1.028,
-       "effective_games": 12.84,
+       "factor": 0.972,
+       "effective_games": 12.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 10,
          "weight": 0.75
         }
        ]
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
-      "projection": 0.32,
+      "projection": 0.31,
       "log": [
        1.0,
        0.0,
@@ -22656,17 +22616,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.2739,
-      "score": 0.8921,
+      "td_prob": 0.2666,
+      "score": 0.8895,
       "components": {
        "softness": 1.0,
-       "usage": 0.6917,
+       "usage": 0.6842,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22714,27 +22674,27 @@
       "projection_base": 0.3,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 1.02,
-       "effective_games": 12.84,
+       "factor": 0.98,
+       "effective_games": 12.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 10,
          "weight": 0.75
         }
        ]
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
-      "projection": 0.37,
+      "projection": 0.36,
       "log": [
        1.0,
        0.0,
@@ -22750,17 +22710,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.3093,
-      "score": 0.95,
+      "td_prob": 0.3023,
+      "score": 0.9395,
       "components": {
        "softness": 1.0,
-       "usage": 0.8571,
+       "usage": 0.8271,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22799,7 +22759,7 @@
       "defense": {
        "team": "NO",
        "allowed_per_game": 0.52,
-       "softness_rank": 8,
+       "softness_rank": 9,
        "games": 14,
        "blend_weight": 0.778,
        "current": 0.57,
@@ -22807,18 +22767,30 @@
       },
       "projection_base": 0.51,
       "projection_basis": "expected_tds",
+      "lineup": {
+       "factor": 1.034,
+       "effective_games": 13.76,
+       "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Carson Beck",
+          "Gardner Minshew",
+          "Kedon Slovis"
+         ],
+         "games": 5,
+         "weight": 0.75
+        }
+       ]
+      },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 19.0,
+       "implied": 19.5,
        "usual": 19.09,
-       "factor": 0.995
+       "factor": 1.022
       },
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
-      },
-      "projection": 0.5,
+      "projection": 0.54,
       "log": [
        1.0,
        1.0,
@@ -22835,17 +22807,17 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.3935,
-      "score": 0.88,
+      "td_prob": 0.4173,
+      "score": 0.8654,
       "components": {
-       "softness": 0.7742,
+       "softness": 0.7419,
        "usage": 0.9474,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22879,7 +22851,7 @@
         "recent": 0.551,
         "games": 13
        },
-       "expected_per_game": 34.2
+       "expected_per_game": 34.14
       },
       "defense": {
        "team": "ARI",
@@ -22890,25 +22862,25 @@
        "current": 56.21,
        "prior": 68.59
       },
-      "projection_base": 34.22,
+      "projection_base": 34.19,
       "projection_basis": "opportunity",
       "lineup": {
-       "factor": 0.98,
-       "effective_games": 12.84,
+       "factor": 1.023,
+       "effective_games": 12.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 10,
          "weight": 0.75
         }
        ]
       },
-      "matchup_factor": 1.052,
-      "projection": 35.27,
+      "matchup_factor": 1.054,
+      "projection": 36.84,
       "log": [
        54.0,
        66.0,
@@ -22925,16 +22897,16 @@
        55.0
       ],
       "td_prob": null,
-      "score": 0.8338,
+      "score": 0.8233,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8571,
+       "usage": 0.8271,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -22968,7 +22940,7 @@
         "recent": 0.893,
         "games": 14
        },
-       "expected_per_game": 72.04
+       "expected_per_game": 71.76
       },
       "defense": {
        "team": "NO",
@@ -22979,15 +22951,27 @@
        "current": 60.93,
        "prior": 51.12
       },
-      "projection_base": 67.84,
+      "projection_base": 67.7,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.05,
-      "qb_change": {
-       "starter": "Kedon Slovis",
-       "usual": "Gardner Minshew",
-       "factor": 1.0
+      "lineup": {
+       "factor": 1.014,
+       "effective_games": 13.76,
+       "changes": [
+        {
+         "role": "qb",
+         "name": "Josh Johnson",
+         "others": [
+          "Carson Beck",
+          "Gardner Minshew",
+          "Kedon Slovis"
+         ],
+         "games": 5,
+         "weight": 0.75
+        }
+       ]
       },
-      "projection": 71.24,
+      "matchup_factor": 1.052,
+      "projection": 72.17,
       "log": [
        95.0,
        41.0,
@@ -23014,7 +22998,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23061,38 +23045,38 @@
       "projection_base": 3.31,
       "projection_basis": "average",
       "lineup": {
-       "factor": 0.979,
-       "effective_games": 12.84,
+       "factor": 1.021,
+       "effective_games": 12.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 10,
          "weight": 0.75
         }
        ]
       },
       "regression": {
-       "factor": 1.059,
+       "factor": 1.054,
        "games": 13,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 4.53,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.044,
+      "matchup_factor": 1.045,
       "outlier": {
        "value": 8.0,
        "index": 2,
        "average": 3.31,
        "without": 2.92
       },
-      "projection": 3.58,
+      "projection": 3.72,
       "log": [
        3.0,
        4.0,
@@ -23109,16 +23093,16 @@
        6.0
       ],
       "td_prob": null,
-      "score": 0.8484,
+      "score": 0.8379,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8571,
+       "usage": 0.8271,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23166,32 +23150,32 @@
       "projection_base": 0.35,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 0.975,
-       "effective_games": 13.84,
+       "factor": 1.017,
+       "effective_games": 13.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 11,
          "weight": 0.75
         }
        ]
       },
       "regression": {
-       "factor": 0.91,
+       "factor": 0.898,
        "games": 14,
        "typical": 0.26
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
-      "projection": 0.38,
+      "projection": 0.4,
       "log": [
        0.0,
        1.0,
@@ -23208,7 +23192,7 @@
        1.0,
        1.0
       ],
-      "td_prob": 0.3161,
+      "td_prob": 0.3297,
       "score": 0.9014,
       "components": {
        "softness": 0.8065,
@@ -23218,7 +23202,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23266,30 +23250,30 @@
       "projection_base": 0.41,
       "projection_basis": "expected_tds",
       "lineup": {
-       "factor": 1.017,
-       "effective_games": 13.84,
+       "factor": 0.983,
+       "effective_games": 13.78,
        "changes": [
         {
          "role": "qb",
-         "name": "Tyler Shough",
+         "name": "Spencer Rattler",
          "others": [
-          "Spencer Rattler"
+          "Tyler Shough"
          ],
-         "games": 3,
+         "games": 11,
          "weight": 0.75
         }
        ]
       },
       "regression": {
-       "factor": 0.862,
+       "factor": 0.87,
        "games": 14,
        "typical": 0.26
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 25.5,
+       "implied": 26.0,
        "usual": 21.05,
-       "factor": 1.211
+       "factor": 1.235
       },
       "projection": 0.43,
       "log": [
@@ -23309,16 +23293,16 @@
        0.0
       ],
       "td_prob": 0.3495,
-      "score": 0.8481,
+      "score": 0.8424,
       "components": {
        "softness": 0.8065,
-       "usage": 0.8148,
+       "usage": 0.7984,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -23411,13 +23395,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       42.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       41.5,
+       -109,
+       -115
+      ],
+      "espnbet": [
+       39.5,
+       -125,
+       -105
+      ],
+      "fanduel": [
+       41.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 25.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       42.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       41.5,
+       -109,
+       -115
+      ],
+      "espnbet": [
+       39.5,
+       -125,
+       -105
+      ],
+      "fanduel": [
+       41.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~rb_anytime_td~00-0041496": {
      "card": {
@@ -23510,13 +23538,47 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       null,
+       -118,
+       null
+      ],
+      "draftkings": [
+       null,
+       -130,
+       null
+      ],
+      "fanduel": [
+       null,
+       -130,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 0.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       null,
+       -118,
+       null
+      ],
+      "draftkings": [
+       null,
+       -130,
+       null
+      ],
+      "fanduel": [
+       null,
+       -130,
+       null
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~rb_receiving_yards~00-0035537": {
      "card": {
@@ -23598,13 +23660,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       14.5,
+       -120,
+       -110
+      ],
+      "draftkings": [
+       15.5,
+       -108,
+       -116
+      ],
+      "espnbet": [
+       16.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       13.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 15.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       14.5,
+       -120,
+       -110
+      ],
+      "draftkings": [
+       15.5,
+       -108,
+       -116
+      ],
+      "espnbet": [
+       16.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       13.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~rb_receptions~00-0040730": {
      "card": {
@@ -23695,13 +23801,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       4.5,
+       110,
+       -150
+      ],
+      "draftkings": [
+       4.5,
+       114,
+       -146
+      ],
+      "espnbet": [
+       4.5,
+       105,
+       -135
+      ],
+      "fanduel": [
+       4.5,
+       116,
+       -154
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 5.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       4.5,
+       110,
+       -150
+      ],
+      "draftkings": [
+       4.5,
+       114,
+       -146
+      ],
+      "espnbet": [
+       4.5,
+       105,
+       -135
+      ],
+      "fanduel": [
+       4.5,
+       116,
+       -154
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~rb_receptions~00-0041496": {
      "card": {
@@ -23794,13 +23944,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       1.5,
+       -145,
+       105
+      ],
+      "draftkings": [
+       1.5,
+       -140,
+       110
+      ],
+      "espnbet": [
+       1.5,
+       -135,
+       105
+      ],
+      "fanduel": [
+       1.5,
+       -130,
+       -102
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 3.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       1.5,
+       -145,
+       105
+      ],
+      "draftkings": [
+       1.5,
+       -140,
+       110
+      ],
+      "espnbet": [
+       1.5,
+       -135,
+       105
+      ],
+      "fanduel": [
+       1.5,
+       -130,
+       -102
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~te_receiving_yards~00-0038933": {
      "card": {
@@ -23879,13 +24073,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       39.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       42.5,
+       -110,
+       -114
+      ],
+      "espnbet": [
+       44.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       41.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 51.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       39.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       42.5,
+       -110,
+       -114
+      ],
+      "espnbet": [
+       44.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       41.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_BUF_DEN~te_receptions~00-0038933": {
      "card": {
@@ -23967,97 +24205,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_CAR_PIT~qb_passing_yards~00-0034771": {
-     "card": {
-      "id": "2026_16_CAR_PIT~qb_passing_yards~00-0034771",
-      "game_id": "2026_16_CAR_PIT",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "qb_passing_yards",
-      "market_label": "Passing Yards",
-      "metric": "passing_yards",
-      "position": "QB",
-      "player": {
-       "id": "00-0034771",
-       "name": "Mason Rudolph",
-       "team": "PIT",
-       "position": "QB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 7,
-       "share": 1.0,
-       "share_of": "attempts",
-       "per_game": 217.0,
-       "unit": "yds",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Aaron Rodgers"
-        ],
-        "since_week": 12,
-        "games": 4,
-        "season_per_game": 124.29,
-        "season_share": 0.251
-       },
-       "snap_share": {
-        "season": 0.607,
-        "recent": 0.84,
-        "games": 7
-       }
-      },
-      "defense": {
-       "team": "CAR",
-       "allowed_per_game": 244.36,
-       "softness_rank": 8,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 252.71,
-       "prior": 215.12
-      },
-      "projection_base": 217.0,
-      "projection_basis": "average",
-      "matchup_factor": 1.028,
-      "game_script": {
-       "implied": 19.75,
-       "usual": 20.14,
-       "factor": 0.99
-      },
-      "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
-       "factor": 1.0
-      },
-      "projection": 220.83,
-      "log": [
-       142.0,
-       286.0,
-       231.0,
-       209.0
+     "quotes": {
+      "betmgm": [
+       3.5,
+       -105,
+       -125
       ],
-      "td_prob": null,
-      "score": 0.8273,
-      "components": {
-       "softness": 0.7742,
-       "usage": 0.9872,
-       "confidence": 0.6667
-      }
+      "draftkings": [
+       3.5,
+       103,
+       -131
+      ],
+      "espnbet": [
+       3.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       3.5,
+       100,
+       -132
+      ]
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes_at": "2026-12-25T20:00:29.606Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 7.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       3.5,
+       -105,
+       -125
+      ],
+      "draftkings": [
+       3.5,
+       103,
+       -131
+      ],
+      "espnbet": [
+       3.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       3.5,
+       100,
+       -132
+      ]
+     },
+     "close_at": "2026-12-25T20:00:29.606Z"
     },
     "2026_16_CAR_PIT~rb_receiving_yards~00-0036555": {
      "card": {
@@ -24087,23 +24285,23 @@
         "recent": 0.789,
         "games": 14
        },
-       "expected_per_game": 21.55
+       "expected_per_game": 21.47
       },
       "defense": {
        "team": "PIT",
        "allowed_per_game": 39.26,
-       "softness_rank": 2,
+       "softness_rank": 1,
        "games": 14,
        "blend_weight": 0.778,
        "current": 41.57,
        "prior": 31.18
       },
-      "projection_base": 22.95,
+      "projection_base": 22.91,
       "projection_basis": "opportunity",
       "regression": {
        "factor": 0.926,
        "games": 14,
-       "typical": 10.07,
+       "typical": 10.23,
        "prior": {
         "per_game": 14.87,
         "games": 15,
@@ -24112,8 +24310,8 @@
       },
       "matchup_factor": 1.112,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "outlier": {
@@ -24122,7 +24320,7 @@
        "average": 24.36,
        "without": 20.08
       },
-      "projection": 23.63,
+      "projection": 23.59,
       "log": [
        38.0,
        11.0,
@@ -24140,16 +24338,16 @@
        10.0
       ],
       "td_prob": null,
-      "score": 0.9695,
+      "score": 0.9842,
       "components": {
-       "softness": 0.9677,
-       "usage": 0.9545,
+       "softness": 1.0,
+       "usage": 0.9548,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24187,7 +24385,7 @@
       "defense": {
        "team": "CAR",
        "allowed_per_game": 4.87,
-       "softness_rank": 3,
+       "softness_rank": 4,
        "games": 14,
        "blend_weight": 0.778,
        "current": 5.0,
@@ -24195,38 +24393,23 @@
       },
       "projection_base": 2.45,
       "projection_basis": "average",
-      "lineup": {
-       "factor": 0.984,
-       "effective_games": 10.78,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 7,
-         "weight": 0.75
-        }
-       ]
-      },
       "regression": {
-       "factor": 0.963,
+       "factor": 0.96,
        "games": 11,
-       "typical": 1.84,
+       "typical": 1.82,
        "prior": {
         "per_game": 2.29,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.069,
+      "matchup_factor": 1.067,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
-      "projection": 2.48,
+      "projection": 2.51,
       "log": [
        2.0,
        2.0,
@@ -24241,16 +24424,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8846,
+      "score": 0.8706,
       "components": {
-       "softness": 0.9355,
-       "usage": 0.7532,
+       "softness": 0.9032,
+       "usage": 0.7548,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24297,19 +24480,19 @@
       "projection_base": 3.14,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.93,
+       "factor": 0.929,
        "games": 14,
-       "typical": 1.84,
+       "typical": 1.82,
        "prior": {
         "per_game": 2.0,
         "games": 15,
         "season": 2025
        }
       },
-      "matchup_factor": 1.141,
+      "matchup_factor": 1.14,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "projection": 3.33,
@@ -24330,16 +24513,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.9841,
+      "score": 0.9842,
       "components": {
        "softness": 1.0,
-       "usage": 0.9545,
+       "usage": 0.9548,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24377,7 +24560,7 @@
       "defense": {
        "team": "CAR",
        "allowed_per_game": 4.87,
-       "softness_rank": 3,
+       "softness_rank": 4,
        "games": 14,
        "blend_weight": 0.778,
        "current": 5.0,
@@ -24386,18 +24569,9 @@
       "projection_base": 2.93,
       "projection_basis": "average",
       "lineup": {
-       "factor": 0.925,
-       "effective_games": 12.49,
+       "factor": 0.945,
+       "effective_games": 12.76,
        "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 10,
-         "weight": 0.75
-        },
         {
          "role": "teammate",
          "name": "Rico Dowdle",
@@ -24408,22 +24582,22 @@
        ]
       },
       "regression": {
-       "factor": 0.954,
+       "factor": 0.95,
        "games": 14,
-       "typical": 1.84,
+       "typical": 1.82,
        "prior": {
         "per_game": 2.5,
         "games": 16,
         "season": 2025
        }
       },
-      "matchup_factor": 1.069,
+      "matchup_factor": 1.067,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
-      "projection": 2.76,
+      "projection": 2.81,
       "log": [
        5.0,
        2.0,
@@ -24441,16 +24615,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.9369,
+      "score": 0.9226,
       "components": {
-       "softness": 0.9355,
-       "usage": 0.9026,
+       "softness": 0.9032,
+       "usage": 0.9032,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24499,18 +24673,9 @@
       "projection_base": 65.96,
       "projection_basis": "recent",
       "lineup": {
-       "factor": 0.885,
-       "effective_games": 12.49,
+       "factor": 0.913,
+       "effective_games": 12.76,
        "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 10,
-         "weight": 0.75
-        },
         {
          "role": "teammate",
          "name": "Rico Dowdle",
@@ -24521,18 +24686,18 @@
        ]
       },
       "regression": {
-       "factor": 0.958,
+       "factor": 0.957,
        "games": 14,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.112,
+      "matchup_factor": 1.113,
       "snap_factor": 0.924,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
-      "projection": 57.51,
+      "projection": 59.3,
       "log": [
        46.0,
        43.0,
@@ -24550,16 +24715,16 @@
        19.0
       ],
       "td_prob": null,
-      "score": 0.8444,
+      "score": 0.84,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9286,
+       "usage": 0.9161,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24593,7 +24758,7 @@
         "recent": 0.881,
         "games": 14
        },
-       "expected_per_game": 61.24
+       "expected_per_game": 61.29
       },
       "defense": {
        "team": "CAR",
@@ -24604,22 +24769,22 @@
        "current": 171.14,
        "prior": 124.59
       },
-      "projection_base": 55.16,
+      "projection_base": 55.18,
       "projection_basis": "opportunity",
       "regression": {
        "factor": 0.986,
        "games": 14,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 56.67,
         "games": 15,
         "season": 2025
        }
       },
-      "matchup_factor": 1.05,
+      "matchup_factor": 1.049,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "projection": 57.08,
@@ -24649,7 +24814,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24683,7 +24848,7 @@
         "recent": 0.836,
         "games": 13
        },
-       "expected_per_game": 39.51
+       "expected_per_game": 39.64
       },
       "defense": {
        "team": "CAR",
@@ -24694,35 +24859,20 @@
        "current": 171.14,
        "prior": 124.59
       },
-      "projection_base": 37.48,
+      "projection_base": 37.55,
       "projection_basis": "opportunity",
-      "lineup": {
-       "factor": 0.989,
-       "effective_games": 12.75,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 9,
-         "weight": 0.75
-        }
-       ]
-      },
       "regression": {
-       "factor": 0.985,
+       "factor": 0.986,
        "games": 13,
-       "typical": 29.4
+       "typical": 30.09
       },
-      "matchup_factor": 1.05,
+      "matchup_factor": 1.049,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
-      "projection": 38.35,
+      "projection": 38.83,
       "log": [
        35.0,
        14.0,
@@ -24739,16 +24889,16 @@
        46.0
       ],
       "td_prob": null,
-      "score": 0.8422,
+      "score": 0.8364,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8395,
+       "usage": 0.823,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24794,23 +24944,8 @@
       },
       "projection_base": 3.71,
       "projection_basis": "average",
-      "lineup": {
-       "factor": 1.008,
-       "effective_games": 13.74,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 10,
-         "weight": 0.75
-        }
-       ]
-      },
       "regression": {
-       "factor": 0.858,
+       "factor": 0.859,
        "games": 14,
        "prior": {
         "per_game": 3.93,
@@ -24818,10 +24953,10 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.076,
+      "matchup_factor": 1.075,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "outlier": {
@@ -24830,7 +24965,7 @@
        "average": 3.71,
        "without": 3.15
       },
-      "projection": 3.45,
+      "projection": 3.43,
       "log": [
        4.0,
        4.0,
@@ -24857,7 +24992,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24880,7 +25015,7 @@
        "position": "WR",
        "role": "secondary",
        "depth": 2,
-       "status": "active",
+       "status": "Questionable",
        "games": 13,
        "share": 0.3257,
        "share_of": "targets",
@@ -24912,13 +25047,14 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.061,
+      "matchup_factor": 1.06,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
-      "projection": 3.5,
+      "status_factor": 0.96,
+      "projection": 3.35,
       "log": [
        8.0,
        8.0,
@@ -24935,16 +25071,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8784,
+      "score": 0.877,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8601,
+       "usage": 0.856,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -24999,10 +25135,10 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.061,
+      "matchup_factor": 1.06,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "outlier": {
@@ -25011,7 +25147,7 @@
        "average": 5.43,
        "without": 4.77
       },
-      "projection": 4.69,
+      "projection": 4.68,
       "log": [
        5.0,
        5.0,
@@ -25029,16 +25165,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.9116,
+      "score": 0.9101,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9547,
+       "usage": 0.9506,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25084,29 +25220,14 @@
       },
       "projection_base": 3.77,
       "projection_basis": "average",
-      "lineup": {
-       "factor": 0.973,
-       "effective_games": 12.75,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Mason Rudolph",
-         "others": [
-          "Aaron Rodgers"
-         ],
-         "games": 9,
-         "weight": 0.75
-        }
-       ]
-      },
       "regression": {
        "factor": 0.85,
        "games": 13
       },
-      "matchup_factor": 1.076,
+      "matchup_factor": 1.075,
       "weather": {
-       "wind_mph": 4.2,
-       "temp_f": 45.1,
+       "wind_mph": 7.8,
+       "temp_f": 47.1,
        "factor": 1.0
       },
       "outlier": {
@@ -25115,7 +25236,7 @@
        "average": 3.77,
        "without": 3.17
       },
-      "projection": 3.36,
+      "projection": 3.44,
       "log": [
        4.0,
        1.0,
@@ -25132,16 +25253,16 @@
        6.0
       ],
       "td_prob": null,
-      "score": 0.9148,
+      "score": 0.909,
       "components": {
        "softness": 0.9355,
-       "usage": 0.8395,
+       "usage": 0.823,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25199,27 +25320,48 @@
       "projection_basis": "average",
       "matchup_factor": 1.034,
       "game_script": {
-       "implied": 23.0,
+       "implied": 22.0,
        "usual": 20.66,
-       "factor": 1.055
+       "factor": 1.032
       },
-      "projection": 201.05,
+      "projection": 196.6,
       "log": [
        198.0,
        210.0,
        145.0
       ],
       "td_prob": null,
-      "score": 0.8185,
+      "score": 0.8139,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9744,
+       "usage": 0.9615,
        "confidence": 0.5
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       193.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       193.5,
+       -113,
+       -111
+      ],
+      "espnbet": [
+       194.5,
+       -115,
+       -115
+      ],
+      "fanduel": [
+       189.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-26T20:00:29.573Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25283,16 +25425,37 @@
        46.0
       ],
       "td_prob": null,
-      "score": 0.891,
+      "score": 0.8865,
       "components": {
        "softness": 1.0,
-       "usage": 0.9744,
+       "usage": 0.9615,
        "confidence": 0.5
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "quotes": {
+      "betmgm": [
+       48.5,
+       -125,
+       -105
+      ],
+      "draftkings": [
+       50.5,
+       -115,
+       -109
+      ],
+      "espnbet": [
+       49.5,
+       -125,
+       -105
+      ],
+      "fanduel": [
+       49.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-26T20:00:29.573Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25341,11 +25504,11 @@
       "projection_basis": "expected_tds",
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 30.5,
+       "implied": 31.5,
        "usual": 26.32,
-       "factor": 1.159
+       "factor": 1.197
       },
-      "projection": 0.49,
+      "projection": 0.51,
       "log": [
        1.0,
        1.0,
@@ -25361,17 +25524,33 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.3874,
-      "score": 0.8564,
+      "td_prob": 0.3995,
+      "score": 0.8511,
       "components": {
        "softness": 0.8387,
-       "usage": 0.797,
+       "usage": 0.782,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "quotes": {
+      "betmgm": [
+       null,
+       290,
+       null
+      ],
+      "draftkings": [
+       null,
+       260,
+       null
+      ],
+      "fanduel": [
+       null,
+       270,
+       null
+      ]
+     },
+     "quotes_at": "2026-12-26T20:00:29.573Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25405,7 +25584,7 @@
         "recent": 0.866,
         "games": 12
        },
-       "expected_per_game": 50.47
+       "expected_per_game": 50.38
       },
       "defense": {
        "team": "CIN",
@@ -25416,10 +25595,10 @@
        "current": 73.14,
        "prior": 84.94
       },
-      "projection_base": 44.4,
+      "projection_base": 44.36,
       "projection_basis": "opportunity",
       "lineup": {
-       "factor": 1.026,
+       "factor": 1.025,
        "effective_games": 11.79,
        "changes": [
         {
@@ -25433,8 +25612,8 @@
         }
        ]
       },
-      "matchup_factor": 1.192,
-      "projection": 54.3,
+      "matchup_factor": 1.194,
+      "projection": 54.33,
       "log": [
        13.0,
        21.0,
@@ -25450,16 +25629,37 @@
        65.0
       ],
       "td_prob": null,
-      "score": 0.9737,
+      "score": 0.9711,
       "components": {
        "softness": 1.0,
-       "usage": 0.9248,
+       "usage": 0.9173,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       44.5,
+       -125,
+       -105
+      ],
+      "draftkings": [
+       45.5,
+       -115,
+       -109
+      ],
+      "espnbet": [
+       47.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       46.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-26T20:00:29.573Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25521,17 +25721,17 @@
        ]
       },
       "regression": {
-       "factor": 0.938,
+       "factor": 0.945,
        "games": 12,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 4.47,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.089,
-      "projection": 5.01,
+      "matchup_factor": 1.09,
+      "projection": 5.04,
       "log": [
        3.0,
        6.0,
@@ -25547,16 +25747,37 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.9447,
+      "score": 0.942,
       "components": {
        "softness": 0.9355,
-       "usage": 0.9248,
+       "usage": 0.9173,
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "quotes": {
+      "betmgm": [
+       4.5,
+       -135,
+       100
+      ],
+      "draftkings": [
+       4.5,
+       -133,
+       104
+      ],
+      "espnbet": [
+       4.5,
+       -140,
+       110
+      ],
+      "fanduel": [
+       4.5,
+       -148,
+       112
+      ]
+     },
+     "quotes_at": "2026-12-26T20:00:29.573Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25612,34 +25833,34 @@
       },
       "projection_base": 217.33,
       "projection_basis": "average",
-      "matchup_factor": 1.035,
+      "matchup_factor": 1.034,
       "game_script": {
        "implied": 19.25,
        "usual": 18.43,
        "factor": 1.022
       },
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
-      "projection": 229.79,
+      "projection": 229.75,
       "log": [
        209.0,
        235.0,
        208.0
       ],
       "td_prob": null,
-      "score": 0.8285,
+      "score": 0.824,
       "components": {
        "softness": 0.871,
-       "usage": 0.9615,
+       "usage": 0.9487,
        "confidence": 0.5
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25708,8 +25929,8 @@
        "factor": 1.045
       },
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
       "projection": 0.26,
@@ -25739,7 +25960,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25810,8 +26031,8 @@
        "factor": 0.979
       },
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
       "projection": 0.2,
@@ -25829,16 +26050,16 @@
        0.0
       ],
       "td_prob": 0.1813,
-      "score": 0.7378,
+      "score": 0.7404,
       "components": {
        "softness": 0.7097,
-       "usage": 0.6241,
+       "usage": 0.6316,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25872,18 +26093,18 @@
         "recent": 0.673,
         "games": 13
        },
-       "expected_per_game": 48.28
+       "expected_per_game": 48.3
       },
       "defense": {
        "team": "BAL",
        "allowed_per_game": 165.63,
-       "softness_rank": 2,
+       "softness_rank": 3,
        "games": 14,
        "blend_weight": 0.778,
        "current": 164.5,
        "prior": 169.59
       },
-      "projection_base": 46.06,
+      "projection_base": 46.08,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 0.975,
@@ -25901,17 +26122,17 @@
        ]
       },
       "regression": {
-       "factor": 0.975,
+       "factor": 0.976,
        "games": 13,
-       "typical": 29.4
+       "typical": 30.09
       },
-      "matchup_factor": 1.066,
+      "matchup_factor": 1.065,
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
-      "projection": 46.65,
+      "projection": 46.67,
       "log": [
        59.0,
        95.0,
@@ -25928,16 +26149,16 @@
        16.0
       ],
       "td_prob": null,
-      "score": 0.9322,
+      "score": 0.9134,
       "components": {
-       "softness": 0.9677,
-       "usage": 0.8477,
+       "softness": 0.9355,
+       "usage": 0.8354,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -25971,18 +26192,18 @@
         "recent": 0.773,
         "games": 14
        },
-       "expected_per_game": 46.98
+       "expected_per_game": 47.1
       },
       "defense": {
        "team": "BAL",
        "allowed_per_game": 165.63,
-       "softness_rank": 2,
+       "softness_rank": 3,
        "games": 14,
        "blend_weight": 0.778,
        "current": 164.5,
        "prior": 169.59
       },
-      "projection_base": 49.17,
+      "projection_base": 49.23,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.012,
@@ -26000,14 +26221,14 @@
        ]
       },
       "regression": {
-       "factor": 0.972,
+       "factor": 0.973,
        "games": 14,
-       "typical": 29.4
+       "typical": 30.09
       },
-      "matchup_factor": 1.066,
+      "matchup_factor": 1.065,
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
       "outlier": {
@@ -26016,7 +26237,7 @@
        "average": 51.36,
        "without": 45.39
       },
-      "projection": 51.55,
+      "projection": 51.62,
       "log": [
        43.0,
        28.0,
@@ -26034,16 +26255,16 @@
        36.0
       ],
       "td_prob": null,
-      "score": 0.9581,
+      "score": 0.9422,
       "components": {
-       "softness": 0.9677,
-       "usage": 0.9218,
+       "softness": 0.9355,
+       "usage": 0.9177,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26108,10 +26329,10 @@
        "factor": 0.85,
        "games": 14
       },
-      "matchup_factor": 1.058,
+      "matchup_factor": 1.057,
       "weather": {
-       "wind_mph": 6.7,
-       "temp_f": 45.0,
+       "wind_mph": 4.9,
+       "temp_f": 45.8,
        "factor": 1.0
       },
       "projection": 3.81,
@@ -26132,16 +26353,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.8856,
+      "score": 0.8841,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9218,
+       "usage": 0.9177,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -26258,9 +26479,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 270.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       261.5,
+       -135,
+       100
+      ],
+      "draftkings": [
+       263.5,
+       -113,
+       -111
+      ],
+      "espnbet": [
+       264.5,
+       -120,
+       -110
+      ],
+      "fanduel": [
+       266.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_anytime_td~00-0036275": {
      "card": {
@@ -26391,9 +26635,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 2.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       null,
+       105,
+       null
+      ],
+      "draftkings": [
+       null,
+       -105,
+       null
+      ],
+      "fanduel": [
+       null,
+       -105,
+       null
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_anytime_td~00-0040236": {
      "card": {
@@ -26520,9 +26782,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 0.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       null,
+       135,
+       null
+      ],
+      "draftkings": [
+       null,
+       120,
+       null
+      ],
+      "fanduel": [
+       null,
+       120,
+       null
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_carries~00-0036275": {
      "card": {
@@ -26650,9 +26930,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 19.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       12.5,
+       105,
+       -140
+      ],
+      "draftkings": [
+       12.5,
+       100,
+       -127
+      ],
+      "espnbet": [
+       11.5,
+       -140,
+       110
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_carries~00-0040236": {
      "card": {
@@ -26782,9 +27080,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 13.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       11.5,
+       -110,
+       -120
+      ],
+      "draftkings": [
+       11.5,
+       -101,
+       -127
+      ],
+      "espnbet": [
+       11.5,
+       105,
+       -135
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_receiving_yards~00-0035700": {
      "card": {
@@ -26885,9 +27201,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 7.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       17.5,
+       -120,
+       -110
+      ],
+      "draftkings": [
+       18.5,
+       -111,
+       -112
+      ],
+      "espnbet": [
+       19.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       18.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_rushing_yards~00-0036275": {
      "card": {
@@ -27015,9 +27354,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 63.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       49.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       48.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       49.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       47.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~rb_rushing_yards~00-0040236": {
      "card": {
@@ -27147,9 +27509,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 54.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       48.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       48.5,
+       -115,
+       -110
+      ],
+      "espnbet": [
+       49.5,
+       100,
+       -130
+      ],
+      "fanduel": [
+       45.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_anytime_td~00-0039919": {
      "card": {
@@ -27269,9 +27654,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 1.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       null,
+       180,
+       null
+      ],
+      "draftkings": [
+       null,
+       170,
+       null
+      ],
+      "fanduel": [
+       null,
+       175,
+       null
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_anytime_td~00-0040735": {
      "card": {
@@ -27391,9 +27794,27 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 0.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       null,
+       185,
+       null
+      ],
+      "draftkings": [
+       null,
+       170,
+       null
+      ],
+      "fanduel": [
+       null,
+       185,
+       null
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_receiving_yards~00-0038124": {
      "card": {
@@ -27502,9 +27923,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 57.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       71.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       74.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       69.5,
+       -120,
+       -110
+      ],
+      "fanduel": [
+       75.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_receiving_yards~00-0040667": {
      "card": {
@@ -27613,9 +28057,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 65.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       72.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       75.5,
+       -114,
+       -110
+      ],
+      "espnbet": [
+       74.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       72.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_receptions~00-0039919": {
      "card": {
@@ -27722,9 +28189,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 2.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       3.5,
+       -160,
+       120
+      ],
+      "draftkings": [
+       3.5,
+       -148,
+       116
+      ],
+      "espnbet": [
+       3.5,
+       -155,
+       120
+      ],
+      "fanduel": [
+       3.5,
+       -158,
+       118
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_GB_CHI~wr_receptions~00-0040735": {
      "card": {
@@ -27831,9 +28321,32 @@
      "quotes_at": "2026-12-25T16:30:29.539Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 3.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       4.5,
+       -115,
+       -115
+      ],
+      "draftkings": [
+       4.5,
+       -114,
+       -112
+      ],
+      "espnbet": [
+       4.5,
+       -110,
+       -120
+      ],
+      "fanduel": [
+       4.5,
+       -108,
+       -122
+      ]
+     },
+     "close_at": "2026-12-25T16:30:29.539Z"
     },
     "2026_16_HOU_PHI~rb_carries~00-0040583": {
      "card": {
@@ -28629,9 +29142,9 @@
       "projection_base": 1.77,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.916,
+       "factor": 0.919,
        "games": 13,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 1.71,
         "games": 17,
@@ -28661,16 +29174,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.8657,
+      "score": 0.8612,
       "components": {
        "softness": 0.871,
-       "usage": 0.7821,
+       "usage": 0.7692,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28719,7 +29232,7 @@
       "regression": {
        "factor": 0.96,
        "games": 13,
-       "typical": 199.27,
+       "typical": 198.84,
        "prior": {
         "per_game": 235.71,
         "games": 17,
@@ -28732,7 +29245,7 @@
        "usual": 24.18,
        "factor": 1.105
       },
-      "projection": 267.96,
+      "projection": 267.83,
       "log": [
        245.0,
        189.0,
@@ -28749,16 +29262,16 @@
        175.0
       ],
       "td_prob": null,
-      "score": 0.8802,
+      "score": 0.8757,
       "components": {
        "softness": 0.9032,
-       "usage": 0.7821,
+       "usage": 0.7692,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28783,10 +29296,20 @@
        "depth": 2,
        "status": "active",
        "games": 13,
-       "share": 0.2436,
+       "share": 0.245,
        "share_of": "carries",
        "per_game": 0.54,
        "unit": "TD",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "LeQuint Allen Jr."
+        ],
+        "since_week": null,
+        "games": 13,
+        "season_per_game": 0.54,
+        "season_share": 0.2436
+       },
        "snap_share": {
         "season": 0.272,
         "recent": 0.264,
@@ -28805,52 +29328,13 @@
       },
       "projection_base": 0.48,
       "projection_basis": "expected_tds",
-      "lineup": {
-       "factor": 0.788,
-       "effective_games": 11.89,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Trevor Lawrence",
-         "others": [
-          "Quinn Ewers"
-         ],
-         "games": 1,
-         "weight": 0.75
-        },
-        {
-         "role": "teammate",
-         "name": "Ameer Abdullah",
-         "now": "in",
-         "games": 11,
-         "weight": 0.69
-        },
-        {
-         "role": "teammate",
-         "name": "Bhayshul Tuten",
-         "now": "in",
-         "games": 2,
-         "weight": 0.18
-        }
-       ]
-      },
-      "regression": {
-       "factor": 1.021,
-       "games": 13,
-       "typical": 0.33,
-       "prior": {
-        "per_game": 0.54,
-        "games": 12,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.23,
+      "matchup_factor": 1.233,
       "game_script": {
        "implied": 29.5,
        "usual": 24.18,
        "factor": 1.22
       },
-      "projection": 0.58,
+      "projection": 0.72,
       "log": [
        0.0,
        0.0,
@@ -28866,17 +29350,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4401,
-      "score": 0.8718,
+      "td_prob": 0.5132,
+      "score": 0.8203,
       "components": {
        "softness": 0.9677,
-       "usage": 0.6753,
-       "confidence": 1.0
+       "usage": 0.671,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -28901,16 +29385,26 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.5637,
+       "share": 0.5669,
        "share_of": "carries",
-       "per_game": 0.83,
+       "per_game": 0.9,
        "unit": "TD",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "LeQuint Allen Jr."
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 0.83,
+        "season_share": 0.5637
+       },
        "snap_share": {
         "season": 0.532,
         "recent": 0.523,
         "games": 12
        },
-       "expected_tds": 0.65
+       "expected_tds": 0.68
       },
       "defense": {
        "team": "DAL",
@@ -28921,79 +29415,40 @@
        "current": 1.43,
        "prior": 1.06
       },
-      "projection_base": 0.78,
+      "projection_base": 0.83,
       "projection_basis": "expected_tds",
-      "lineup": {
-       "factor": 0.906,
-       "effective_games": 10.43,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Trevor Lawrence",
-         "others": [
-          "Quinn Ewers"
-         ],
-         "games": 1,
-         "weight": 0.75
-        },
-        {
-         "role": "teammate",
-         "name": "Ameer Abdullah",
-         "now": "in",
-         "games": 12,
-         "weight": 0.69
-        },
-        {
-         "role": "teammate",
-         "name": "Chris Rodriguez Jr.",
-         "now": "in",
-         "games": 7,
-         "weight": 0.48
-        }
-       ]
-      },
-      "regression": {
-       "factor": 0.9,
-       "games": 12,
-       "typical": 0.33,
-       "prior": {
-        "per_game": 0.42,
-        "games": 15,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.23,
+      "matchup_factor": 1.233,
       "game_script": {
        "implied": 29.5,
        "usual": 24.18,
        "factor": 1.22
       },
-      "projection": 0.95,
+      "projection": 1.25,
       "log": [
        0.0,
        1.0,
        1.0,
        0.0,
        0.0,
-       2.0,
-       2.0,
+       2.6,
+       2.3,
        1.0,
        1.0,
        0.0,
        1.0,
        1.0
       ],
-      "td_prob": 0.6133,
-      "score": 0.9377,
+      "td_prob": 0.7135,
+      "score": 0.8858,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8636,
-       "confidence": 1.0
+       "usage": 0.8581,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29018,17 +29473,27 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.5637,
+       "share": 0.5669,
        "share_of": "carries",
-       "per_game": 16.58,
+       "per_game": 16.68,
        "unit": "att",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "LeQuint Allen Jr."
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 16.58,
+        "season_share": 0.5637
+       },
        "snap_share": {
         "season": 0.532,
         "recent": 0.523,
         "games": 12
        },
-       "recent_carries": 17.42,
-       "season_carries": 16.58
+       "recent_carries": 17.52,
+       "season_carries": 16.68
       },
       "defense": {
        "team": "DAL",
@@ -29039,75 +29504,35 @@
        "current": 24.79,
        "prior": 20.18
       },
-      "projection_base": 17.42,
+      "projection_base": 17.52,
       "projection_basis": "recent",
-      "lineup": {
-       "factor": 0.906,
-       "effective_games": 10.43,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Trevor Lawrence",
-         "others": [
-          "Quinn Ewers"
-         ],
-         "games": 1,
-         "weight": 0.75
-        },
-        {
-         "role": "teammate",
-         "name": "Ameer Abdullah",
-         "now": "in",
-         "games": 12,
-         "weight": 0.69
-        },
-        {
-         "role": "teammate",
-         "name": "Chris Rodriguez Jr.",
-         "now": "in",
-         "games": 7,
-         "weight": 0.48
-        }
-       ]
-      },
-      "regression": {
-       "factor": 0.924,
-       "games": 12,
-       "typical": 11.17,
-       "prior": {
-        "per_game": 5.53,
-        "games": 15,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.032,
-      "snap_factor": 0.983,
-      "projection": 14.79,
+      "matchup_factor": 1.031,
+      "projection": 18.07,
       "log": [
-       15.0,
-       13.0,
-       15.0,
-       17.0,
-       22.0,
-       12.0,
-       16.0,
-       12.0,
-       26.0,
-       10.0,
-       20.0,
-       21.0
+       15.1,
+       13.1,
+       15.1,
+       17.1,
+       22.1,
+       12.1,
+       16.1,
+       12.1,
+       26.1,
+       10.1,
+       20.1,
+       21.1
       ],
       "td_prob": null,
-      "score": 0.8361,
+      "score": 0.7842,
       "components": {
        "softness": 0.7419,
-       "usage": 0.8636,
-       "confidence": 1.0
+       "usage": 0.8581,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29132,16 +29557,26 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.4815,
+       "share": 0.6191,
        "share_of": "targets",
-       "per_game": 18.75,
+       "per_game": 24.11,
        "unit": "yds",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "LeQuint Allen Jr."
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 18.75,
+        "season_share": 0.4815
+       },
        "snap_share": {
         "season": 0.532,
         "recent": 0.523,
         "games": 12
        },
-       "expected_per_game": 11.38
+       "expected_per_game": 14.58
       },
       "defense": {
        "team": "DAL",
@@ -29152,74 +29587,35 @@
        "current": 34.29,
        "prior": 43.18
       },
-      "projection_base": 15.07,
+      "projection_base": 19.34,
       "projection_basis": "opportunity",
-      "lineup": {
-       "factor": 1.029,
-       "effective_games": 10.43,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Trevor Lawrence",
-         "others": [
-          "Quinn Ewers"
-         ],
-         "games": 1,
-         "weight": 0.75
-        },
-        {
-         "role": "teammate",
-         "name": "Ameer Abdullah",
-         "now": "in",
-         "games": 12,
-         "weight": 0.69
-        },
-        {
-         "role": "teammate",
-         "name": "Chris Rodriguez Jr.",
-         "now": "in",
-         "games": 7,
-         "weight": 0.48
-        }
-       ]
-      },
-      "regression": {
-       "factor": 0.876,
-       "games": 12,
-       "typical": 10.07,
-       "prior": {
-        "per_game": 5.27,
-        "games": 15,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.069,
-      "projection": 14.5,
+      "matchup_factor": 1.068,
+      "projection": 20.67,
       "log": [
-       22.0,
-       -3.0,
-       17.0,
-       18.0,
-       24.0,
-       48.0,
-       55.0,
+       28.3,
+       -3.9,
+       21.9,
+       23.1,
+       30.9,
+       61.7,
+       70.7,
        0.0,
-       25.0,
-       20.0,
+       32.1,
+       25.7,
        0.0,
-       -1.0
+       -1.3
       ],
       "td_prob": null,
-      "score": 0.8774,
+      "score": 0.8368,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8571,
-       "confidence": 1.0
+       "usage": 0.8839,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29257,7 +29653,7 @@
       "defense": {
        "team": "JAX",
        "allowed_per_game": 4.81,
-       "softness_rank": 4,
+       "softness_rank": 5,
        "games": 14,
        "blend_weight": 0.778,
        "current": 4.86,
@@ -29266,17 +29662,17 @@
       "projection_base": 2.57,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.958,
+       "factor": 0.957,
        "games": 14,
-       "typical": 1.84,
+       "typical": 1.82,
        "prior": {
         "per_game": 2.19,
         "games": 16,
         "season": 2025
        }
       },
-      "matchup_factor": 1.063,
-      "projection": 2.62,
+      "matchup_factor": 1.061,
+      "projection": 2.61,
       "log": [
        5.0,
        3.0,
@@ -29294,16 +29690,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.9337,
+      "score": 0.9171,
       "components": {
-       "softness": 0.9032,
-       "usage": 0.9351,
+       "softness": 0.871,
+       "usage": 0.929,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29328,17 +29724,27 @@
        "depth": 1,
        "status": "active",
        "games": 12,
-       "share": 0.5637,
+       "share": 0.5669,
        "share_of": "carries",
-       "per_game": 65.92,
+       "per_game": 66.3,
        "unit": "yds",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "LeQuint Allen Jr."
+        ],
+        "since_week": null,
+        "games": 12,
+        "season_per_game": 65.92,
+        "season_share": 0.5637
+       },
        "snap_share": {
         "season": 0.532,
         "recent": 0.523,
         "games": 12
        },
-       "recent_carries": 17.42,
-       "season_carries": 16.58
+       "recent_carries": 17.52,
+       "season_carries": 16.68
       },
       "defense": {
        "team": "DAL",
@@ -29349,70 +29755,35 @@
        "current": 120.21,
        "prior": 95.18
       },
-      "projection_base": 69.26,
+      "projection_base": 69.64,
       "projection_basis": "recent",
-      "lineup": {
-       "factor": 0.888,
-       "effective_games": 10.43,
-       "changes": [
-        {
-         "role": "qb",
-         "name": "Trevor Lawrence",
-         "others": [
-          "Quinn Ewers"
-         ],
-         "games": 1,
-         "weight": 0.75
-        },
-        {
-         "role": "teammate",
-         "name": "Ameer Abdullah",
-         "now": "in",
-         "games": 12,
-         "weight": 0.69
-        },
-        {
-         "role": "teammate",
-         "name": "Chris Rodriguez Jr.",
-         "now": "in",
-         "games": 7,
-         "weight": 0.48
-        }
-       ]
-      },
-      "regression": {
-       "factor": 0.941,
-       "games": 12,
-       "typical": 48.41
-      },
-      "matchup_factor": 1.222,
-      "snap_factor": 0.983,
-      "projection": 69.51,
+      "matchup_factor": 1.223,
+      "projection": 85.19,
       "log": [
-       66.0,
-       65.0,
-       73.0,
-       73.0,
-       72.0,
-       39.0,
-       104.0,
-       29.0,
-       88.0,
-       33.0,
-       79.0,
-       70.0
+       66.4,
+       65.4,
+       73.4,
+       73.4,
+       72.4,
+       39.2,
+       104.6,
+       29.2,
+       88.5,
+       33.2,
+       79.5,
+       70.4
       ],
       "td_prob": null,
-      "score": 0.9523,
+      "score": 0.9003,
       "components": {
        "softness": 1.0,
-       "usage": 0.8636,
-       "confidence": 1.0
+       "usage": 0.8581,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29503,16 +29874,16 @@
        0.0
       ],
       "td_prob": 0.356,
-      "score": 0.9626,
+      "score": 0.9597,
       "components": {
        "softness": 1.0,
-       "usage": 0.893,
+       "usage": 0.8848,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29600,16 +29971,16 @@
        0.0
       ],
       "td_prob": 0.4173,
-      "score": 0.9568,
+      "score": 0.9539,
       "components": {
        "softness": 1.0,
-       "usage": 0.8765,
+       "usage": 0.8683,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29643,7 +30014,7 @@
         "recent": 0.825,
         "games": 14
        },
-       "expected_per_game": 53.04
+       "expected_per_game": 53.14
       },
       "defense": {
        "team": "DAL",
@@ -29654,7 +30025,7 @@
        "current": 160.71,
        "prior": 171.0
       },
-      "projection_base": 52.38,
+      "projection_base": 52.42,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.011,
@@ -29674,15 +30045,15 @@
       "regression": {
        "factor": 0.975,
        "games": 14,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 52.19,
         "games": 16,
         "season": 2025
        }
       },
-      "matchup_factor": 1.057,
-      "projection": 54.55,
+      "matchup_factor": 1.056,
+      "projection": 54.57,
       "log": [
        40.0,
        28.0,
@@ -29700,16 +30071,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.9045,
+      "score": 0.9016,
       "components": {
        "softness": 0.871,
-       "usage": 0.893,
+       "usage": 0.8848,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29743,7 +30114,7 @@
         "recent": 0.86,
         "games": 14
        },
-       "expected_per_game": 89.73
+       "expected_per_game": 89.89
       },
       "defense": {
        "team": "JAX",
@@ -29754,20 +30125,20 @@
        "current": 169.71,
        "prior": 137.82
       },
-      "projection_base": 93.51,
+      "projection_base": 93.59,
       "projection_basis": "opportunity",
       "regression": {
        "factor": 0.935,
        "games": 14,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 82.85,
         "games": 13,
         "season": 2025
        }
       },
-      "matchup_factor": 1.056,
-      "projection": 92.3,
+      "matchup_factor": 1.055,
+      "projection": 92.31,
       "log": [
        44.0,
        153.0,
@@ -29785,16 +30156,16 @@
        21.0
       ],
       "td_prob": null,
-      "score": 0.8913,
+      "score": 0.8899,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9383,
+       "usage": 0.9342,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29828,7 +30199,7 @@
         "recent": 0.75,
         "games": 13
        },
-       "expected_per_game": 78.53
+       "expected_per_game": 78.58
       },
       "defense": {
        "team": "JAX",
@@ -29839,20 +30210,20 @@
        "current": 169.71,
        "prior": 137.82
       },
-      "projection_base": 76.19,
+      "projection_base": 76.22,
       "projection_basis": "opportunity",
       "regression": {
-       "factor": 1.0,
+       "factor": 1.001,
        "games": 13,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 84.06,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.056,
-      "projection": 80.47,
+      "matchup_factor": 1.055,
+      "projection": 80.45,
       "log": [
        28.0,
        40.0,
@@ -29869,16 +30240,16 @@
        90.0
       ],
       "td_prob": null,
-      "score": 0.8625,
+      "score": 0.8582,
       "components": {
        "softness": 0.8065,
-       "usage": 0.856,
+       "usage": 0.8436,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -29912,7 +30283,7 @@
         "recent": 0.725,
         "games": 11
        },
-       "expected_per_game": 69.88
+       "expected_per_game": 69.95
       },
       "defense": {
        "team": "DAL",
@@ -29923,7 +30294,7 @@
        "current": 160.71,
        "prior": 171.0
       },
-      "projection_base": 70.44,
+      "projection_base": 70.47,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.008,
@@ -29941,16 +30312,16 @@
        ]
       },
       "regression": {
-       "factor": 0.882,
+       "factor": 0.883,
        "games": 11,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 52.94,
         "games": 16,
         "season": 2025
        }
       },
-      "matchup_factor": 1.057,
+      "matchup_factor": 1.056,
       "projection": 66.23,
       "log": [
        83.0,
@@ -29966,16 +30337,16 @@
        33.0
       ],
       "td_prob": null,
-      "score": 0.8987,
+      "score": 0.8959,
       "components": {
        "softness": 0.871,
-       "usage": 0.8765,
+       "usage": 0.8683,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30037,7 +30408,7 @@
        "average": 7.29,
        "without": 6.54
       },
-      "projection": 6.41,
+      "projection": 6.4,
       "log": [
        5.0,
        8.0,
@@ -30055,16 +30426,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.9348,
+      "score": 0.9334,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9383,
+       "usage": 0.9342,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30137,16 +30508,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.906,
+      "score": 0.9017,
       "components": {
        "softness": 0.9032,
-       "usage": 0.856,
+       "usage": 0.8436,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30193,9 +30564,9 @@
       "projection_base": 1.0,
       "projection_basis": "average",
       "regression": {
-       "factor": 1.282,
+       "factor": 1.286,
        "games": 13,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 1.62,
         "games": 16,
@@ -30209,8 +30580,8 @@
        "factor": 1.165
       },
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
       "projection": 1.65,
@@ -30230,16 +30601,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.8232,
+      "score": 0.8187,
       "components": {
        "softness": 0.8065,
-       "usage": 0.7436,
+       "usage": 0.7308,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30296,15 +30667,15 @@
       },
       "projection_base": 0.4,
       "projection_basis": "expected_tds",
-      "matchup_factor": 1.165,
+      "matchup_factor": 1.167,
       "game_script": {
        "implied": 19.0,
        "usual": 16.27,
        "factor": 1.168
       },
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
       "projection": 0.54,
@@ -30320,16 +30691,16 @@
        0.0
       ],
       "td_prob": 0.4173,
-      "score": 0.9269,
+      "score": 0.9226,
       "components": {
        "softness": 0.9032,
-       "usage": 0.9156,
+       "usage": 0.9032,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30406,24 +30777,24 @@
        ]
       },
       "regression": {
-       "factor": 1.059,
+       "factor": 1.061,
        "games": 14,
-       "typical": 0.33,
+       "typical": 0.34,
        "prior": {
         "per_game": 0.56,
         "games": 9,
         "season": 2025
        }
       },
-      "matchup_factor": 1.08,
+      "matchup_factor": 1.082,
       "game_script": {
        "implied": 23.5,
        "usual": 20.18,
        "factor": 1.165
       },
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
       "projection": 0.5,
@@ -30444,16 +30815,16 @@
        0.0
       ],
       "td_prob": 0.3935,
-      "score": 0.8466,
+      "score": 0.8423,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9351,
+       "usage": 0.9226,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30511,13 +30882,13 @@
       },
       "projection_base": 14.62,
       "projection_basis": "recent",
-      "matchup_factor": 1.044,
+      "matchup_factor": 1.043,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
-      "projection": 15.26,
+      "projection": 15.25,
       "log": [
        9.0,
        18.0,
@@ -30530,16 +30901,16 @@
        7.0
       ],
       "td_prob": null,
-      "score": 0.8979,
+      "score": 0.8935,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9156,
+       "usage": 0.9032,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30579,7 +30950,7 @@
       "defense": {
        "team": "MIA",
        "allowed_per_game": 24.62,
-       "softness_rank": 4,
+       "softness_rank": 5,
        "games": 14,
        "blend_weight": 0.778,
        "current": 25.29,
@@ -30617,9 +30988,9 @@
        ]
       },
       "regression": {
-       "factor": 0.982,
+       "factor": 0.983,
        "games": 14,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 13.78,
         "games": 9,
@@ -30629,11 +31000,11 @@
       "matchup_factor": 1.05,
       "snap_factor": 1.247,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
-      "projection": 18.47,
+      "projection": 18.48,
       "log": [
        12.0,
        23.0,
@@ -30651,16 +31022,16 @@
        12.0
       ],
       "td_prob": null,
-      "score": 0.9337,
+      "score": 0.9149,
       "components": {
-       "softness": 0.9032,
-       "usage": 0.9351,
+       "softness": 0.871,
+       "usage": 0.9226,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30738,18 +31109,18 @@
        ]
       },
       "regression": {
-       "factor": 0.969,
+       "factor": 0.973,
        "games": 14,
-       "typical": 48.41
+       "typical": 49.44
       },
-      "matchup_factor": 1.141,
+      "matchup_factor": 1.142,
       "snap_factor": 1.247,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
-      "projection": 76.78,
+      "projection": 77.21,
       "log": [
        43.0,
        94.0,
@@ -30767,16 +31138,16 @@
        44.0
       ],
       "td_prob": null,
-      "score": 0.8902,
+      "score": 0.8858,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9351,
+       "usage": 0.9226,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30810,7 +31181,7 @@
         "recent": 0.636,
         "games": 13
        },
-       "expected_per_game": 32.04
+       "expected_per_game": 31.98
       },
       "defense": {
        "team": "LAC",
@@ -30821,7 +31192,7 @@
        "current": 64.0,
        "prior": 42.18
       },
-      "projection_base": 31.63,
+      "projection_base": 31.61,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.011,
@@ -30838,10 +31209,10 @@
         }
        ]
       },
-      "matchup_factor": 1.054,
+      "matchup_factor": 1.055,
       "weather": {
-       "wind_mph": 6.4,
-       "temp_f": 75.6,
+       "wind_mph": 6.6,
+       "temp_f": 79.9,
        "factor": 1.0
       },
       "outlier": {
@@ -30850,7 +31221,7 @@
        "average": 31.23,
        "without": 26.67
       },
-      "projection": 33.71,
+      "projection": 33.73,
       "log": [
        18.0,
        17.0,
@@ -30867,16 +31238,16 @@
        22.0
       ],
       "td_prob": null,
-      "score": 0.8747,
+      "score": 0.8721,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9323,
+       "usage": 0.9248,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -30955,13 +31326,57 @@
        "confidence": 0.375
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       13.5,
+       -105,
+       -125
+      ],
+      "draftkings": [
+       13.5,
+       -113,
+       -111
+      ],
+      "espnbet": [
+       13.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       12.5,
+       -113,
+       -113
+      ]
+     },
+     "quotes_at": "2026-12-25T23:45:29.510Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 6.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       13.5,
+       -105,
+       -125
+      ],
+      "draftkings": [
+       13.5,
+       -113,
+       -111
+      ],
+      "espnbet": [
+       13.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       12.5,
+       -113,
+       -113
+      ]
+     },
+     "close_at": "2026-12-25T23:45:29.510Z"
     },
     "2026_16_LA_SEA~rb_receptions~00-0037840": {
      "card": {
@@ -31063,13 +31478,57 @@
        "confidence": 1.0
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       2.5,
+       -110,
+       -120
+      ],
+      "draftkings": [
+       2.5,
+       -110,
+       -116
+      ],
+      "espnbet": [
+       2.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       2.5,
+       -106,
+       -125
+      ]
+     },
+     "quotes_at": "2026-12-25T23:45:29.510Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 6.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       2.5,
+       -110,
+       -120
+      ],
+      "draftkings": [
+       2.5,
+       -110,
+       -116
+      ],
+      "espnbet": [
+       2.5,
+       -105,
+       -125
+      ],
+      "fanduel": [
+       2.5,
+       -106,
+       -125
+      ]
+     },
+     "close_at": "2026-12-25T23:45:29.510Z"
     },
     "2026_16_LA_SEA~rb_receptions~00-0038797": {
      "card": {
@@ -31143,13 +31602,57 @@
        "confidence": 0.375
       }
      },
-     "quotes": {},
-     "quotes_at": null,
+     "quotes": {
+      "betmgm": [
+       2.5,
+       120,
+       -160
+      ],
+      "draftkings": [
+       2.5,
+       131,
+       -168
+      ],
+      "espnbet": [
+       2.5,
+       125,
+       -160
+      ],
+      "fanduel": [
+       2.5,
+       130,
+       -174
+      ]
+     },
+     "quotes_at": "2026-12-25T23:45:29.510Z",
      "snapshot_at": "2026-12-25T17:38:35Z",
      "result": {
-      "status": "pending",
-      "actual": null
-     }
+      "status": "final",
+      "actual": 2.0
+     },
+     "close_quotes": {
+      "betmgm": [
+       2.5,
+       120,
+       -160
+      ],
+      "draftkings": [
+       2.5,
+       131,
+       -168
+      ],
+      "espnbet": [
+       2.5,
+       125,
+       -160
+      ],
+      "fanduel": [
+       2.5,
+       130,
+       -174
+      ]
+     },
+     "close_at": "2026-12-25T23:45:29.510Z"
     },
     "2026_16_NE_NYJ~qb_passing_tds~00-0038476": {
      "card": {
@@ -31166,14 +31669,24 @@
        "name": "Tommy DeVito",
        "team": "NE",
        "position": "QB",
-       "role": "secondary",
-       "depth": 2,
-       "status": "active",
+       "role": "primary",
+       "depth": 1,
+       "status": "Questionable",
        "games": 7,
-       "share": 0.3491,
+       "share": 1.0,
        "share_of": "attempts",
-       "per_game": 1.0,
+       "per_game": 1.5,
        "unit": "TD",
+       "basis": {
+        "kind": "without",
+        "without": [
+         "Drake Maye"
+        ],
+        "since_week": 12,
+        "games": 4,
+        "season_per_game": 1.0,
+        "season_share": 0.3491
+       },
        "snap_share": {
         "season": 0.737,
         "recent": 0.902,
@@ -31189,135 +31702,37 @@
        "current": 1.64,
        "prior": 2.06
       },
-      "projection_base": 1.0,
+      "projection_base": 1.5,
       "projection_basis": "average",
-      "regression": {
-       "factor": 1.264,
-       "games": 7,
-       "typical": 1.42
-      },
       "matchup_factor": 1.078,
       "game_script": {
-       "implied": 19.25,
+       "implied": 19.0,
        "usual": 21.48,
-       "factor": 0.896
+       "factor": 0.884
       },
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 1.22,
+      "projection": 1.43,
       "log": [
-       0.0,
-       0.0,
-       1.0,
        2.0,
        2.0,
        0.0,
        2.0
       ],
       "td_prob": null,
-      "score": 0.7369,
+      "score": 0.8228,
       "components": {
        "softness": 0.7742,
-       "usage": 0.5385,
-       "confidence": 1.0
+       "usage": 0.9744,
+       "confidence": 0.6667
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_NE_NYJ~qb_passing_tds~00-0039851": {
-     "card": {
-      "id": "2026_16_NE_NYJ~qb_passing_tds~00-0039851",
-      "game_id": "2026_16_NE_NYJ",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "qb_passing_tds",
-      "market_label": "Passing TDs",
-      "metric": "passing_tds",
-      "position": "QB",
-      "player": {
-       "id": "00-0039851",
-       "name": "Drake Maye",
-       "team": "NE",
-       "position": "QB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 10,
-       "share": 0.6509,
-       "share_of": "attempts",
-       "per_game": 1.8,
-       "unit": "TD",
-       "snap_share": {
-        "season": 0.879,
-        "recent": 0.703,
-        "games": 10
-       }
-      },
-      "defense": {
-       "team": "NYJ",
-       "allowed_per_game": 1.74,
-       "softness_rank": 8,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 1.64,
-       "prior": 2.06
-      },
-      "projection_base": 1.8,
-      "projection_basis": "average",
-      "regression": {
-       "factor": 0.911,
-       "games": 10,
-       "typical": 1.42,
-       "prior": {
-        "per_game": 1.82,
-        "games": 17,
-        "season": 2025
-       }
-      },
-      "matchup_factor": 1.078,
-      "game_script": {
-       "implied": 19.25,
-       "usual": 21.48,
-       "factor": 0.896
-      },
-      "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
-       "factor": 1.0
-      },
-      "projection": 1.58,
-      "log": [
-       1.0,
-       0.0,
-       0.0,
-       3.0,
-       4.0,
-       3.0,
-       2.0,
-       2.0,
-       3.0,
-       0.0
-      ],
-      "td_prob": null,
-      "score": 0.7727,
-      "components": {
-       "softness": 0.7742,
-       "usage": 0.641,
-       "confidence": 1.0
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31340,7 +31755,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 14,
        "share": 0.6415,
        "share_of": "carries",
@@ -31374,18 +31789,19 @@
       },
       "projection_base": 0.63,
       "projection_basis": "expected_tds",
-      "matchup_factor": 1.106,
+      "matchup_factor": 1.108,
       "game_script": {
-       "implied": 19.25,
+       "implied": 19.0,
        "usual": 21.48,
-       "factor": 0.896
+       "factor": 0.884
       },
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 0.62,
+      "status_factor": 0.9,
+      "projection": 0.56,
       "log": [
        0.0,
        1.0,
@@ -31395,17 +31811,17 @@
        0.0,
        0.0
       ],
-      "td_prob": 0.4621,
-      "score": 0.8711,
+      "td_prob": 0.4288,
+      "score": 0.8668,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9221,
+       "usage": 0.9097,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31428,7 +31844,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 14,
        "share": 0.6415,
        "share_of": "carries",
@@ -31465,11 +31881,12 @@
       "projection_basis": "recent",
       "matchup_factor": 1.04,
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 16.23,
+      "status_factor": 0.86,
+      "projection": 13.95,
       "log": [
        19.0,
        6.0,
@@ -31480,16 +31897,16 @@
        23.0
       ],
       "td_prob": null,
-      "score": 0.8857,
+      "score": 0.8813,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9221,
+       "usage": 0.9097,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31512,7 +31929,7 @@
        "position": "RB",
        "role": "primary",
        "depth": 1,
-       "status": "active",
+       "status": "Questionable",
        "games": 14,
        "share": 0.6415,
        "share_of": "carries",
@@ -31547,13 +31964,14 @@
       },
       "projection_base": 66.38,
       "projection_basis": "recent",
-      "matchup_factor": 1.132,
+      "matchup_factor": 1.133,
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 75.16,
+      "status_factor": 0.96,
+      "projection": 72.23,
       "log": [
        82.0,
        32.0,
@@ -31564,16 +31982,16 @@
        81.0
       ],
       "td_prob": null,
-      "score": 0.8711,
+      "score": 0.8668,
       "components": {
        "softness": 0.7742,
-       "usage": 0.9221,
+       "usage": 0.9097,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31607,7 +32025,7 @@
         "recent": 0.654,
         "games": 14
        },
-       "expected_per_game": 30.16
+       "expected_per_game": 30.08
       },
       "defense": {
        "team": "NYJ",
@@ -31618,15 +32036,15 @@
        "current": 62.86,
        "prior": 55.82
       },
-      "projection_base": 34.26,
+      "projection_base": 34.22,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.073,
+      "matchup_factor": 1.074,
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 36.74,
+      "projection": 36.76,
       "log": [
        26.0,
        40.0,
@@ -31644,16 +32062,16 @@
        40.0
       ],
       "td_prob": null,
-      "score": 0.8801,
+      "score": 0.8695,
       "components": {
        "softness": 0.8387,
-       "usage": 0.8647,
+       "usage": 0.8346,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31687,7 +32105,7 @@
         "recent": 0.616,
         "games": 12
        },
-       "expected_per_game": 25.42
+       "expected_per_game": 25.28
       },
       "defense": {
        "team": "NYJ",
@@ -31698,30 +32116,30 @@
        "current": 62.86,
        "prior": 55.82
       },
-      "projection_base": 30.88,
+      "projection_base": 30.8,
       "projection_basis": "opportunity",
       "lineup": {
-       "factor": 0.974,
-       "effective_games": 11.8,
+       "factor": 1.029,
+       "effective_games": 11.76,
        "changes": [
         {
          "role": "qb",
-         "name": "Drake Maye",
+         "name": "Tommy DeVito",
          "others": [
-          "Tommy DeVito"
+          "Drake Maye"
          ],
-         "games": 4,
+         "games": 8,
          "weight": 0.75
         }
        ]
       },
-      "matchup_factor": 1.073,
+      "matchup_factor": 1.074,
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 32.26,
+      "projection": 34.06,
       "log": [
        2.0,
        30.0,
@@ -31737,16 +32155,16 @@
        75.0
       ],
       "td_prob": null,
-      "score": 0.8406,
+      "score": 0.838,
       "components": {
        "softness": 0.8387,
-       "usage": 0.7519,
+       "usage": 0.7444,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31793,22 +32211,22 @@
       "projection_base": 3.5,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.987,
+       "factor": 0.994,
        "games": 14,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 3.53,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.029,
+      "matchup_factor": 1.03,
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 3.55,
+      "projection": 3.58,
       "log": [
        3.0,
        3.0,
@@ -31826,16 +32244,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.822,
+      "score": 0.8115,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8647,
+       "usage": 0.8346,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31889,16 +32307,16 @@
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 22.25,
+       "implied": 21.5,
        "usual": 20.88,
-       "factor": 1.066
+       "factor": 1.03
       },
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 0.39,
+      "projection": 0.38,
       "log": [
        0.0,
        1.0,
@@ -31914,17 +32332,17 @@
        0.0,
        1.0
       ],
-      "td_prob": 0.3229,
-      "score": 0.9275,
+      "td_prob": 0.3161,
+      "score": 0.9261,
       "components": {
        "softness": 0.871,
-       "usage": 0.9588,
+       "usage": 0.9547,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -31978,16 +32396,16 @@
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 22.25,
+       "implied": 21.5,
        "usual": 20.88,
-       "factor": 1.066
+       "factor": 1.03
       },
       "weather": {
-       "wind_mph": 3.1,
-       "temp_f": 45.2,
+       "wind_mph": 3.4,
+       "temp_f": 46.8,
        "factor": 1.0
       },
-      "projection": 0.33,
+      "projection": 0.32,
       "log": [
        0.0,
        0.0,
@@ -32000,17 +32418,17 @@
        1.0,
        0.0
       ],
-      "td_prob": 0.2811,
-      "score": 0.8699,
+      "td_prob": 0.2739,
+      "score": 0.8627,
       "components": {
        "softness": 0.871,
-       "usage": 0.7942,
+       "usage": 0.7737,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32057,9 +32475,9 @@
       "projection_base": 1.71,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.968,
+       "factor": 0.97,
        "games": 14,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 2.0,
         "games": 17,
@@ -32072,7 +32490,7 @@
        "usual": 27.59,
        "factor": 1.024
       },
-      "projection": 1.87,
+      "projection": 1.88,
       "log": [
        2.0,
        4.0,
@@ -32090,16 +32508,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.896,
+      "score": 0.8915,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9103,
+       "usage": 0.8974,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32148,7 +32566,7 @@
       "regression": {
        "factor": 0.988,
        "games": 10,
-       "typical": 199.27,
+       "typical": 198.84,
        "prior": {
         "per_game": 163.2,
         "games": 10,
@@ -32161,7 +32579,7 @@
        "usual": 20.2,
        "factor": 1.05
       },
-      "projection": 205.96,
+      "projection": 205.82,
       "log": [
        0.0,
        243.0,
@@ -32175,16 +32593,16 @@
        133.0
       ],
       "td_prob": null,
-      "score": 0.8319,
+      "score": 0.8274,
       "components": {
        "softness": 0.9355,
-       "usage": 0.6026,
+       "usage": 0.5897,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32271,16 +32689,16 @@
        0.0
       ],
       "td_prob": 0.4055,
-      "score": 0.9657,
+      "score": 0.9631,
       "components": {
        "softness": 0.9355,
-       "usage": 0.985,
+       "usage": 0.9774,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-22T17:56:54Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32314,7 +32732,7 @@
         "recent": 0.817,
         "games": 14
        },
-       "expected_per_game": 62.23
+       "expected_per_game": 61.85
       },
       "defense": {
        "team": "DET",
@@ -32325,7 +32743,7 @@
        "current": 69.57,
        "prior": 54.82
       },
-      "projection_base": 59.08,
+      "projection_base": 58.89,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 0.977,
@@ -32343,8 +32761,8 @@
         }
        ]
       },
-      "matchup_factor": 1.115,
-      "projection": 64.4,
+      "matchup_factor": 1.117,
+      "projection": 64.31,
       "log": [
        78.0,
        33.0,
@@ -32362,16 +32780,16 @@
        20.0
       ],
       "td_prob": null,
-      "score": 0.9657,
+      "score": 0.9631,
       "components": {
        "softness": 0.9355,
-       "usage": 0.985,
+       "usage": 0.9774,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32434,17 +32852,17 @@
        ]
       },
       "regression": {
-       "factor": 0.905,
+       "factor": 0.911,
        "games": 14,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 2.25,
         "games": 12,
         "season": 2025
        }
       },
-      "matchup_factor": 1.115,
-      "projection": 5.11,
+      "matchup_factor": 1.116,
+      "projection": 5.14,
       "log": [
        8.0,
        5.0,
@@ -32462,16 +32880,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.9948,
+      "score": 0.9921,
       "components": {
        "softness": 1.0,
-       "usage": 0.985,
+       "usage": 0.9774,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32632,16 +33050,16 @@
        0.0
       ],
       "td_prob": 0.3687,
-      "score": 0.9292,
+      "score": 0.9263,
       "components": {
        "softness": 0.9355,
-       "usage": 0.8807,
+       "usage": 0.8724,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32776,7 +33194,7 @@
         "recent": 0.753,
         "games": 14
        },
-       "expected_per_game": 75.22
+       "expected_per_game": 75.31
       },
       "defense": {
        "team": "DET",
@@ -32787,7 +33205,7 @@
        "current": 152.36,
        "prior": 155.53
       },
-      "projection_base": 73.72,
+      "projection_base": 73.76,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 0.985,
@@ -32806,17 +33224,17 @@
        ]
       },
       "regression": {
-       "factor": 0.955,
+       "factor": 0.956,
        "games": 14,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 67.75,
         "games": 4,
         "season": 2025
        }
       },
-      "matchup_factor": 1.024,
-      "projection": 71.02,
+      "matchup_factor": 1.023,
+      "projection": 71.03,
       "log": [
        69.0,
        1.0,
@@ -32843,7 +33261,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -32877,7 +33295,7 @@
         "recent": 0.829,
         "games": 14
        },
-       "expected_per_game": 42.76
+       "expected_per_game": 42.77
       },
       "defense": {
        "team": "DET",
@@ -32891,7 +33309,7 @@
       "projection_base": 40.81,
       "projection_basis": "opportunity",
       "lineup": {
-       "factor": 1.026,
+       "factor": 1.025,
        "effective_games": 13.74,
        "changes": [
         {
@@ -32907,18 +33325,18 @@
        ]
       },
       "regression": {
-       "factor": 0.98,
+       "factor": 0.981,
        "games": 14,
-       "typical": 29.4
+       "typical": 30.09
       },
-      "matchup_factor": 1.024,
+      "matchup_factor": 1.023,
       "outlier": {
        "value": 140.0,
        "index": 10,
        "average": 38.86,
        "without": 31.08
       },
-      "projection": 42.01,
+      "projection": 42.02,
       "log": [
        25.0,
        30.0,
@@ -32936,16 +33354,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.8002,
+      "score": 0.7945,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8025,
+       "usage": 0.786,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33016,7 +33434,7 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.078,
+      "matchup_factor": 1.077,
       "projection": 5.28,
       "log": [
        6.0,
@@ -33044,7 +33462,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33091,27 +33509,27 @@
       "projection_base": 1.71,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.921,
+       "factor": 0.923,
        "games": 14,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 1.57,
         "games": 14,
         "season": 2025
        }
       },
-      "matchup_factor": 1.033,
+      "matchup_factor": 1.034,
       "game_script": {
-       "implied": 22.25,
+       "implied": 22.0,
        "usual": 24.38,
-       "factor": 0.913
+       "factor": 0.903
       },
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 1.48,
+      "projection": 1.47,
       "log": [
        2.0,
        3.0,
@@ -33129,16 +33547,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.8424,
+      "score": 0.838,
       "components": {
        "softness": 0.7097,
-       "usage": 0.9231,
+       "usage": 0.9103,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33198,22 +33616,22 @@
        ]
       },
       "regression": {
-       "factor": 0.927,
+       "factor": 0.926,
        "games": 11,
-       "typical": 1.84,
+       "typical": 1.82,
        "prior": {
         "per_game": 1.82,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.12,
+      "matchup_factor": 1.118,
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 2.98,
+      "projection": 2.97,
       "log": [
        3.0,
        6.0,
@@ -33228,16 +33646,16 @@
        1.0
       ],
       "td_prob": null,
-      "score": 0.9446,
+      "score": 0.9403,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8831,
+       "usage": 0.871,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33297,17 +33715,17 @@
        ]
       },
       "regression": {
-       "factor": 1.017,
+       "factor": 1.015,
        "games": 14,
-       "typical": 1.84
+       "typical": 1.82
       },
-      "matchup_factor": 1.12,
+      "matchup_factor": 1.118,
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 1.88,
+      "projection": 1.87,
       "log": [
        2.0,
        2.0,
@@ -33325,16 +33743,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.9218,
+      "score": 0.92,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8182,
+       "usage": 0.8129,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33368,7 +33786,7 @@
         "recent": 0.855,
         "games": 14
        },
-       "expected_per_game": 49.23
+       "expected_per_game": 48.9
       },
       "defense": {
        "team": "KC",
@@ -33379,15 +33797,15 @@
        "current": 64.64,
        "prior": 47.59
       },
-      "projection_base": 51.83,
+      "projection_base": 51.66,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.069,
+      "matchup_factor": 1.07,
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 55.39,
+      "projection": 55.3,
       "log": [
        12.0,
        80.0,
@@ -33405,16 +33823,16 @@
        38.0
       ],
       "td_prob": null,
-      "score": 0.9103,
+      "score": 0.9077,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9925,
+       "usage": 0.985,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33461,9 +33879,9 @@
       "projection_base": 4.29,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.975,
+       "factor": 0.981,
        "games": 14,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 4.47,
         "games": 17,
@@ -33472,11 +33890,11 @@
       },
       "matchup_factor": 1.099,
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 4.6,
+      "projection": 4.63,
       "log": [
        3.0,
        9.0,
@@ -33494,16 +33912,16 @@
        5.0
       ],
       "td_prob": null,
-      "score": 0.9486,
+      "score": 0.9407,
       "components": {
        "softness": 0.9677,
-       "usage": 0.8947,
+       "usage": 0.8722,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33565,22 +33983,22 @@
        ]
       },
       "regression": {
-       "factor": 1.004,
+       "factor": 1.01,
        "games": 14,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 5.18,
         "games": 11,
         "season": 2025
        }
       },
-      "matchup_factor": 1.079,
+      "matchup_factor": 1.08,
       "weather": {
-       "wind_mph": 4.6,
-       "temp_f": 43.9,
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
        "factor": 1.0
       },
-      "projection": 4.61,
+      "projection": 4.64,
       "log": [
        2.0,
        4.0,
@@ -33598,16 +34016,101 @@
        4.0
       ],
       "td_prob": null,
-      "score": 0.9248,
+      "score": 0.9222,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9925,
+       "usage": 0.985,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_16_SF_KC~wr_receptions~00-0039067": {
+     "card": {
+      "id": "2026_16_SF_KC~wr_receptions~00-0039067",
+      "game_id": "2026_16_SF_KC",
+      "week": 16,
+      "kickoff": "2026-12-27T21:25:00Z",
+      "market": "wr_receptions",
+      "market_label": "Receptions",
+      "metric": "receptions",
+      "position": "WR",
+      "player": {
+       "id": "00-0039067",
+       "name": "Rashee Rice",
+       "team": "KC",
+       "position": "WR",
+       "role": "secondary",
+       "depth": 2,
+       "status": "active",
+       "games": 11,
+       "share": 0.2819,
+       "share_of": "targets",
+       "per_game": 4.27,
+       "unit": "rec",
+       "snap_share": {
+        "season": 0.676,
+        "recent": 0.718,
+        "games": 11
+       }
+      },
+      "defense": {
+       "team": "SF",
+       "allowed_per_game": 12.07,
+       "softness_rank": 10,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 12.14,
+       "prior": 11.82
+      },
+      "projection_base": 4.27,
+      "projection_basis": "average",
+      "regression": {
+       "factor": 0.95,
+       "games": 11,
+       "prior": {
+        "per_game": 6.62,
+        "games": 8,
+        "season": 2025
+       }
+      },
+      "matchup_factor": 1.039,
+      "weather": {
+       "wind_mph": 2.3,
+       "temp_f": 45.2,
+       "factor": 1.0
+      },
+      "projection": 4.22,
+      "log": [
+       2.0,
+       4.0,
+       7.0,
+       7.0,
+       5.0,
+       5.0,
+       6.0,
+       2.0,
+       4.0,
+       3.0,
+       2.0
+      ],
+      "td_prob": null,
+      "score": 0.8031,
+      "components": {
+       "softness": 0.7097,
+       "usage": 0.8107,
+       "confidence": 1.0
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33654,9 +34157,9 @@
       "projection_base": 1.0,
       "projection_basis": "average",
       "regression": {
-       "factor": 1.282,
+       "factor": 1.287,
        "games": 11,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 1.53,
         "games": 17,
@@ -33665,11 +34168,11 @@
       },
       "matchup_factor": 1.062,
       "game_script": {
-       "implied": 22.75,
+       "implied": 22.25,
        "usual": 21.7,
-       "factor": 1.049
+       "factor": 1.026
       },
-      "projection": 1.43,
+      "projection": 1.4,
       "log": [
        0.0,
        1.0,
@@ -33684,16 +34187,16 @@
        0.0
       ],
       "td_prob": null,
-      "score": 0.7806,
+      "score": 0.7762,
       "components": {
        "softness": 0.7419,
-       "usage": 0.7051,
+       "usage": 0.6923,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33741,7 +34244,7 @@
       "defense": {
        "team": "TB",
        "allowed_per_game": 243.07,
-       "softness_rank": 9,
+       "softness_rank": 10,
        "games": 14,
        "blend_weight": 0.778,
        "current": 239.71,
@@ -33751,26 +34254,26 @@
       "projection_basis": "average",
       "matchup_factor": 1.025,
       "game_script": {
-       "implied": 19.75,
+       "implied": 19.25,
        "usual": 21.21,
-       "factor": 0.965
+       "factor": 0.953
       },
-      "projection": 276.42,
+      "projection": 272.86,
       "log": [
        250.0,
        309.0
       ],
       "td_prob": null,
-      "score": 0.7281,
+      "score": 0.7091,
       "components": {
-       "softness": 0.7419,
-       "usage": 0.9359,
+       "softness": 0.7097,
+       "usage": 0.9231,
        "confidence": 0.3333
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -33791,17 +34294,18 @@
        "name": "Sean Tucker",
        "team": "TB",
        "position": "RB",
-       "role": "secondary",
-       "depth": 2,
+       "role": "primary",
+       "depth": 1,
        "status": "active",
        "games": 9,
-       "share": 0.3378,
+       "share": 0.6757,
        "share_of": "carries",
-       "per_game": 0.67,
+       "per_game": 1.33,
        "unit": "TD",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Bucky Irving",
          "Kenny Gainwell"
         ],
         "since_week": 13,
@@ -33814,7 +34318,7 @@
         "recent": 0.221,
         "games": 9
        },
-       "expected_tds": 0.52
+       "expected_tds": 1.03
       },
       "defense": {
        "team": "ATL",
@@ -33825,182 +34329,31 @@
        "current": 1.21,
        "prior": 0.76
       },
-      "projection_base": 0.62,
+      "projection_base": 1.24,
       "projection_basis": "expected_tds",
-      "matchup_factor": 1.116,
+      "matchup_factor": 1.118,
       "game_script": {
-       "implied": 22.75,
+       "implied": 22.25,
        "usual": 21.7,
-       "factor": 1.049
+       "factor": 1.026
       },
-      "projection": 0.73,
+      "projection": 1.42,
       "log": [
        0.0,
        0.0,
-       2.0
+       4.0
       ],
-      "td_prob": 0.5181,
-      "score": 0.7433,
+      "td_prob": 0.7583,
+      "score": 0.7776,
       "components": {
        "softness": 0.8387,
-       "usage": 0.7597,
-       "confidence": 0.5
+       "usage": 0.929,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_TB_ATL~rb_anytime_td~00-0039361": {
-     "card": {
-      "id": "2026_16_TB_ATL~rb_anytime_td~00-0039361",
-      "game_id": "2026_16_TB_ATL",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "rb_anytime_td",
-      "market_label": "Anytime TD",
-      "metric": "rushing_tds_receiving_tds",
-      "position": "RB",
-      "player": {
-       "id": "00-0039361",
-       "name": "Bucky Irving",
-       "team": "TB",
-       "position": "RB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 13,
-       "share": 0.6351,
-       "share_of": "carries",
-       "per_game": 0.5,
-       "unit": "TD",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Kenny Gainwell"
-        ],
-        "since_week": 13,
-        "games": 2,
-        "season_per_game": 0.92,
-        "season_share": 0.6938
-       },
-       "snap_share": {
-        "season": 0.662,
-        "recent": 0.716,
-        "games": 13
-       },
-       "expected_tds": 1.1
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 1.11,
-       "softness_rank": 6,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 1.21,
-       "prior": 0.76
-      },
-      "projection_base": 0.68,
-      "projection_basis": "expected_tds",
-      "matchup_factor": 1.116,
-      "game_script": {
-       "implied": 22.75,
-       "usual": 21.7,
-       "factor": 1.049
-      },
-      "projection": 0.8,
-      "log": [
-       1.0,
-       0.0
-      ],
-      "td_prob": 0.5507,
-      "score": 0.7623,
-      "components": {
-       "softness": 0.8387,
-       "usage": 0.9091,
-       "confidence": 0.3333
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_TB_ATL~rb_receiving_yards~00-0039361": {
-     "card": {
-      "id": "2026_16_TB_ATL~rb_receiving_yards~00-0039361",
-      "game_id": "2026_16_TB_ATL",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "rb_receiving_yards",
-      "market_label": "Receiving Yards",
-      "metric": "receiving_yards",
-      "position": "RB",
-      "player": {
-       "id": "00-0039361",
-       "name": "Bucky Irving",
-       "team": "TB",
-       "position": "RB",
-       "role": "secondary",
-       "depth": 2,
-       "status": "active",
-       "games": 13,
-       "share": 0.4118,
-       "share_of": "targets",
-       "per_game": 21.5,
-       "unit": "yds",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Kenny Gainwell"
-        ],
-        "since_week": 13,
-        "games": 2,
-        "season_per_game": 14.92,
-        "season_share": 0.5
-       },
-       "snap_share": {
-        "season": 0.662,
-        "recent": 0.716,
-        "games": 13
-       },
-       "expected_per_game": 19.55
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 37.28,
-       "softness_rank": 5,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 39.36,
-       "prior": 30.0
-      },
-      "projection_base": 20.52,
-      "projection_basis": "opportunity",
-      "matchup_factor": 1.084,
-      "projection": 22.24,
-      "log": [
-       33.0,
-       10.0
-      ],
-      "td_prob": null,
-      "score": 0.7359,
-      "components": {
-       "softness": 0.871,
-       "usage": 0.7922,
-       "confidence": 0.3333
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34025,13 +34378,14 @@
        "depth": 1,
        "status": "active",
        "games": 4,
-       "share": 0.4706,
+       "share": 0.8,
        "share_of": "targets",
-       "per_game": 27.33,
+       "per_game": 46.47,
        "unit": "yds",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Bucky Irving",
          "Kenny Gainwell"
         ],
         "since_week": 13,
@@ -34044,7 +34398,7 @@
         "recent": 0.261,
         "games": 4
        },
-       "expected_per_game": 15.88
+       "expected_per_game": 26.84
       },
       "defense": {
        "team": "ATL",
@@ -34055,98 +34409,26 @@
        "current": 39.36,
        "prior": 30.0
       },
-      "projection_base": 21.61,
+      "projection_base": 36.66,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.084,
-      "projection": 23.41,
+      "matchup_factor": 1.083,
+      "projection": 39.7,
       "log": [
        0.0,
-       47.0,
-       35.0
+       79.9,
+       59.5
       ],
       "td_prob": null,
-      "score": 0.7874,
+      "score": 0.8056,
       "components": {
        "softness": 0.871,
-       "usage": 0.8442,
-       "confidence": 0.5
+       "usage": 0.9677,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_TB_ATL~rb_receptions~00-0039361": {
-     "card": {
-      "id": "2026_16_TB_ATL~rb_receptions~00-0039361",
-      "game_id": "2026_16_TB_ATL",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "rb_receptions",
-      "market_label": "Receptions",
-      "metric": "receptions",
-      "position": "RB",
-      "player": {
-       "id": "00-0039361",
-       "name": "Bucky Irving",
-       "team": "TB",
-       "position": "RB",
-       "role": "secondary",
-       "depth": 2,
-       "status": "active",
-       "games": 13,
-       "share": 0.4118,
-       "share_of": "targets",
-       "per_game": 3.5,
-       "unit": "rec",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Kenny Gainwell"
-        ],
-        "since_week": 13,
-        "games": 2,
-        "season_per_game": 2.62,
-        "season_share": 0.5
-       },
-       "snap_share": {
-        "season": 0.662,
-        "recent": 0.716,
-        "games": 13
-       }
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 4.6,
-       "softness_rank": 8,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 4.79,
-       "prior": 3.94
-      },
-      "projection_base": 3.5,
-      "projection_basis": "average",
-      "matchup_factor": 1.039,
-      "projection": 3.64,
-      "log": [
-       3.0,
-       4.0
-      ],
-      "td_prob": null,
-      "score": 0.6923,
-      "components": {
-       "softness": 0.7742,
-       "usage": 0.7922,
-       "confidence": 0.3333
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34171,13 +34453,14 @@
        "depth": 1,
        "status": "active",
        "games": 4,
-       "share": 0.4706,
+       "share": 0.8,
        "share_of": "targets",
-       "per_game": 2.33,
+       "per_game": 3.97,
        "unit": "rec",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Bucky Irving",
          "Kenny Gainwell"
         ],
         "since_week": 13,
@@ -34200,26 +34483,26 @@
        "current": 4.79,
        "prior": 3.94
       },
-      "projection_base": 2.33,
+      "projection_base": 3.97,
       "projection_basis": "average",
-      "matchup_factor": 1.039,
-      "projection": 2.42,
+      "matchup_factor": 1.037,
+      "projection": 4.12,
       "log": [
        0.0,
-       3.0,
-       4.0
+       5.1,
+       6.8
       ],
       "td_prob": null,
-      "score": 0.7439,
+      "score": 0.7621,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8442,
-       "confidence": 0.5
+       "usage": 0.9677,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34240,17 +34523,18 @@
        "name": "Sean Tucker",
        "team": "TB",
        "position": "RB",
-       "role": "secondary",
-       "depth": 2,
+       "role": "primary",
+       "depth": 1,
        "status": "active",
        "games": 9,
-       "share": 0.3378,
+       "share": 0.6757,
        "share_of": "carries",
-       "per_game": 39.0,
+       "per_game": 78.0,
        "unit": "yds",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Bucky Irving",
          "Kenny Gainwell"
         ],
         "since_week": 13,
@@ -34263,8 +34547,8 @@
         "recent": 0.221,
         "games": 9
        },
-       "recent_carries": 9.56,
-       "season_carries": 8.33
+       "recent_carries": 19.12,
+       "season_carries": 16.67
       },
       "defense": {
        "team": "ATL",
@@ -34275,100 +34559,26 @@
        "current": 105.86,
        "prior": 101.71
       },
-      "projection_base": 44.76,
+      "projection_base": 89.46,
       "projection_basis": "recent",
-      "matchup_factor": 1.118,
-      "projection": 50.06,
+      "matchup_factor": 1.12,
+      "projection": 100.17,
       "log": [
        0.0,
-       24.0,
-       93.0
+       48.0,
+       186.0
       ],
       "td_prob": null,
-      "score": 0.6997,
+      "score": 0.734,
       "components": {
        "softness": 0.7419,
-       "usage": 0.7597,
-       "confidence": 0.5
+       "usage": 0.929,
+       "confidence": 0.375
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
-     "result": {
-      "status": "pending",
-      "actual": null
-     }
-    },
-    "2026_16_TB_ATL~rb_rushing_yards~00-0039361": {
-     "card": {
-      "id": "2026_16_TB_ATL~rb_rushing_yards~00-0039361",
-      "game_id": "2026_16_TB_ATL",
-      "week": 16,
-      "kickoff": "2026-12-27T18:00:00Z",
-      "market": "rb_rushing_yards",
-      "market_label": "Rushing Yards",
-      "metric": "rushing_yards",
-      "position": "RB",
-      "player": {
-       "id": "00-0039361",
-       "name": "Bucky Irving",
-       "team": "TB",
-       "position": "RB",
-       "role": "primary",
-       "depth": 1,
-       "status": "active",
-       "games": 13,
-       "share": 0.6351,
-       "share_of": "carries",
-       "per_game": 66.5,
-       "unit": "yds",
-       "basis": {
-        "kind": "without",
-        "without": [
-         "Kenny Gainwell"
-        ],
-        "since_week": 13,
-        "games": 2,
-        "season_per_game": 90.0,
-        "season_share": 0.6938
-       },
-       "snap_share": {
-        "season": 0.662,
-        "recent": 0.716,
-        "games": 13
-       },
-       "recent_carries": 22.94,
-       "season_carries": 23.5
-      },
-      "defense": {
-       "team": "ATL",
-       "allowed_per_game": 104.93,
-       "softness_rank": 9,
-       "games": 14,
-       "blend_weight": 0.778,
-       "current": 105.86,
-       "prior": 101.71
-      },
-      "projection_base": 64.92,
-      "projection_basis": "recent",
-      "matchup_factor": 1.118,
-      "projection": 72.61,
-      "log": [
-       85.0,
-       48.0
-      ],
-      "td_prob": null,
-      "score": 0.7187,
-      "components": {
-       "softness": 0.7419,
-       "usage": 0.9091,
-       "confidence": 0.3333
-      }
-     },
-     "quotes": {},
-     "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34433,11 +34643,11 @@
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 19.75,
+       "implied": 19.25,
        "usual": 21.21,
-       "factor": 0.931
+       "factor": 0.907
       },
-      "projection": 0.27,
+      "projection": 0.26,
       "log": [
        0.0,
        0.0,
@@ -34454,17 +34664,17 @@
        0.0,
        1.0
       ],
-      "td_prob": 0.2366,
-      "score": 0.9078,
+      "td_prob": 0.2289,
+      "score": 0.8998,
       "components": {
        "softness": 0.871,
-       "usage": 0.9023,
+       "usage": 0.8797,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34498,7 +34708,7 @@
         "recent": 0.699,
         "games": 14
        },
-       "expected_per_game": 35.08
+       "expected_per_game": 34.97
       },
       "defense": {
        "team": "TB",
@@ -34509,7 +34719,7 @@
        "current": 63.79,
        "prior": 57.0
       },
-      "projection_base": 32.47,
+      "projection_base": 32.41,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.034,
@@ -34527,8 +34737,8 @@
         }
        ]
       },
-      "matchup_factor": 1.081,
-      "projection": 36.32,
+      "matchup_factor": 1.083,
+      "projection": 36.31,
       "log": [
        0.0,
        15.0,
@@ -34546,16 +34756,16 @@
        57.0
       ],
       "td_prob": null,
-      "score": 0.9078,
+      "score": 0.8998,
       "components": {
        "softness": 0.871,
-       "usage": 0.9023,
+       "usage": 0.8797,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34618,17 +34828,17 @@
        ]
       },
       "regression": {
-       "factor": 1.083,
+       "factor": 1.091,
        "games": 14,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 5.18,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.066,
-      "projection": 3.8,
+      "matchup_factor": 1.067,
+      "projection": 3.83,
       "log": [
        0.0,
        1.0,
@@ -34646,16 +34856,16 @@
        6.0
       ],
       "td_prob": null,
-      "score": 0.8787,
+      "score": 0.8708,
       "components": {
        "softness": 0.8065,
-       "usage": 0.9023,
+       "usage": 0.8797,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34693,7 +34903,7 @@
       "defense": {
        "team": "ATL",
        "allowed_per_game": 12.08,
-       "softness_rank": 10,
+       "softness_rank": 9,
        "games": 14,
        "blend_weight": 0.778,
        "current": 12.36,
@@ -34742,16 +34952,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.8305,
+      "score": 0.8421,
       "components": {
-       "softness": 0.7097,
-       "usage": 0.8889,
+       "softness": 0.7419,
+       "usage": 0.8807,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34798,9 +35008,9 @@
       "projection_base": 1.21,
       "projection_basis": "average",
       "regression": {
-       "factor": 1.013,
+       "factor": 1.016,
        "games": 14,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 0.88,
         "games": 17,
@@ -34840,7 +35050,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34889,7 +35099,7 @@
       "regression": {
        "factor": 0.955,
        "games": 14,
-       "typical": 199.27,
+       "typical": 198.84,
        "prior": {
         "per_game": 186.41,
         "games": 17,
@@ -34902,7 +35112,7 @@
        "usual": 18.66,
        "factor": 1.14
       },
-      "projection": 241.01,
+      "projection": 240.88,
       "log": [
        140.0,
        183.0,
@@ -34929,7 +35139,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -34976,18 +35186,18 @@
       "projection_base": 24.33,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.894,
+       "factor": 0.887,
        "games": 6,
-       "typical": 20.47
+       "typical": 20.22
       },
-      "matchup_factor": 1.111,
+      "matchup_factor": 1.115,
       "outlier": {
        "value": 70.0,
        "index": 5,
        "average": 24.33,
        "without": 15.2
       },
-      "projection": 24.17,
+      "projection": 24.08,
       "log": [
        3.0,
        22.0,
@@ -35006,7 +35216,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35063,7 +35273,7 @@
       },
       "projection_base": 0.44,
       "projection_basis": "expected_tds",
-      "matchup_factor": 1.116,
+      "matchup_factor": 1.118,
       "game_script": {
        "implied": 24.25,
        "usual": 18.66,
@@ -35087,7 +35297,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35148,16 +35358,16 @@
        ]
       },
       "regression": {
-       "factor": 1.015,
+       "factor": 1.017,
        "games": 14,
-       "typical": 0.33,
+       "typical": 0.34,
        "prior": {
         "per_game": 0.54,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.08,
+      "matchup_factor": 1.082,
       "game_script": {
        "implied": 27.25,
        "usual": 20.25,
@@ -35181,16 +35391,16 @@
        1.0
       ],
       "td_prob": 0.4727,
-      "score": 0.8307,
+      "score": 0.8287,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8896,
+       "usage": 0.8839,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35248,8 +35458,8 @@
       },
       "projection_base": 99.61,
       "projection_basis": "recent",
-      "matchup_factor": 1.179,
-      "projection": 117.43,
+      "matchup_factor": 1.18,
+      "projection": 117.56,
       "log": [
        110.0,
        75.0,
@@ -35267,7 +35477,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35292,16 +35502,26 @@
        "depth": 1,
        "status": "active",
        "games": 10,
-       "share": 0.5269,
+       "share": 0.8979,
        "share_of": "targets",
-       "per_game": 0.6,
+       "per_game": 1.02,
        "unit": "TD",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Michael Mayer"
+        ],
+        "since_week": null,
+        "games": 10,
+        "season_per_game": 0.6,
+        "season_share": 0.5269
+       },
        "snap_share": {
         "season": 0.753,
         "recent": 0.689,
         "games": 10
        },
-       "expected_tds": 0.53
+       "expected_tds": 0.9
       },
       "defense": {
        "team": "TEN",
@@ -35312,7 +35532,7 @@
        "current": 0.5,
        "prior": 0.53
       },
-      "projection_base": 0.55,
+      "projection_base": 0.94,
       "projection_basis": "expected_tds",
       "matchup_factor": 1.0,
       "game_script": {
@@ -35320,30 +35540,30 @@
        "usual": 20.25,
        "factor": 1.33
       },
-      "projection": 0.73,
+      "projection": 1.24,
       "log": [
-       1.0,
-       1.0,
-       1.0,
+       1.7,
+       1.7,
+       1.7,
        0.0,
        0.0,
-       2.0,
-       1.0,
+       3.4,
+       1.7,
        0.0,
        0.0,
        0.0
       ],
-      "td_prob": 0.5181,
-      "score": 0.8036,
+      "td_prob": 0.7106,
+      "score": 0.8167,
       "components": {
        "softness": 0.7097,
-       "usage": 0.812,
-       "confidence": 1.0
+       "usage": 0.9925,
+       "confidence": 0.75
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-24T17:39:26Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35390,23 +35610,23 @@
       "projection_base": 2.92,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.994,
+       "factor": 1.003,
        "games": 13,
-       "typical": 3.01,
+       "typical": 3.27,
        "prior": {
         "per_game": 2.75,
         "games": 16,
         "season": 2025
        }
       },
-      "matchup_factor": 1.044,
+      "matchup_factor": 1.045,
       "outlier": {
        "value": 8.0,
        "index": 11,
        "average": 2.92,
        "without": 2.5
       },
-      "projection": 3.03,
+      "projection": 3.06,
       "log": [
        4.0,
        2.0,
@@ -35423,16 +35643,16 @@
        4.0
       ],
       "td_prob": null,
-      "score": 0.8589,
+      "score": 0.851,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8872,
+       "usage": 0.8647,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35508,24 +35728,24 @@
        1.0
       ],
       "td_prob": 0.3161,
-      "score": 0.9087,
+      "score": 0.9073,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9465,
+       "usage": 0.9424,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_16_TEN_LV~wr_anytime_td~00-0041438": {
+    "2026_16_TEN_LV~wr_anytime_td~00-0040170": {
      "card": {
-      "id": "2026_16_TEN_LV~wr_anytime_td~00-0041438",
+      "id": "2026_16_TEN_LV~wr_anytime_td~00-0040170",
       "game_id": "2026_16_TEN_LV",
       "week": 16,
       "kickoff": "2026-12-27T21:05:00Z",
@@ -35534,32 +35754,33 @@
       "metric": "rushing_tds_receiving_tds",
       "position": "WR",
       "player": {
-       "id": "00-0041438",
-       "name": "Carnell Tate",
+       "id": "00-0040170",
+       "name": "Elic Ayomanor",
        "team": "TEN",
        "position": "WR",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 12,
-       "share": 0.3491,
+       "games": 14,
+       "share": 0.2754,
        "share_of": "targets",
-       "per_game": 0.6,
+       "per_game": 0.92,
        "unit": "TD",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Carnell Tate",
          "Wan'Dale Robinson"
         ],
         "since_week": 11,
         "games": 5,
-        "season_per_game": 0.33,
-        "season_share": 0.3154
+        "season_per_game": 0.29,
+        "season_share": 0.1971
        },
        "snap_share": {
-        "season": 0.781,
-        "recent": 0.678,
-        "games": 12
+        "season": 0.676,
+        "recent": 0.764,
+        "games": 14
        },
        "expected_tds": 0.31
       },
@@ -35572,7 +35793,7 @@
        "current": 1.36,
        "prior": 0.94
       },
-      "projection_base": 0.4,
+      "projection_base": 0.49,
       "projection_basis": "expected_tds",
       "matchup_factor": 1.0,
       "game_script": {
@@ -35580,25 +35801,25 @@
        "usual": 18.66,
        "factor": 1.3
       },
-      "projection": 0.52,
+      "projection": 0.64,
       "log": [
-       1.0,
        0.0,
-       1.0,
-       1.0,
-       0.0
+       1.5,
+       1.5,
+       0.0,
+       1.5
       ],
-      "td_prob": 0.4055,
-      "score": 0.9175,
+      "td_prob": 0.4727,
+      "score": 0.8413,
       "components": {
        "softness": 0.9677,
-       "usage": 0.9012,
-       "confidence": 0.8333
+       "usage": 0.8025,
+       "confidence": 0.625
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35632,7 +35853,7 @@
         "recent": 0.678,
         "games": 14
        },
-       "expected_per_game": 50.5
+       "expected_per_game": 50.53
       },
       "defense": {
        "team": "TEN",
@@ -35643,19 +35864,19 @@
        "current": 191.14,
        "prior": 165.53
       },
-      "projection_base": 50.57,
+      "projection_base": 50.59,
       "projection_basis": "opportunity",
       "regression": {
        "factor": 0.926,
        "games": 14,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 40.94,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.128,
+      "matchup_factor": 1.127,
       "projection": 52.78,
       "log": [
        27.0,
@@ -35674,24 +35895,24 @@
        10.0
       ],
       "td_prob": null,
-      "score": 0.9813,
+      "score": 0.9798,
       "components": {
        "softness": 1.0,
-       "usage": 0.9465,
+       "usage": 0.9424,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
      }
     },
-    "2026_16_TEN_LV~wr_receiving_yards~00-0041438": {
+    "2026_16_TEN_LV~wr_receiving_yards~00-0040170": {
      "card": {
-      "id": "2026_16_TEN_LV~wr_receiving_yards~00-0041438",
+      "id": "2026_16_TEN_LV~wr_receiving_yards~00-0040170",
       "game_id": "2026_16_TEN_LV",
       "week": 16,
       "kickoff": "2026-12-27T21:05:00Z",
@@ -35700,34 +35921,35 @@
       "metric": "receiving_yards",
       "position": "WR",
       "player": {
-       "id": "00-0041438",
-       "name": "Carnell Tate",
+       "id": "00-0040170",
+       "name": "Elic Ayomanor",
        "team": "TEN",
        "position": "WR",
-       "role": "primary",
-       "depth": 1,
+       "role": "secondary",
+       "depth": 2,
        "status": "active",
-       "games": 12,
-       "share": 0.3491,
+       "games": 14,
+       "share": 0.2754,
        "share_of": "targets",
-       "per_game": 103.8,
+       "per_game": 57.46,
        "unit": "yds",
        "basis": {
-        "kind": "without",
+        "kind": "estimated",
         "without": [
+         "Carnell Tate",
          "Wan'Dale Robinson"
         ],
         "since_week": 11,
         "games": 5,
-        "season_per_game": 77.67,
-        "season_share": 0.3154
+        "season_per_game": 34.07,
+        "season_share": 0.1971
        },
        "snap_share": {
-        "season": 0.781,
-        "recent": 0.678,
-        "games": 12
+        "season": 0.676,
+        "recent": 0.764,
+        "games": 14
        },
-       "expected_per_game": 61.44
+       "expected_per_game": 45.92
       },
       "defense": {
        "team": "LV",
@@ -35738,28 +35960,105 @@
        "current": 167.36,
        "prior": 147.24
       },
-      "projection_base": 82.62,
+      "projection_base": 51.69,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.057,
-      "projection": 87.31,
+      "matchup_factor": 1.056,
+      "projection": 54.57,
       "log": [
-       58.0,
-       141.0,
-       187.0,
-       112.0,
-       21.0
+       41.5,
+       43.0,
+       36.9,
+       58.4,
+       107.5
       ],
       "td_prob": null,
-      "score": 0.8595,
+      "score": 0.7833,
       "components": {
        "softness": 0.8387,
-       "usage": 0.9012,
-       "confidence": 0.8333
+       "usage": 0.8025,
+       "confidence": 0.625
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
+     "result": {
+      "status": "pending",
+      "actual": null
+     }
+    },
+    "2026_16_TEN_LV~wr_receiving_yards~00-0040522": {
+     "card": {
+      "id": "2026_16_TEN_LV~wr_receiving_yards~00-0040522",
+      "game_id": "2026_16_TEN_LV",
+      "week": 16,
+      "kickoff": "2026-12-27T21:05:00Z",
+      "market": "wr_receiving_yards",
+      "market_label": "Receiving Yards",
+      "metric": "receiving_yards",
+      "position": "WR",
+      "player": {
+       "id": "00-0040522",
+       "name": "Xavier Restrepo",
+       "team": "TEN",
+       "position": "WR",
+       "role": "primary",
+       "depth": 1,
+       "status": "active",
+       "games": 7,
+       "share": 0.3623,
+       "share_of": "targets",
+       "per_game": 44.86,
+       "unit": "yds",
+       "basis": {
+        "kind": "estimated",
+        "without": [
+         "Carnell Tate",
+         "Wan'Dale Robinson"
+        ],
+        "since_week": 11,
+        "games": 5,
+        "season_per_game": 25.29,
+        "season_share": 0.1004
+       },
+       "snap_share": {
+        "season": 0.381,
+        "recent": 0.552,
+        "games": 7
+       },
+       "expected_per_game": 46.32
+      },
+      "defense": {
+       "team": "LV",
+       "allowed_per_game": 162.89,
+       "softness_rank": 6,
+       "games": 14,
+       "blend_weight": 0.778,
+       "current": 167.36,
+       "prior": 147.24
+      },
+      "projection_base": 45.59,
+      "projection_basis": "opportunity",
+      "matchup_factor": 1.056,
+      "projection": 48.13,
+      "log": [
+       7.7,
+       10.8,
+       75.3,
+       29.2,
+       101.4
+      ],
+      "td_prob": null,
+      "score": 0.8193,
+      "components": {
+       "softness": 0.8387,
+       "usage": 0.9053,
+       "confidence": 0.625
+      }
+     },
+     "quotes": {},
+     "quotes_at": null,
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35814,7 +36113,7 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.112,
+      "matchup_factor": 1.111,
       "projection": 3.0,
       "log": [
        2.0,
@@ -35833,16 +36132,16 @@
        2.0
       ],
       "td_prob": null,
-      "score": 0.9813,
+      "score": 0.9798,
       "components": {
        "softness": 1.0,
-       "usage": 0.9465,
+       "usage": 0.9424,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35889,9 +36188,9 @@
       "projection_base": 1.87,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.857,
+       "factor": 0.859,
        "games": 15,
-       "typical": 1.42,
+       "typical": 1.43,
        "prior": {
         "per_game": 1.0,
         "games": 10,
@@ -35900,11 +36199,11 @@
       },
       "matchup_factor": 1.135,
       "game_script": {
-       "implied": 24.75,
+       "implied": 24.25,
        "usual": 22.66,
-       "factor": 1.092
+       "factor": 1.07
       },
-      "projection": 1.99,
+      "projection": 1.95,
       "log": [
        3.0,
        3.0,
@@ -35923,16 +36222,16 @@
        3.0
       ],
       "td_prob": null,
-      "score": 0.8084,
+      "score": 0.8039,
       "components": {
        "softness": 0.9032,
-       "usage": 0.5769,
+       "usage": 0.5641,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -35979,22 +36278,22 @@
       "projection_base": 258.53,
       "projection_basis": "average",
       "regression": {
-       "factor": 0.913,
+       "factor": 0.912,
        "games": 15,
-       "typical": 199.27,
+       "typical": 198.84,
        "prior": {
         "per_game": 172.1,
         "games": 10,
         "season": 2025
        }
       },
-      "matchup_factor": 1.059,
+      "matchup_factor": 1.058,
       "game_script": {
-       "implied": 24.75,
+       "implied": 24.25,
        "usual": 22.66,
-       "factor": 1.045
+       "factor": 1.034
       },
-      "projection": 261.08,
+      "projection": 258.3,
       "log": [
        160.0,
        253.0,
@@ -36013,16 +36312,16 @@
        262.0
       ],
       "td_prob": null,
-      "score": 0.8374,
+      "score": 0.8329,
       "components": {
        "softness": 0.9677,
-       "usage": 0.5769,
+       "usage": 0.5641,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36094,9 +36393,9 @@
        ]
       },
       "regression": {
-       "factor": 1.027,
+       "factor": 1.028,
        "games": 14,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 11.0,
         "games": 12,
@@ -36105,7 +36404,7 @@
       },
       "matchup_factor": 1.034,
       "snap_factor": 0.94,
-      "projection": 9.33,
+      "projection": 9.34,
       "log": [
        12.0,
        23.0,
@@ -36123,16 +36422,16 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.8575,
+      "score": 0.8555,
       "components": {
        "softness": 0.7742,
-       "usage": 0.8831,
+       "usage": 0.8774,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36197,9 +36496,9 @@
        ]
       },
       "regression": {
-       "factor": 0.987,
+       "factor": 0.989,
        "games": 10,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 9.94,
         "games": 16,
@@ -36208,7 +36507,7 @@
       },
       "matchup_factor": 1.034,
       "snap_factor": 0.873,
-      "projection": 10.18,
+      "projection": 10.19,
       "log": [
        15.0,
        15.0,
@@ -36222,16 +36521,16 @@
        8.0
       ],
       "td_prob": null,
-      "score": 0.8257,
+      "score": 0.8239,
       "components": {
        "softness": 0.7742,
-       "usage": 0.7922,
+       "usage": 0.7871,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36310,9 +36609,9 @@
        ]
       },
       "regression": {
-       "factor": 0.967,
+       "factor": 0.968,
        "games": 10,
-       "typical": 11.17,
+       "typical": 11.36,
        "prior": {
         "per_game": 10.29,
         "games": 17,
@@ -36321,7 +36620,7 @@
       },
       "matchup_factor": 1.031,
       "snap_factor": 1.02,
-      "projection": 13.33,
+      "projection": 13.34,
       "log": [
        16.0,
        12.0,
@@ -36335,16 +36634,16 @@
        12.0
       ],
       "td_prob": null,
-      "score": 0.808,
+      "score": 0.8039,
       "components": {
        "softness": 0.7097,
-       "usage": 0.8247,
+       "usage": 0.8129,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36378,7 +36677,7 @@
         "recent": 0.499,
         "games": 14
        },
-       "expected_per_game": 16.76
+       "expected_per_game": 16.69
       },
       "defense": {
        "team": "WAS",
@@ -36389,7 +36688,7 @@
        "current": 36.36,
        "prior": 32.59
       },
-      "projection_base": 15.95,
+      "projection_base": 15.92,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 0.955,
@@ -36415,17 +36714,17 @@
        ]
       },
       "regression": {
-       "factor": 0.989,
+       "factor": 0.99,
        "games": 14,
-       "typical": 10.07,
+       "typical": 10.23,
        "prior": {
         "per_game": 16.58,
         "games": 12,
         "season": 2025
        }
       },
-      "matchup_factor": 1.058,
-      "projection": 15.93,
+      "matchup_factor": 1.057,
+      "projection": 15.91,
       "log": [
        0.0,
        0.0,
@@ -36443,16 +36742,16 @@
        21.0
       ],
       "td_prob": null,
-      "score": 0.8743,
+      "score": 0.87,
       "components": {
        "softness": 0.8065,
-       "usage": 0.8896,
+       "usage": 0.8774,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36511,16 +36810,16 @@
       "projection_basis": "expected_tds",
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 24.75,
+       "implied": 24.25,
        "usual": 22.66,
-       "factor": 1.092
+       "factor": 1.07
       },
-      "projection": 0.46,
+      "projection": 0.45,
       "log": [
        0.0,
        1.0
       ],
-      "td_prob": 0.3687,
+      "td_prob": 0.3624,
       "score": 0.8311,
       "components": {
        "softness": 0.9677,
@@ -36530,7 +36829,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-23T17:51:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36574,7 +36873,7 @@
         "recent": 0.738,
         "games": 13
        },
-       "expected_per_game": 57.83
+       "expected_per_game": 57.65
       },
       "defense": {
        "team": "WAS",
@@ -36585,10 +36884,10 @@
        "current": 71.07,
        "prior": 61.18
       },
-      "projection_base": 48.91,
+      "projection_base": 48.83,
       "projection_basis": "opportunity",
-      "matchup_factor": 1.137,
-      "projection": 55.61,
+      "matchup_factor": 1.139,
+      "projection": 55.6,
       "log": [
        48.0,
        32.0
@@ -36603,7 +36902,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36659,7 +36958,7 @@
       },
       "projection_base": 5.5,
       "projection_basis": "average",
-      "matchup_factor": 1.089,
+      "matchup_factor": 1.09,
       "projection": 5.99,
       "log": [
        5.0,
@@ -36675,7 +36974,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36745,11 +37044,11 @@
       },
       "matchup_factor": 1.0,
       "game_script": {
-       "implied": 24.75,
+       "implied": 24.25,
        "usual": 22.66,
-       "factor": 1.092
+       "factor": 1.07
       },
-      "projection": 0.47,
+      "projection": 0.46,
       "log": [
        2.0,
        0.0,
@@ -36765,7 +37064,7 @@
        0.0,
        1.0
       ],
-      "td_prob": 0.375,
+      "td_prob": 0.3687,
       "score": 0.8607,
       "components": {
        "softness": 0.7097,
@@ -36775,7 +37074,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T17:38:35Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36809,7 +37108,7 @@
         "recent": 0.919,
         "games": 13
        },
-       "expected_per_game": 77.48
+       "expected_per_game": 77.65
       },
       "defense": {
        "team": "WAS",
@@ -36820,7 +37119,7 @@
        "current": 152.79,
        "prior": 162.71
       },
-      "projection_base": 76.55,
+      "projection_base": 76.64,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.039,
@@ -36841,21 +37140,21 @@
       "regression": {
        "factor": 0.9,
        "games": 13,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 61.65,
         "games": 17,
         "season": 2025
        }
       },
-      "matchup_factor": 1.031,
+      "matchup_factor": 1.03,
       "outlier": {
        "value": 219.0,
        "index": 10,
        "average": 75.62,
        "without": 63.67
       },
-      "projection": 73.75,
+      "projection": 73.78,
       "log": [
        92.0,
        55.0,
@@ -36881,7 +37180,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -36915,7 +37214,7 @@
         "recent": 0.794,
         "games": 10
        },
-       "expected_per_game": 47.08
+       "expected_per_game": 47.13
       },
       "defense": {
        "team": "WAS",
@@ -36926,7 +37225,7 @@
        "current": 152.79,
        "prior": 162.71
       },
-      "projection_base": 45.99,
+      "projection_base": 46.02,
       "projection_basis": "opportunity",
       "lineup": {
        "factor": 1.012,
@@ -36945,17 +37244,17 @@
        ]
       },
       "regression": {
-       "factor": 0.955,
+       "factor": 0.956,
        "games": 10,
-       "typical": 29.4,
+       "typical": 30.09,
        "prior": {
         "per_game": 43.57,
         "games": 14,
         "season": 2025
        }
       },
-      "matchup_factor": 1.031,
-      "projection": 45.84,
+      "matchup_factor": 1.03,
+      "projection": 45.86,
       "log": [
        0.0,
        21.0,
@@ -36969,16 +37268,16 @@
        91.0
       ],
       "td_prob": null,
-      "score": 0.7902,
+      "score": 0.7845,
       "components": {
        "softness": 0.7419,
-       "usage": 0.7325,
+       "usage": 0.716,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -37049,8 +37348,8 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.062,
-      "projection": 5.74,
+      "matchup_factor": 1.061,
+      "projection": 5.73,
       "log": [
        8.0,
        3.0,
@@ -37076,7 +37375,7 @@
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
@@ -37147,7 +37446,7 @@
         "season": 2025
        }
       },
-      "matchup_factor": 1.062,
+      "matchup_factor": 1.061,
       "outlier": {
        "value": 7.0,
        "index": 9,
@@ -37168,16 +37467,16 @@
        7.0
       ],
       "td_prob": null,
-      "score": 0.8483,
+      "score": 0.8425,
       "components": {
        "softness": 0.871,
-       "usage": 0.7325,
+       "usage": 0.716,
        "confidence": 1.0
       }
      },
      "quotes": {},
      "quotes_at": null,
-     "snapshot_at": "2026-12-25T11:41:43Z",
+     "snapshot_at": "2026-12-26T20:27:43Z",
      "result": {
       "status": "pending",
       "actual": null
