@@ -1,0 +1,1725 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-27T00:25:06Z",
+ "season": 2026,
+ "week": 16,
+ "teaser": {
+  "points": 6,
+  "legs": 747,
+  "hit_rate": 0.76,
+  "by_period": {
+   "2016-23": {
+    "won": 392,
+    "legs": 511,
+    "hit_rate": 0.767
+   },
+   "2024-25": {
+    "won": 128,
+    "legs": 174,
+    "hit_rate": 0.736
+   },
+   "2026": {
+    "won": 48,
+    "legs": 62,
+    "hit_rate": 0.774
+   }
+  },
+  "breakeven": {
+   "-110": 0.724,
+   "-120": 0.739,
+   "-130": 0.752
+  }
+ },
+ "backtest": {
+  "margin": {
+   "games": 2989,
+   "mae_market": 9.69,
+   "mae_model": 10.13,
+   "mae_market_2026": 9.22,
+   "mae_model_2026": 9.5,
+   "model_side_hit": {
+    "2016-23": 0.465,
+    "2024-25": 0.486,
+    "2026": 0.483
+   }
+  },
+  "total": {
+   "games": 2989,
+   "mae_market": 10.1,
+   "mae_model": 10.18,
+   "mae_market_2026": 10.33,
+   "mae_model_2026": 10.81,
+   "model_side_hit": {
+    "2016-23": 0.501,
+    "2024-25": 0.498,
+    "2026": 0.5
+   }
+  }
+ },
+ "games": [
+  {
+   "id": "2026_16_HOU_PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "status": "final",
+   "home": "PHI",
+   "away": "HOU",
+   "neutral": false,
+   "home_score": 13,
+   "away_score": 17,
+   "market": {
+    "spread": -6.5,
+    "total": 35.5,
+    "home_ml": 235.0,
+    "away_ml": -287.0,
+    "home_spread_odds": -114.0,
+    "away_spread_odds": -105.0,
+    "over_odds": -106.0,
+    "under_odds": -113.0,
+    "home_team_total": 14.5,
+    "away_team_total": 21.0
+   },
+   "chances": {
+    "home_win": 0.287,
+    "away_win": 0.713,
+    "home_cover": 0.51,
+    "away_cover": 0.49,
+    "over": 0.492,
+    "under": 0.508
+   },
+   "teaser": null,
+   "model": {
+    "spread": -8.8,
+    "total": 42.2,
+    "home_points": 16.7,
+    "away_points": 25.5,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -6.5
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.6
+     },
+     {
+      "label": "Rest",
+      "points": -3.2
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 42.6
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.4
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0039398",
+     "name": "Joe Milton III",
+     "vs_usual": -0.016,
+     "points": -0.6
+    },
+    "away": {
+     "id": "00-0039163",
+     "name": "C.J. Stroud",
+     "vs_usual": 0.001,
+     "points": 0.0
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": [
+     {
+      "name": "Tommy Togiai",
+      "position": "DT",
+      "unit": "front",
+      "status": "Out"
+     },
+     {
+      "name": "Ed Ingram",
+      "position": "G",
+      "unit": "ol",
+      "status": "Out"
+     },
+     {
+      "name": "Henry To'oTo'o",
+      "position": "LB",
+      "unit": "front",
+      "status": "Out"
+     }
+    ]
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_GB_CHI",
+   "kickoff": "2026-12-25T18:00:00Z",
+   "status": "final",
+   "home": "CHI",
+   "away": "GB",
+   "neutral": false,
+   "home_score": 21,
+   "away_score": 19,
+   "market": {
+    "spread": 3.5,
+    "total": 47.5,
+    "home_ml": -183.0,
+    "away_ml": 153.0,
+    "home_spread_odds": -103.0,
+    "away_spread_odds": -116.0,
+    "over_odds": -114.0,
+    "under_odds": -105.0,
+    "home_team_total": 25.5,
+    "away_team_total": 22.0
+   },
+   "chances": {
+    "home_win": 0.621,
+    "away_win": 0.379,
+    "home_cover": 0.486,
+    "away_cover": 0.514,
+    "over": 0.51,
+    "under": 0.49
+   },
+   "teaser": null,
+   "model": {
+    "spread": 3.6,
+    "total": 49.2,
+    "home_points": 26.4,
+    "away_points": 22.8,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 1.0
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.8
+     },
+     {
+      "label": "Rest",
+      "points": 0.3
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 48.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.7
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0039918",
+     "name": "Caleb Williams",
+     "vs_usual": 0.024,
+     "points": 0.8
+    },
+    "away": {
+     "id": "00-0036264",
+     "name": "Jordan Love",
+     "vs_usual": 0.002,
+     "points": 0.1
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_BUF_DEN",
+   "kickoff": "2026-12-25T21:30:00Z",
+   "status": "final",
+   "home": "DEN",
+   "away": "BUF",
+   "neutral": false,
+   "home_score": 20,
+   "away_score": 24,
+   "market": {
+    "spread": -3.0,
+    "total": 53.5,
+    "home_ml": 144.0,
+    "away_ml": -171.0,
+    "home_spread_odds": -107.0,
+    "away_spread_odds": -112.0,
+    "over_odds": -105.0,
+    "under_odds": -114.0,
+    "home_team_total": 25.25,
+    "away_team_total": 28.25
+   },
+   "chances": {
+    "home_win": 0.394,
+    "away_win": 0.606,
+    "home_cover": 0.495,
+    "away_cover": 0.505,
+    "over": 0.49,
+    "under": 0.51
+   },
+   "teaser": null,
+   "model": {
+    "spread": -1.2,
+    "total": 48.9,
+    "home_points": 23.9,
+    "away_points": 25.0,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -2.4
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.0
+     },
+     {
+      "label": "Rest",
+      "points": -0.3
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 48.8
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.1
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0039732",
+     "name": "Bo Nix",
+     "vs_usual": 0.001,
+     "points": 0.0
+    },
+    "away": {
+     "id": "00-0034857",
+     "name": "Josh Allen",
+     "vs_usual": 0.001,
+     "points": 0.0
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Alex Singleton",
+      "position": "LB",
+      "unit": "front",
+      "status": "Out"
+     }
+    ],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_LA_SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "status": "final",
+   "home": "SEA",
+   "away": "LAR",
+   "neutral": false,
+   "home_score": 20,
+   "away_score": 13,
+   "market": {
+    "spread": 3.5,
+    "total": 38.5,
+    "home_ml": -205.0,
+    "away_ml": 171.0,
+    "home_spread_odds": -118.0,
+    "away_spread_odds": -102.0,
+    "over_odds": -105.0,
+    "under_odds": -114.0,
+    "home_team_total": 21.0,
+    "away_team_total": 17.5
+   },
+   "chances": {
+    "home_win": 0.646,
+    "away_win": 0.354,
+    "home_cover": 0.517,
+    "away_cover": 0.483,
+    "over": 0.49,
+    "under": 0.51
+   },
+   "teaser": null,
+   "model": {
+    "spread": 3.9,
+    "total": 44.4,
+    "home_points": 24.2,
+    "away_points": 20.3,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 1.7
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.4
+     },
+     {
+      "label": "Rest",
+      "points": 0.3
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 44.1
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.3
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0034869",
+     "name": "Sam Darnold",
+     "vs_usual": 0.012,
+     "points": 0.4
+    },
+    "away": {
+     "id": "00-0026498",
+     "name": "Matthew Stafford",
+     "vs_usual": 0.001,
+     "points": 0.0
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Josh Jobe",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_CIN_IND",
+   "kickoff": "2026-12-26T21:30:00Z",
+   "status": "scheduled",
+   "home": "IND",
+   "away": "CIN",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -9.5,
+    "total": 53.5,
+    "home_ml": 364.0,
+    "away_ml": -470.0,
+    "home_spread_odds": -108.0,
+    "away_spread_odds": -111.0,
+    "over_odds": -115.0,
+    "under_odds": -104.0,
+    "home_team_total": 22.0,
+    "away_team_total": 31.5
+   },
+   "chances": {
+    "home_win": 0.207,
+    "away_win": 0.793,
+    "home_cover": 0.497,
+    "away_cover": 0.503,
+    "over": 0.512,
+    "under": 0.488
+   },
+   "teaser": null,
+   "model": {
+    "spread": -1.8,
+    "total": 49.0,
+    "home_points": 23.6,
+    "away_points": 25.4,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -2.7
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.7
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 47.1
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.4
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0039164",
+     "name": "Anthony Richardson",
+     "vs_usual": -0.017,
+     "points": -0.6
+    },
+    "away": {
+     "id": "00-0036442",
+     "name": "Joe Burrow",
+     "vs_usual": 0.002,
+     "points": 0.1
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Justin Walley",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ],
+    "away": []
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_WAS_MIN",
+   "kickoff": "2026-12-27T01:00:00Z",
+   "status": "scheduled",
+   "home": "MIN",
+   "away": "WAS",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 7.0,
+    "total": 41.5,
+    "home_ml": -320.0,
+    "away_ml": 259.0,
+    "home_spread_odds": -109.0,
+    "away_spread_odds": -110.0,
+    "over_odds": -111.0,
+    "under_odds": -108.0,
+    "home_team_total": 24.25,
+    "away_team_total": 17.25
+   },
+   "chances": {
+    "home_win": 0.732,
+    "away_win": 0.268,
+    "home_cover": 0.499,
+    "away_cover": 0.501,
+    "over": 0.503,
+    "under": 0.497
+   },
+   "teaser": null,
+   "model": {
+    "spread": 6.9,
+    "total": 43.6,
+    "home_points": 25.3,
+    "away_points": 18.4,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 4.8
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.6
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 40.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.8
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0029604",
+     "name": "Kirk Cousins",
+     "vs_usual": 0.022,
+     "points": 0.8
+    },
+    "away": {
+     "id": "00-0039910",
+     "name": "Jayden Daniels",
+     "vs_usual": 0.006,
+     "points": 0.2
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": [
+     {
+      "name": "Treylon Burks",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ]
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_ARI_NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "NO",
+   "away": "ARI",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 6.5,
+    "total": 45.5,
+    "home_ml": -273.0,
+    "away_ml": 224.0,
+    "home_spread_odds": -107.0,
+    "away_spread_odds": -112.0,
+    "over_odds": -104.0,
+    "under_odds": -115.0,
+    "home_team_total": 26.0,
+    "away_team_total": 19.5
+   },
+   "chances": {
+    "home_win": 0.703,
+    "away_win": 0.297,
+    "home_cover": 0.495,
+    "away_cover": 0.505,
+    "over": 0.488,
+    "under": 0.512
+   },
+   "teaser": null,
+   "model": {
+    "spread": 5.1,
+    "total": 45.0,
+    "home_points": 25.1,
+    "away_points": 20.0,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 3.5
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.0
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 44.6
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.9
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0039376",
+     "name": "Spencer Rattler",
+     "vs_usual": -0.035,
+     "points": -1.2
+    },
+    "away": {
+     "id": "00-0039577",
+     "name": "Kedon Slovis",
+     "vs_usual": -0.036,
+     "points": -1.3
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_CAR_PIT",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "PIT",
+   "away": "CAR",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -3.0,
+    "total": 42.5,
+    "home_ml": 128.0,
+    "away_ml": -152.0,
+    "home_spread_odds": -117.0,
+    "away_spread_odds": -102.0,
+    "over_odds": -119.0,
+    "under_odds": -101.0,
+    "home_team_total": 19.75,
+    "away_team_total": 22.75
+   },
+   "chances": {
+    "home_win": 0.421,
+    "away_win": 0.579,
+    "home_cover": 0.516,
+    "away_cover": 0.484,
+    "over": 0.52,
+    "under": 0.48
+   },
+   "teaser": null,
+   "model": {
+    "spread": -1.0,
+    "total": 47.0,
+    "home_points": 23.0,
+    "away_points": 24.0,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -0.6
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.9
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 48.4
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.4
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0040203",
+     "name": "Will Howard",
+     "vs_usual": -0.053,
+     "points": -1.9
+    },
+    "away": {
+     "id": "00-0039150",
+     "name": "Bryce Young",
+     "vs_usual": 0.002,
+     "points": 0.1
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": 7.8,
+    "temp_f": 47.1
+   }
+  },
+  {
+   "id": "2026_16_CLE_BAL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "BAL",
+   "away": "CLE",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 3.0,
+    "total": 41.5,
+    "home_ml": -160.0,
+    "away_ml": 135.0,
+    "home_spread_odds": -112.0,
+    "away_spread_odds": -107.0,
+    "over_odds": -107.0,
+    "under_odds": -112.0,
+    "home_team_total": 22.25,
+    "away_team_total": 19.25
+   },
+   "chances": {
+    "home_win": 0.591,
+    "away_win": 0.409,
+    "home_cover": 0.505,
+    "away_cover": 0.495,
+    "over": 0.495,
+    "under": 0.505
+   },
+   "teaser": null,
+   "model": {
+    "spread": 2.8,
+    "total": 42.6,
+    "home_points": 22.7,
+    "away_points": 19.9,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 0.0
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 1.3
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 43.2
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.6
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0033119",
+     "name": "Jacoby Brissett",
+     "vs_usual": 0.007,
+     "points": 0.2
+    },
+    "away": {
+     "id": "00-0040668",
+     "name": "Shedeur Sanders",
+     "vs_usual": -0.03,
+     "points": -1.1
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Nate Wiggins",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Doubtful"
+     },
+     {
+      "name": "Mike Green",
+      "position": "LB",
+      "unit": "front",
+      "status": "Out"
+     }
+    ],
+    "away": [
+     {
+      "name": "Tyson Campbell",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ]
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": 4.9,
+    "temp_f": 45.8
+   }
+  },
+  {
+   "id": "2026_16_LAC_MIA",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "MIA",
+   "away": "LAC",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -4.5,
+    "total": 42.5,
+    "home_ml": 175.0,
+    "away_ml": -209.0,
+    "home_spread_odds": -114.0,
+    "away_spread_odds": -105.0,
+    "over_odds": -105.0,
+    "under_odds": -114.0,
+    "home_team_total": 19.0,
+    "away_team_total": 23.5
+   },
+   "chances": {
+    "home_win": 0.35,
+    "away_win": 0.65,
+    "home_cover": 0.51,
+    "away_cover": 0.49,
+    "over": 0.49,
+    "under": 0.51
+   },
+   "teaser": null,
+   "model": {
+    "spread": -5.9,
+    "total": 43.0,
+    "home_points": 18.5,
+    "away_points": 24.4,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -4.0
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -2.5
+     },
+     {
+      "label": "Rest",
+      "points": -1.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 44.3
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.3
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0040014",
+     "name": "Kyle McCord",
+     "vs_usual": -0.06,
+     "points": -2.1
+    },
+    "away": {
+     "id": "00-0036355",
+     "name": "Justin Herbert",
+     "vs_usual": 0.011,
+     "points": 0.4
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Jonah Savaiinaea",
+      "position": "G",
+      "unit": "ol",
+      "status": "Out"
+     }
+    ],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": 6.6,
+    "temp_f": 79.9
+   }
+  },
+  {
+   "id": "2026_16_NE_NYJ",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "NYJ",
+   "away": "NE",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 2.5,
+    "total": 40.5,
+    "home_ml": -139.0,
+    "away_ml": 117.0,
+    "home_spread_odds": -113.0,
+    "away_spread_odds": -106.0,
+    "over_odds": -114.0,
+    "under_odds": -105.0,
+    "home_team_total": 21.5,
+    "away_team_total": 19.0
+   },
+   "chances": {
+    "home_win": 0.558,
+    "away_win": 0.442,
+    "home_cover": 0.508,
+    "away_cover": 0.492,
+    "over": 0.51,
+    "under": 0.49
+   },
+   "teaser": {
+    "team": "NE",
+    "line": 8.5,
+    "from": 2.5
+   },
+   "model": {
+    "spread": -1.1,
+    "total": 43.9,
+    "home_points": 21.4,
+    "away_points": 22.5,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -6.3
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 3.3
+     },
+     {
+      "label": "Rest",
+      "points": 0.3
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 46.3
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -2.3
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0030565",
+     "name": "Geno Smith",
+     "vs_usual": 0.004,
+     "points": 0.1
+    },
+    "away": {
+     "id": "00-0038476",
+     "name": "Tommy DeVito",
+     "vs_usual": -0.091,
+     "points": -3.2
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": 3.4,
+    "temp_f": 46.8
+   }
+  },
+  {
+   "id": "2026_16_TB_ATL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "status": "scheduled",
+   "home": "ATL",
+   "away": "TB",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -3.5,
+    "total": 41.5,
+    "home_ml": 144.0,
+    "away_ml": -171.0,
+    "home_spread_odds": -118.0,
+    "away_spread_odds": -101.0,
+    "over_odds": -105.0,
+    "under_odds": -115.0,
+    "home_team_total": 19.0,
+    "away_team_total": 22.5
+   },
+   "chances": {
+    "home_win": 0.394,
+    "away_win": 0.606,
+    "home_cover": 0.519,
+    "away_cover": 0.481,
+    "over": 0.489,
+    "under": 0.511
+   },
+   "teaser": null,
+   "model": {
+    "spread": 0.2,
+    "total": 45.6,
+    "home_points": 22.9,
+    "away_points": 22.7,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -1.8
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.5
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 42.1
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 1.2
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0035710",
+     "name": "Daniel Jones",
+     "vs_usual": 0.028,
+     "points": 1.0
+    },
+    "away": {
+     "id": "00-0034855",
+     "name": "Baker Mayfield",
+     "vs_usual": 0.015,
+     "points": 0.5
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Drake London",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ],
+    "away": []
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_TEN_LV",
+   "kickoff": "2026-12-27T21:05:00Z",
+   "status": "scheduled",
+   "home": "LV",
+   "away": "TEN",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 3.0,
+    "total": 51.5,
+    "home_ml": -156.0,
+    "away_ml": 132.0,
+    "home_spread_odds": -105.0,
+    "away_spread_odds": -114.0,
+    "over_odds": -118.0,
+    "under_odds": -102.0,
+    "home_team_total": 27.25,
+    "away_team_total": 24.25
+   },
+   "chances": {
+    "home_win": 0.586,
+    "away_win": 0.414,
+    "home_cover": 0.49,
+    "away_cover": 0.51,
+    "over": 0.517,
+    "under": 0.483
+   },
+   "teaser": null,
+   "model": {
+    "spread": -1.8,
+    "total": 49.9,
+    "home_points": 24.1,
+    "away_points": 25.9,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -1.9
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.4
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 48.7
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -1.1
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0041562",
+     "name": "Fernando Mendoza",
+     "vs_usual": -0.04,
+     "points": -1.4
+    },
+    "away": {
+     "id": "00-0040676",
+     "name": "Cam Ward",
+     "vs_usual": 0.0,
+     "points": 0.0
+    }
+   },
+   "injuries": {
+    "home": [
+     {
+      "name": "Jeremy Chinn",
+      "position": "S",
+      "unit": "secondary",
+      "status": "Out"
+     },
+     {
+      "name": "Michael Mayer",
+      "position": "TE",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ],
+    "away": [
+     {
+      "name": "Carnell Tate",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ]
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_SF_KC",
+   "kickoff": "2026-12-27T21:25:00Z",
+   "status": "scheduled",
+   "home": "KC",
+   "away": "SF",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -2.5,
+    "total": 46.5,
+    "home_ml": 131.0,
+    "away_ml": -155.0,
+    "home_spread_odds": -103.0,
+    "away_spread_odds": -116.0,
+    "over_odds": -119.0,
+    "under_odds": -101.0,
+    "home_team_total": 22.0,
+    "away_team_total": 24.5
+   },
+   "chances": {
+    "home_win": 0.416,
+    "away_win": 0.584,
+    "home_cover": 0.486,
+    "away_cover": 0.514,
+    "over": 0.52,
+    "under": 0.48
+   },
+   "teaser": {
+    "team": "KC",
+    "line": 8.5,
+    "from": 2.5
+   },
+   "model": {
+    "spread": -3.7,
+    "total": 47.7,
+    "home_points": 22.0,
+    "away_points": 25.7,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -3.5
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.5
+     },
+     {
+      "label": "Rest",
+      "points": -1.3
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 47.3
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.4
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 0.0
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0033873",
+     "name": "Patrick Mahomes",
+     "vs_usual": 0.0,
+     "points": 0.0
+    },
+    "away": {
+     "id": "00-0037834",
+     "name": "Brock Purdy",
+     "vs_usual": 0.014,
+     "points": 0.5
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": [
+     {
+      "name": "Mike Evans",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     },
+     {
+      "name": "Deommodore Lenoir",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     },
+     {
+      "name": "Dominick Puni",
+      "position": "G",
+      "unit": "ol",
+      "status": "Out"
+     }
+    ]
+   },
+   "weather": {
+    "outdoor": true,
+    "wind_mph": 2.3,
+    "temp_f": 45.2
+   }
+  },
+  {
+   "id": "2026_16_JAX_DAL",
+   "kickoff": "2026-12-28T01:20:00Z",
+   "status": "scheduled",
+   "home": "DAL",
+   "away": "JAX",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": -3.5,
+    "total": 55.5,
+    "home_ml": 169.0,
+    "away_ml": -202.0,
+    "home_spread_odds": -105.0,
+    "away_spread_odds": -114.0,
+    "over_odds": -102.0,
+    "under_odds": -118.0,
+    "home_team_total": 26.0,
+    "away_team_total": 29.5
+   },
+   "chances": {
+    "home_win": 0.357,
+    "away_win": 0.643,
+    "home_cover": 0.49,
+    "away_cover": 0.51,
+    "over": 0.483,
+    "under": 0.517
+   },
+   "teaser": null,
+   "model": {
+    "spread": -6.5,
+    "total": 51.4,
+    "home_points": 22.5,
+    "away_points": 29.0,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": -7.5
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": -0.5
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 48.6
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.5
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0033077",
+     "name": "Dak Prescott",
+     "vs_usual": 0.002,
+     "points": 0.1
+    },
+    "away": {
+     "id": "00-0036971",
+     "name": "Trevor Lawrence",
+     "vs_usual": 0.016,
+     "points": 0.6
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  },
+  {
+   "id": "2026_16_NYG_DET",
+   "kickoff": "2026-12-29T01:15:00Z",
+   "status": "scheduled",
+   "home": "DET",
+   "away": "NYG",
+   "neutral": false,
+   "home_score": null,
+   "away_score": null,
+   "market": {
+    "spread": 6.0,
+    "total": 50.5,
+    "home_ml": -273.0,
+    "away_ml": 224.0,
+    "home_spread_odds": -107.0,
+    "away_spread_odds": -112.0,
+    "over_odds": -104.0,
+    "under_odds": -116.0,
+    "home_team_total": 28.25,
+    "away_team_total": 22.25
+   },
+   "chances": {
+    "home_win": 0.703,
+    "away_win": 0.297,
+    "home_cover": 0.495,
+    "away_cover": 0.505,
+    "over": 0.487,
+    "under": 0.513
+   },
+   "teaser": null,
+   "model": {
+    "spread": 6.9,
+    "total": 54.1,
+    "home_points": 30.5,
+    "away_points": 23.6,
+    "spread_factors": [
+     {
+      "label": "Team strength",
+      "points": 5.3
+     },
+     {
+      "label": "Home field",
+      "points": 1.5
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.0
+     },
+     {
+      "label": "Rest",
+      "points": 0.0
+     }
+    ],
+    "total_factors": [
+     {
+      "label": "Offenses, defenses and pace",
+      "points": 51.6
+     },
+     {
+      "label": "Quarterbacks",
+      "points": 0.1
+     },
+     {
+      "label": "Weather",
+      "points": 0.0
+     },
+     {
+      "label": "Indoors",
+      "points": 2.4
+     }
+    ]
+   },
+   "qbs": {
+    "home": {
+     "id": "00-0033106",
+     "name": "Jared Goff",
+     "vs_usual": 0.002,
+     "points": 0.1
+    },
+    "away": {
+     "id": "00-0039923",
+     "name": "J.J. McCarthy",
+     "vs_usual": 0.002,
+     "points": 0.1
+    }
+   },
+   "injuries": {
+    "home": [],
+    "away": []
+   },
+   "weather": {
+    "outdoor": false,
+    "wind_mph": null,
+    "temp_f": null
+   }
+  }
+ ]
+}
