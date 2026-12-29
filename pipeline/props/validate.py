@@ -27,6 +27,9 @@ class ValidationError(RuntimeError):
     pass
 
 
+#: The lineup factor's sane range: a quarter to four times his plain base.
+LINEUP_FACTOR_RANGE = (0.25, 4.0)
+
 def validate(out_dir: str, allow_failed_sources: bool = False) -> List[str]:
     """Returns a list of problems; empty means the build is publishable.
 
@@ -274,8 +277,12 @@ def _check_props(out: pathlib.Path, problems: List[str]) -> None:
         ):
             problems.append(f"props: {player['name']} regression {regression!r}")
         lineup = card.get("lineup")
+        # Not a mathematical limit: a backup whose output all came while the
+        # starter was out can rightly lose more than half when he returns
+        # (Emmett Johnson, Kenneth Walker III back: 0.49). Wide enough for
+        # that, tight enough to catch a broken weighting.
         if lineup is not None and not (
-            0.5 <= lineup.get("factor", 0) <= 2.0
+            LINEUP_FACTOR_RANGE[0] <= lineup.get("factor", 0) <= LINEUP_FACTOR_RANGE[1]
             and 0 < lineup.get("effective_games", 0) <= len(card.get("log") or [])
             and lineup.get("changes")
             and all(

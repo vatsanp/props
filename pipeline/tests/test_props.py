@@ -1593,6 +1593,26 @@ def test_validation_catches_a_bad_lineup(tmp_path):
     assert any("lineup" in p for p in problems)
 
 
+@pytest.mark.parametrize("factor, ok", [(0.49, True), (1.8, True), (0.1, False), (5.0, False)])
+def test_validation_lineup_factor_range(tmp_path, factor, ok):
+    """A starter's return can halve a backup (Emmett Johnson, 0.49), which is
+    a real projection; a factor near zero or far above is a broken weighting."""
+    import json
+    from props import validate
+
+    schedule_payload, dvp_payload, usage_payload = _fixture_payloads()
+    result = recommender.build(schedule_payload, dvp_payload, usage_payload, week=7)
+    card = result["recommendations"][0]
+    card["lineup"] = {
+        "factor": factor, "effective_games": len(card["log"]) / 2,
+        "changes": [{"role": "teammate", "name": "Walker", "now": "in", "games": 3, "weight": 0.13}],
+    }
+    (tmp_path / "props.json").write_text(json.dumps(result))
+    problems = []
+    validate._check_props(tmp_path, problems)
+    assert any("lineup" in p for p in problems) is not ok
+
+
 def test_status_factor_trims_questionable_backs_and_receivers_only():
     questionable = {"status": "Questionable"}
     assert recommender.status_factor(questionable, MARKETS["rb_carries"]) == 0.86
