@@ -1,23 +1,23 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T23:14:03Z",
+ "generated_at": "2026-12-31T18:36:06Z",
  "season": 2026,
  "week": 17,
  "expected_yards": {
   "RB": {
-   "targets": 5.8817,
-   "air_yards": 0.2736,
+   "targets": 5.8898,
+   "air_yards": 0.2761,
    "rows": 937
   },
   "TE": {
-   "targets": 5.4599,
-   "air_yards": 0.2761,
-   "rows": 1012
+   "targets": 5.4567,
+   "air_yards": 0.2756,
+   "rows": 1013
   },
   "WR": {
-   "targets": 5.5341,
-   "air_yards": 0.2413,
-   "rows": 1835
+   "targets": 5.517,
+   "air_yards": 0.2422,
+   "rows": 1836
   }
  },
  "teams": {
@@ -70,7 +70,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 48.82
+      "receiving_yards": 48.75
      },
      "depth": {
       "targets": 1
@@ -126,7 +126,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 31.53
+      "receiving_yards": 31.5
      },
      "depth": {
       "targets": 2
@@ -182,7 +182,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 67.37
+      "receiving_yards": 67.36
      },
      "depth": {
       "targets": 3
@@ -273,7 +273,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 79.51
+      "receiving_yards": 79.44
      },
      "depth": {
       "targets": 5
@@ -308,7 +308,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 37.46
+      "receiving_yards": 37.4
      },
      "depth": {
       "targets": 6
@@ -343,7 +343,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 25.8
+      "receiving_yards": 25.79
      },
      "depth": {
       "targets": 7
@@ -408,7 +408,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 7.46
+      "receiving_yards": 7.45
      },
      "depth": {
       "targets": 9
@@ -445,7 +445,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 72.21
+      "receiving_yards": 72.15
      },
      "depth": {
       "targets": 1
@@ -480,7 +480,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 13.22
+      "receiving_yards": 13.21
      },
      "depth": {
       "targets": 2
@@ -545,7 +545,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 10.81
+      "receiving_yards": 10.8
      },
      "depth": {
       "targets": 4
@@ -615,7 +615,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 11.73
+      "receiving_yards": 11.74
      },
      "recent_per_game": {
       "carries": 13.65
@@ -658,7 +658,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 14.65
+      "receiving_yards": 14.67
      },
      "recent_per_game": {
       "carries": 12.58
@@ -701,7 +701,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 9.23
+      "receiving_yards": 9.26
      },
      "recent_per_game": {
       "carries": 5.07
@@ -955,6 +955,51 @@
      }
     },
     {
+     "id": "00-0035710",
+     "name": "Daniel Jones",
+     "team": "ATL",
+     "position": "QB",
+     "games": 12,
+     "shares": {
+      "attempts": 0.2844
+     },
+     "per_game": {
+      "attempts": 31.0,
+      "passing_tds": 0.0,
+      "passing_yards": 196.0,
+      "rushing_yards": 0.0
+     },
+     "status": "active",
+     "snap_share": {
+      "season": 0.978,
+      "recent": 0.972,
+      "games": 12
+     },
+     "season_shares": {
+      "attempts": 0.066
+     },
+     "season_per_game": {
+      "attempts": 31.83,
+      "passing_tds": 0.58,
+      "passing_yards": 180.83,
+      "rushing_yards": 8.17
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Michael Penix Jr."
+      ],
+      "since_week": 14,
+      "games": 1
+     },
+     "depth": {
+      "attempts": 2
+     },
+     "roles": {
+      "attempts": "secondary"
+     }
+    },
+    {
      "id": "00-0033662",
      "name": "Cooper Rush",
      "team": "ATL",
@@ -971,7 +1016,7 @@
      },
      "status": "active",
      "depth": {
-      "attempts": 2
+      "attempts": 3
      },
      "roles": {
       "attempts": "committee"
@@ -994,7 +1039,7 @@
      },
      "status": "active",
      "depth": {
-      "attempts": 3
+      "attempts": 4
      },
      "roles": {
       "attempts": "committee"
@@ -1020,34 +1065,6 @@
       "season": 0.9,
       "recent": 0.711,
       "games": 10
-     },
-     "depth": {
-      "attempts": 4
-     },
-     "roles": {
-      "attempts": "committee"
-     }
-    },
-    {
-     "id": "00-0035710",
-     "name": "Daniel Jones",
-     "team": "ATL",
-     "position": "QB",
-     "games": 12,
-     "shares": {
-      "attempts": 0.066
-     },
-     "per_game": {
-      "attempts": 31.83,
-      "passing_tds": 0.58,
-      "passing_yards": 180.83,
-      "rushing_yards": 8.17
-     },
-     "status": "Out",
-     "snap_share": {
-      "season": 0.978,
-      "recent": 0.972,
-      "games": 12
      },
      "depth": {
       "attempts": 5
@@ -1088,17 +1105,17 @@
      "position": "WR",
      "games": 14,
      "shares": {
-      "targets": 0.4556
+      "targets": 0.456
      },
      "per_game": {
       "rec_td_exp": 0.32,
-      "receiving_air_yards": 85.07,
+      "receiving_air_yards": 84.79,
       "receiving_tds": 0.21,
       "receiving_yards": 80.21,
       "receptions": 5.14,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 8.07
+      "targets": 8.14
      },
      "status": "active",
      "snap_share": {
@@ -1107,7 +1124,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 65.19
+      "receiving_yards": 65.44
      },
      "depth": {
       "targets": 1
@@ -1123,17 +1140,17 @@
      "position": "WR",
      "games": 13,
      "shares": {
-      "targets": 0.2258
+      "targets": 0.228
      },
      "per_game": {
       "rec_td_exp": 0.26,
-      "receiving_air_yards": 68.77,
+      "receiving_air_yards": 68.54,
       "receiving_tds": 0.23,
       "receiving_yards": 44.62,
       "receptions": 2.23,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 4.31
+      "targets": 4.38
      },
      "status": "active",
      "snap_share": {
@@ -1142,7 +1159,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 40.45
+      "receiving_yards": 40.76
      },
      "depth": {
       "targets": 2
@@ -1158,7 +1175,7 @@
      "position": "WR",
      "games": 12,
      "shares": {
-      "targets": 0.125
+      "targets": 0.124
      },
      "per_game": {
       "rec_td_exp": 0.13,
@@ -1177,7 +1194,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 18.5
+      "receiving_yards": 18.47
      },
      "depth": {
       "targets": 3
@@ -1193,7 +1210,7 @@
      "position": "WR",
      "games": 12,
      "shares": {
-      "targets": 0.0968
+      "targets": 0.096
      },
      "per_game": {
       "rec_td_exp": 0.07,
@@ -1212,7 +1229,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 14.83
+      "receiving_yards": 14.81
      },
      "depth": {
       "targets": 4
@@ -1228,7 +1245,7 @@
      "position": "WR",
      "games": 11,
      "shares": {
-      "targets": 0.0766
+      "targets": 0.076
      },
      "per_game": {
       "rec_td_exp": 0.17,
@@ -1247,7 +1264,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 14.38
+      "receiving_yards": 14.37
      },
      "depth": {
       "targets": 5
@@ -1263,7 +1280,7 @@
      "position": "WR",
      "games": 3,
      "shares": {
-      "targets": 0.0161
+      "targets": 0.016
      },
      "per_game": {
       "rec_td_exp": 0.23,
@@ -1349,7 +1366,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 35.0
+      "receiving_yards": 34.97
      },
      "depth": {
       "targets": 1
@@ -1384,7 +1401,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 11.3
+      "receiving_yards": 11.29
      },
      "depth": {
       "targets": 2
@@ -1419,7 +1436,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 8.16
+      "receiving_yards": 8.15
      },
      "depth": {
       "targets": 3
@@ -1494,7 +1511,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 28.25
+      "receiving_yards": 28.3
      },
      "recent_per_game": {
       "carries": 17.93
@@ -1537,7 +1554,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 8.12
+      "receiving_yards": 8.13
      },
      "recent_per_game": {
       "carries": 8.61
@@ -1580,7 +1597,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 12.98
+      "receiving_yards": 13.01
      },
      "recent_per_game": {
       "carries": 0.52
@@ -1623,7 +1640,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 2.21
+      "receiving_yards": 2.22
      },
      "recent_per_game": {
       "carries": 1.89
@@ -1688,7 +1705,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 76.23
+      "receiving_yards": 76.12
      },
      "depth": {
       "targets": 1
@@ -1744,7 +1761,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 55.29
+      "receiving_yards": 55.27
      },
      "depth": {
       "targets": 2
@@ -1800,7 +1817,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 10.48
+      "receiving_yards": 10.47
      },
      "depth": {
       "targets": 3
@@ -1856,7 +1873,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 4.35
+      "receiving_yards": 4.34
      },
      "depth": {
       "targets": 4
@@ -1891,7 +1908,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 30.79
+      "receiving_yards": 30.77
      },
      "depth": {
       "targets": 5
@@ -1926,7 +1943,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 20.33
+      "receiving_yards": 20.34
      },
      "depth": {
       "targets": 6
@@ -1961,7 +1978,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 19.88
+      "receiving_yards": 19.89
      },
      "depth": {
       "targets": 7
@@ -2031,7 +2048,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 2.15
+      "receiving_yards": 2.14
      },
      "depth": {
       "targets": 9
@@ -2071,7 +2088,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 11.12
+      "receiving_yards": 11.13
      },
      "recent_per_game": {
       "carries": 15.54
@@ -2114,7 +2131,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 19.67
+      "receiving_yards": 19.68
      },
      "recent_per_game": {
       "carries": 7.01
@@ -2344,7 +2361,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 32.96
+      "receiving_yards": 32.93
      },
      "depth": {
       "targets": 1
@@ -2379,7 +2396,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 13.11
+      "receiving_yards": 13.1
      },
      "depth": {
       "targets": 2
@@ -2414,7 +2431,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 12.65
+      "receiving_yards": 12.64
      },
      "depth": {
       "targets": 3
@@ -2518,7 +2535,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 42.31
+      "receiving_yards": 42.24
      },
      "depth": {
       "targets": 1
@@ -2553,7 +2570,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 53.68
+      "receiving_yards": 53.65
      },
      "depth": {
       "targets": 2
@@ -2588,7 +2605,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 36.78
+      "receiving_yards": 36.77
      },
      "depth": {
       "targets": 3
@@ -2728,7 +2745,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 28.0
+      "receiving_yards": 28.02
      },
      "depth": {
       "targets": 7
@@ -2853,7 +2870,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 37.55
+      "receiving_yards": 37.52
      },
      "depth": {
       "targets": 1
@@ -2888,7 +2905,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 15.04
+      "receiving_yards": 15.02
      },
      "depth": {
       "targets": 2
@@ -2923,7 +2940,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 5.89
+      "receiving_yards": 5.88
      },
      "depth": {
       "targets": 3
@@ -2998,7 +3015,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 12.1
+      "receiving_yards": 12.12
      },
      "recent_per_game": {
       "carries": 19.75
@@ -3041,7 +3058,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 17.55
+      "receiving_yards": 17.58
      },
      "recent_per_game": {
       "carries": 0.88
@@ -3166,7 +3183,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 26.24
+      "receiving_yards": 26.22
      },
      "depth": {
       "targets": 1
@@ -3201,7 +3218,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 33.21
+      "receiving_yards": 33.17
      },
      "depth": {
       "targets": 2
@@ -3236,7 +3253,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 14.03
+      "receiving_yards": 14.02
      },
      "depth": {
       "targets": 3
@@ -3266,7 +3283,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 7.67
+      "receiving_yards": 7.66
      },
      "depth": {
       "targets": 4
@@ -3341,7 +3358,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 21.45
+      "receiving_yards": 21.47
      },
      "recent_per_game": {
       "carries": 22.17
@@ -3384,7 +3401,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 10.51
+      "receiving_yards": 10.55
      },
      "recent_per_game": {
       "carries": 6.26
@@ -3570,7 +3587,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 70.52
+      "receiving_yards": 70.45
      },
      "depth": {
       "targets": 1
@@ -3605,7 +3622,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 52.61
+      "receiving_yards": 52.55
      },
      "depth": {
       "targets": 2
@@ -3640,7 +3657,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 19.2
+      "receiving_yards": 19.17
      },
      "depth": {
       "targets": 3
@@ -3710,7 +3727,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 18.87
+      "receiving_yards": 18.86
      },
      "depth": {
       "targets": 5
@@ -3775,7 +3792,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 8.43
+      "receiving_yards": 8.42
      },
      "depth": {
       "targets": 7
@@ -3805,7 +3822,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.26
+      "receiving_yards": 6.24
      },
      "depth": {
       "targets": 8
@@ -3844,7 +3861,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 47.83
+      "receiving_yards": 47.76
      },
      "depth": {
       "targets": 1
@@ -3879,7 +3896,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 52.84
+      "receiving_yards": 52.82
      },
      "depth": {
       "targets": 2
@@ -3914,7 +3931,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 34.8
+      "receiving_yards": 34.76
      },
      "depth": {
       "targets": 3
@@ -4033,19 +4050,19 @@
      "games": 14,
      "shares": {
       "carries": 0.5494,
-      "targets": 0.6216
+      "targets": 0.6267
      },
      "per_game": {
       "carries": 15.5,
       "rec_td_exp": 0.13,
-      "receiving_air_yards": -1.71,
+      "receiving_air_yards": -1.36,
       "receiving_tds": 0.07,
       "receiving_yards": 23.14,
       "receptions": 2.79,
       "rush_td_exp": 0.74,
       "rushing_tds": 1.0,
       "rushing_yards": 58.21,
-      "targets": 3.29
+      "targets": 3.36
      },
      "status": "active",
      "snap_share": {
@@ -4054,7 +4071,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 18.88
+      "receiving_yards": 19.41
      },
      "recent_per_game": {
       "carries": 14.56
@@ -4076,7 +4093,7 @@
      "games": 10,
      "shares": {
       "carries": 0.3316,
-      "targets": 0.1892
+      "targets": 0.1867
      },
      "per_game": {
       "carries": 13.1,
@@ -4097,7 +4114,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 8.43
+      "receiving_yards": 8.44
      },
      "recent_per_game": {
       "carries": 13.16
@@ -4119,7 +4136,7 @@
      "games": 10,
      "shares": {
       "carries": 0.0734,
-      "targets": 0.1486
+      "targets": 0.1467
      },
      "per_game": {
       "carries": 2.9,
@@ -4140,7 +4157,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 7.15
+      "receiving_yards": 7.17
      },
      "recent_per_game": {
       "carries": 2.01
@@ -4162,7 +4179,7 @@
      "games": 4,
      "shares": {
       "carries": 0.0456,
-      "targets": 0.0405
+      "targets": 0.04
      },
      "per_game": {
       "carries": 4.5,
@@ -4183,7 +4200,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 4.96
+      "receiving_yards": 4.97
      },
      "recent_per_game": {
       "carries": 4.37
@@ -4268,7 +4285,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 40.04
+      "receiving_yards": 40.0
      },
      "depth": {
       "targets": 1
@@ -4303,7 +4320,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 12.94
+      "receiving_yards": 12.93
      },
      "depth": {
       "targets": 2
@@ -4333,7 +4350,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 6.29
+      "receiving_yards": 6.28
      },
      "depth": {
       "targets": 4
@@ -4363,7 +4380,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 4.25
+      "receiving_yards": 4.24
      },
      "depth": {
       "targets": 3
@@ -4398,7 +4415,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 14.51
+      "receiving_yards": 14.5
      },
      "depth": {
       "targets": 5
@@ -4433,7 +4450,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 14.77
+      "receiving_yards": 14.76
      },
      "depth": {
       "targets": 6
@@ -4540,7 +4557,7 @@
      "per_game": {
       "carries": 11.79,
       "rec_td_exp": 0.15,
-      "receiving_air_yards": -1.79,
+      "receiving_air_yards": -2.5,
       "receiving_tds": 0.14,
       "receiving_yards": 24.93,
       "receptions": 4.5,
@@ -4556,7 +4573,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 31.86
+      "receiving_yards": 31.7
      },
      "recent_per_game": {
       "carries": 11.24
@@ -4599,7 +4616,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 10.69
+      "receiving_yards": 10.71
      },
      "recent_per_game": {
       "carries": 8.87
@@ -4642,7 +4659,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 0.57
+      "receiving_yards": 0.58
      },
      "recent_per_game": {
       "carries": 1.84
@@ -4722,7 +4739,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 27.76
+      "receiving_yards": 27.74
      },
      "depth": {
       "targets": 1
@@ -4742,7 +4759,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.09,
-      "receiving_air_yards": 2.8,
+      "receiving_air_yards": 3.3,
       "receiving_tds": 0.2,
       "receiving_yards": 12.0,
       "receptions": 1.7,
@@ -4757,7 +4774,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 12.24
+      "receiving_yards": 12.37
      },
      "depth": {
       "targets": 2
@@ -4792,7 +4809,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 11.9
+      "receiving_yards": 11.89
      },
      "depth": {
       "targets": 3
@@ -4857,7 +4874,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 17.85
+      "receiving_yards": 17.84
      },
      "depth": {
       "targets": 5
@@ -4892,7 +4909,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 11.21
+      "receiving_yards": 11.2
      },
      "depth": {
       "targets": 6
@@ -4929,7 +4946,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 82.46
+      "receiving_yards": 82.38
      },
      "depth": {
       "targets": 1
@@ -4964,7 +4981,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 61.57
+      "receiving_yards": 61.53
      },
      "depth": {
       "targets": 2
@@ -4999,7 +5016,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 17.16
+      "receiving_yards": 17.13
      },
      "depth": {
       "targets": 3
@@ -5034,45 +5051,10 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 25.87
+      "receiving_yards": 25.85
      },
      "depth": {
       "targets": 4
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0038839",
-     "name": "Mitchell Tinsley",
-     "team": "CIN",
-     "position": "WR",
-     "games": 5,
-     "shares": {
-      "targets": 0.0377
-     },
-     "per_game": {
-      "rec_td_exp": 0.12,
-      "receiving_air_yards": 29.6,
-      "receiving_tds": 0.0,
-      "receiving_yards": 12.8,
-      "receptions": 1.2,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 2.4
-     },
-     "status": "active",
-     "snap_share": {
-      "season": 0.304,
-      "recent": 0.267,
-      "games": 5
-     },
-     "expected_per_game": {
-      "receiving_yards": 20.42
-     },
-     "depth": {
-      "targets": 5
      },
      "roles": {
       "targets": "committee"
@@ -5104,7 +5086,42 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 9.71
+      "receiving_yards": 9.69
+     },
+     "depth": {
+      "targets": 5
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0038839",
+     "name": "Mitchell Tinsley",
+     "team": "CIN",
+     "position": "WR",
+     "games": 5,
+     "shares": {
+      "targets": 0.0377
+     },
+     "per_game": {
+      "rec_td_exp": 0.12,
+      "receiving_air_yards": 29.6,
+      "receiving_tds": 0.0,
+      "receiving_yards": 12.8,
+      "receptions": 1.2,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 2.4
+     },
+     "status": "Out",
+     "snap_share": {
+      "season": 0.304,
+      "recent": 0.267,
+      "games": 5
+     },
+     "expected_per_game": {
+      "receiving_yards": 20.41
      },
      "depth": {
       "targets": 6
@@ -5257,7 +5274,7 @@
      "position": "WR",
      "games": 15,
      "shares": {
-      "targets": 0.379
+      "targets": 0.3775
      },
      "per_game": {
       "rec_td_exp": 0.06,
@@ -5276,7 +5293,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 47.78
+      "receiving_yards": 47.72
      },
      "depth": {
       "targets": 1
@@ -5292,7 +5309,7 @@
      "position": "WR",
      "games": 14,
      "shares": {
-      "targets": 0.3065
+      "targets": 0.3092
      },
      "per_game": {
       "rec_td_exp": 0.37,
@@ -5302,7 +5319,7 @@
       "receptions": 3.0,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 5.43
+      "targets": 5.5
      },
      "status": "active",
      "snap_share": {
@@ -5311,7 +5328,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 48.32
+      "receiving_yards": 48.68
      },
      "depth": {
       "targets": 2
@@ -5327,7 +5344,7 @@
      "position": "WR",
      "games": 14,
      "shares": {
-      "targets": 0.1935
+      "targets": 0.1928
      },
      "per_game": {
       "rec_td_exp": 0.12,
@@ -5346,7 +5363,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 28.79
+      "receiving_yards": 28.77
      },
      "depth": {
       "targets": 3
@@ -5362,7 +5379,7 @@
      "position": "WR",
      "games": 10,
      "shares": {
-      "targets": 0.0565
+      "targets": 0.0562
      },
      "per_game": {
       "rec_td_exp": 0.01,
@@ -5381,7 +5398,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 10.26
+      "receiving_yards": 10.24
      },
      "depth": {
       "targets": 4
@@ -5397,7 +5414,7 @@
      "position": "WR",
      "games": 8,
      "shares": {
-      "targets": 0.0363
+      "targets": 0.0361
      },
      "per_game": {
       "rec_td_exp": 0.04,
@@ -5416,7 +5433,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 9.82
+      "receiving_yards": 9.81
      },
      "depth": {
       "targets": 5
@@ -5432,7 +5449,7 @@
      "position": "WR",
      "games": 14,
      "shares": {
-      "targets": 0.0282
+      "targets": 0.0281
      },
      "per_game": {
       "rec_td_exp": 0.0,
@@ -5451,7 +5468,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 3.22
+      "receiving_yards": 3.21
      },
      "depth": {
       "targets": 6
@@ -5488,7 +5505,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 46.61
+      "receiving_yards": 46.57
      },
      "depth": {
       "targets": 1
@@ -5523,7 +5540,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 5.25
+      "receiving_yards": 5.24
      },
      "depth": {
       "targets": 2
@@ -5558,7 +5575,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 2.74
+      "receiving_yards": 2.73
      },
      "depth": {
       "targets": 3
@@ -5612,7 +5629,7 @@
      "games": 12,
      "shares": {
       "carries": 0.5658,
-      "targets": 0.35
+      "targets": 0.3535
      },
      "per_game": {
       "carries": 13.25,
@@ -5633,7 +5650,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 16.31
+      "receiving_yards": 16.32
      },
      "recent_per_game": {
       "carries": 12.32
@@ -5655,7 +5672,7 @@
      "games": 10,
      "shares": {
       "carries": 0.1886,
-      "targets": 0.44
+      "targets": 0.4343
      },
      "per_game": {
       "carries": 5.3,
@@ -5667,7 +5684,7 @@
       "rush_td_exp": 0.06,
       "rushing_tds": 0.1,
       "rushing_yards": 23.6,
-      "targets": 4.4
+      "targets": 4.3
      },
      "status": "active",
      "snap_share": {
@@ -5676,7 +5693,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 25.69
+      "receiving_yards": 25.13
      },
      "recent_per_game": {
       "carries": 6.34
@@ -5698,7 +5715,7 @@
      "games": 10,
      "shares": {
       "carries": 0.1744,
-      "targets": 0.15
+      "targets": 0.1515
      },
      "per_game": {
       "carries": 4.9,
@@ -5741,7 +5758,7 @@
      "games": 5,
      "shares": {
       "carries": 0.0391,
-      "targets": 0.06
+      "targets": 0.0606
      },
      "per_game": {
       "carries": 2.2,
@@ -5762,7 +5779,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 7.33
+      "receiving_yards": 7.34
      },
      "recent_per_game": {
       "carries": 2.38
@@ -5859,7 +5876,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 89.4
+      "receiving_yards": 89.32
      },
      "depth": {
       "targets": 1
@@ -5894,7 +5911,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 81.37
+      "receiving_yards": 81.32
      },
      "depth": {
       "targets": 2
@@ -5929,7 +5946,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 34.98
+      "receiving_yards": 34.93
      },
      "depth": {
       "targets": 3
@@ -5964,7 +5981,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 10.24
+      "receiving_yards": 10.22
      },
      "depth": {
       "targets": 4
@@ -6064,7 +6081,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 16.88
+      "receiving_yards": 16.9
      },
      "depth": {
       "targets": 7
@@ -6104,7 +6121,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 15.79
+      "receiving_yards": 15.8
      },
      "recent_per_game": {
       "carries": 17.0
@@ -6131,7 +6148,7 @@
      "per_game": {
       "carries": 6.71,
       "rec_td_exp": 0.08,
-      "receiving_air_yards": -1.29,
+      "receiving_air_yards": -2.14,
       "receiving_tds": 0.0,
       "receiving_yards": 4.0,
       "receptions": 0.71,
@@ -6147,7 +6164,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 7.23
+      "receiving_yards": 7.01
      },
      "recent_per_game": {
       "carries": 7.33
@@ -6233,7 +6250,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 2.21
+      "receiving_yards": 2.22
      },
      "recent_per_game": {
       "carries": 3.43
@@ -6276,7 +6293,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 10.24
+      "receiving_yards": 10.25
      },
      "recent_per_game": {
       "carries": 9.44
@@ -6314,7 +6331,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.16
+      "receiving_yards": 6.17
      },
      "recent_per_game": {
       "carries": 2.0
@@ -6377,7 +6394,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 20.65
+      "receiving_yards": 20.63
      },
      "depth": {
       "targets": 1
@@ -6433,7 +6450,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 11.16
+      "receiving_yards": 11.15
      },
      "depth": {
       "targets": 2
@@ -6524,7 +6541,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 23.42
+      "receiving_yards": 23.4
      },
      "depth": {
       "targets": 4
@@ -6563,7 +6580,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 24.3
+      "receiving_yards": 24.27
      },
      "depth": {
       "targets": 1
@@ -6598,7 +6615,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 13.98
+      "receiving_yards": 13.97
      },
      "depth": {
       "targets": 2
@@ -6633,7 +6650,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 9.05
+      "receiving_yards": 9.04
      },
      "depth": {
       "targets": 3
@@ -6670,7 +6687,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 49.73
+      "receiving_yards": 49.68
      },
      "depth": {
       "targets": 1
@@ -6705,7 +6722,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 39.14
+      "receiving_yards": 39.11
      },
      "depth": {
       "targets": 2
@@ -6740,7 +6757,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 44.86
+      "receiving_yards": 44.81
      },
      "depth": {
       "targets": 3
@@ -6810,7 +6827,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 11.48
+      "receiving_yards": 11.46
      },
      "depth": {
       "targets": 5
@@ -6845,7 +6862,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 9.09
+      "receiving_yards": 9.08
      },
      "depth": {
       "targets": 6
@@ -6968,7 +6985,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 27.52
+      "receiving_yards": 27.53
      },
      "recent_per_game": {
       "carries": 4.86
@@ -7011,7 +7028,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 18.48
+      "receiving_yards": 18.49
      },
      "recent_per_game": {
       "carries": 13.13
@@ -7054,7 +7071,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 4.09
+      "receiving_yards": 4.1
      },
      "recent_per_game": {
       "carries": 1.37
@@ -7194,7 +7211,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 72.35
+      "receiving_yards": 72.27
      },
      "depth": {
       "targets": 1
@@ -7229,7 +7246,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 54.07
+      "receiving_yards": 54.04
      },
      "depth": {
       "targets": 2
@@ -7264,7 +7281,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 21.97
+      "receiving_yards": 21.95
      },
      "depth": {
       "targets": 3
@@ -7329,7 +7346,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 7.1
+      "receiving_yards": 7.09
      },
      "depth": {
       "targets": 5
@@ -7466,7 +7483,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 41.97
+      "receiving_yards": 41.94
      },
      "depth": {
       "targets": 1
@@ -7501,7 +7518,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 8.48
+      "receiving_yards": 8.47
      },
      "depth": {
       "targets": 2
@@ -7536,7 +7553,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 6.96
+      "receiving_yards": 6.95
      },
      "depth": {
       "targets": 3
@@ -7566,7 +7583,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.84
+      "receiving_yards": 6.83
      },
      "depth": {
       "targets": 4
@@ -7606,7 +7623,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 33.72
+      "receiving_yards": 33.77
      },
      "recent_per_game": {
       "carries": 22.55
@@ -7649,7 +7666,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 8.86
+      "receiving_yards": 8.88
      },
      "recent_per_game": {
       "carries": 5.05
@@ -7687,7 +7704,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 6.98
+      "receiving_yards": 6.99
      },
      "recent_per_game": {
       "carries": 15.0
@@ -7833,7 +7850,7 @@
       "games": 2
      },
      "expected_per_game": {
-      "receiving_yards": 26.4
+      "receiving_yards": 26.37
      },
      "depth": {
       "targets": 1
@@ -7889,7 +7906,7 @@
       "games": 1
      },
      "expected_per_game": {
-      "receiving_yards": 21.69
+      "receiving_yards": 21.66
      },
      "depth": {
       "targets": 2
@@ -7924,7 +7941,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 36.44
+      "receiving_yards": 36.41
      },
      "depth": {
       "targets": 3
@@ -8019,7 +8036,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 78.22
+      "receiving_yards": 78.18
      },
      "depth": {
       "targets": 1
@@ -8054,7 +8071,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 71.76
+      "receiving_yards": 71.73
      },
      "depth": {
       "targets": 2
@@ -8089,7 +8106,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 29.4
+      "receiving_yards": 29.37
      },
      "depth": {
       "targets": 3
@@ -8124,7 +8141,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 9.65
+      "receiving_yards": 9.64
      },
      "depth": {
       "targets": 4
@@ -8159,7 +8176,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 10.78
+      "receiving_yards": 10.76
      },
      "depth": {
       "targets": 5
@@ -8194,7 +8211,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 7.29
+      "receiving_yards": 7.28
      },
      "depth": {
       "targets": 6
@@ -8224,7 +8241,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 27.57
+      "receiving_yards": 27.52
      },
      "depth": {
       "targets": 7
@@ -8299,7 +8316,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 23.19
+      "receiving_yards": 23.23
      },
      "recent_per_game": {
       "carries": 16.61
@@ -8342,7 +8359,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 11.94
+      "receiving_yards": 11.95
      },
      "recent_per_game": {
       "carries": 5.05
@@ -8428,7 +8445,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 10.98
+      "receiving_yards": 11.0
      },
      "recent_per_game": {
       "carries": 2.19
@@ -8471,7 +8488,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 16.62
+      "receiving_yards": 16.63
      },
      "recent_per_game": {
       "carries": 6.23
@@ -8515,7 +8532,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 35.42
+      "receiving_yards": 35.39
      },
      "depth": {
       "targets": 1
@@ -8550,7 +8567,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 12.26
+      "receiving_yards": 12.25
      },
      "depth": {
       "targets": 2
@@ -8585,7 +8602,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 14.77
+      "receiving_yards": 14.76
      },
      "depth": {
       "targets": 3
@@ -8719,7 +8736,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 21.79
+      "receiving_yards": 21.81
      },
      "recent_per_game": {
       "carries": 11.6
@@ -8786,7 +8803,7 @@
       "games": 1
      },
      "expected_per_game": {
-      "receiving_yards": 13.41
+      "receiving_yards": 13.44
      },
      "recent_per_game": {
       "carries": 14.0
@@ -8829,7 +8846,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 14.75
+      "receiving_yards": 14.78
      },
      "recent_per_game": {
       "carries": 12.09
@@ -8872,7 +8889,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 10.01
+      "receiving_yards": 10.02
      },
      "recent_per_game": {
       "carries": 7.59
@@ -8915,7 +8932,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 4.49
+      "receiving_yards": 4.5
      },
      "recent_per_game": {
       "carries": 0.39
@@ -8995,7 +9012,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 61.26
+      "receiving_yards": 61.21
      },
      "depth": {
       "targets": 1
@@ -9015,7 +9032,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.21,
-      "receiving_air_yards": 62.8,
+      "receiving_air_yards": 63.2,
       "receiving_tds": 0.27,
       "receiving_yards": 35.2,
       "receptions": 3.2,
@@ -9030,7 +9047,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 47.97
+      "receiving_yards": 48.02
      },
      "depth": {
       "targets": 2
@@ -9065,7 +9082,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 39.42
+      "receiving_yards": 39.4
      },
      "depth": {
       "targets": 3
@@ -9100,7 +9117,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 40.7
+      "receiving_yards": 40.67
      },
      "depth": {
       "targets": 4
@@ -9135,7 +9152,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 27.94
+      "receiving_yards": 27.93
      },
      "depth": {
       "targets": 5
@@ -9205,7 +9222,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 25.96
+      "receiving_yards": 25.94
      },
      "depth": {
       "targets": 7
@@ -9235,7 +9252,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 5.05
+      "receiving_yards": 5.03
      },
      "depth": {
       "targets": 8
@@ -9265,7 +9282,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 7.95
+      "receiving_yards": 7.94
      },
      "depth": {
       "targets": 9
@@ -9357,7 +9374,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 29.21
+      "receiving_yards": 29.19
      },
      "depth": {
       "targets": 1
@@ -9392,7 +9409,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 18.64
+      "receiving_yards": 18.63
      },
      "depth": {
       "targets": 2
@@ -9427,7 +9444,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 18.33
+      "receiving_yards": 18.3
      },
      "depth": {
       "targets": 3
@@ -9462,7 +9479,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 12.8
+      "receiving_yards": 12.79
      },
      "depth": {
       "targets": 4
@@ -9497,7 +9514,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 27.17
+      "receiving_yards": 27.2
      },
      "depth": {
       "targets": 5
@@ -9527,7 +9544,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 33.0
+      "receiving_yards": 32.99
      },
      "depth": {
       "targets": 6
@@ -9602,7 +9619,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 22.34
+      "receiving_yards": 22.36
      },
      "recent_per_game": {
       "carries": 16.75
@@ -9688,7 +9705,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 3.42
+      "receiving_yards": 3.43
      },
      "recent_per_game": {
       "carries": 2.58
@@ -9726,7 +9743,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 5.88
+      "receiving_yards": 5.89
      },
      "recent_per_game": {
       "carries": 0.0
@@ -9768,7 +9785,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 52.36
+      "receiving_yards": 52.31
      },
      "depth": {
       "targets": 1
@@ -9868,7 +9885,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 38.1
+      "receiving_yards": 38.06
      },
      "depth": {
       "targets": 4
@@ -9903,7 +9920,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 8.95
+      "receiving_yards": 8.94
      },
      "depth": {
       "targets": 5
@@ -10084,7 +10101,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 7.01
+      "receiving_yards": 7.02
      },
      "recent_per_game": {
       "carries": 0.22
@@ -10269,7 +10286,7 @@
      "position": "WR",
      "games": 15,
      "shares": {
-      "targets": 0.344
+      "targets": 0.3428
      },
      "per_game": {
       "rec_td_exp": 0.5,
@@ -10288,7 +10305,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 51.68
+      "receiving_yards": 51.63
      },
      "depth": {
       "targets": 1
@@ -10304,7 +10321,7 @@
      "position": "WR",
      "games": 12,
      "shares": {
-      "targets": 0.3404
+      "targets": 0.3392
      },
      "per_game": {
       "rec_td_exp": 0.58,
@@ -10323,7 +10340,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 69.29
+      "receiving_yards": 69.24
      },
      "depth": {
       "targets": 2
@@ -10333,13 +10350,48 @@
      }
     },
     {
+     "id": "00-0039893",
+     "name": "Brian Thomas Jr.",
+     "team": "JAX",
+     "position": "WR",
+     "games": 14,
+     "shares": {
+      "targets": 0.1555
+     },
+     "per_game": {
+      "rec_td_exp": 0.32,
+      "receiving_air_yards": 48.07,
+      "receiving_tds": 0.21,
+      "receiving_yards": 14.71,
+      "receptions": 1.21,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 3.14
+     },
+     "status": "active",
+     "snap_share": {
+      "season": 0.499,
+      "recent": 0.541,
+      "games": 14
+     },
+     "expected_per_game": {
+      "receiving_yards": 28.97
+     },
+     "depth": {
+      "targets": 4
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
      "id": "00-0041100",
      "name": "Josh Cameron",
      "team": "JAX",
      "position": "WR",
      "games": 15,
      "shares": {
-      "targets": 0.156
+      "targets": 0.1555
      },
      "per_game": {
       "rec_td_exp": 0.2,
@@ -10358,45 +10410,10 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 21.46
+      "receiving_yards": 21.43
      },
      "depth": {
       "targets": 3
-     },
-     "roles": {
-      "targets": "committee"
-     }
-    },
-    {
-     "id": "00-0039893",
-     "name": "Brian Thomas Jr.",
-     "team": "JAX",
-     "position": "WR",
-     "games": 14,
-     "shares": {
-      "targets": 0.1525
-     },
-     "per_game": {
-      "rec_td_exp": 0.32,
-      "receiving_air_yards": 47.21,
-      "receiving_tds": 0.21,
-      "receiving_yards": 14.71,
-      "receptions": 1.21,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 3.07
-     },
-     "status": "active",
-     "snap_share": {
-      "season": 0.499,
-      "recent": 0.541,
-      "games": 14
-     },
-     "expected_per_game": {
-      "receiving_yards": 28.38
-     },
-     "depth": {
-      "targets": 4
      },
      "roles": {
       "targets": "committee"
@@ -10423,7 +10440,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 5.05
+      "receiving_yards": 5.03
      },
      "depth": {
       "targets": 5
@@ -10490,7 +10507,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 30.4
+      "receiving_yards": 30.37
      },
      "depth": {
       "targets": 1
@@ -10525,7 +10542,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 12.5
+      "receiving_yards": 12.49
      },
      "depth": {
       "targets": 2
@@ -10560,7 +10577,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 10.02
+      "receiving_yards": 10.01
      },
      "depth": {
       "targets": 3
@@ -10634,7 +10651,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 49.16
+      "receiving_yards": 49.11
      },
      "depth": {
       "targets": 1
@@ -10669,7 +10686,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 16.27
+      "receiving_yards": 16.25
      },
      "depth": {
       "targets": 2
@@ -10704,7 +10721,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 5.29
+      "receiving_yards": 5.28
      },
      "depth": {
       "targets": 3
@@ -10799,7 +10816,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 41.41
+      "receiving_yards": 41.33
      },
      "depth": {
       "targets": 1
@@ -10834,7 +10851,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 36.79
+      "receiving_yards": 36.75
      },
      "depth": {
       "targets": 2
@@ -10869,7 +10886,7 @@
       "games": 16
      },
      "expected_per_game": {
-      "receiving_yards": 44.93
+      "receiving_yards": 44.88
      },
      "depth": {
       "targets": 3
@@ -10904,7 +10921,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 20.71
+      "receiving_yards": 20.7
      },
      "depth": {
       "targets": 4
@@ -10974,7 +10991,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 9.8
+      "receiving_yards": 9.78
      },
      "depth": {
       "targets": 6
@@ -11039,7 +11056,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.26
+      "receiving_yards": 6.24
      },
      "depth": {
       "targets": 8
@@ -11109,7 +11126,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 23.66
+      "receiving_yards": 23.69
      },
      "recent_per_game": {
       "carries": 20.31
@@ -11152,7 +11169,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 13.29
+      "receiving_yards": 13.3
      },
      "recent_per_game": {
       "carries": 6.68
@@ -11358,7 +11375,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 20.98
+      "receiving_yards": 20.96
      },
      "depth": {
       "targets": 2
@@ -11393,7 +11410,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 20.54
+      "receiving_yards": 20.52
      },
      "depth": {
       "targets": 1
@@ -11428,7 +11445,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 28.57
+      "receiving_yards": 28.54
      },
      "depth": {
       "targets": 3
@@ -11570,7 +11587,7 @@
      "per_game": {
       "carries": 15.13,
       "rec_td_exp": 0.01,
-      "receiving_air_yards": -1.87,
+      "receiving_air_yards": -2.47,
       "receiving_tds": 0.0,
       "receiving_yards": 8.67,
       "receptions": 1.47,
@@ -11586,7 +11603,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 9.66
+      "receiving_yards": 9.51
      },
      "recent_per_game": {
       "carries": 16.39
@@ -11629,7 +11646,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 13.94
+      "receiving_yards": 13.96
      },
      "recent_per_game": {
       "carries": 3.15
@@ -11672,7 +11689,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 14.87
+      "receiving_yards": 14.89
      },
      "recent_per_game": {
       "carries": 5.41
@@ -11795,7 +11812,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 43.31
+      "receiving_yards": 43.27
      },
      "depth": {
       "targets": 2
@@ -11815,7 +11832,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.19,
-      "receiving_air_yards": 55.86,
+      "receiving_air_yards": 56.79,
       "receiving_tds": 0.21,
       "receiving_yards": 39.14,
       "receptions": 2.5,
@@ -11830,7 +11847,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 38.77
+      "receiving_yards": 38.97
      },
      "depth": {
       "targets": 1
@@ -11865,7 +11882,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 38.39
+      "receiving_yards": 38.35
      },
      "depth": {
       "targets": 3
@@ -11900,7 +11917,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 20.98
+      "receiving_yards": 20.97
      },
      "depth": {
       "targets": 4
@@ -11920,7 +11937,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.06,
-      "receiving_air_yards": 19.14,
+      "receiving_air_yards": 19.36,
       "receiving_tds": 0.14,
       "receiving_yards": 5.64,
       "receptions": 0.5,
@@ -11935,7 +11952,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 9.77
+      "receiving_yards": 9.82
      },
      "depth": {
       "targets": 5
@@ -11970,7 +11987,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 14.23
+      "receiving_yards": 14.22
      },
      "depth": {
       "targets": 6
@@ -12005,7 +12022,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 12.3
+      "receiving_yards": 12.28
      },
      "depth": {
       "targets": 7
@@ -12035,7 +12052,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 27.22
+      "receiving_yards": 27.21
      },
      "depth": {
       "targets": 8
@@ -12121,7 +12138,7 @@
       "passing_yards": 13.0,
       "rushing_yards": 9.0
      },
-     "status": "active",
+     "status": "Out",
      "depth": {
       "attempts": 2
      },
@@ -12179,7 +12196,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 51.56
+      "receiving_yards": 51.51
      },
      "depth": {
       "targets": 1
@@ -12293,7 +12310,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 13.82
+      "receiving_yards": 13.81
      },
      "depth": {
       "targets": 3
@@ -12350,7 +12367,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 8.2
+      "receiving_yards": 8.19
      },
      "depth": {
       "targets": 4
@@ -12437,7 +12454,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 99.06
+      "receiving_yards": 98.92
      },
      "depth": {
       "targets": 6
@@ -12472,7 +12489,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 75.74
+      "receiving_yards": 75.71
      },
      "depth": {
       "targets": 7
@@ -12507,7 +12524,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 4.43
+      "receiving_yards": 4.42
      },
      "depth": {
       "targets": 8
@@ -12579,7 +12596,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 34.51
+      "receiving_yards": 34.48
      },
      "depth": {
       "targets": 1
@@ -12614,7 +12631,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 24.52
+      "receiving_yards": 24.5
      },
      "depth": {
       "targets": 2
@@ -12649,7 +12666,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 11.99
+      "receiving_yards": 11.97
      },
      "depth": {
       "targets": 3
@@ -12714,7 +12731,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 13.19
+      "receiving_yards": 13.18
      },
      "depth": {
       "targets": 5
@@ -12749,7 +12766,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 29.11
+      "receiving_yards": 29.08
      },
      "depth": {
       "targets": 6
@@ -12773,7 +12790,7 @@
      "per_game": {
       "carries": 11.4,
       "rec_td_exp": 0.21,
-      "receiving_air_yards": 7.2,
+      "receiving_air_yards": 6.93,
       "receiving_tds": 0.13,
       "receiving_yards": 22.27,
       "receptions": 3.47,
@@ -12789,7 +12806,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 29.79
+      "receiving_yards": 29.77
      },
      "recent_per_game": {
       "carries": 8.97
@@ -12832,7 +12849,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 12.26
+      "receiving_yards": 12.28
      },
      "recent_per_game": {
       "carries": 16.46
@@ -12962,7 +12979,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 47.95
+      "receiving_yards": 47.93
      },
      "depth": {
       "targets": 1
@@ -12982,7 +12999,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.25,
-      "receiving_air_yards": 45.91,
+      "receiving_air_yards": 46.45,
       "receiving_tds": 0.09,
       "receiving_yards": 13.55,
       "receptions": 1.64,
@@ -12997,7 +13014,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 32.72
+      "receiving_yards": 32.82
      },
      "depth": {
       "targets": 2
@@ -13032,7 +13049,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 28.77
+      "receiving_yards": 28.73
      },
      "depth": {
       "targets": 3
@@ -13137,7 +13154,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 6.98
+      "receiving_yards": 6.97
      },
      "depth": {
       "targets": 6
@@ -13155,17 +13172,17 @@
      "position": "TE",
      "games": 11,
      "shares": {
-      "targets": 0.5243
+      "targets": 0.8377
      },
      "per_game": {
-      "rec_td_exp": 0.51,
-      "receiving_air_yards": 77.0,
-      "receiving_tds": 0.55,
-      "receiving_yards": 85.45,
-      "receptions": 6.45,
+      "rec_td_exp": 0.81,
+      "receiving_air_yards": 124.01,
+      "receiving_tds": 0.87,
+      "receiving_yards": 135.85,
+      "receptions": 10.25,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 8.82
+      "targets": 14.17
      },
      "status": "active",
      "snap_share": {
@@ -13173,8 +13190,29 @@
       "recent": 0.744,
       "games": 11
      },
+     "season_shares": {
+      "targets": 0.5269
+     },
+     "season_per_game": {
+      "rec_td_exp": 0.51,
+      "receiving_air_yards": 78.0,
+      "receiving_tds": 0.55,
+      "receiving_yards": 85.45,
+      "receptions": 6.45,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 8.91
+     },
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Michael Mayer"
+      ],
+      "since_week": null,
+      "games": 11
+     },
      "expected_per_game": {
-      "receiving_yards": 69.42
+      "receiving_yards": 111.5
      },
      "depth": {
       "targets": 1
@@ -13184,50 +13222,34 @@
      }
     },
     {
-     "id": "00-0039066",
-     "name": "Michael Mayer",
-     "team": "LV",
-     "position": "TE",
-     "games": 14,
-     "shares": {
-      "targets": 0.373
-     },
-     "per_game": {
-      "rec_td_exp": 0.23,
-      "receiving_air_yards": 28.43,
-      "receiving_tds": 0.14,
-      "receiving_yards": 37.57,
-      "receptions": 3.71,
-      "rush_td_exp": 0.0,
-      "rushing_tds": 0.0,
-      "targets": 4.93
-     },
-     "status": "active",
-     "snap_share": {
-      "season": 0.788,
-      "recent": 0.773,
-      "games": 14
-     },
-     "expected_per_game": {
-      "receiving_yards": 34.77
-     },
-     "depth": {
-      "targets": 2
-     },
-     "roles": {
-      "targets": "secondary"
-     }
-    },
-    {
      "id": "00-0034365",
      "name": "Ian Thomas",
      "team": "LV",
      "position": "TE",
      "games": 8,
      "shares": {
-      "targets": 0.0973
+      "targets": 0.1539
      },
      "per_game": {
+      "rec_td_exp": 0.11,
+      "receiving_air_yards": 14.5,
+      "receiving_tds": 0.4,
+      "receiving_yards": 33.78,
+      "receptions": 3.37,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 3.58
+     },
+     "status": "active",
+     "snap_share": {
+      "season": 0.394,
+      "recent": 0.427,
+      "games": 8
+     },
+     "season_shares": {
+      "targets": 0.0968
+     },
+     "season_per_game": {
       "rec_td_exp": 0.07,
       "receiving_air_yards": 9.12,
       "receiving_tds": 0.25,
@@ -13237,20 +13259,22 @@
       "rushing_tds": 0.0,
       "targets": 2.25
      },
-     "status": "active",
-     "snap_share": {
-      "season": 0.394,
-      "recent": 0.427,
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Michael Mayer"
+      ],
+      "since_week": null,
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 14.8
+      "receiving_yards": 23.53
      },
      "depth": {
-      "targets": 3
+      "targets": 2
      },
      "roles": {
-      "targets": "committee"
+      "targets": "secondary"
      }
     },
     {
@@ -13260,9 +13284,23 @@
      "position": "TE",
      "games": 2,
      "shares": {
-      "targets": 0.0054
+      "targets": 0.0086
      },
      "per_game": {
+      "rec_td_exp": 0.02,
+      "receiving_air_yards": 2.38,
+      "receiving_tds": 0.0,
+      "receiving_yards": 2.38,
+      "receptions": 0.79,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 0.79
+     },
+     "status": "active",
+     "season_shares": {
+      "targets": 0.0054
+     },
+     "season_per_game": {
       "rec_td_exp": 0.01,
       "receiving_air_yards": 1.5,
       "receiving_tds": 0.0,
@@ -13272,9 +13310,51 @@
       "rushing_tds": 0.0,
       "targets": 0.5
      },
-     "status": "active",
+     "basis": {
+      "kind": "estimated",
+      "without": [
+       "Michael Mayer"
+      ],
+      "since_week": null,
+      "games": 2
+     },
      "expected_per_game": {
-      "receiving_yards": 3.14
+      "receiving_yards": 4.97
+     },
+     "depth": {
+      "targets": 3
+     },
+     "roles": {
+      "targets": "committee"
+     }
+    },
+    {
+     "id": "00-0039066",
+     "name": "Michael Mayer",
+     "team": "LV",
+     "position": "TE",
+     "games": 14,
+     "shares": {
+      "targets": 0.371
+     },
+     "per_game": {
+      "rec_td_exp": 0.23,
+      "receiving_air_yards": 28.86,
+      "receiving_tds": 0.14,
+      "receiving_yards": 37.57,
+      "receptions": 3.71,
+      "rush_td_exp": 0.0,
+      "rushing_tds": 0.0,
+      "targets": 4.93
+     },
+     "status": "Out",
+     "snap_share": {
+      "season": 0.788,
+      "recent": 0.773,
+      "games": 14
+     },
+     "expected_per_game": {
+      "receiving_yards": 34.86
      },
      "depth": {
       "targets": 4
@@ -13314,7 +13394,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 37.84
+      "receiving_yards": 37.9
      },
      "recent_per_game": {
       "carries": 13.36
@@ -13497,7 +13577,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 32.62
+      "receiving_yards": 32.6
      },
      "depth": {
       "targets": 1
@@ -13532,7 +13612,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 8.91
+      "receiving_yards": 8.9
      },
      "depth": {
       "targets": 2
@@ -13662,7 +13742,7 @@
       "games": 12
      },
      "season_shares": {
-      "targets": 0.3012
+      "targets": 0.2989
      },
      "season_per_game": {
       "rec_td_exp": 0.21,
@@ -13683,7 +13763,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 49.67
+      "receiving_yards": 49.63
      },
      "depth": {
       "targets": 1
@@ -13718,17 +13798,17 @@
       "games": 14
      },
      "season_shares": {
-      "targets": 0.2085
+      "targets": 0.2146
      },
      "season_per_game": {
       "rec_td_exp": 0.08,
-      "receiving_air_yards": 47.5,
+      "receiving_air_yards": 48.57,
       "receiving_tds": 0.07,
       "receiving_yards": 21.43,
       "receptions": 1.93,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 3.86
+      "targets": 4.0
      },
      "basis": {
       "kind": "without",
@@ -13739,7 +13819,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 41.42
+      "receiving_yards": 41.39
      },
      "depth": {
       "targets": 2
@@ -13774,7 +13854,7 @@
       "games": 14
      },
      "season_shares": {
-      "targets": 0.1699
+      "targets": 0.1686
      },
      "season_per_game": {
       "rec_td_exp": 0.17,
@@ -13830,7 +13910,7 @@
       "games": 9
      },
      "season_shares": {
-      "targets": 0.0656
+      "targets": 0.0651
      },
      "season_per_game": {
       "rec_td_exp": 0.13,
@@ -13851,7 +13931,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 26.25
+      "receiving_yards": 26.24
      },
      "depth": {
       "targets": 4
@@ -13886,7 +13966,7 @@
       "games": 3
      },
      "season_shares": {
-      "targets": 0.0116
+      "targets": 0.0115
      },
      "season_per_game": {
       "rec_td_exp": 0.0,
@@ -13907,7 +13987,7 @@
       "games": 2
      },
      "expected_per_game": {
-      "receiving_yards": 6.14
+      "receiving_yards": 6.12
      },
      "depth": {
       "targets": 5
@@ -13923,7 +14003,7 @@
      "position": "WR",
      "games": 11,
      "shares": {
-      "targets": 0.2278
+      "targets": 0.2261
      },
      "per_game": {
       "rec_td_exp": 0.16,
@@ -13942,7 +14022,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 43.02
+      "receiving_yards": 42.98
      },
      "depth": {
       "targets": 6
@@ -13958,7 +14038,7 @@
      "position": "WR",
      "games": 3,
      "shares": {
-      "targets": 0.0154
+      "targets": 0.0153
      },
      "per_game": {
       "rec_td_exp": 0.03,
@@ -13977,7 +14057,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 10.82
+      "receiving_yards": 10.81
      },
      "depth": {
       "targets": 7
@@ -14042,7 +14122,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 22.21
+      "receiving_yards": 22.2
      },
      "depth": {
       "targets": 8
@@ -14106,7 +14186,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 15.65
+      "receiving_yards": 15.66
      },
      "recent_per_game": {
       "carries": 14.88
@@ -14307,7 +14387,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 6.92
+      "receiving_yards": 6.94
      },
      "recent_per_game": {
       "carries": 0.0
@@ -14350,7 +14430,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 26.99
+      "receiving_yards": 27.06
      },
      "recent_per_game": {
       "carries": 10.83
@@ -14393,7 +14473,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 7.8
+      "receiving_yards": 7.82
      },
      "recent_per_game": {
       "carries": 0.0
@@ -14549,7 +14629,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 16.32
+      "receiving_yards": 16.35
      },
      "recent_per_game": {
       "carries": 10.74
@@ -14592,7 +14672,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 7.89
+      "receiving_yards": 7.91
      },
      "recent_per_game": {
       "carries": 11.1
@@ -14635,7 +14715,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 3.69
+      "receiving_yards": 3.7
      },
      "recent_per_game": {
       "carries": 0.1
@@ -14678,7 +14758,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 2.68
+      "receiving_yards": 2.69
      },
      "recent_per_game": {
       "carries": 0.0
@@ -14763,7 +14843,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 44.98
+      "receiving_yards": 44.94
      },
      "depth": {
       "targets": 1
@@ -14863,7 +14943,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 20.01
+      "receiving_yards": 19.99
      },
      "depth": {
       "targets": 4
@@ -14935,7 +15015,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 77.5
+      "receiving_yards": 77.41
      },
      "depth": {
       "targets": 1
@@ -14955,7 +15035,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.2,
-      "receiving_air_yards": 68.91,
+      "receiving_air_yards": 69.27,
       "receiving_tds": 0.18,
       "receiving_yards": 43.0,
       "receptions": 3.45,
@@ -14970,7 +15050,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 47.84
+      "receiving_yards": 47.89
      },
      "depth": {
       "targets": 2
@@ -15005,7 +15085,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 20.57
+      "receiving_yards": 20.54
      },
      "depth": {
       "targets": 3
@@ -15040,7 +15120,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 13.5
+      "receiving_yards": 13.48
      },
      "depth": {
       "targets": 4
@@ -15075,7 +15155,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 15.25
+      "receiving_yards": 15.23
      },
      "depth": {
       "targets": 5
@@ -15145,7 +15225,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 17.43
+      "receiving_yards": 17.42
      },
      "depth": {
       "targets": 7
@@ -15184,7 +15264,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 29.54
+      "receiving_yards": 29.52
      },
      "depth": {
       "targets": 1
@@ -15219,7 +15299,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 25.15
+      "receiving_yards": 25.13
      },
      "depth": {
       "targets": 2
@@ -15321,7 +15401,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 35.56
+      "receiving_yards": 35.52
      },
      "depth": {
       "targets": 1
@@ -15356,7 +15436,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 45.73
+      "receiving_yards": 45.69
      },
      "depth": {
       "targets": 2
@@ -15391,7 +15471,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 34.42
+      "receiving_yards": 34.41
      },
      "depth": {
       "targets": 3
@@ -15426,7 +15506,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 18.76
+      "receiving_yards": 18.74
      },
      "depth": {
       "targets": 4
@@ -15461,7 +15541,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 16.26
+      "receiving_yards": 16.27
      },
      "depth": {
       "targets": 5
@@ -15496,7 +15576,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 56.06
+      "receiving_yards": 56.02
      },
      "depth": {
       "targets": 6
@@ -15560,7 +15640,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 25.03
+      "receiving_yards": 25.06
      },
      "recent_per_game": {
       "carries": 13.56
@@ -15694,7 +15774,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 3.73
+      "receiving_yards": 3.74
      },
      "recent_per_game": {
       "carries": 1.41
@@ -15780,7 +15860,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 4.34
+      "receiving_yards": 4.35
      },
      "recent_per_game": {
       "carries": 0.0
@@ -15905,7 +15985,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 32.94
+      "receiving_yards": 32.91
      },
      "depth": {
       "targets": 1
@@ -15925,7 +16005,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.22,
-      "receiving_air_yards": 14.0,
+      "receiving_air_yards": 13.57,
       "receiving_tds": 0.29,
       "receiving_yards": 13.36,
       "receptions": 1.5,
@@ -15940,7 +16020,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 17.52
+      "receiving_yards": 17.38
      },
      "depth": {
       "targets": 2
@@ -16005,7 +16085,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 5.08
+      "receiving_yards": 5.07
      },
      "depth": {
       "targets": 4
@@ -16045,7 +16125,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 19.45
+      "receiving_yards": 19.48
      },
      "recent_per_game": {
       "carries": 2.7
@@ -16088,7 +16168,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 18.12
+      "receiving_yards": 18.14
      },
      "recent_per_game": {
       "carries": 12.77
@@ -16174,7 +16254,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 8.92
+      "receiving_yards": 8.94
      },
      "recent_per_game": {
       "carries": 2.78
@@ -16244,7 +16324,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.41,
-      "receiving_air_yards": 135.73,
+      "receiving_air_yards": 135.13,
       "receiving_tds": 0.33,
       "receiving_yards": 88.87,
       "receptions": 5.93,
@@ -16259,7 +16339,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 85.16
+      "receiving_yards": 84.97
      },
      "depth": {
       "targets": 1
@@ -16294,7 +16374,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 41.63
+      "receiving_yards": 41.58
      },
      "depth": {
       "targets": 2
@@ -16329,7 +16409,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 45.51
+      "receiving_yards": 45.45
      },
      "depth": {
       "targets": 3
@@ -16364,7 +16444,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 18.64
+      "receiving_yards": 18.63
      },
      "depth": {
       "targets": 4
@@ -16429,7 +16509,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 4.33
+      "receiving_yards": 4.31
      },
      "depth": {
       "targets": 6
@@ -16494,7 +16574,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.98
+      "receiving_yards": 6.97
      },
      "depth": {
       "targets": 8
@@ -16505,6 +16585,51 @@
     }
    ],
    "QB": [
+    {
+     "id": "00-0039376",
+     "name": "Spencer Rattler",
+     "team": "NO",
+     "position": "QB",
+     "games": 5,
+     "shares": {
+      "attempts": 1.0
+     },
+     "per_game": {
+      "attempts": 30.25,
+      "passing_tds": 2.0,
+      "passing_yards": 243.75,
+      "rushing_yards": 16.25
+     },
+     "status": "active",
+     "snap_share": {
+      "season": 0.82,
+      "recent": 0.92,
+      "games": 5
+     },
+     "season_shares": {
+      "attempts": 0.2239
+     },
+     "season_per_game": {
+      "attempts": 24.4,
+      "passing_tds": 1.6,
+      "passing_yards": 195.0,
+      "rushing_yards": 13.0
+     },
+     "basis": {
+      "kind": "without",
+      "without": [
+       "Tyler Shough"
+      ],
+      "since_week": 13,
+      "games": 4
+     },
+     "depth": {
+      "attempts": 1
+     },
+     "roles": {
+      "attempts": "primary"
+     }
+    },
     {
      "id": "00-0040743",
      "name": "Tyler Shough",
@@ -16520,39 +16645,11 @@
       "passing_yards": 239.36,
       "rushing_yards": 21.64
      },
-     "status": "active",
+     "status": "Out",
      "snap_share": {
       "season": 0.988,
       "recent": 0.968,
       "games": 11
-     },
-     "depth": {
-      "attempts": 1
-     },
-     "roles": {
-      "attempts": "primary"
-     }
-    },
-    {
-     "id": "00-0039376",
-     "name": "Spencer Rattler",
-     "team": "NO",
-     "position": "QB",
-     "games": 5,
-     "shares": {
-      "attempts": 0.2239
-     },
-     "per_game": {
-      "attempts": 24.4,
-      "passing_tds": 1.6,
-      "passing_yards": 195.0,
-      "rushing_yards": 13.0
-     },
-     "status": "active",
-     "snap_share": {
-      "season": 0.82,
-      "recent": 0.92,
-      "games": 5
      },
      "depth": {
       "attempts": 2
@@ -16573,19 +16670,19 @@
      "games": 12,
      "shares": {
       "carries": 0.5396,
-      "targets": 0.4531
+      "targets": 0.4444
      },
      "per_game": {
       "carries": 14.75,
       "rec_td_exp": 0.04,
-      "receiving_air_yards": 2.5,
+      "receiving_air_yards": 3.17,
       "receiving_tds": 0.0,
       "receiving_yards": 13.58,
       "receptions": 1.83,
       "rush_td_exp": 0.27,
       "rushing_tds": 0.42,
       "rushing_yards": 63.42,
-      "targets": 2.42
+      "targets": 2.33
      },
      "status": "active",
      "snap_share": {
@@ -16594,7 +16691,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 14.92
+      "receiving_yards": 14.6
      },
      "recent_per_game": {
       "carries": 13.38
@@ -16616,7 +16713,7 @@
      "games": 12,
      "shares": {
       "carries": 0.1921,
-      "targets": 0.25
+      "targets": 0.254
      },
      "per_game": {
       "carries": 5.25,
@@ -16659,7 +16756,7 @@
      "games": 10,
      "shares": {
       "carries": 0.1372,
-      "targets": 0.1875
+      "targets": 0.1905
      },
      "per_game": {
       "carries": 4.5,
@@ -16680,7 +16777,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 7.28
+      "receiving_yards": 7.29
      },
      "recent_per_game": {
       "carries": 6.15
@@ -16702,7 +16799,7 @@
      "games": 5,
      "shares": {
       "carries": 0.003,
-      "targets": 0.0781
+      "targets": 0.0794
      },
      "per_game": {
       "carries": 0.2,
@@ -16745,7 +16842,7 @@
      "games": 4,
      "shares": {
       "carries": 0.0152,
-      "targets": 0.0156
+      "targets": 0.0159
      },
      "per_game": {
       "carries": 1.25,
@@ -16788,7 +16885,7 @@
      "games": 5,
      "shares": {
       "carries": 0.0945,
-      "targets": 0.0156
+      "targets": 0.0159
      },
      "per_game": {
       "carries": 6.2,
@@ -16889,7 +16986,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 75.0
+      "receiving_yards": 74.94
      },
      "depth": {
       "targets": 1
@@ -16905,17 +17002,17 @@
      "position": "WR",
      "games": 15,
      "shares": {
-      "targets": 0.2644
+      "targets": 0.2682
      },
      "per_game": {
       "rec_td_exp": 0.2,
-      "receiving_air_yards": 67.8,
+      "receiving_air_yards": 67.27,
       "receiving_tds": 0.13,
       "receiving_yards": 36.87,
       "receptions": 2.13,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 4.6
+      "targets": 4.67
      },
      "status": "active",
      "snap_share": {
@@ -16924,7 +17021,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 41.82
+      "receiving_yards": 42.06
      },
      "depth": {
       "targets": 2
@@ -16940,17 +17037,17 @@
      "position": "WR",
      "games": 13,
      "shares": {
-      "targets": 0.1648
+      "targets": 0.1609
      },
      "per_game": {
       "rec_td_exp": 0.14,
-      "receiving_air_yards": 57.62,
+      "receiving_air_yards": 56.62,
       "receiving_tds": 0.0,
       "receiving_yards": 21.46,
       "receptions": 1.38,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 3.31
+      "targets": 3.23
      },
      "status": "active",
      "snap_share": {
@@ -16959,7 +17056,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 32.22
+      "receiving_yards": 31.53
      },
      "depth": {
       "targets": 3
@@ -16994,7 +17091,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 13.88
+      "receiving_yards": 13.89
      },
      "depth": {
       "targets": 4
@@ -17029,7 +17126,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 4.19
+      "receiving_yards": 4.18
      },
      "depth": {
       "targets": 5
@@ -17129,7 +17226,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 9.64
+      "receiving_yards": 9.63
      },
      "depth": {
       "targets": 8
@@ -17177,7 +17274,7 @@
      "position": "TE",
      "games": 15,
      "shares": {
-      "targets": 0.8732
+      "targets": 0.8671
      },
      "per_game": {
       "rec_td_exp": 0.4,
@@ -17196,7 +17293,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 63.19
+      "receiving_yards": 63.13
      },
      "depth": {
       "targets": 1
@@ -17212,7 +17309,7 @@
      "position": "TE",
      "games": 6,
      "shares": {
-      "targets": 0.0915
+      "targets": 0.0909
      },
      "per_game": {
       "rec_td_exp": 0.15,
@@ -17231,7 +17328,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 17.97
+      "receiving_yards": 17.95
      },
      "depth": {
       "targets": 2
@@ -17247,7 +17344,7 @@
      "position": "TE",
      "games": 4,
      "shares": {
-      "targets": 0.0282
+      "targets": 0.028
      },
      "per_game": {
       "rec_td_exp": 0.06,
@@ -17266,7 +17363,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 6.84
+      "receiving_yards": 6.83
      },
      "depth": {
       "targets": 3
@@ -17280,28 +17377,28 @@
      "name": "Chris Manhertz",
      "team": "NYG",
      "position": "TE",
-     "games": 5,
+     "games": 6,
      "shares": {
-      "targets": 0.007
+      "targets": 0.014
      },
      "per_game": {
       "rec_td_exp": 0.01,
-      "receiving_air_yards": 2.2,
+      "receiving_air_yards": 4.0,
       "receiving_tds": 0.0,
-      "receiving_yards": 2.8,
-      "receptions": 0.2,
+      "receiving_yards": 2.33,
+      "receptions": 0.17,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 0.2
+      "targets": 0.33
      },
      "status": "active",
      "snap_share": {
-      "season": 0.308,
-      "recent": 0.305,
-      "games": 5
+      "season": 0.332,
+      "recent": 0.322,
+      "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 1.7
+      "receiving_yards": 2.9
      },
      "depth": {
       "targets": 4
@@ -17479,7 +17576,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 64.93
+      "receiving_yards": 64.87
      },
      "depth": {
       "targets": 1
@@ -17549,7 +17646,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 35.51
+      "receiving_yards": 35.46
      },
      "depth": {
       "targets": 3
@@ -17584,7 +17681,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 13.96
+      "receiving_yards": 13.94
      },
      "depth": {
       "targets": 4
@@ -17619,7 +17716,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 12.4
+      "receiving_yards": 12.38
      },
      "depth": {
       "targets": 5
@@ -17689,7 +17786,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 8.65
+      "receiving_yards": 8.63
      },
      "depth": {
       "targets": 7
@@ -17719,7 +17816,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 3.25
+      "receiving_yards": 3.24
      },
      "depth": {
       "targets": 8
@@ -17786,7 +17883,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 22.77
+      "receiving_yards": 22.75
      },
      "depth": {
       "targets": 1
@@ -17806,7 +17903,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.18,
-      "receiving_air_yards": 29.92,
+      "receiving_air_yards": 29.67,
       "receiving_tds": 0.25,
       "receiving_yards": 29.83,
       "receptions": 3.0,
@@ -17821,7 +17918,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 28.74
+      "receiving_yards": 28.64
      },
      "depth": {
       "targets": 2
@@ -17856,7 +17953,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 10.13
+      "receiving_yards": 10.12
      },
      "depth": {
       "targets": 3
@@ -17891,7 +17988,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 5.64
+      "receiving_yards": 5.63
      },
      "depth": {
       "targets": 4
@@ -17931,7 +18028,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 13.45
+      "receiving_yards": 13.47
      },
      "recent_per_game": {
       "carries": 16.45
@@ -17974,7 +18071,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 20.75
+      "receiving_yards": 20.78
      },
      "recent_per_game": {
       "carries": 15.2
@@ -18085,17 +18182,17 @@
      "position": "TE",
      "games": 10,
      "shares": {
-      "targets": 0.5222
+      "targets": 0.5275
      },
      "per_game": {
       "rec_td_exp": 0.06,
-      "receiving_air_yards": 29.4,
+      "receiving_air_yards": 28.7,
       "receiving_tds": 0.2,
       "receiving_yards": 39.4,
       "receptions": 3.6,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 4.7
+      "targets": 4.8
      },
      "status": "active",
      "snap_share": {
@@ -18104,7 +18201,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 33.78
+      "receiving_yards": 34.1
      },
      "depth": {
       "targets": 1
@@ -18120,7 +18217,7 @@
      "position": "TE",
      "games": 7,
      "shares": {
-      "targets": 0.1889
+      "targets": 0.1868
      },
      "per_game": {
       "rec_td_exp": 0.01,
@@ -18139,7 +18236,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 17.41
+      "receiving_yards": 17.39
      },
      "depth": {
       "targets": 2
@@ -18155,7 +18252,7 @@
      "position": "TE",
      "games": 6,
      "shares": {
-      "targets": 0.1778
+      "targets": 0.1758
      },
      "per_game": {
       "rec_td_exp": 0.1,
@@ -18174,7 +18271,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 18.9
+      "receiving_yards": 18.89
      },
      "depth": {
       "targets": 3
@@ -18190,7 +18287,7 @@
      "position": "TE",
      "games": 6,
      "shares": {
-      "targets": 0.0889
+      "targets": 0.0879
      },
      "per_game": {
       "rec_td_exp": 0.0,
@@ -18225,7 +18322,7 @@
      "position": "TE",
      "games": 3,
      "shares": {
-      "targets": 0.0222
+      "targets": 0.022
      },
      "per_game": {
       "rec_td_exp": 0.0,
@@ -18345,7 +18442,7 @@
       "games": 2
      },
      "expected_per_game": {
-      "receiving_yards": 22.7
+      "receiving_yards": 22.73
      },
      "recent_per_game": {
       "carries": 15.08
@@ -18414,7 +18511,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 7.97
+      "receiving_yards": 7.99
      },
      "recent_per_game": {
       "carries": 9.35
@@ -18483,7 +18580,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 5.8
+      "receiving_yards": 5.79
      },
      "recent_per_game": {
       "carries": 13.05
@@ -18526,7 +18623,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 7.65
+      "receiving_yards": 7.66
      },
      "recent_per_game": {
       "carries": 10.69
@@ -18612,7 +18709,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 20.67
+      "receiving_yards": 20.7
      },
      "recent_per_game": {
       "carries": 12.51
@@ -18698,7 +18795,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 2.21
+      "receiving_yards": 2.22
      },
      "recent_per_game": {
       "carries": 0.0
@@ -18828,7 +18925,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.42,
-      "receiving_air_yards": 118.5,
+      "receiving_air_yards": 119.1,
       "receiving_tds": 0.6,
       "receiving_yards": 75.4,
       "receptions": 5.3,
@@ -18843,7 +18940,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 80.06
+      "receiving_yards": 80.15
      },
      "depth": {
       "targets": 1
@@ -18878,7 +18975,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 40.64
+      "receiving_yards": 40.58
      },
      "depth": {
       "targets": 2
@@ -18898,7 +18995,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.18,
-      "receiving_air_yards": 45.38,
+      "receiving_air_yards": 45.0,
       "receiving_tds": 0.38,
       "receiving_yards": 23.46,
       "receptions": 1.69,
@@ -18913,7 +19010,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 30.98
+      "receiving_yards": 30.87
      },
      "depth": {
       "targets": 3
@@ -18948,7 +19045,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 16.57
+      "receiving_yards": 16.56
      },
      "depth": {
       "targets": 4
@@ -19018,7 +19115,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 46.39
+      "receiving_yards": 46.36
      },
      "depth": {
       "targets": 6
@@ -19053,7 +19150,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 18.37
+      "receiving_yards": 18.36
      },
      "depth": {
       "targets": 7
@@ -19262,7 +19359,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.4,
-      "receiving_air_yards": 97.0,
+      "receiving_air_yards": 96.6,
       "receiving_tds": 0.2,
       "receiving_yards": 48.93,
       "receptions": 3.73,
@@ -19277,7 +19374,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 63.64
+      "receiving_yards": 63.51
      },
      "depth": {
       "targets": 1
@@ -19312,7 +19409,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 40.31
+      "receiving_yards": 40.25
      },
      "depth": {
       "targets": 2
@@ -19347,7 +19444,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 33.64
+      "receiving_yards": 33.63
      },
      "depth": {
       "targets": 3
@@ -19382,7 +19479,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 20.47
+      "receiving_yards": 20.45
      },
      "depth": {
       "targets": 4
@@ -19417,7 +19514,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 19.81
+      "receiving_yards": 19.8
      },
      "depth": {
       "targets": 5
@@ -19487,7 +19584,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 6.93
+      "receiving_yards": 6.92
      },
      "depth": {
       "targets": 7
@@ -19522,7 +19619,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 11.09
+      "receiving_yards": 11.07
      },
      "depth": {
       "targets": 8
@@ -19552,7 +19649,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.98
+      "receiving_yards": 6.97
      },
      "depth": {
       "targets": 9
@@ -19592,7 +19689,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 20.94
+      "receiving_yards": 20.95
      },
      "recent_per_game": {
       "carries": 14.08
@@ -19635,7 +19732,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 16.95
+      "receiving_yards": 16.97
      },
      "recent_per_game": {
       "carries": 7.73
@@ -19801,7 +19898,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 31.11
+      "receiving_yards": 31.08
      },
      "depth": {
       "targets": 1
@@ -19836,7 +19933,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 21.18
+      "receiving_yards": 21.16
      },
      "depth": {
       "targets": 2
@@ -19871,7 +19968,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 9.37
+      "receiving_yards": 9.36
      },
      "depth": {
       "targets": 3
@@ -19910,7 +20007,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 24.3
+      "receiving_yards": 24.28
      },
      "depth": {
       "targets": 1
@@ -19945,7 +20042,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 5.21
+      "receiving_yards": 5.2
      },
      "depth": {
       "targets": 2
@@ -19980,7 +20077,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 5.04
+      "receiving_yards": 5.03
      },
      "depth": {
       "targets": 3
@@ -20010,7 +20107,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 9.88
+      "receiving_yards": 9.87
      },
      "depth": {
       "targets": 4
@@ -20047,7 +20144,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 80.34
+      "receiving_yards": 80.27
      },
      "depth": {
       "targets": 1
@@ -20082,7 +20179,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 26.31
+      "receiving_yards": 26.28
      },
      "depth": {
       "targets": 2
@@ -20117,7 +20214,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 24.38
+      "receiving_yards": 24.35
      },
      "depth": {
       "targets": 3
@@ -20152,7 +20249,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 19.05
+      "receiving_yards": 19.03
      },
      "depth": {
       "targets": 4
@@ -20397,7 +20494,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 12.65
+      "receiving_yards": 12.68
      },
      "recent_per_game": {
       "carries": 14.94
@@ -20465,7 +20562,7 @@
       "games": 3
      },
      "expected_per_game": {
-      "receiving_yards": 10.76
+      "receiving_yards": 10.77
      },
      "recent_per_game": {
       "carries": 18.21
@@ -20644,7 +20741,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 16.75
+      "receiving_yards": 16.8
      },
      "recent_per_game": {
       "carries": 8.92
@@ -20687,7 +20784,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 9.88
+      "receiving_yards": 9.9
      },
      "recent_per_game": {
       "carries": 3.33
@@ -20725,7 +20822,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 3.42
+      "receiving_yards": 3.4
      },
      "recent_per_game": {
       "carries": 7.0
@@ -20769,7 +20866,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 56.74
+      "receiving_yards": 56.71
      },
      "depth": {
       "targets": 1
@@ -20804,7 +20901,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 29.58
+      "receiving_yards": 29.51
      },
      "depth": {
       "targets": 2
@@ -20839,7 +20936,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 46.54
+      "receiving_yards": 46.48
      },
      "depth": {
       "targets": 3
@@ -20874,7 +20971,7 @@
       "games": 10
      },
      "expected_per_game": {
-      "receiving_yards": 19.32
+      "receiving_yards": 19.31
      },
      "depth": {
       "targets": 4
@@ -20909,7 +21006,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 31.11
+      "receiving_yards": 31.1
      },
      "depth": {
       "targets": 5
@@ -20979,7 +21076,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 16.28
+      "receiving_yards": 16.27
      },
      "depth": {
       "targets": 7
@@ -21054,7 +21151,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 36.58
+      "receiving_yards": 36.66
      },
      "recent_per_game": {
       "carries": 13.31
@@ -21182,7 +21279,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 47.46
+      "receiving_yards": 47.41
      },
      "depth": {
       "targets": 1
@@ -21217,7 +21314,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 6.84
+      "receiving_yards": 6.83
      },
      "depth": {
       "targets": 2
@@ -21349,7 +21446,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 55.2
+      "receiving_yards": 55.13
      },
      "depth": {
       "targets": 1
@@ -21384,7 +21481,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 40.32
+      "receiving_yards": 40.3
      },
      "depth": {
       "targets": 2
@@ -21419,7 +21516,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 29.24
+      "receiving_yards": 29.19
      },
      "depth": {
       "targets": 3
@@ -21454,7 +21551,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 19.83
+      "receiving_yards": 19.82
      },
      "depth": {
       "targets": 4
@@ -21489,7 +21586,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 29.38
+      "receiving_yards": 29.36
      },
      "depth": {
       "targets": 5
@@ -21743,7 +21840,7 @@
       "games": 2
      },
      "expected_per_game": {
-      "receiving_yards": 19.35
+      "receiving_yards": 19.37
      },
      "recent_per_game": {
       "carries": 22.94
@@ -21810,7 +21907,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 11.76
+      "receiving_yards": 11.78
      },
      "recent_per_game": {
       "carries": 1.81
@@ -21915,7 +22012,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 15.91
+      "receiving_yards": 15.93
      },
      "recent_per_game": {
       "carries": 6.35
@@ -21957,7 +22054,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 34.65
+      "receiving_yards": 34.62
      },
      "depth": {
       "targets": 1
@@ -21992,7 +22089,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 6.64
+      "receiving_yards": 6.63
      },
      "depth": {
       "targets": 2
@@ -22027,7 +22124,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 4.35
+      "receiving_yards": 4.34
      },
      "depth": {
       "targets": 3
@@ -22128,7 +22225,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 20.72
+      "receiving_yards": 20.74
      },
      "recent_per_game": {
       "carries": 23.03
@@ -22343,7 +22440,7 @@
      },
      "status": "Out",
      "expected_per_game": {
-      "receiving_yards": 6.02
+      "receiving_yards": 6.03
      },
      "recent_per_game": {
       "carries": 3.54
@@ -22408,7 +22505,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.18,
-      "receiving_air_yards": 29.57,
+      "receiving_air_yards": 29.21,
       "receiving_tds": 0.07,
       "receiving_yards": 24.86,
       "receptions": 2.79,
@@ -22423,7 +22520,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 31.15
+      "receiving_yards": 31.02
      },
      "depth": {
       "targets": 1
@@ -22458,7 +22555,7 @@
       "games": 15
      },
      "expected_per_game": {
-      "receiving_yards": 12.87
+      "receiving_yards": 12.86
      },
      "depth": {
       "targets": 2
@@ -22488,7 +22585,7 @@
      },
      "status": "active",
      "expected_per_game": {
-      "receiving_yards": 6.32
+      "receiving_yards": 6.31
      },
      "depth": {
       "targets": 3
@@ -22555,7 +22652,7 @@
       "games": 12
      },
      "season_shares": {
-      "targets": 0.2904
+      "targets": 0.2895
      },
      "season_per_game": {
       "rec_td_exp": 0.26,
@@ -22576,7 +22673,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 61.37
+      "receiving_yards": 61.32
      },
      "depth": {
       "targets": 1
@@ -22611,7 +22708,7 @@
       "games": 8
      },
      "season_shares": {
-      "targets": 0.1221
+      "targets": 0.1217
      },
      "season_per_game": {
       "rec_td_exp": 0.16,
@@ -22632,7 +22729,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 36.12
+      "receiving_yards": 36.05
      },
      "depth": {
       "targets": 2
@@ -22667,7 +22764,7 @@
       "games": 15
      },
      "season_shares": {
-      "targets": 0.2013
+      "targets": 0.2007
      },
      "season_per_game": {
       "rec_td_exp": 0.24,
@@ -22688,7 +22785,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 32.81
+      "receiving_yards": 32.77
      },
      "depth": {
       "targets": 3
@@ -22723,7 +22820,7 @@
       "games": 11
      },
      "season_shares": {
-      "targets": 0.1056
+      "targets": 0.1053
      },
      "season_per_game": {
       "rec_td_exp": 0.12,
@@ -22744,7 +22841,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 31.6
+      "receiving_yards": 31.57
      },
      "depth": {
       "targets": 4
@@ -22816,7 +22913,7 @@
      "position": "WR",
      "games": 9,
      "shares": {
-      "targets": 0.1782
+      "targets": 0.1776
      },
      "per_game": {
       "rec_td_exp": 0.19,
@@ -22835,7 +22932,7 @@
       "games": 9
      },
      "expected_per_game": {
-      "receiving_yards": 42.27
+      "receiving_yards": 42.2
      },
      "depth": {
       "targets": 6
@@ -22851,17 +22948,17 @@
      "position": "WR",
      "games": 11,
      "shares": {
-      "targets": 0.1023
+      "targets": 0.1053
      },
      "per_game": {
       "rec_td_exp": 0.1,
-      "receiving_air_yards": 21.27,
+      "receiving_air_yards": 21.36,
       "receiving_tds": 0.09,
       "receiving_yards": 21.45,
       "receptions": 2.27,
       "rush_td_exp": 0.0,
       "rushing_tds": 0.0,
-      "targets": 2.82
+      "targets": 2.91
      },
      "status": "Out",
      "snap_share": {
@@ -22870,7 +22967,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 20.74
+      "receiving_yards": 21.23
      },
      "depth": {
       "targets": 7
@@ -22939,7 +23036,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 47.8
+      "receiving_yards": 47.73
      },
      "depth": {
       "targets": 1
@@ -22974,7 +23071,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 40.81
+      "receiving_yards": 40.76
      },
      "depth": {
       "targets": 2
@@ -23009,7 +23106,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 31.16
+      "receiving_yards": 31.15
      },
      "depth": {
       "targets": 3
@@ -23044,7 +23141,7 @@
       "games": 6
      },
      "expected_per_game": {
-      "receiving_yards": 22.76
+      "receiving_yards": 22.75
      },
      "depth": {
       "targets": 4
@@ -23114,7 +23211,7 @@
       "games": 5
      },
      "expected_per_game": {
-      "receiving_yards": 46.63
+      "receiving_yards": 46.6
      },
      "depth": {
       "targets": 6
@@ -23134,7 +23231,7 @@
      },
      "per_game": {
       "rec_td_exp": 0.17,
-      "receiving_air_yards": 46.75,
+      "receiving_air_yards": 47.5,
       "receiving_tds": 0.0,
       "receiving_yards": 16.12,
       "receptions": 1.25,
@@ -23149,7 +23246,7 @@
       "games": 8
      },
      "expected_per_game": {
-      "receiving_yards": 24.45
+      "receiving_yards": 24.63
      },
      "depth": {
       "targets": 7
@@ -23184,7 +23281,7 @@
       "games": 4
      },
      "expected_per_game": {
-      "receiving_yards": 2.89
+      "receiving_yards": 2.88
      },
      "depth": {
       "targets": 9
@@ -23286,7 +23383,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 37.65
+      "receiving_yards": 37.62
      },
      "depth": {
       "targets": 1
@@ -23321,7 +23418,7 @@
       "games": 7
      },
      "expected_per_game": {
-      "receiving_yards": 12.1
+      "receiving_yards": 12.09
      },
      "depth": {
       "targets": 2
@@ -23391,7 +23488,7 @@
       "games": 13
      },
      "expected_per_game": {
-      "receiving_yards": 2.63
+      "receiving_yards": 2.62
      },
      "depth": {
       "targets": 4
@@ -23431,7 +23528,7 @@
       "games": 11
      },
      "expected_per_game": {
-      "receiving_yards": 9.64
+      "receiving_yards": 9.66
      },
      "recent_per_game": {
       "carries": 15.24
@@ -23474,7 +23571,7 @@
       "games": 14
      },
      "expected_per_game": {
-      "receiving_yards": 12.51
+      "receiving_yards": 12.52
      },
      "recent_per_game": {
       "carries": 3.45
@@ -23517,7 +23614,7 @@
       "games": 12
      },
      "expected_per_game": {
-      "receiving_yards": 12.81
+      "receiving_yards": 12.83
      },
      "recent_per_game": {
       "carries": 5.41
