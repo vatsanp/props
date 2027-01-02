@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T18:49:08Z",
+ "generated_at": "2027-01-02T17:21:17Z",
  "season": 2026,
  "week": 17,
  "teaser": {
@@ -89,9 +89,9 @@
    "teaser": null,
    "model": {
     "spread": 0.8,
-    "total": 47.2,
-    "home_points": 24.0,
-    "away_points": 23.2,
+    "total": 48.3,
+    "home_points": 24.5,
+    "away_points": 23.8,
     "spread_factors": [
      {
       "label": "Team strength",
@@ -121,7 +121,7 @@
      },
      {
       "label": "Weather",
-      "points": -1.1
+      "points": 0.0
      },
      {
       "label": "Indoors",
@@ -181,8 +181,8 @@
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 2.5,
-    "temp_f": 32.7
+    "wind_mph": null,
+    "temp_f": null
    }
   },
   {
@@ -196,23 +196,23 @@
    "away_score": null,
    "market": {
     "spread": 6.5,
-    "total": 43.5,
-    "home_ml": -313.0,
-    "away_ml": 254.0,
+    "total": 42.5,
+    "home_ml": -302.0,
+    "away_ml": 246.0,
     "home_spread_odds": -110.0,
     "away_spread_odds": -109.0,
-    "over_odds": -107.0,
-    "under_odds": -112.0,
-    "home_team_total": 25.0,
-    "away_team_total": 18.5
+    "over_odds": -119.0,
+    "under_odds": -101.0,
+    "home_team_total": 24.5,
+    "away_team_total": 18.0
    },
    "chances": {
-    "home_win": 0.728,
-    "away_win": 0.272,
+    "home_win": 0.722,
+    "away_win": 0.278,
     "home_cover": 0.501,
     "away_cover": 0.499,
-    "over": 0.495,
-    "under": 0.505
+    "over": 0.52,
+    "under": 0.48
    },
    "teaser": null,
    "model": {
@@ -291,8 +291,8 @@
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 5.5,
-    "temp_f": 58.4
+    "wind_mph": 4.5,
+    "temp_f": 60.8
    }
   },
   {
@@ -305,30 +305,26 @@
    "home_score": null,
    "away_score": null,
    "market": {
-    "spread": -7.5,
-    "total": 44.5,
-    "home_ml": 316.0,
-    "away_ml": -400.0,
-    "home_spread_odds": -117.0,
-    "away_spread_odds": -103.0,
-    "over_odds": -102.0,
-    "under_odds": -118.0,
-    "home_team_total": 18.5,
-    "away_team_total": 26.0
+    "spread": -7.0,
+    "total": 43.5,
+    "home_ml": 299.0,
+    "away_ml": -375.0,
+    "home_spread_odds": -107.0,
+    "away_spread_odds": -112.0,
+    "over_odds": -122.0,
+    "under_odds": 102.0,
+    "home_team_total": 18.25,
+    "away_team_total": 25.25
    },
    "chances": {
-    "home_win": 0.231,
-    "away_win": 0.769,
-    "home_cover": 0.515,
-    "away_cover": 0.485,
-    "over": 0.483,
-    "under": 0.517
+    "home_win": 0.241,
+    "away_win": 0.759,
+    "home_cover": 0.495,
+    "away_cover": 0.505,
+    "over": 0.526,
+    "under": 0.474
    },
-   "teaser": {
-    "team": "KC",
-    "line": -1.5,
-    "from": -7.5
-   },
+   "teaser": null,
    "model": {
     "spread": -6.6,
     "total": 45.3,
@@ -405,24 +401,24 @@
    "home_score": null,
    "away_score": null,
    "market": {
-    "spread": -16.5,
+    "spread": -15.5,
     "total": 44.5,
-    "home_ml": 950.0,
-    "away_ml": -1720.0,
-    "home_spread_odds": -114.0,
-    "away_spread_odds": -105.0,
-    "over_odds": -105.0,
-    "under_odds": -114.0,
-    "home_team_total": 14.0,
-    "away_team_total": 30.5
+    "home_ml": 910.0,
+    "away_ml": -1600.0,
+    "home_spread_odds": -106.0,
+    "away_spread_odds": -113.0,
+    "over_odds": -110.0,
+    "under_odds": -109.0,
+    "home_team_total": 14.5,
+    "away_team_total": 30.0
    },
    "chances": {
-    "home_win": 0.092,
-    "away_win": 0.908,
-    "home_cover": 0.51,
-    "away_cover": 0.49,
-    "over": 0.49,
-    "under": 0.51
+    "home_win": 0.095,
+    "away_win": 0.905,
+    "home_cover": 0.492,
+    "away_cover": 0.508,
+    "over": 0.501,
+    "under": 0.499
    },
    "teaser": null,
    "model": {
@@ -482,13 +478,27 @@
     }
    },
    "injuries": {
-    "home": [],
-    "away": []
+    "home": [
+     {
+      "name": "Michael Taaffe",
+      "position": "S",
+      "unit": "secondary",
+      "status": "Doubtful"
+     }
+    ],
+    "away": [
+     {
+      "name": "DJ Moore",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ]
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 9.4,
-    "temp_f": 73.6
+    "wind_mph": 4.4,
+    "temp_f": 74.8
    }
   },
   {
@@ -503,8 +513,8 @@
    "market": {
     "spread": 6.5,
     "total": 41.5,
-    "home_ml": -305.0,
-    "away_ml": 248.0,
+    "home_ml": -291.0,
+    "away_ml": 238.0,
     "home_spread_odds": -109.0,
     "away_spread_odds": -110.0,
     "over_odds": -110.0,
@@ -513,8 +523,8 @@
     "away_team_total": 17.5
    },
    "chances": {
-    "home_win": 0.724,
-    "away_win": 0.276,
+    "home_win": 0.716,
+    "away_win": 0.284,
     "home_cover": 0.499,
     "away_cover": 0.501,
     "over": 0.501,
@@ -583,8 +593,8 @@
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 6.3,
-    "temp_f": 42.0
+    "wind_mph": 6.9,
+    "temp_f": 42.4
    }
   },
   {
@@ -599,8 +609,8 @@
    "market": {
     "spread": -3.5,
     "total": 40.5,
-    "home_ml": 160.0,
-    "away_ml": -191.0,
+    "home_ml": 159.0,
+    "away_ml": -190.0,
     "home_spread_odds": -103.0,
     "away_spread_odds": -117.0,
     "over_odds": -105.0,
@@ -609,8 +619,8 @@
     "away_team_total": 22.0
    },
    "chances": {
-    "home_win": 0.369,
-    "away_win": 0.631,
+    "home_win": 0.371,
+    "away_win": 0.629,
     "home_cover": 0.485,
     "away_cover": 0.515,
     "over": 0.489,
@@ -674,13 +684,26 @@
     }
    },
    "injuries": {
-    "home": [],
+    "home": [
+     {
+      "name": "Graham Barton",
+      "position": "C",
+      "unit": "ol",
+      "status": "Out"
+     },
+     {
+      "name": "Jacob Parrish",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ],
     "away": []
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 7.7,
-    "temp_f": 69.2
+    "wind_mph": 6.4,
+    "temp_f": 70.4
    }
   },
   {
@@ -695,29 +718,29 @@
    "market": {
     "spread": -3.5,
     "total": 38.5,
-    "home_ml": 162.0,
-    "away_ml": -194.0,
-    "home_spread_odds": -104.0,
-    "away_spread_odds": -115.0,
-    "over_odds": -106.0,
-    "under_odds": -113.0,
+    "home_ml": 164.0,
+    "away_ml": -196.0,
+    "home_spread_odds": -107.0,
+    "away_spread_odds": -112.0,
+    "over_odds": -104.0,
+    "under_odds": -115.0,
     "home_team_total": 17.5,
     "away_team_total": 21.0
    },
    "chances": {
-    "home_win": 0.366,
-    "away_win": 0.634,
-    "home_cover": 0.488,
-    "away_cover": 0.512,
-    "over": 0.492,
-    "under": 0.508
+    "home_win": 0.364,
+    "away_win": 0.636,
+    "home_cover": 0.495,
+    "away_cover": 0.505,
+    "over": 0.488,
+    "under": 0.512
    },
    "teaser": null,
    "model": {
     "spread": -1.1,
-    "total": 41.2,
-    "home_points": 20.0,
-    "away_points": 21.1,
+    "total": 40.7,
+    "home_points": 19.8,
+    "away_points": 20.9,
     "spread_factors": [
      {
       "label": "Team strength",
@@ -747,7 +770,7 @@
      },
      {
       "label": "Weather",
-      "points": -0.7
+      "points": -1.2
      },
      {
       "label": "Indoors",
@@ -776,7 +799,7 @@
    "weather": {
     "outdoor": true,
     "wind_mph": 12.0,
-    "temp_f": 40.7
+    "temp_f": 37.1
    }
   },
   {
@@ -791,8 +814,8 @@
    "market": {
     "spread": -2.5,
     "total": 45.5,
-    "home_ml": 112.0,
-    "away_ml": -132.0,
+    "home_ml": 111.0,
+    "away_ml": -131.0,
     "home_spread_odds": -115.0,
     "away_spread_odds": -104.0,
     "over_odds": -106.0,
@@ -801,8 +824,8 @@
     "away_team_total": 24.0
    },
    "chances": {
-    "home_win": 0.453,
-    "away_win": 0.547,
+    "home_win": 0.455,
+    "away_win": 0.545,
     "home_cover": 0.512,
     "away_cover": 0.488,
     "over": 0.492,
@@ -966,8 +989,22 @@
     }
    },
    "injuries": {
-    "home": [],
-    "away": []
+    "home": [
+     {
+      "name": "CeeDee Lamb",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Doubtful"
+     }
+    ],
+    "away": [
+     {
+      "name": "Francis Mauigoa",
+      "position": "T",
+      "unit": "ol",
+      "status": "Out"
+     }
+    ]
    },
    "weather": {
     "outdoor": false,
@@ -987,8 +1024,8 @@
    "market": {
     "spread": -2.5,
     "total": 38.5,
-    "home_ml": 123.0,
-    "away_ml": -146.0,
+    "home_ml": 125.0,
+    "away_ml": -147.0,
     "home_spread_odds": -102.0,
     "away_spread_odds": -118.0,
     "over_odds": -106.0,
@@ -997,8 +1034,8 @@
     "away_team_total": 20.5
    },
    "chances": {
-    "home_win": 0.43,
-    "away_win": 0.57,
+    "home_win": 0.428,
+    "away_win": 0.572,
     "home_cover": 0.483,
     "away_cover": 0.517,
     "over": 0.492,
@@ -1066,13 +1103,20 @@
     }
    },
    "injuries": {
-    "home": [],
+    "home": [
+     {
+      "name": "Cordale Flott",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ],
     "away": []
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 7.0,
-    "temp_f": 57.0
+    "wind_mph": 8.4,
+    "temp_f": 55.3
    }
   },
   {
@@ -1087,20 +1131,20 @@
    "market": {
     "spread": -3.5,
     "total": 45.5,
-    "home_ml": 167.0,
-    "away_ml": -199.0,
-    "home_spread_odds": -108.0,
-    "away_spread_odds": -111.0,
+    "home_ml": 166.0,
+    "away_ml": -198.0,
+    "home_spread_odds": -103.0,
+    "away_spread_odds": -116.0,
     "over_odds": -109.0,
     "under_odds": -110.0,
     "home_team_total": 21.0,
     "away_team_total": 24.5
    },
    "chances": {
-    "home_win": 0.36,
-    "away_win": 0.64,
-    "home_cover": 0.497,
-    "away_cover": 0.503,
+    "home_win": 0.361,
+    "away_win": 0.639,
+    "home_cover": 0.486,
+    "away_cover": 0.514,
     "over": 0.499,
     "under": 0.501
    },
@@ -1162,13 +1206,20 @@
     }
    },
    "injuries": {
-    "home": [],
+    "home": [
+     {
+      "name": "Damien Lewis",
+      "position": "G",
+      "unit": "ol",
+      "status": "Out"
+     }
+    ],
     "away": []
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 4.9,
-    "temp_f": 47.8
+    "wind_mph": 6.3,
+    "temp_f": 46.2
    }
   },
   {
@@ -1183,22 +1234,22 @@
    "market": {
     "spread": -4.5,
     "total": 46.5,
-    "home_ml": 194.0,
-    "away_ml": -234.0,
+    "home_ml": 196.0,
+    "away_ml": -236.0,
     "home_spread_odds": -105.0,
     "away_spread_odds": -114.0,
-    "over_odds": -115.0,
-    "under_odds": -105.0,
+    "over_odds": -105.0,
+    "under_odds": -114.0,
     "home_team_total": 21.0,
     "away_team_total": 25.5
    },
    "chances": {
-    "home_win": 0.327,
-    "away_win": 0.673,
+    "home_win": 0.325,
+    "away_win": 0.675,
     "home_cover": 0.49,
     "away_cover": 0.51,
-    "over": 0.511,
-    "under": 0.489
+    "over": 0.49,
+    "under": 0.51
    },
    "teaser": null,
    "model": {
@@ -1258,8 +1309,22 @@
     }
    },
    "injuries": {
-    "home": [],
-    "away": []
+    "home": [
+     {
+      "name": "Denzel Burke",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ],
+    "away": [
+     {
+      "name": "Taron Johnson",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ]
    },
    "weather": {
     "outdoor": false,
@@ -1278,30 +1343,30 @@
    "away_score": null,
    "market": {
     "spread": 6.0,
-    "total": 49.5,
-    "home_ml": -237.0,
-    "away_ml": 196.0,
-    "home_spread_odds": -106.0,
-    "away_spread_odds": -114.0,
-    "over_odds": -104.0,
-    "under_odds": -115.0,
-    "home_team_total": 27.75,
-    "away_team_total": 21.75
+    "total": 48.5,
+    "home_ml": -242.0,
+    "away_ml": 200.0,
+    "home_spread_odds": -103.0,
+    "away_spread_odds": -117.0,
+    "over_odds": -114.0,
+    "under_odds": -105.0,
+    "home_team_total": 27.25,
+    "away_team_total": 21.25
    },
    "chances": {
-    "home_win": 0.675,
-    "away_win": 0.325,
-    "home_cover": 0.491,
-    "away_cover": 0.509,
-    "over": 0.488,
-    "under": 0.512
+    "home_win": 0.68,
+    "away_win": 0.32,
+    "home_cover": 0.485,
+    "away_cover": 0.515,
+    "over": 0.51,
+    "under": 0.49
    },
    "teaser": null,
    "model": {
     "spread": 3.4,
-    "total": 48.1,
-    "home_points": 25.7,
-    "away_points": 22.3,
+    "total": 46.5,
+    "home_points": 25.0,
+    "away_points": 21.6,
     "spread_factors": [
      {
       "label": "Team strength",
@@ -1331,7 +1396,7 @@
      },
      {
       "label": "Weather",
-      "points": -0.8
+      "points": -2.4
      },
      {
       "label": "Indoors",
@@ -1354,13 +1419,33 @@
     }
    },
    "injuries": {
-    "home": [],
-    "away": []
+    "home": [
+     {
+      "name": "Sam Roush",
+      "position": "TE",
+      "unit": "skill",
+      "status": "Out"
+     }
+    ],
+    "away": [
+     {
+      "name": "Kerby Joseph",
+      "position": "S",
+      "unit": "secondary",
+      "status": "Out"
+     },
+     {
+      "name": "Brian Branch",
+      "position": "S",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ]
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 12.3,
-    "temp_f": 42.1
+    "wind_mph": 16.7,
+    "temp_f": 40.3
    }
   },
   {
@@ -1374,23 +1459,23 @@
    "away_score": null,
    "market": {
     "spread": 15.5,
-    "total": 38.5,
-    "home_ml": -1340.0,
-    "away_ml": 810.0,
-    "home_spread_odds": -112.0,
-    "away_spread_odds": -107.0,
+    "total": 37.5,
+    "home_ml": -1500.0,
+    "away_ml": 870.0,
+    "home_spread_odds": -115.0,
+    "away_spread_odds": -104.0,
     "over_odds": -114.0,
-    "under_odds": -106.0,
-    "home_team_total": 27.0,
-    "away_team_total": 11.5
+    "under_odds": -105.0,
+    "home_team_total": 26.5,
+    "away_team_total": 11.0
    },
    "chances": {
-    "home_win": 0.894,
-    "away_win": 0.106,
-    "home_cover": 0.505,
-    "away_cover": 0.495,
-    "over": 0.509,
-    "under": 0.491
+    "home_win": 0.901,
+    "away_win": 0.099,
+    "home_cover": 0.512,
+    "away_cover": 0.488,
+    "over": 0.51,
+    "under": 0.49
    },
    "teaser": null,
    "model": {
@@ -1450,13 +1535,39 @@
     }
    },
    "injuries": {
-    "home": [],
-    "away": []
+    "home": [
+     {
+      "name": "Dominick Puni",
+      "position": "G",
+      "unit": "ol",
+      "status": "Out"
+     }
+    ],
+    "away": [
+     {
+      "name": "Jordan Mailata",
+      "position": "T",
+      "unit": "ol",
+      "status": "Out"
+     },
+     {
+      "name": "DeVonta Smith",
+      "position": "WR",
+      "unit": "skill",
+      "status": "Out"
+     },
+     {
+      "name": "Quinyon Mitchell",
+      "position": "CB",
+      "unit": "secondary",
+      "status": "Out"
+     }
+    ]
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 5.1,
-    "temp_f": 52.3
+    "wind_mph": 8.1,
+    "temp_f": 51.3
    }
   },
   {
@@ -1473,20 +1584,20 @@
     "total": 38.5,
     "home_ml": 125.0,
     "away_ml": -148.0,
-    "home_spread_odds": -102.0,
-    "away_spread_odds": -117.0,
-    "over_odds": -119.0,
-    "under_odds": -101.0,
+    "home_spread_odds": -104.0,
+    "away_spread_odds": -115.0,
+    "over_odds": -115.0,
+    "under_odds": -104.0,
     "home_team_total": 18.0,
     "away_team_total": 20.5
    },
    "chances": {
     "home_win": 0.427,
     "away_win": 0.573,
-    "home_cover": 0.484,
-    "away_cover": 0.516,
-    "over": 0.52,
-    "under": 0.48
+    "home_cover": 0.488,
+    "away_cover": 0.512,
+    "over": 0.512,
+    "under": 0.488
    },
    "teaser": {
     "team": "NE",
@@ -1495,9 +1606,9 @@
    },
    "model": {
     "spread": -4.5,
-    "total": 41.8,
-    "home_points": 18.6,
-    "away_points": 23.1,
+    "total": 41.9,
+    "home_points": 18.7,
+    "away_points": 23.2,
     "spread_factors": [
      {
       "label": "Team strength",
@@ -1527,7 +1638,7 @@
      },
      {
       "label": "Weather",
-      "points": -1.6
+      "points": -1.4
      },
      {
       "label": "Indoors",
@@ -1555,8 +1666,8 @@
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 7.8,
-    "temp_f": 29.6
+    "wind_mph": 9.8,
+    "temp_f": 30.8
    }
   },
   {
@@ -1571,8 +1682,8 @@
    "market": {
     "spread": 3.5,
     "total": 41.5,
-    "home_ml": -177.0,
-    "away_ml": 149.0,
+    "home_ml": -175.0,
+    "away_ml": 147.0,
     "home_spread_odds": -107.0,
     "away_spread_odds": -112.0,
     "over_odds": -105.0,
@@ -1581,8 +1692,8 @@
     "away_team_total": 19.0
    },
    "chances": {
-    "home_win": 0.614,
-    "away_win": 0.386,
+    "home_win": 0.611,
+    "away_win": 0.389,
     "home_cover": 0.495,
     "away_cover": 0.505,
     "over": 0.489,
@@ -1591,9 +1702,9 @@
    "teaser": null,
    "model": {
     "spread": 2.6,
-    "total": 42.2,
-    "home_points": 22.4,
-    "away_points": 19.8,
+    "total": 42.8,
+    "home_points": 22.7,
+    "away_points": 20.1,
     "spread_factors": [
      {
       "label": "Team strength",
@@ -1623,7 +1734,7 @@
      },
      {
       "label": "Weather",
-      "points": -2.2
+      "points": -1.6
      },
      {
       "label": "Indoors",
@@ -1651,8 +1762,8 @@
    },
    "weather": {
     "outdoor": true,
-    "wind_mph": 16.1,
-    "temp_f": 43.0
+    "wind_mph": 14.5,
+    "temp_f": 40.5
    }
   }
  ]
